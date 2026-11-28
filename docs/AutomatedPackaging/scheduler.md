@@ -2,7 +2,7 @@
 
 The Scheduler watches applications in the WinGet community catalogue. When a new version is in the catalogue, the service downloads the installer, checks it, and adds a job to the queue. You do not start these jobs.
 
-An item of the Scheduler is one WinGet package, with the installer to use, a recipe and a certificate. The first job of an item uses the recipe. Each later job is a new version of the job before it: it keeps the package identity and the certificate of that job.
+An item of the Scheduler is one WinGet package, with the installer to use, and the whole form of the **Build** screen. A direct build and a scheduled item are the same build. A build goes to the queue at once. An item goes later, and again for each new version. Each job builds the form as it was saved. A new version keeps the name and the package identity. Its version is the version of the installer, always above the version built before.
 
 A scheduled job counts toward the starter allowance, as every other job. When no job can start without a licence, the Scheduler downloads nothing and the item says why.
 
@@ -22,11 +22,11 @@ A scheduled job counts toward the starter allowance, as every other job. When no
 
 === "GUI"
 
-    After **From WinGet…**, click **Schedule…** next to **Build**. The window shows the package, the installer, the recipe and the certificate of the **Build** screen, and the target of the first job. Read the warnings. Check **Name**: the application name of the first job when the recipe gives none. You can change it. Set the interval and up to two times of day. Read **Signer**: the signer of the installer that you downloaded, **Not signed**, or a signature that does not verify. The note under it says which later versions wait for a person. Then select **I accept the licence and terms of the vendor**, which also accepts the signer. Click **Save**.
+    After **From WinGet…**, fill in the form as for a build. The item keeps all of it. This includes the certificate, the recipe, the arguments and the MSI properties. It also includes the transforms, the files beside the installer and **Advanced...**. Then click **Schedule…** next to **Build**. The window shows the package, the installer, the recipe and the certificate of the **Build** screen, and the target of the jobs. Read the warnings. Check **Name**: the application name of the jobs. You can change it. Set the interval and up to two times of day. Read **Signer**: the signer of the installer that you downloaded, **Not signed**, or a signature that does not verify. The note under it says which later versions wait for a person. Then select **I accept the licence and terms of the vendor**, which also accepts the signer. Click **Save**.
 
     Check **Output**. It starts as the **Output** of the **Build** screen: **MSIX**, **AppGo** or **App Attach**. For AppGo and App Attach, choose the **Disk format**: **VHDX** or **CIM**. The window refuses what the **Build** screen refuses: AppGo, and App Attach with CIM, are for Windows 11 only (the window shows it under **Target**). An item for an `msix` or `appx` installer type makes MSIX only. An AppGo item needs no certificate.
 
-    The item keeps the recipe, the certificate and the name. Other values of the **Build** screen, such as the arguments and the MSI properties, do not go to the item. Put them in the recipe.
+    The item keeps a copy of the files beside the installer and of the transforms, when the form takes them. The same limits apply as for a build. The copies stay in the data folder of this host until you remove the item. A recipe fills the form one time, on the **Build** screen. A job does not fill it again.
 
 === "CLI"
 
@@ -36,9 +36,9 @@ A scheduled job counts toward the starter allowance, as every other job. When no
 
     | Option | What it does |
     |---|---|
-    | `--signing-profile <id>` | The certificate of the first job, from `certificates`. Needed |
+    | `--signing-profile <id>` | The certificate each job signs with, from `certificates`. Needed, except for an `msix` or `appx` item and an AppGo item |
     | `--accept-terms` | You accept the licence and terms of the vendor for the software that the Scheduler downloads and installs. You also accept the signer of the first version, or that it is not signed. A later version waits for a person when its signer changes or its signature does not verify. Needed: without it, the command refuses and says to add it |
-    | `--recipe <name[@version]>` | A recipe of this host for the first job |
+    | `--recipe <name[@version]>` | A recipe of this host. A format 2 recipe fills the form one time, when the item is added. The other options win over it |
     | `--architecture <a>` | `x64` (the default), `x86`, `arm64` or `neutral` |
     | `--scope <s>` | `machine` or `user` |
     | `--installer-type <t>` | For example `msi` or `exe`. `msi` also takes an installer that the catalogue calls `wix` |
@@ -46,8 +46,9 @@ A scheduled job counts toward the starter allowance, as every other job. When no
     | `--interval-hours <n>` | The hours between two checks, 1 to 744. The default is 24 |
     | `--at <HH:mm>[,<HH:mm>]` | One or two times of day, in the local time of the host |
     | `--output <format>`, `--disk-format <format>` | The output (MSIX, AppGo or App Attach) and its disk format. An AppGo item needs no `--signing-profile` |
-    | `--appgo-files-gb <n>`, `--appgo-files-most <n>` | With `--output appgo`: the item's own limits on the files beside the `.appgo` file, 1 to 1024 GB and 1 to 10000 files. Without them, a job uses the values of the job before it, else Settings |
-    | `--name <text>` | The application name of the first job when the recipe gives none. Without it, the name comes from the package ID |
+    | `--name <text>` | The application name. Without it and without a recipe, the name comes from the package ID |
+
+    `schedule add` also takes every option of `convert`, except `--from-job`, `--from-capture`, `--priority` and `--no-wait`. Examples are `--arguments`, `--msi-property`, `--transform`, `--include-folder`, `--target`, `--prerequisite` and `--appgo-files-gb`. The service downloads the newest installer, and `schedule add` fills the form from it with the options, as `convert` does. When the file gives no version or publisher, the version or publisher of the catalogue is used. A form that `convert` refuses is refused, and nothing is added.
 
 ### What the Scheduler checks when you add an item
 
@@ -57,9 +58,9 @@ The window, the command line and MCP use the same checks and give the same messa
 - The installer is an `exe`, and the catalogue names no silent switches for it. A `nullsoft`, `inno` or `burn` installer with none uses the default of its type.
 - The catalogue does not answer. Nothing is added. Try again later.
 
-### Arguments and name of the first job
+### Arguments and name of the jobs
 
-The first job of an EXE installer uses the silent switches of the catalogue as its arguments. When the catalogue names none, the job uses the default of the type: `/S` for `nullsoft`, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` for `inno`, `/quiet /norestart` for `burn`. The first job shows whether the default works. It uses these switches, unless the recipe gives arguments. An MSI keeps the arguments of the product. A later version uses the arguments of the job before it.
+The first job of an EXE installer uses the silent switches of the catalogue as its arguments. When the catalogue names none, the job uses the default of the type: `/S` for `nullsoft`, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` for `inno`, `/quiet /norestart` for `burn`. The first job shows whether the default works. A recipe with arguments overrides both, and `--arguments` overrides all of them. An MSI keeps the arguments of the product. Each job uses the arguments of the form.
 
 The name comes from the package ID: `&` becomes `And`, and a character that a name cannot hold becomes `_`. A recipe's name comes first. A later version keeps the name of the job before it.
 
@@ -98,25 +99,23 @@ A later pass of the same version, and the test on another target, put the same f
 
 ## Change a scheduled item
 
-You can change an item after you add it. The package, the source and the installer stay as they are. To change them, remove the item and add it again. A change goes through the checks of an add, with the same words. The next job of the item uses a changed certificate, recipe or output, also for a new version.
+You can change an item after you add it. The package, the source and the installer stay as they are. To change them, remove the item and add it again. A change goes through the checks of an add, with the same words. The next job of the item uses a changed certificate, recipe or output, also for a new version. A changed recipe goes into the form of the item and does not fill the form again.
 
 An item that an AI agent added or changed last keeps the mark **AI agent**. You can change its schedule and its output. To change its recipe or its certificate, take over the item first.
 
 === "GUI"
 
-    1. On the **Scheduler** screen, select the item.
-    2. Click **Edit**. The **Edit scheduled item** window opens, filled with the item.
-    3. Change what you need:
+    1. On the **Scheduler** screen, select the item and click **Edit**. The **Build** screen opens, filled with the form of the item. A line above the form names the item. The installer file is not read again. The **MSI properties** list offers the properties of the MSI that the item or its last job read. The files beside the installer and the transforms are the copies of the item. To read a new file, select the installer again.
+    2. Change the form. Click **Save to item...**, which is in place of **Schedule…** and **Build**. The **Edit scheduled item** window opens. Change what you need:
         - **Enabled**: clear it to stop the checks of the item.
         - **Interval (hours)**: 1 to 744.
         - **Times of day**: none, or one or two times as `HH:mm`.
-        - **Recipe** and **Certificate**. When the item has no certificate, **Certificate** shows the certificate of the job that was built last. The next job signs with that certificate. If you keep it, the item continues to use the certificate of its last job.
         - **Output** and **Disk format**. An AppGo item signs nothing, so its certificate goes.
-        - **AppGo files** (an AppGo item only): the limits on the files beside the `.appgo` file that the next job uses. They are the item's own, else those of the job built last, else those of Settings. Leave them as shown, and nothing changes. Type other values (1 to 1024 GB, 1 to 10000 files), and each next job uses them. Type the values that the item followed, and the item follows them again.
-        - **Arguments**: the installer arguments that the next job uses. They are the item's own. Else they are those of the recipe, when its start part has arguments and no job was built since you selected the recipe. Else they are those of the job built last, or before the first job the silent switches of the catalogue. If the service does not answer, the box is empty. Leave them as shown, and nothing changes. Type other arguments, one line of 2000 characters or fewer. Each next job then uses them, over the catalogue, the recipe and the job before. Clear the box, or type the arguments that the item followed, and the item follows them again. A vendor's MSIX or APPX item has no **Arguments**.
-    4. Click **Save**.
+    3. Click **Save**. **Save** keeps the form, the copies and the schedule. **Stop editing** gives an ordinary **Build** screen again, and the item does not change.
 
-    The window does not ask you to accept the terms again. You accepted them when you added the item. If somebody changes the item while the window is open, **Save** refuses. Close the window and click **Edit** again.
+    The recipe and the certificate of the form go into the item when you save. The window does not ask you to accept the terms again. You accepted them when you added the item. The package and the installer selection do not change. If somebody changes the item while you edit it, **Save** refuses. Click **Edit** again.
+
+    An item that was made before items kept their form opens an empty form, and a line says so. Select its installer with **From WinGet…**, fill in the form and save it. Until then, the item builds nothing. A vendor's MSIX or APPX item has no form. **Edit** opens the **Edit scheduled item** window.
 
 === "CLI"
 
@@ -134,16 +133,13 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
     | `--signing-profile <id>` | Another certificate: an ID from `certificates` |
     | `--output msix\|appgo\|appattach` | Another output |
     | `--disk-format vhdx\|cim` | The disk format of an AppGo or App Attach item. When `--output` changes without it, VHDX |
-    | `--appgo-files-gb <n>` | The item's own limit for all files beside the `.appgo` file, 1 to 1024 GB. AppGo items only |
-    | `--appgo-files-most <n>` | The item's own limit for the number of files beside the `.appgo` file, 1 to 10000. AppGo items only |
-    | `--arguments <text>` | The item's own installer arguments, one line of 2000 characters or fewer. They win over the catalogue, the recipe and the job before. `--arguments ""` removes them |
     | `--json` | Writes the item after the change as JSON |
 
     An option that you do not give keeps the value of the item. Exit code 0 when the item is changed or nothing changed, 1 when the change was refused.
 
-    When the output changes from AppGo, the item's own AppGo files limits go. `schedule add` takes `--appgo-files-gb` and `--appgo-files-most` too.
+    A changed certificate, recipe or output goes into the form of the item. A changed recipe does not fill the form again. To change another value of the form, use **Edit** in the application.
 
-    AI agents use the MCP tool `change_scheduled_item`. It takes `output`, `diskFormat`, `appGoFilesGigabytes`, `appGoFilesMost` and `arguments` too, on an item of an AI agent only. An empty `arguments` removes the item's own.
+    AI agents use the MCP tool `change_scheduled_item`. It takes `output` and `diskFormat` too, on an item of an AI agent only.
 
 ## Build a version again
 

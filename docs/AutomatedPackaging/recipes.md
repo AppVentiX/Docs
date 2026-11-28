@@ -109,6 +109,7 @@ Format version 2 also holds how a job starts and how it builds. A file of this f
 | `match` | No | How the product knows the installer, also for the next versions: `installerType` (`msi` or `exe`), `fileName` (with `*` and `?`), `signerSubject`, `upgradeCode` and `productName`. Each field that the recipe gives must agree with the installer. There is no SHA-256: each new version has a new one |
 | `start` | Yes | The minimum to start a job: `name`, `publisher`, `installMode` (`silent` or `interactive`), `mustRunOn`, and optional `arguments`. The package version comes from the installer |
 | `build` | No | Values of the **Build** screen. Each field is optional on its own, for example only `transforms`. A field that is not there takes the value of the host |
+| `advanced` | No | Limits of the **Advanced** window. For an AppGo job: `appGoFilesGigabytes` (1 to 1024) and `appGoFilesMost` (1 to 10000), the limits on the files beside the `.appgo` file. A job uses them when it sets none of its own, before **Settings > Advanced > AppGo files**, and the job log says "from the recipe". A recipe file with a value outside the range is refused when it is read. `recipe export` writes the values that the job set |
 | `packaging` | No | The fields of format version 1: exclusions, shortcuts, file types, fix-ups, protocols, execution aliases, COM classes and internet hosts |
 
 A recipe never holds signing, host paths, a machine or the export. The host gives them. A field such as `certificate` or `machine` is refused with `AP-IM-027`.
@@ -207,7 +208,15 @@ On the Build screen, a line **Built before** shows after you select an installer
 
 When one variant fits as the same file or the same application, the line names the revision that a job used last. Click **Fill from it** to put its settings into the form. Nothing changes before you click. When more variants fit, or only the name, click **Choose...** and select a revision. **Fill from it** in that window fills the form. The certificate and the output on the form stay as they are. The form uses the recipe of this host that the earlier job used, when this host still has the same file. If not, the form has no recipe, and the line says so. The line does not show for a new version of a job (Jobs > **New version...**) or while a recipe file that you opened fills the form.
 
-The command line and MCP do not show the kept recipes.
+=== "GUI"
+
+    **Settings > Recipes** has the card **Built before**, and the **Build** screen has the line **Built before**, as above.
+
+=== "CLI"
+
+    `AutomatedPackaging.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the card does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
+
+An AI agent uses the MCP tool `kept_recipes`. It takes an optional `id` and an optional `application`. It never shows a secret value. An AI agent sees a revision only when one of its builds is a job that the agent queued, and it sees only those builds.
 
 ## Use a recipe for a job
 

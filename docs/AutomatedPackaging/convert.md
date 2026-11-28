@@ -430,7 +430,7 @@ built, with a warning. For a large application, for example AutoCAD, raise the l
 see [Worker limits](settings.md#worker-limits).
 
 You can also set the limits for one job. A value that you leave as shown uses Settings. **New version...** and
-`convert --from-job` keep the values of the earlier job. A recipe does not set them. The job log shows the limits and
+`convert --from-job` keep the values of the earlier job. A recipe of format version 2 can carry them: a job with no value of its own uses the recipe's, before Settings, and the job log says "from the recipe" (see [Recipes](recipes.md#a-recipe-to-share-format-version-2)). The job log shows the limits and
 where they come from.
 
 === "GUI"
@@ -455,7 +455,7 @@ where they come from.
     The command refuses these options with another output. AI agents use `appGoFilesGigabytes` and
     `appGoFilesMost` of the MCP tools `convert` and `check_job`.
 
-A Scheduler item can have its own limits too: see [Change a scheduled item](scheduler.md#change-a-scheduled-item).
+A Scheduler item keeps the values of its form, so its jobs use them: see [Scheduler](scheduler.md).
 
 From 0.2.79 an AppGo job needs an agent of version 0.2.79 or later, so that these files come back. On a worker with an
 older agent the job is refused before it starts: click **Update** for the worker on the **Workers** screen, or run
