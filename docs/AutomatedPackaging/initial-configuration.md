@@ -11,7 +11,9 @@ Click the **Settings** tab. Click a page in the list at the left. **Find a setti
 
 ## 1. Status
 
-Look here first when something does not work. Each line has a mark. A line that needs action says what you do.
+Look here first when something does not work. The page reads the service, the versions, the certificates and the disk. Each line has a mark: **OK**, **Warning** or **Failed**. A line that needs action says what you do. The page changes nothing.
+
+The buttons at the bottom of the window show the same in short: the working directory, the service, the licence and the version. Each opens its page. The service button shows **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed**.
 
 === "GUI"
 
@@ -30,22 +32,22 @@ Look here first when something does not work. Each line has a mark. A line that 
 
 **How you know that it is correct:** after the first worker, the group **Service** shows **OK**.
 
-The buttons at the bottom of the window show the working directory, the service, the licence and the version. Each opens its page. The service button shows **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed**.
-
 ## 2. Licence
 
-Without a licence, you can build one image and five packages. See [Licence](index.md#licence). With a licence file:
+Without a licence, the product works with the **starter allowance**: you can build one image and five packages. They are counted for good. An update or a rebuild of your worker is not a new image. This is sufficient to try the product. See [Licence](index.md#licence).
+
+With a licence file:
 
 1. Click **Install licence…**.
 2. Select the licence file.
 
-![Settings, Licence](images/ic-licence.png)
-
 **How you know that it is correct:** the page says **Starter**, or "Licensed to …".
+
+![Settings, Licence](images/ic-licence.png)
 
 ## 3. Product updates
 
-Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update.
+Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
 To send nothing, untick **Check for product updates**. In a check build, the box is not available.
 
@@ -61,22 +63,20 @@ Look only. You cannot change the folders here. **Finished packages** is where yo
 
 ## 5. This host
 
-**Needed for the first package.** The product makes and signs packages with tools of Microsoft. You get them here.
+**Needed for the first package.** A worker makes the package, but this host checks, corrects and signs it. For that, it uses three tools of Microsoft: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you get them here one time.
+
+A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the card **PACKAGE SUPPORT FRAMEWORK** now.
 
 1. At the right, under **ON THIS PAGE**, click **Packaging tools**.
 2. Click **Get the packaging tools**. The product checks the signature of each tool.
 
-![Settings, This host: the card PACKAGING TOOLS](images/fu-tools.png)
-
 **How you know that it is correct:** the three tools have a green mark.
 
-A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the card **PACKAGE SUPPORT FRAMEWORK** now.
+![Settings, This host: the card PACKAGING TOOLS](images/fu-tools.png)
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users.
-
-![Settings, Signing](images/fu-signing.png)
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here, but each computer must trust it first. [Signing](signing.md) has the details.
 
 === "GUI"
 
@@ -113,17 +113,20 @@ A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with
 
 **How you know that it is correct:** the certificate or the profile is in its list. After **Test**, the page says "… signed a test file in … s."
 
+![Settings, Signing](images/fu-signing.png)
+
 ## 7. AI agents
 
-Skip this page when you do not use an AI agent.
+Skip this page when you do not use an AI agent. An AI agent, such as Claude, can use this host for you through MCP: it can read your jobs, build packages and build workers. On this page you decide what it may do. The safe choices are already selected.
 
 1. Add your account to the group **AppVentiX Packaging Operators**. Sign out and sign in. See [Set it up](mcp.md#set-it-up).
 2. Click **Copy client setting**. Paste it into the settings of your AI agent.
-3. Keep **Off: agents use a test certificate** until you know the agent. Keep the two ticks under **Workers** off.
-
-![Settings, AI agents (MCP)](images/ic-agents.png)
+3. Keep **Off: agents use a test certificate** until you know the agent. Then no package of an agent has your own signature.
+4. Keep the two ticks under **Workers** off. Then an agent cannot remove a worker or give a job internet.
 
 **How you know that it is correct:** the page says "Your account is in AppVentiX Packaging Operators."
+
+![Settings, AI agents (MCP)](images/ic-agents.png)
 
 ## 8. Appearance
 
@@ -133,24 +136,31 @@ Select **Follow Windows**, **Light** or **Dark**. The change is immediate, and o
 
 ## 9. Export
 
-Optional. Use it when each package must go to a share, for example for AppVentiX Central View.
+Optional. A package is always in the folder of the finished packages on this host. Export also copies it to a share, for example for AppVentiX Central View. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
 
 1. Enter the **Export location**, for example `\\server\share\packages`.
 2. Give the computer account of this host write access to it.
 3. Tick **Export every successful package…** if you want that.
 4. Click **Save export**.
 
-![Settings, Export](images/ic-export.png)
+**How you know that it is correct:** the page says "This host can write to …".
 
-**How you know that it is correct:** the page says "This host can write to …". See [Export packages](export.md).
+![Settings, Export](images/ic-export.png)
 
 ## 10. Exclusions, Recipes, Diagnostics and Record steps
 
 You do not need these four pages now.
 
+- **Exclusions:** what a capture must not put in a package. The product has a good set. See [Exclusions](settings.md#exclusions).
+- **Recipes:** what one application needs, kept for the next time. See [Recipes](recipes.md).
+- **Diagnostics:** makes a file for AppVentiX when you need help. See [The support information](troubleshooting.md#the-support-information).
+- **Record steps:** off. Writes what you do in the window to a file. See [Record steps](settings.md#record-steps).
+
 ## 11. Improvement data
 
-Keep the level that you selected at installation. The records stay on this host. The product does not send them. **Show** opens them. A policy of your organization can limit the level.
+The host can keep records that help AppVentiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them. **Show** opens them.
+
+Keep the level that you selected at installation. A policy of your organization can limit it. [Improvement data](settings.md#improvement-data) lists each item.
 
 === "GUI"
 
@@ -163,8 +173,6 @@ Keep the level that you selected at installation. The records stay on this host.
     ```
     AutomatedPackaging.Cli improvement set Minimal
     ```
-
-[Improvement data](settings.md#improvement-data) lists what each level keeps.
 
 ## 12. Advanced
 
@@ -179,25 +187,25 @@ Change nothing for the first package.
 
 ## 13. Configuration
 
-Make a backup after you build the first worker, and then regularly. It holds the job history and the settings. It holds no passwords and no certificates: keep a copy of your signing certificate yourself.
+Make a backup after you build the first worker, and then regularly. It holds the job history, the settings, the recipes and the prerequisites library. With it, you can bring a new host to the same state. It holds no passwords, no certificates and no workers: keep a copy of your signing certificate yourself. See [Back up, restore and move](backup-restore.md).
+
+You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot hold.
 
 === "GUI"
 
     1. On the card **BACKUP**, click **Back up now…**.
     2. Select a folder on a different disk.
 
-    ![Settings, Configuration](images/ic-configuration.png)
+    **How you know that it is correct:** the card names the new folder, its number of files and its size.
 
     **Restore…** opens host preparation on its restore page, and closes the application.
+
+    ![Settings, Configuration](images/ic-configuration.png)
 
 === "CLI"
 
     ```
     AutomatedPackaging.Cli backup E:\Backups\first-backup
     ```
-
-**How you know that it is correct:** the card names the new folder, its number of files and its size. See [Back up, restore and move](backup-restore.md).
-
-You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot hold.
 
 Next: [First use, part 6](first-use.md#6-prepare-the-os-media).

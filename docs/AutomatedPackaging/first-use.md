@@ -1,6 +1,6 @@
 # First use
 
-This page takes you from a host without the product to your first package. Do the parts in order. Each step has one action.
+This page takes you from a host without the product to your first package. Do the parts in order. Each step has its text first, then its picture.
 
 The pages for later are linked. You do not need them now.
 
@@ -9,65 +9,76 @@ The pages for later are linked. You do not need them now.
 
 ## 1. Collect what you need
 
-- A computer with Windows Pro, Enterprise, Education or Business. You can restart it, and no other important work runs on it.
-- Virtualization (VT-x or AMD-V) is on in its firmware.
-- 16 GB of memory at least. 60 GB of free disk space at least.
-- A local administrator account on it.
-- Internet on it, for the downloads.
-- The .NET 10 Runtime (x64) and the ASP.NET Core 10 Runtime (x64). See [two runtimes](install.md#before-you-start-two-runtimes).
-- A Windows 11 25H2 installation ISO, and the Features on Demand ISO of Windows 11 25H2.
-- The MSIX Packaging Tool and its licence file. These are two files.
-- A Windows licence for the worker.
-- A second computer with Windows 11, to try the package.
+**The host.** This is the computer that runs the product. Select a computer that you can restart. It must not do other important work, because host preparation changes Windows on it.
 
-[Requirements](requirements.md) says where you get each file. You can start with a different Windows release: see [Which release to start with](requirements.md#which-release-to-start-with).
+- Windows Pro, Enterprise, Education or Business. Windows Home has no Hyper-V.
+- Virtualization (VT-x or AMD-V) is on in the firmware. No software can turn it on for you.
+- 16 GB of memory at least. A worker uses 8 GB of it while it runs.
+- 60 GB of free disk space at least, for one worker. 200 GB is better.
+- A local administrator account. The application always runs as administrator.
+- Internet, for the downloads of the packaging tools, the ADK and 7-Zip.
+- The .NET 10 Runtime (x64) and the ASP.NET Core 10 Runtime (x64). The installer stops without them. See [two runtimes](install.md#before-you-start-two-runtimes).
+
+**The files that you supply.** The product contains no files of Microsoft, so you bring them.
+
+- A Windows 11 25H2 installation ISO. The product installs Windows on the worker from it.
+- The Features on Demand ISO of Windows 11 25H2. It is the only source of the capture driver, and the worker cannot make packages without that driver.
+- The MSIX Packaging Tool. It is necessary also when you use the built-in engine.
+- The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
+- A Windows licence for the worker. The worker is a real Windows computer, so it needs its own licence.
+
+**A second computer with Windows 11.** You install the package there. Do not use the host or a worker: you want to see that the package works on a computer that did not make it.
+
+[Requirements](requirements.md#what-you-supply) says where you get each file. You can start with a different Windows release: see [Which release to start with](requirements.md#which-release-to-start-with).
 
 ## 2. Install the product
 
 === "GUI"
 
-    First install the two .NET runtimes. Then start `AutomatedPackaging-<version>.msi`.
+    First install the two .NET runtimes. Then start `AutomatedPackaging-<version>.msi`. The installer has six pages.
 
     ### Welcome
 
-    Click **Next**.
+    The installer tells you what it installs. Click **Next**.
 
     ![The installer: the Welcome page](images/fu-msi-welcome.png)
 
     ### End-User License Agreement
 
     1. Read the licence.
-    2. Tick **I accept the terms in the License Agreement**.
+    2. Tick **I accept the terms in the License Agreement**. **Next** is then available.
     3. Click **Next**.
 
     ![The installer: the licence page](images/fu-msi-licence.png)
 
     ### Destination Folder
 
-    This is the **working directory**. It holds the Windows media, the workers and your packages. You cannot change it later.
+    This folder is the **working directory**. It holds all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. The product needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\Automated Packaging`.
+
+    You cannot change this folder later. See [Select the working directory with care](install.md#select-the-working-directory-with-care).
 
     1. Enter a folder on a disk with much free space, for example `D:\AutomatedPackaging`. Do not use only a drive, such as `D:\`.
     2. Click **Next**.
 
     ![The installer: the folder page](images/fu-msi-folder.png)
 
-    The program itself always goes to `C:\Program Files\Automated Packaging`. See [Select the working directory with care](install.md#select-the-working-directory-with-care).
-
     ### Improvement data
 
-    Keep **Off**. You can change it later, on **Settings > Improvement data**. Click **Next**.
+    The host can keep records that help AppVentiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with codes and durations, and no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them.
+
+    Keep **Off** if you are not sure. You can change it later, on **Settings > Improvement data**. [Improvement data](settings.md#improvement-data) lists each item that a level keeps. Click **Next**.
 
     ![The installer: the Improvement data page](images/fu-msi-improvement.png)
 
     ### Ready to install
 
-    Click **Install**. When Windows asks for permission, click **Yes**. The installation takes about a minute.
+    Click **Install**. When Windows asks for permission, click **Yes**. The installation takes about a minute. It also adds a Windows service, which runs your jobs. [What the installer does](install.md#what-the-installer-does) lists all changes.
 
     ![The installer: the Ready to install page](images/fu-msi-ready.png)
 
     ### Completed
 
-    Click **Finish**.
+    The product is installed. Nothing runs on Hyper-V yet: that is part 4. Click **Finish**.
 
     ![The installer: the Completed page](images/fu-msi-finish.png)
 
@@ -78,6 +89,8 @@ The pages for later are linked. You do not need them now.
     ```
     msiexec /i AutomatedPackaging-<version>.msi /qn WORKINGDIR=D:\AutomatedPackaging IMPROVEMENTDATA=Off
     ```
+
+### After the installation
 
 **How you know that it worked:** the Start menu has **Automated Packaging**.
 
@@ -95,25 +108,23 @@ If the installer stops, see [Install](install.md).
 
     ### Open it
 
-    In the Start menu, click **Automated Packaging**. When Windows asks for permission, click **Yes**.
-
-    A small window shows the start.
+    In the Start menu, click **Automated Packaging**. When Windows asks for permission, click **Yes**: the application needs administrator rights to control Hyper-V. A small window shows the start.
 
     ![The start window](images/fu-start-splash.png)
 
     ### The Build screen opens first
 
-    The application opens on the **Build** screen. Do nothing yet. The application now checks this host.
+    The application opens on the **Build** screen. Here you make your packages later. Do nothing yet. The application now checks if this host is ready. This takes some seconds.
 
     ![The main window on the Build screen, just after the start](images/fu-start-build.png)
 
     ### Then the window goes to Settings > This host
 
-    After some seconds, the check is ready. A new host is not ready, so the application goes by itself to **Settings > This host**. The tabs **Build**, **Workers** and **OS media** are now grey. This is correct.
+    When the check is ready, the application goes by itself to **Settings > This host**. It does this because a new host is not prepared. The tabs **Build**, **Workers** and **OS media** are now grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs most of them.
+
+    **Service: Problem**, at the bottom, is also normal now. The service runs, but it has no worker.
 
     ![Settings, This host: the host is not ready to build](images/fu-start-this-host.png)
-
-    You see many lines that fail. Part 4 repairs most of them. **Service: Problem**, at the bottom, is also normal now.
 
 === "CLI"
 
@@ -123,11 +134,13 @@ If the installer stops, see [Install](install.md).
 
     The command line does not check the host. On a new host, the status is not OK. This is normal.
 
-**How you know that it worked:** **Settings > This host** is open, and **Result** says that this host is not ready to build.
+### The result of part 3
+
+**How you know that it worked:** **Settings > This host** is open, and **Result** says that this host is not ready to build. [The main window](index.md#the-main-window) describes the parts of the window.
 
 ## 4. Prepare the host
 
-The page of part 3, **Settings > This host**, is still open. Host preparation turns on Hyper-V and makes the other changes to Windows. Only its last page changes something.
+The page of part 3, **Settings > This host**, is still open. Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with eight pages. You look at pages 1 to 7 and click **Next**. Only page 8 changes something, so you can close the wizard before that without a risk.
 
 === "GUI"
 
@@ -139,71 +152,91 @@ The page of part 3, **Settings > This host**, is still open. Host preparation tu
 
     ### Page 1: What this will change
 
-    This page lists all that host preparation can change. Read it. Click **Next**.
+    This page lists all that host preparation can change on this computer. It changes only what is necessary: for example, it leaves Hyper-V as it is when Hyper-V is already on. Read the list, and show it to your security team if they must know. [Prepare the host](prepare-host.md) has the details. Click **Next**.
 
     ![Host preparation, page 1: What this will change](images/fu-prep-1.png)
 
     ### Page 2: Working directory
 
-    You selected this folder in the installer. You cannot change it here. Remember the folder `_import\Windows11-25H2`: your ISOs go there in part 6. Click **Next**.
+    The page shows the folder that you selected in the installer. You cannot change it here. Below it are the folders that **you** fill:
+
+    - **`_import`** has one folder for each Windows release that the product supports. A release has its own folder because each worker is built from the two ISOs of one release. Use only the folder of the release that you have. Leave the others empty.
+    - **`Distro\Tools`** is for the MSIX Packaging Tool and its licence file. One copy is sufficient for all releases.
+
+    The release decides where your packages can run. **Windows 11 25H2**, **24H2** or **22H2** is for packages for Windows 11. **Windows 10 22H2** is for packages that must run on Windows 10 and 11. **Server 2025** is for packages for Windows Server.
+
+    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Tools` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
+
+    You do not copy files now. That is part 6. Click **Next**.
 
     ![Host preparation, page 2: Working directory](images/fu-prep-2.png)
 
     ### Page 3: The hypervisor
 
-    ![Host preparation, page 3: The hypervisor](images/fu-prep-3.png)
+    The hypervisor is the part of Windows that runs virtual machines. The product uses Microsoft Hyper-V. A worker is a virtual machine, and it is connected to an **internal switch**. That is a network inside this computer. A worker can talk to this host on it, but not to your network or the internet. So an installer that runs in a worker cannot reach your network. You can allow internet later: see [Internet for a worker](worker-internet.md).
 
-    You can type in the fields, but this version of the product uses only the defaults. **Leave each field as it is.**
+    The page shows the settings of that network. You can type in the fields, but this version of the product uses only the defaults. **Leave each field as it is.**
 
     - **Hypervisor:** where the workers run. The only choice is **Microsoft Hyper-V**. Leave this.
-    - **Virtual switch:** the internal network between this host and the workers. Workers always use `PkgRobot-Internal`. Leave this. With a different name, host preparation makes a switch that no worker uses.
-    - **Host address:** the address of this host on that network. Workers may connect only to `172.31.7.1`. Leave this.
+    - **Virtual switch:** the name of the internal switch. Workers always use `PkgRobot-Internal`. Leave this. With a different name, host preparation makes a switch that no worker uses.
+    - **Host address:** the address of this host on that switch. Workers may connect only to `172.31.7.1`. Leave this.
     - **Host port:** the port that the workers connect to, `8443`. The page does not keep a different value. Leave this.
-    - **Managed name prefix:** the page shows `PKG-`, but the product does not use this value. Leave this. The real prefix is `PKGMGR-`. **You can change that one** on **Settings > Advanced**, before you build the first worker.
+    - **Managed name prefix:** the page shows `PKG-`, but the product does not use this value. Leave this. The real prefix is `PKGMGR-`. The product changes only virtual machines with that prefix. **You can change that one** on **Settings > Advanced**, before you build the first worker.
     - **Worker folder:** where the disks of the workers go. They always go to the folder `Workers` in the working directory. Leave this. For a different disk, select a different working directory when you install.
 
     Click **Next**. If **Next** is not available, a field is empty or not valid: put the default back.
 
+    ![Host preparation, page 3: The hypervisor](images/fu-prep-3.png)
+
     ### Page 4: This host
 
-    The product reads this host. The last column says what happens with each line.
+    The product now checks this computer: Windows, Hyper-V, memory, disk space, folders, certificates and firewall. Each line is one check. The buttons above the list filter it:
 
-    - **Fixed when you apply the changes.** You do nothing.
-    - **Needs you: the wizard cannot do this.** Read the line. It says what you do.
+    - **In the way:** this stops the product. Something must change.
+    - **Worth knowing:** the product can work, but look at it.
+    - **Fine:** nothing to do.
 
-    On a new host, continue with the lines **Channel configuration**, **Working directory** and **Media**. The next steps repair them. Lines about Hyper-V and the host address can wait for the restart. Repair other red lines first, for example too little memory. See [What happens to each line](prepare-host.md#what-happens-to-each-line).
+    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **Needs you** means that the wizard cannot do it: read the line, it says what you do. On a new host, leave the lines **Channel configuration**, **Working directory** and **Media**, and the lines about Hyper-V and the host address. The next steps and the restart settle them. Repair other red lines first, for example too little memory.
 
-    Click **Next**.
+    See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 
     ![Host preparation, page 4: This host](images/fu-prep-4.png)
 
     ### Page 5: Media
 
-    This page lists the files that you supply. You do that in part 6. Click **Next**.
+    This page lists the files from Microsoft that a worker is built from, and the folder of each. The yellow notice says that something is missing. **You can do nothing about it here, and it is not a fault.** It is the next step: you copy the files and prepare them in part 6, after this wizard. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
+
+    Click **Next**.
 
     ![Host preparation, page 5: Media](images/fu-prep-5.png)
 
     ### Page 6: Accounts
 
-    This is the account inside a worker. Leave **Account name** and **Generate it** as they are. A worker that you build in the window always gets the account `pkgbuilder` and a generated password. A different choice here changes nothing. Click **Next**.
+    The product uses this account to sign in to a worker and to run the capture there. The account is local to the worker: it does not exist on this host or in your domain. The product makes the password when it builds the worker, and keeps it encrypted on this host. Normally, you never need to know or use this account.
+
+    Leave **Account name** and **Generate it** as they are. A worker that you build in the window always gets the account `pkgbuilder` and a generated password, so a different choice here changes nothing. See [The account of a worker](prepare-host.md#the-account-of-a-worker). Click **Next**.
 
     ![Host preparation, page 6: Accounts](images/fu-prep-6.png)
 
     ### Page 7: The authority
 
-    Workers use a private certificate of this host to prove who they are. The next page makes it. There is nothing to select. Click **Next**.
+    The authority is a private certificate authority of this host. Each worker gets a certificate from it, and uses that to prove who it is. So only workers of this host can connect to this host. It does not sign your packages, and your other computers do not trust it.
+
+    It stays in the certificate store of this computer, and its key cannot be exported. It is valid for 20 years, and there is nothing to buy. An uninstall does not remove it: without it, the existing workers cannot connect after a new installation. Normally, you never touch it. See [The authority](prepare-host.md#the-authority).
+
+    There is nothing to select on a new host. Click **Next**.
 
     ![Host preparation, page 7: The authority](images/fu-prep-7.png)
 
     ### Page 8: Apply
 
-    Click **Apply the changes**. This takes some minutes.
+    The page lists the changes that it makes. The last column says which changes need a restart or a new sign-in. Click **Apply the changes**. This takes some minutes. Do not close the wizard while it runs.
 
     ![Host preparation, page 8: Apply, before the run](images/fu-prep-8.png)
 
     ### Restart
 
-    When Hyper-V was off, the page asks for a restart.
+    When Hyper-V was off, the page asks for a restart. Windows can only start Hyper-V when it starts. The wizard remembers where you are.
 
     1. Save your other work.
     2. Click **Restart now**.
@@ -213,19 +246,19 @@ The page of part 3, **Settings > This host**, is still open. Host preparation tu
 
     ### Apply again
 
-    Sign in to Windows. Host preparation opens by itself on its last page. Click **Apply the changes** again.
+    Sign in to Windows. Host preparation opens by itself on its last page. Now that Hyper-V is there, it can make the internal switch and its address. It does not start by itself: click **Apply the changes** again.
 
     ![Host preparation after the restart: Continuing after the restart](images/fu-prep-continue.png)
 
     ### Close host preparation
 
-    The page can say "Some things are still in the way". With only **Working directory** and **Media** in the list, this is correct: part 6 supplies them. When the page asks you to sign out, sign out of Windows and sign in again.
-
-    ![Host preparation, the last page after the second run](images/fu-prep-done.png)
+    The page can say "Some things are still in the way". With only **Working directory** and **Media** in that list, nothing is wrong: they are the next steps, in parts 6 and 7. When the page asks you to sign out, sign out of Windows and sign in again.
 
     1. Click **Close**.
     2. Close the application too, if it is open.
-    3. Start **Automated Packaging** again from the Start menu.
+    3. Start **Automated Packaging** again from the Start menu. It reads its new settings when it starts.
+
+    ![Host preparation, the last page after the second run](images/fu-prep-done.png)
 
 === "CLI"
 
@@ -237,26 +270,30 @@ The page of part 3, **Settings > This host**, is still open. Host preparation tu
 
     With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal. See [Prepare the host](prepare-host.md).
 
+### The result of part 4
+
 **How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey.
+
+**Service: Problem** stays until you have a worker. This is normal. If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ![The main window after host preparation: all tabs are available](images/fu-unlocked.png)
 
-**Service: Problem** stays until you have a worker. This is normal.
-
-If a tab is still grey, look at **Settings > This host**. See [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
-
 ## 5. Do the initial configuration
 
-Two settings are necessary for the first package. The others can wait: see [Initial configuration](initial-configuration.md).
+Two settings are necessary for the first package: the packaging tools and a certificate. The others can wait: see [Initial configuration](initial-configuration.md).
 
 ### Get the packaging tools
+
+A worker makes the package, but this host checks, corrects and signs it. For that, it uses three small tools of the Windows SDK: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you download them once. It downloads them from Microsoft and checks their signature. If this host has no internet, see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
 
 1. Click the **Settings** tab.
 2. In the list, click **This host**.
 3. At the right, under **ON THIS PAGE**, click **Packaging tools**.
-4. Click **Get the packaging tools**. The product downloads them from Microsoft.
+4. Click **Get the packaging tools**.
 
 ![Settings, This host: the card PACKAGING TOOLS before the download](images/fu-tools.png)
+
+### Look at the tools
 
 **How you know that it worked:** the three tools have a green mark.
 
@@ -264,30 +301,36 @@ Two settings are necessary for the first package. The others can wait: see [Init
 
 ### Make a test certificate
 
-Each package is signed. For this first package, a test certificate is sufficient.
+Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For your users, you need a certificate that their computers already trust. For this first package, a **test certificate** is sufficient. The product makes it, and it is free. It means that each test computer must trust it first: you do that in part 9. Do not use it for packages that go to your users.
+
+If you already have a certificate for production, see [Signing](initial-configuration.md#6-signing) instead.
 
 1. In the list, click **Signing**.
-2. Click **Generate a test certificate**.
+2. Keep the subject. Click **Generate a test certificate**.
 
 ![Settings, Signing](images/fu-signing.png)
 
-**How you know that it worked:** the card shows the new certificate. You need the file after **Public certificate** in part 9.
+### Look at the certificate
+
+**How you know that it worked:** the card shows the new certificate. Remember the file after **Public certificate**: you copy it in part 9. It is not secret. The private key stays on this host. [A test certificate](signing.md#a-test-certificate) has the details.
 
 ![The card TEST CERTIFICATE with the result](images/fu-signing-cert.png)
-
-If you have a certificate for production, see [Signing](initial-configuration.md#6-signing).
 
 ## 6. Prepare the OS media
 
 ### Copy the files
 
+The folders are closed for normal programs, because the product trusts what is in them. So copy the files as administrator.
+
+**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs become grey again. If that happens, click **Prepare this host…** and apply.
+
 1. Open PowerShell **as administrator**.
 2. Copy the two Windows ISOs to `_import\Windows11-25H2` in the working directory.
 3. Copy the two files of the MSIX Packaging Tool to `Distro\Tools` in the working directory.
 
-**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs become grey again. Then click **Prepare this host…** and apply.
-
 ### Scan and prepare
+
+**Scan and prepare…** reads the two ISOs and makes a copy of each that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, the product takes only the capture driver. Your own ISOs do not change. You do this one time for each release.
 
 === "GUI"
 
@@ -298,7 +341,9 @@ If you have a certificate for production, see [Signing](initial-configuration.md
 
     ![The OS media screen: the release is not staged](images/fu-media-waiting.png)
 
-    Each ISO takes some minutes. Do not close the application.
+    ### Wait
+
+    Each ISO takes some minutes. The panel at the right shows what the product does. You can use the other tabs, but do not close the application.
 
     ![The OS media screen during the preparation](images/fu-media-busy.png)
 
@@ -306,15 +351,17 @@ If you have a certificate for production, see [Signing](initial-configuration.md
 
     The command line does not prepare media. Use the window.
 
-**How you know that it worked:** the state of the release is **ready**.
+### The result of part 6
+
+**How you know that it worked:** the state of the release is **ready**. See [What the OS media screen shows](stage-media.md#what-the-os-media-screen-shows) for the other states. When a file is missing, see [Stage media](stage-media.md).
 
 ![The OS media screen: the release is ready](images/fu-media-ready.png)
 
-See [Stage media](stage-media.md) when a file is missing.
-
 ## 7. Build the first worker
 
-A worker is a virtual machine that makes your packages.
+A worker is a virtual machine with a clean Windows. The product installs an application on it, records what the installer changes, and makes the package from that. After each job, the product puts the worker back to its clean state, so one application never sees another.
+
+You build a worker one time. Later you only update it: see [Keep images current](maintain-images.md).
 
 === "GUI"
 
@@ -326,17 +373,23 @@ A worker is a virtual machine that makes your packages.
 
     ### Fill it in
 
+    Most fields are correct already. **Windows activation** is the one that you decide. **KMS server** activates Windows on the worker against the KMS server of your organization. The worker is not on your network, so the product sends the request through this host. **Not activated** leaves Windows without activation, and it shows notifications. The worker can still make packages. With both, you need a Windows licence for the worker. See [Windows activation](build-image.md#windows-activation).
+
     1. **Windows release:** keep `Windows11-25H2`.
     2. **Edition:** keep the default.
     3. **Machine name:** type `001` after `PKGMGR-`.
-    4. **Address:** leave it empty.
+    4. **Address:** leave it empty. The product selects a free address.
     5. **Windows activation:** click **KMS server** and type the name of your server. Without a KMS server, click **Not activated** and tick the confirmation.
     6. **Prerequisites:** leave **None**.
     7. Click **Build image**.
 
     ![The Build a worker window, filled in](images/fu-worker-form.png)
 
-    A build takes 30 to 60 minutes. A bar shows the steps. Step 4 shows **Skipped**: this is correct. You can close this window, but do not close the application.
+    ### Wait for the build
+
+    A build takes 30 to 60 minutes. The product makes the virtual machine and installs Windows on it. This is the longest part. Then it installs the packaging tool and its agent, and turns off what disturbs a capture. At the end, it makes some empty captures, to learn what Windows changes by itself. It saves this clean state and turns the worker off.
+
+    A bar shows the steps. Step 4 shows **Skipped**: this is correct, it is only for an update. You can close this window, but do not close the application. [The steps of a build](build-image.md#the-steps-of-a-build) describes each step.
 
     ### Restart the service
 
@@ -355,35 +408,41 @@ A worker is a virtual machine that makes your packages.
     net start AutomatedPackaging
     ```
 
+### The result of part 7
+
 **How you know that it worked:** the worker shows **Ready** on the **Workers** screen. At the bottom of the window, the service shows **OK**. The worker is off: a job starts it.
 
 If a step fails, see [When a build fails](build-image.md#when-a-build-fails).
 
 ## 8. Make the first package
 
-This example uses 7-Zip.
+This example uses 7-Zip. It is small and free, and its installer needs nothing else.
 
 === "GUI"
 
     ### Find 7-Zip
 
+    WinGet is the public catalogue of applications of Microsoft. The product searches it, downloads the installer and checks that the file is the one from the catalogue. If you have an MSI, you can click **Select file…** instead.
+
     1. Click the **Build** tab.
     2. Click **From WinGet…**.
     3. Type `7zip.7zip` and click **Search**.
-    4. Select the package. Then select the `x64` installer of the type `wix`.
+    4. Select the package. Then select the `x64` installer of the type `wix`. That is an MSI, and an MSI installs without questions.
     5. Click **Use selected**.
 
     ![The From WinGet window](images/first-winget.png)
 
-    If you have an MSI, you can click **Select file…** instead.
-
     ### Check the first column
 
-    The product fills in the fields. If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If the product says that the installer is not signed, decide if you trust it.
+    The product reads the installer and fills in the fields. **Name** and **Publisher** are what Windows shows. From them, the product makes the **identity** of the package. Windows uses the identity to see that a later package is an update, so it must not change.
+
+    If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If the product says that the installer is not signed, decide if you trust it.
 
     ![Column 1 of the Build screen with the MSI of 7-Zip, after Select file. There is a warning under Name](images/fu-build-installer.png)
 
     ### Check the second column
+
+    **Must run on** decides which worker makes the package. **Signing** is the certificate. **Silent** means that the installer runs without a window, so you do not have to click. All fields are in [Convert an installer](convert.md#set-up-the-job).
 
     1. **Must run on:** keep **Windows 11 only**.
     2. **Signing:** your test certificate.
@@ -391,7 +450,9 @@ This example uses 7-Zip.
 
     ### Build
 
-    1. Look at **BEFORE THE JOB STARTS**. There must be no red mark.
+    Now the product does the work. It starts the worker and runs the installer there. It records what the installer changes: files, registry and shortcuts. This is the **capture**. On this host, it makes the package from the capture and signs it. Then it puts the worker back to its clean state, installs the package and starts the application. This is the **smoke test**: the job is **Built** only if the application starts and continues to run. See [What the job does](convert.md#what-the-job-does).
+
+    1. Look at **BEFORE THE JOB STARTS**. A red mark is a reason why you cannot build. An orange mark is a note.
     2. Click **Build**.
     3. Click **Open in Jobs** to follow the job.
 
@@ -404,13 +465,15 @@ This example uses 7-Zip.
 
     Exit code 0 means that the package is built. `convert` needs a file: it does not search WinGet.
 
+### The result of part 8
+
 **How you know that it worked:** the job shows **Built** on the **Jobs** screen. **Open folder** opens the folder with your `.msix` file.
 
-If the job fails, the **Jobs** screen says why and what to try. See [Running a job](troubleshooting.md#running-a-job). All fields of the form are in [Convert an installer](convert.md).
+If the job fails, the **Jobs** screen says why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, this package is one of your five packages: see [Licence](index.md#licence).
 
 ## 9. Install the package on a test machine
 
-Use a different computer with Windows 11.
+Use a different computer with Windows 11. An MSIX package installs for one user, and Windows keeps its files apart from other applications. Before that, the computer must trust the certificate. Only an administrator can say that, so step 3 and step 4 use two different windows.
 
 1. Copy the `.msix` file to it.
 2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppVentiX\Automated Packaging\certificates`. Use PowerShell as administrator.
@@ -428,13 +491,15 @@ Use a different computer with Windows 11.
 
 **How you know that it worked:** 7-Zip File Manager is in the Start menu and starts. To remove the package, use **Settings > Apps** of Windows.
 
-With a certificate from a public authority, skip steps 2 and 3. If Windows says that it cannot verify the publisher, see [Troubleshooting](troubleshooting.md).
+With a certificate from a public authority, skip steps 2 and 3. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
 
 ## 10. Add the first scheduled item
 
-Optional. The Scheduler looks for new versions in WinGet and builds them.
+Optional. The Scheduler looks for new versions of an application in WinGet. When there is a new version, the service downloads its installer, checks it and makes the package with the same settings as your build. The name and the identity stay the same, so Windows sees the new package as an update. When something is different from before, for example the signer, the Scheduler holds the version until you decide: see [When a version is held](scheduler.md#when-a-version-is-held).
 
 === "GUI"
+
+    Each automatic build accepts the licence terms of the vendor, so the window asks you for that one time. Keep the interval.
 
     1. On the **Build** screen, select 7-Zip again with **From WinGet…**.
     2. Click **Schedule…**.
@@ -449,6 +514,8 @@ Optional. The Scheduler looks for new versions in WinGet and builds them.
     ```
     AutomatedPackaging.Cli schedule add 7zip.7zip --installer-type msi --signing-profile <id> --accept-terms
     ```
+
+### The result of part 10
 
 **How you know that it worked:** the item shows its **Next check**. See [Scheduler](scheduler.md).
 

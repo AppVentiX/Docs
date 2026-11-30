@@ -118,6 +118,27 @@ The locked tabs are **Build**, **Workers** and **OS media**. When you use one, t
 
 The service button in the status bar shows **Problem** until the first worker is there. If it still shows **Problem** then, restart the service. See [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
+## The account of a worker
+
+The product makes one local account in each worker, `pkgbuilder`, when it builds the worker. It is an administrator of that worker only. The product signs in to the worker with it, and runs the installer and the capture there. The account does not exist on this host or in your domain.
+
+The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppVentiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
+
+Normally, you do not need this account. `worker build --account` on the command line gives a worker a different account name.
+
+## The authority
+
+The authority is a private certificate authority. Host preparation makes it when this host has none. It has two uses:
+
+- Each worker gets its own certificate from it when the worker is built. The worker makes its own key, and the key does not leave the worker.
+- The listener of this host, which the workers connect to, gets its certificate from it.
+
+The host accepts only a worker with a certificate of this authority. A worker connects only to a host with a certificate of this authority. The authority does not sign packages, and other computers do not have to trust it.
+
+The authority is valid for 20 years, and its certificates for 10 years at most. You do not buy or request something. Its key is in the certificate store of this computer and cannot be exported. An uninstall does not remove it. Without it, the workers that you built cannot connect after a new installation.
+
+On a host that has an authority, the page offers to keep it or to replace it. Keep it. After a replacement, the existing workers cannot connect until you update each one. The page says how many images that is.
+
 ## Host service in Hyper-V Administrators
 
 This check gives a warning when `NT SERVICE\AutomatedPackaging` is not in Hyper-V Administrators. MCP clients cannot build a worker until it is. Apply adds only that account to only that group. The service uses the group after it starts again. Host preparation restarts it when no job runs.
