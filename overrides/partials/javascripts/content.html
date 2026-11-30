@@ -1,0 +1,16 @@
+{#-
+  Material's partial, with one difference. On the pages of the Automated
+  Packaging section, the stored choice between GUI and CLI is not restored:
+  each page opens on its first tab, GUI. A click still changes all tabs of
+  the page (content.tabs.link). Other labels and other sections keep
+  Material's behaviour. After an update of Material, compare this file with
+  its partials/javascripts/content.html.
+-#}
+{% if "content.tabs.link" in features %}
+  {% if page and page.url.startswith("AutomatedPackaging/") %}
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs)&&(tabs=tabs.filter(t=>"GUI"!==t&&"CLI"!==t)))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+  {% else %}
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+  {% endif %}
+{% endif %}
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>

@@ -103,4 +103,16 @@ A rebuild takes several minutes for each ISO. A moving bar shows in the panel at
 
 The release is ready when the right panel says "Installation media and capture driver both staged — ready to build a worker". Its badge then shows **ready**. The other badges are **partway** (one of the two ISOs) and **not staged**.
 
+## What the OS media screen shows
+
+| What you see | Meaning |
+|---|---|
+| **1 waiting** on the **OS media** tab | One release in the list is not **ready** yet. You put files in its folder, or prepared only one of its ISOs. An empty release folder does not count |
+| The state **not staged** | Nothing is prepared for this release |
+| The state **partway** | One of the two ISOs is prepared. The panel names the one that is missing |
+| The state **ready** | Both ISOs are prepared |
+| "Preparing media needs the ADK Deployment Tools (oscdimg), which are not installed…" | Apply host preparation again: it installs them. Then click **Look again** |
+
+Copy files into the working directory, do not move them. A moved file can keep the permissions of its old folder. The check **Working directory access** then fails, and **Build**, **Workers** and **OS media** are locked until you apply host preparation again.
+
 Next: [Build a worker image](build-image.md).

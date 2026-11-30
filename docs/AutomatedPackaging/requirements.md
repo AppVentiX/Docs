@@ -49,6 +49,16 @@ The product creates one drop folder for each supported release:
 | `Windows11-25H2` | Windows 11 25H2 |
 | `Server2025` | Windows Server 2025 |
 
+### Which release to start with
+
+Windows 11 25H2 is a good first release: the Build screen starts with the target **Windows 11 only**.
+
+| Your packages must run on | Build the first worker from | The target on the Build screen |
+|---|---|---|
+| Windows 11 | `Windows11-25H2`, `Windows11-24H2` or `Windows11-22H2` | **Windows 11 only** |
+| Windows 10 and Windows 11 | `Windows10-22H2` | **Windows 10 and 11** |
+| Windows Server | `Server2025` | **Windows Server** |
+
 Windows Server 2022 cannot be a worker. Microsoft publishes no capture driver for build 20348.
 
 Releases in the same servicing branch use the same Features on Demand media. For example, 24H2 and 25H2 are both build 26100. Put a copy of the ISO in each drop folder.

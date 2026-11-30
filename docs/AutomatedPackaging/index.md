@@ -54,6 +54,17 @@ After that:
 - [Settings](settings.md), and [Troubleshooting](troubleshooting.md) when something stops.
 - [Report findings with an AI](tester-kit.md) when you test a build.
 
+## The main window
+
+At the start, a small window shows the name, the version and the step: **Reading configuration…**, **Reading signing certificates…**, **Preparing the screens…** and **Opening…**. Then the main window opens.
+
+| Part of the window | What it is |
+|---|---|
+| The seven tabs at the top | **Build**, **Scheduler**, **Jobs**, **Workers**, **OS media**, **Prerequisites** and **Settings**. Ctrl+1 to Ctrl+7 open them |
+| **RUNNING**, **QUEUED**, **FAILED TODAY** and **WORKERS FREE** | Counters. A click opens the **Jobs** or the **Workers** screen |
+| The bell | [Notifications](jobs.md#notifications-the-bell) |
+| The status bar at the bottom | Four buttons: the working directory, the service, the licence and the version. Each opens its page of **Settings** |
+
 ## Licence
 
 A build that enforces a licence runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.

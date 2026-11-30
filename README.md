@@ -100,7 +100,7 @@ The Automated Packaging pages are written from the product repository (its custo
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1
 # or, for a checkout somewhere else
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1 -ProductRepo 'C:\path\to\AutomatedPackaging'
-``` Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` keeps the reader's choice from page to page.
+``` Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` links the tabs of a page, but each page of the section opens on `GUI` (`overrides/partials/javascripts/content.html`).
 
 ### Bring a hidden section into the site
 

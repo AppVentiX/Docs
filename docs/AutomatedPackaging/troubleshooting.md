@@ -42,6 +42,7 @@ The application, the host service and the command line read the value when they 
 
 | Symptom | Cause | What to do |
 |---|---|---|
+| The service shows **Problem**: "The Automated Packaging service cannot run jobs: the worker listener is not set up correctly." Host preparation is done | The service reads the workers only when it starts. Without a worker in `agent-channel.json`, it does not start its listener | Build the first worker. If the service still shows **Problem**, restart **AppVentiX Automated Packaging** in **Services** |
 | The MSI stops: "needs the .NET 10 Runtime (x64)" or "the ASP.NET Core 10 Runtime (x64)" | A runtime is missing. An older MSI also asks for the .NET 10 Desktop Runtime | Install the runtime that the message names, then start the MSI again. See [Install](install.md) |
 | The MSI stops: "The data folder … is not safe to use" | Another account owns or can change the data folder | See [Install](install.md#what-the-installer-does) |
 | The MSI stops: "The working directory … is not safe to use" or "must be a folder, not a drive" | A first installation checks a working directory that is already there. An account that is not an administrator owns it or can change it, or it holds a link. Or `WORKINGDIR` is the root of a drive | See [Install](install.md). Delete or move the folder, or give a folder, for example `D:\AutomatedPackaging` |

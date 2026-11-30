@@ -97,6 +97,10 @@ When a test passes and **Settings > Export** is on, the package goes to the expo
 
 A later pass of the same version, and the test on another target, put the same file there again and replace it and `SourceInfo.txt`. The product never replaces another package. If the folder holds a package with the same name and version and other bytes, and `SourceInfo.txt` does not name its SHA-256, the product exports nothing. The job still passed, and it carries a warning with `AP-PK-010` that says which file it kept. Remove or rename that file, then test again. A conversion that you export into that folder later removes `SourceInfo.txt`.
 
+## The result of a check
+
+After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. **Check now** checks the item at the next pass.
+
 ## Change a scheduled item
 
 You can change an item after you add it. The package, the source and the installer stay as they are. To change them, remove the item and add it again. A change goes through the checks of an add, with the same words. The next job of the item uses a changed certificate, recipe or output, also for a new version. A changed recipe goes into the form of the item and does not fill the form again.

@@ -22,10 +22,14 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
     | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way |
 
-    !!! warning "Leave three settings at their defaults"
-        - The application attaches workers to the switch `PkgRobot-Internal`, and keeps them in `<workingDir>\Workers`. Leave **Virtual switch** and **Worker folder** at their defaults on page 3.
-        - **Managed name prefix** on page 3 shows `PKG-`. The application uses the prefix under **Settings > Advanced**, `PKGMGR-` by default.
-        - Workers built from the Workers screen always use the account `pkgbuilder` and a generated password, whatever page 6 shows.
+    !!! warning "Leave the settings of pages 3 and 6 at their defaults"
+        You can type in the fields, but the product uses only the defaults in this version.
+
+        - **Virtual switch** and **Host address**: workers always use the switch `PkgRobot-Internal`, and may connect only to `172.31.7.1`. With other values, host preparation makes a switch or an address that no worker uses.
+        - **Host port**: the page does not keep a different value. Workers may connect only to port `8443`.
+        - **Managed name prefix**: the page shows `PKG-`, and does not keep a different value. The product uses the prefix under **Settings > Advanced**, `PKGMGR-` by default.
+        - **Worker folder**: workers always go to `<workingDir>\Workers`.
+        - Page 6: workers built from the Workers screen always use the account `pkgbuilder` and a generated password.
 
     ![Host preparation, page 3: The hypervisor. Managed name prefix shows PKG-](images/wizard-hypervisor.png)
 
@@ -33,12 +37,27 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     ![Host preparation, page 5: Media](images/wizard-media.png)
 
+    ### What happens to each line
+
+    On page 4, the column **WHAT HAPPENS** says what happens to the item:
+
+    | **WHAT HAPPENS** says | Meaning |
+    |---|---|
+    | "Nothing to do." | The check passes |
+    | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
+    | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
+
+    At the first run, many items are in the way. This is normal. **Channel configuration** can say that it needs you on a new host. Apply the changes first: they write its certificate thumbprints. Then read the checks again. **Virtual switch** and **Host address** wait for the restart when Hyper-V is off.
+
+    The items **Media** and **Working directory** stay in the way until you supply the media and prepare it. They do not lock a tab.
+
     ### After Apply
 
     | The Apply page says | Do this |
     |---|---|
     | "This machine has to restart before they take effect…" | Click **Restart now**. The wizard opens again at your next sign-in, on the Apply page. Click **Apply the changes** again. Set again any value that you changed on the other pages |
     | "Sign out and back in before running a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
+    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again. Media that is missing does not prevent the next part |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     Below the result, the Apply page says what host preparation did with the service **AppVentiX Automated Packaging**:
@@ -84,6 +103,20 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     The `--working-dir <path>` option is ignored on a host installed from the MSI. The registry value of the installer wins. Select the working directory with `WORKINGDIR=` at installation.
 
 Each run writes a record to `<workingDir>\Logs\host-preparation-<date>-<time>.json`.
+
+## Is the host ready?
+
+After host preparation, **Settings > This host** shows one of these:
+
+| **Result** says | Tabs | Meaning |
+|---|---|---|
+| "This host is not ready to build: … check(s) fail, … of which Prepare this host can put right." | Locked | Run host preparation, or run it again |
+| "This host is not ready to build: … check(s) fail, and none of them can be put right automatically." | Available | Each line says what you do. With only **Media** and **Working directory** in the list, prepare the media |
+| "This host is ready to build." | Available | The host is ready |
+
+The locked tabs are **Build**, **Workers** and **OS media**. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host says what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
+
+The service button in the status bar shows **Problem** until the first worker is there. If it still shows **Problem** then, restart the service. See [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ## Host service in Hyper-V Administrators
 

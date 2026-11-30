@@ -1,55 +1,26 @@
 # Initial configuration
 
-This page goes through the settings of a new host, in the order that matters. It is part 5 of [First use](first-use.md). Do it after host preparation, and before the first package. [Settings](settings.md) describes each setting in full.
+This page goes through the settings of a new host, page by page, in the order of the list. It is part 5 of [First use](first-use.md). Do it after host preparation.
 
-## What to set
+For the first package you need only two pages: [This host](#5-this-host) and [Signing](#6-signing). Look at the others when you have time. [Settings](settings.md) describes each setting in full.
 
-Open the **Settings** tab (Ctrl+7). The list at the left has the pages. **Find a setting**, above the list, finds a setting by a word. The last column gives the position of the page in the list.
+Click the **Settings** tab. Click a page in the list at the left. **Find a setting**, above the list, finds a setting by a word.
 
-| Order | Page of Settings | For the first package | Default | In the list |
-|---|---|---|---|---|
-| 1 | [**Status**](#1-status) | Look at it | - | 1 |
-| 2 | [**Licence**](#2-licence) | Optional. The starter allowance is sufficient | Starter: one image and five packages | 2 |
-| 3 | [**This host**](#3-this-host-the-packaging-tools) | **Needed**: the packaging tools | Not there | 5 |
-| 4 | [**Signing**](#4-signing) | **Needed**: one certificate or Azure profile | None | 6 |
-| 5 | [**Folders**](#5-folders) | Look at it | 14 and 30 days | 4 |
-| 6 | [**Export**](#6-export) | Optional | No location: nothing is exported | 9 |
-| 7 | [**AI agents (MCP)**](#7-ai-agents) | Optional | Agents sign with a test certificate, and cannot remove workers | 7 |
-| 8 | [**Product updates**](#8-product-updates) | Your choice | On in a release. A check build cannot check | 3 |
-| 9 | [**Improvement data**](#9-improvement-data) | Your choice | **Off**, or what you selected at installation | 14 |
-| 10 | [**Appearance**](#10-appearance) | Optional | **Follow Windows** | 8 |
-| 11 | [**Advanced**](#11-advanced) | Change nothing | See below | 15 |
-| 12 | [**Configuration**](#12-configuration) | **Recommended**: a backup, after the first worker | No backup | 16 |
-
-You do not need **Exclusions**, **Recipes**, **Diagnostics** and **Record steps** now.
-
-At the right, **ON THIS PAGE** goes to a card of a page with more than one card. **LAST ACTION** shows the result of your last action on it, for example after **Save**.
-
-!!! note "GUI and CLI"
-    You change settings in the window. The command line uses them. Where the command line can do a step too, this page has a **CLI** tab.
+!!! note
+    You change settings in the window. Where the command line can do a step too, there is a **CLI** tab.
 
 ## 1. Status
 
-Look here first when something does not work.
+Look here first when something does not work. Each line has a mark. A line that needs action says what you do.
 
 === "GUI"
 
-    Click the service button in the status bar, or go to **Settings > Status**. The page has the groups **Service**, **Versions**, **Connections**, **Environment**, **Work**, **Licence and certificates** and **Recent problems**.
+    1. Click **Status**.
+    2. Click **Refresh** to read the status again.
 
-    - A line that the product judges has a mark and a word: **OK**, **Warning** or **Failed**. A line that needs action has the action under it.
-    - **Start** shows only when the service is stopped. **Refresh** reads the status again. **Copy status** copies the text without private names.
-    - On the line **Host checks**, **Open This host** shows the checks.
+    **Start** shows only when the service is stopped. **Copy status** copies the text without private names. On the line **Host checks**, **Open This host** shows the checks.
 
-    On a new host it is correct that **Work** says that no worker is free: "Build a worker on the Workers screen."
-
-    The four buttons of the status bar stay in view on all screens. Point to one to see its full text.
-
-    | Button | What it shows | What it opens |
-    |---|---|---|
-    | Working directory | The folder | **Folders** |
-    | Service | **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed** | **Status** |
-    | Licence | **Starter**, **Licensed**, or what needs attention | **Licence** |
-    | Version | The version of the window | **Product updates** |
+    Before the first worker, the service shows **Problem**. This is normal. If it still shows **Problem** after the first worker, restart the service in **Services**: see [Build the first worker](first-use.md#7-build-the-first-worker).
 
 === "CLI"
 
@@ -57,59 +28,80 @@ Look here first when something does not work.
     AutomatedPackaging.Cli status
     ```
 
-**How you know that it is correct:** the group **Service** shows **OK**, and **Window** and **Service** in **Versions** have the same version.
+**How you know that it is correct:** after the first worker, the group **Service** shows **OK**.
+
+The buttons at the bottom of the window show the working directory, the service, the licence and the version. Each opens its page. The service button shows **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed**.
 
 ## 2. Licence
 
-Without a licence, the product runs on the **starter allowance**: one image and five packages, counted for good. An update or rebuild of your image is not a new image. See [Licence](index.md#licence).
+Without a licence, you can build one image and five packages. See [Licence](index.md#licence). With a licence file:
 
-1. Go to **Settings > Licence**.
-2. Click **Install licence…** and select the licence file.
+1. Click **Install licence…**.
+2. Select the licence file.
 
-**How you know that it is correct:** the page says **Starter**, or "Licensed to …". The licence button in the status bar then shows **Starter** or **Licensed**.
+![Settings, Licence](images/ic-licence.png)
 
-## 3. This host: the packaging tools
+**How you know that it is correct:** the page says **Starter**, or "Licensed to …".
 
-The host makes and signs packages with tools of the Windows SDK. The product does not ship them. Without them, a job cannot end.
+## 3. Product updates
 
-1. Go to **Settings > This host**, card **PACKAGING TOOLS**.
-2. Click **Get the packaging tools**. The product downloads them from Microsoft and checks each signature. Nothing is downloaded before you click.
+Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update.
 
-**How you know that it is correct:** the card says "All … tools are the acquired copy, signed by Microsoft." A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with that copy too.
+To send nothing, untick **Check for product updates**. In a check build, the box is not available.
 
-On a host without internet, install the Windows SDK. See [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
+![Settings, Product updates, in a check build](images/ic-updates.png)
 
-The card **PACKAGE SUPPORT FRAMEWORK** is optional. Most applications do not need it.
+## 4. Folders
 
-## 4. Signing
+Look only. You cannot change the folders here. **Finished packages** is where you find your packages. The working directory is the folder of the installer. **Settings and database** holds the settings, the certificates and the stored passwords.
 
-Every package is signed. The certificate decides the publisher of the package. To Windows, a package with a different publisher is a different application. So select the certificate for production before you give packages to users.
+**HOUSEKEEPING** removes old files of jobs after 14 and 30 days. It does not remove finished packages. Keep it. **Save housekeeping** saves a change. Look at the free disk space on the page **Status**.
 
-| You have | What to use | Effect on the target machines |
-|---|---|---|
-| A code signing certificate from a public authority | Import it with its private key into the **computer** store, `LocalMachine\My` | None |
-| A certificate of your own authority | The same | They must trust your root |
-| Azure Artifact Signing | A profile on the card **AZURE ARTIFACT SIGNING** | None with Public Trust |
-| Nothing yet | **Generate a test certificate** | Each machine must trust the certificate first |
+![Settings, Folders](images/ic-folders.png)
 
-Go to **Settings > Signing**.
+## 5. This host
 
-**A certificate that you have.** It must be in the list **SIGNING CERTIFICATES**. Click **Test** on its row. The product signs a scratch file, and shows the subject and the publisher. If the certificate is under **IN YOUR OWN CERTIFICATE STORE**, click **Move to this computer**. The service signs the packages, and it cannot read your own store.
+**Needed for the first package.** The product makes and signs packages with tools of Microsoft. You get them here.
 
-**A test certificate, for the first package.**
+1. At the right, under **ON THIS PAGE**, click **Packaging tools**.
+2. Click **Get the packaging tools**. The product checks the signature of each tool.
 
-1. On the card **TEST CERTIFICATE**, keep the **Test certificate subject** or change it.
-2. Click **Generate a test certificate**.
-3. Read the result. It gives the thumbprint, the public certificate (`.cer`) and the command for each target machine.
-4. Optional: click **Trust it on this machine…** to install packages on the host itself.
+![Settings, This host: the card PACKAGING TOOLS](images/fu-tools.png)
 
-![Settings, Signing: the card TEST CERTIFICATE](images/config-test-certificate.png)
+**How you know that it is correct:** the three tools have a green mark.
 
-**Azure Artifact Signing.** Click **Add a profile**, or **Fill from Azure…** to fill the form from your Azure account. Save the profile, then click **Test** on its row. See [Azure Artifact Signing](signing.md#azure-artifact-signing).
+A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the card **PACKAGE SUPPORT FRAMEWORK** now.
+
+## 6. Signing
+
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users.
+
+![Settings, Signing](images/fu-signing.png)
 
 === "GUI"
 
-    **How you know that it is correct:** the certificate or the profile is in its list. After **Test**, the page says "… signed a test file in … s."
+    Do one of these three.
+
+    **A test certificate, for the first package**
+
+    1. Click **Generate a test certificate**.
+    2. Read the result. It names the file that each test machine must trust.
+    3. Optional: click **Trust it on this machine…** to install packages on this host.
+
+    **A certificate that you have**
+
+    1. Import it with its private key into the **computer** store, `LocalMachine\My`.
+    2. Find it in the list **SIGNING CERTIFICATES**. Click **Test** on its row.
+    3. If it is under **IN YOUR OWN CERTIFICATE STORE**, click **Move to this computer**. The service cannot read your own store.
+
+    With a certificate of a public authority, the target machines need nothing. With your own authority, they must trust your root. For a hardware token, see [A certificate on a hardware token](signing.md#a-certificate-on-a-hardware-token).
+
+    **Azure Artifact Signing**
+
+    1. Click **Add a profile**, or **Fill from Azure…**.
+    2. Save the profile. Click **Test** on its row.
+
+    See [Azure Artifact Signing](signing.md#azure-artifact-signing).
 
 === "CLI"
 
@@ -117,55 +109,54 @@ Go to **Settings > Signing**.
     AutomatedPackaging.Cli certificates
     ```
 
-    The list has the certificate or the profile. The command line does not make or remove certificates.
+    The command line shows the certificates. It does not make or remove them.
 
-For a certificate on a hardware token, see [A certificate on a hardware token](signing.md#a-certificate-on-a-hardware-token).
-
-## 5. Folders
-
-**Settings > Folders** shows the folders. You cannot change them here.
-
-| Folder | What it holds |
-|---|---|
-| **Finished packages** | The packages that you use |
-| **Working directory** | Jobs, logs, media, prerequisites and worker disks. You selected it at installation |
-| **Settings and database** | The data folder: settings, database, certificates and stored passwords |
-
-The card **HOUSEKEEPING** removes old files of jobs. The defaults are good for most hosts: a failed job keeps its build folders for **14** days, and a job keeps its logs for **30** days. **Save housekeeping** saves a change. Housekeeping does not remove finished packages. Keep free disk space in view on **Settings > Status**.
-
-## 6. Export
-
-Use export when each package must go to a share, for example for AppVentiX Central View. Without an **Export location**, the packages stay in the finished packages folder.
-
-1. Go to **Settings > Export** and enter the **Export location**, for example `\\server\share\packages`.
-2. Give the computer account of the host write access to it. The service writes the copy, not you.
-3. Tick **Export every successful package, unless a job's Advanced setting says otherwise**, if you want that.
-4. Click **Save export**. It also checks the location.
-
-![Settings, Export: the export location, Every package and Output folder](images/settings-export.png)
-
-**How you know that it is correct:** the page says "This host can write to …". See [Export packages](export.md).
+**How you know that it is correct:** the certificate or the profile is in its list. After **Test**, the page says "… signed a test file in … s."
 
 ## 7. AI agents
 
-Skip this page when you do not use an AI agent. An agent needs three things: your account in the local group **AppVentiX Packaging Operators**, the setting in your MCP client, and your choice of what it may do.
+Skip this page when you do not use an AI agent.
 
-1. Add your account to the group, sign out and sign in. See [Set it up](mcp.md#set-it-up).
-2. Go to **Settings > AI agents (MCP)**. The card **CONNECT AN AI AGENT** must say "Your account is in AppVentiX Packaging Operators."
-3. Click **Copy client setting**, and paste it into the settings of your MCP client.
-4. On the card **WHAT AN AGENT MAY DO**, keep **Off: agents use a test certificate** until you know the agent. **Agents can remove workers and forget images** and **Agents can give a job internet hosts** are off. Click **Save** after a change.
+1. Add your account to the group **AppVentiX Packaging Operators**. Sign out and sign in. See [Set it up](mcp.md#set-it-up).
+2. Click **Copy client setting**. Paste it into the settings of your AI agent.
+3. Keep **Off: agents use a test certificate** until you know the agent. Keep the two ticks under **Workers** off.
 
-## 8. Product updates
+![Settings, AI agents (MCP)](images/ic-agents.png)
 
-**Check for product updates** is on by default. The application then sends one request to AppVentiX at each start. The server sees the IP address of the host and the product version, and nothing else. The application does not download or install an update. Untick the box to send nothing. In a check build the box is not available, and the card says why.
+**How you know that it is correct:** the page says "Your account is in AppVentiX Packaging Operators."
 
-## 9. Improvement data
+## 8. Appearance
 
-The host can keep records of how jobs and worker builds ended: **Off**, **Minimal** or **All**. The default is **Off**. You also answered this question at installation. The records stay on the host. The product does not send them. You can look at them with **Show**.
+Select **Follow Windows**, **Light** or **Dark**. The change is immediate, and only for you. The page also lists the keyboard shortcuts.
+
+![Settings, Appearance](images/ic-appearance.png)
+
+## 9. Export
+
+Optional. Use it when each package must go to a share, for example for AppVentiX Central View.
+
+1. Enter the **Export location**, for example `\\server\share\packages`.
+2. Give the computer account of this host write access to it.
+3. Tick **Export every successful package…** if you want that.
+4. Click **Save export**.
+
+![Settings, Export](images/ic-export.png)
+
+**How you know that it is correct:** the page says "This host can write to …". See [Export packages](export.md).
+
+## 10. Exclusions, Recipes, Diagnostics and Record steps
+
+You do not need these four pages now.
+
+## 11. Improvement data
+
+Keep the level that you selected at installation. The records stay on this host. The product does not send them. **Show** opens them. A policy of your organization can limit the level.
 
 === "GUI"
 
-    Go to **Settings > Improvement data** and select the **Level**. A policy of your organization can limit it.
+    1. Select the **Level**: **Off**, **Minimal** or **All**.
+
+    ![Settings, Improvement data](images/ic-improvement.png)
 
 === "CLI"
 
@@ -173,31 +164,29 @@ The host can keep records of how jobs and worker builds ended: **Off**, **Minima
     AutomatedPackaging.Cli improvement set Minimal
     ```
 
-[Improvement data](settings.md#improvement-data) lists what each level collects, and what is never collected.
+[Improvement data](settings.md#improvement-data) lists what each level keeps.
 
-## 10. Appearance
-
-**Follow Windows**, **Light** or **Dark**. The change is immediate, and only for your account. The page also lists the keyboard shortcuts.
-
-## 11. Advanced
+## 12. Advanced
 
 Change nothing for the first package.
 
-| Card | Default | Change it when |
-|---|---|---|
-| **MANAGED NAME PREFIX** | `PKGMGR-` | Other virtual machines on this host already have names with this prefix. Change it **before** you build the first worker |
-| **CONVERSION ENGINE** | **Built-in engine (experimental)** on a new installation | You want Microsoft's MSIX Packaging Tool for each job. You can also select it for one job, in **Advanced…** on the Build screen |
-| **WORKER INTERNET** | Off | An installer must download something, or you want Windows updates in an update of a worker. See [Internet for a worker](worker-internet.md) |
-| **APPGO FILES** | 4 gigabytes, 100 files | You make AppGo packages of large applications |
+- **MANAGED NAME PREFIX:** the names of the workers start with `PKGMGR-`. Change it only when other virtual machines on this host use that name, and before you build the first worker.
+- **CONVERSION ENGINE:** the built-in engine. You can select Microsoft's MSIX Packaging Tool here, or for one job in **Advanced…** on the Build screen.
+- **APPGO FILES:** 4 gigabytes and 100 files. Only for AppGo packages of large applications.
+- **WORKER INTERNET:** off. See [Internet for a worker](worker-internet.md) when an installer must download something.
 
-## 12. Configuration
+![Settings, Advanced](images/ic-advanced.png)
 
-Make a backup after you build the first worker, and then regularly. A backup holds the job history and the settings. It holds no passwords and no certificates. Keep a copy of your signing certificate yourself.
+## 13. Configuration
+
+Make a backup after you build the first worker, and then regularly. It holds the job history and the settings. It holds no passwords and no certificates: keep a copy of your signing certificate yourself.
 
 === "GUI"
 
-    1. Go to **Settings > Configuration**, card **BACKUP**.
-    2. Click **Back up now…** and select a folder on a different disk.
+    1. On the card **BACKUP**, click **Back up now…**.
+    2. Select a folder on a different disk.
+
+    ![Settings, Configuration](images/ic-configuration.png)
 
     **Restore…** opens host preparation on its restore page, and closes the application.
 
@@ -209,8 +198,6 @@ Make a backup after you build the first worker, and then regularly. A backup hol
 
 **How you know that it is correct:** the card names the new folder, its number of files and its size. See [Back up, restore and move](backup-restore.md).
 
-The card **CONFIGURATION BUNDLE** is for a different purpose: it carries settings to another host. You do not need it now.
+You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot hold.
 
-The card **NAMES OF SCHEDULED APPLICATIONS** is also on this page. `_` takes the place of a character that a name cannot hold. Keep it for the first scheduled item.
-
-Next: go back to [First use, part 6: Prepare the OS media](first-use.md#6-prepare-the-os-media).
+Next: [First use, part 6](first-use.md#6-prepare-the-os-media).
