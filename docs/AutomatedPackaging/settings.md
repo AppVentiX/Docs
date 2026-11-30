@@ -63,6 +63,36 @@ The check is off, and the application sends no request, when you untick **Check 
 
 **Check for updates** on the **Prerequisites** screen is a different check. It looks for newer prerequisites.
 
+## Status
+
+**Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
+
+The page has seven groups: Service, Versions, Connections, Environment, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
+
+- **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that the product puts on a worker. If it differs from the window, repair the product or install it again.
+- **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
+- **Recent problems** lists the newest failed jobs with their error code. MCP shows the job ID and the code only.
+
+=== "GUI"
+
+    - **Start** shows only when the service is stopped. It asks Windows to start the service.
+    - **Refresh** reads the status again.
+    - **Copy status** copies the text without names that identify your organisation or your host.
+    - On the line **Host checks**, click **Open This host** to see the checks.
+
+    The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
+
+    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: maintenance lapsed", "Licence: clock is wrong", "Starter" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
+
+=== "CLI"
+
+    ```
+    AutomatedPackaging.Cli status
+    AutomatedPackaging.Cli status --json
+    ```
+
+    The exit code is 0 when the service is OK and no line failed, and 1 when it is not. A warning alone gives 0. The command shows "Not checked yet" for the host checks: only the window runs them.
+
 ## Appearance
 
 The application follows the app mode of Windows by default. **Light** or **Dark** overrides it. The choice applies at once, and only for your account. Host preparation uses the same choice when it starts.
@@ -293,6 +323,8 @@ A backup is not the configuration bundle. The bundle carries settings between ho
 
 1. Tick the jobs whose logs go in, at most 10. The newest failed job is ticked when you open the section.
 2. Click **Collect support information**.
+
+To collect the support information of one job, right-click the job on the **Jobs** screen and click **Collect support information**. See [Jobs and packages](jobs.md).
 
 The screen gives the path of the file, what is in it and what redaction replaced. The file holds:
 

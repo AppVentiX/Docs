@@ -15,6 +15,7 @@
         ![The detail of a waiting job: Queued, why it waits with Priority High, and Raise and Lower under that line](images/jobs-waiting.png)
 
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
+    - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. The product sends nothing. If the job left the list, or the file cannot be written, the message says why.
     - The detail of a failed job shows the failure under the step bar: the code, a headline, what to try and **Copy diagnostic**. The step bar shows the step that failed, with the number of each step in its segment.
 
 === "CLI"
@@ -264,7 +265,7 @@ To open the menu with the keyboard, select the row. Then press the Menu key or S
 | List | Items |
 |---|---|
 | Scheduler | Check now, Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
-| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
+| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
 | Workers | Build again, Update, Revert, Pause or Resume, Retire, Copy name, Remove… |
 | OS media | Scan and prepare…, Open drop folder, Copy name |
 | Prerequisites | Update to…, Download, Edit…, New version…, Copy name, Copy ID, Copy SHA-256, Remove… |

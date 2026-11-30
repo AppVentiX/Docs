@@ -24,6 +24,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 
 | Command | What it does |
 |---|---|
+| `status [--json]` | Shows the status of the product, as **Settings > Status** shows it. Works when the service is stopped. With a job or batch ID, shows that job or batch |
 | `convert <installer> [options]` | Converts an MSI or EXE into a signed MSIX package on a worker. Shows the job log, then the result |
 | `batch <file> [--no-wait] [--json]` | Adds the installers of a batch file to the queue, all of them or none. Then it waits for each job and shows the result of the batch. See [The queue and batches](#the-queue-and-batches) |
 | `status <job-id\|batch-id> [--wait] [--json]` | Shows a job or a batch: waiting, running, or how it ended. With `--wait`, it waits for the end and gives the exit code of `convert` or `batch` |
@@ -194,6 +195,7 @@ AutomatedPackaging.Cli status <batch-id> --wait
 
 | Code | Meaning |
 |---|---|
+| 0 or 1 | For `status` with no ID: 0 when the service is OK and no line failed, 1 when it is not. A warning alone gives 0 |
 | 0 | Built. For `check`: nothing is in the way. For `inspect`: the installer was read. For a worker or image command: done |
 | 1 | Refused before anything started. The reasons follow, one on each line. For `inspect`: the installer could not be read. Also `worker remove` without `--confirm` |
 | 2 | The job or the command ran and failed. The `AP-` code and the detail follow |

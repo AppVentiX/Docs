@@ -90,6 +90,7 @@ These tools read and change nothing:
 | Tool | What it gives |
 |---|---|
 | `product_status` | Gives the product version on this host and the licence state. It also says if the licence allows MCP. It gives the improvement data level, and "Set by your organisation" when a policy limits it. An agent cannot change the level |
+| `service_status` | Gives the status of the service and the host, as **Settings > Status** shows it. Each line is OK, Warning or Failed. It has no free text from the service and no paths. It cannot start the service |
 | `list_machines` | The workers for a target, free, busy or paused, and the recommended one. A person pauses and resumes a worker; no tool does. A second line for each worker gives the Windows build and the newest installed Windows update. The recommendation is for a silent job with the packaging tool. An MCP job is silent, and it uses the packaging tool unless it names an engine |
 | `list_certificates` | The certificates and Azure profiles that can sign, with their IDs |
 | `list_jobs` | The newest jobs, at most 100, with their state |

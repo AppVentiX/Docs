@@ -105,17 +105,18 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
 
 === "GUI"
 
-    1. On the **Scheduler** screen, select the item and click **Edit**. The **Build** screen opens, filled with the form of the item. A line above the form names the item. The installer file is not read again. The **MSI properties** list offers the properties of the MSI that the item or its last job read. The files beside the installer and the transforms are the copies of the item. To read a new file, select the installer again.
-    2. Change the form. Click **Save to item...**, which is in place of **Schedule…** and **Build**. The **Edit scheduled item** window opens. Change what you need:
-        - **Enabled**: clear it to stop the checks of the item.
-        - **Interval (hours)**: 1 to 744.
-        - **Times of day**: none, or one or two times as `HH:mm`.
-        - **Output** and **Disk format**. An AppGo item signs nothing, so its certificate goes.
-    3. Click **Save**. **Save** keeps the form, the copies and the schedule. **Stop editing** gives an ordinary **Build** screen again, and the item does not change.
+    1. On the **Scheduler** screen, select the item and click **Edit**. The **Edit** window of the item opens over the **Scheduler** screen. The **Build** screen does not change. The block at the top shows what identifies the item, and you cannot change it there. It has the package, the source, the version built last, the publisher and the package name. It also has the engine, and who added and changed the item. You can change the application name until the first version is built.
+    2. Change what you need:
+        - **Schedule**: **Enabled** (clear it to stop the checks of the item), **Interval (hours)** (1 to 744) and **Times of day** (none, or one or two times as `HH:mm`).
+        - **Target and output**: **Output** and **Disk format**, **Must run on** and **Machine**. An AppGo item signs nothing, so its certificate goes.
+        - **Install**: **Install mode**, the arguments, **MSI properties…**, **Add transform…** and the files beside the installer. The installer file is not read again. The **MSI properties** list offers the properties of the MSI that the item or its last job read. The files beside the installer and the transforms are the copies of the item. **Select folder…** replaces these files with the files and folders of another folder.
+        - **Application**: the program to start, the prerequisites and the internal mark.
+        - **Package**: the certificate, the recipe, **Advanced…** and the log files. In **Advanced**, the engine is read only, and there is no priority. The package name there is read only after a version is built.
+    3. Click **Save**. **Save** keeps the form, the copies and the schedule. The text beside **Save** says why it is not available. A host that is not ready does not stop a save: each job checks the host. **Cancel** and Esc save nothing, and ask first when you changed something.
 
-    The recipe and the certificate of the form go into the item when you save. The window does not ask you to accept the terms again. You accepted them when you added the item. The package and the installer selection do not change. If somebody changes the item while you edit it, **Save** refuses. Click **Edit** again.
+    If you change only the schedule, the settings stay as they are, also when they need attention. The window says what is wrong. The window does not ask you to accept the terms again. You accepted them when you added the item. If somebody changes the item while the window is open, **Save** refuses. Close the window and click **Edit** again.
 
-    An item that was made before items kept their form opens an empty form, and a line says so. Select its installer with **From WinGet…**, fill in the form and save it. Until then, the item builds nothing. A vendor's MSIX or APPX item has no form. **Edit** opens the **Edit scheduled item** window.
+    For an item that was made before items kept their form, the window shows the settings of its last built job, and says so. With no built job, the host service downloads the newest installer, and the window fills the settings from it. **Stop the download** stops it. If the download fails, the window says why, and you can still change the schedule. The item builds nothing until **Save** keeps the settings. A vendor's MSIX or APPX item has no form. **Edit** opens the **Edit scheduled item** window.
 
 === "CLI"
 
