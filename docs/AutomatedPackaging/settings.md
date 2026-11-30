@@ -4,6 +4,7 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 
 | Section | What it holds |
 |---|---|
+| **Status** | The state of the service and of this host. See [Status](#status) |
 | **Licence** | The licence state and the starter allowance. **Install licence…** installs a licence file |
 | **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
 | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
@@ -13,6 +14,7 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
 | **Export** | The export location. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
+| **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
 | **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
 | **Improvement data** | **Off**, **Minimal** or **All**. See [Improvement data](#improvement-data) |
@@ -500,7 +502,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automa
 
 **The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
 
-**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses Microsoft's MSIX Packaging Tool when the client gives no engine. A new installation starts with **Built-in engine (experimental)**. An upgrade keeps the default of the host: **Microsoft's MSIX Packaging Tool** if nobody saved one. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
+**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. A new installation starts with **Built-in engine (experimental)**. An upgrade keeps the default of the host: **Microsoft's MSIX Packaging Tool** if nobody saved one. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
 **Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
 

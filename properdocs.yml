@@ -77,6 +77,8 @@ extra:
   # On release, these entries move into `nav:` as they are.
   automated_packaging_nav:
     - Overview: AutomatedPackaging/index.md
+    - First use: AutomatedPackaging/first-use.md
+    - Initial configuration: AutomatedPackaging/initial-configuration.md
     - Requirements: AutomatedPackaging/requirements.md
     - Install: AutomatedPackaging/install.md
     - Prepare the host: AutomatedPackaging/prepare-host.md

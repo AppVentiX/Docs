@@ -1,7 +1,7 @@
 # AppVentiX Automated Packaging
 
 !!! warning "Preview documentation"
-    This section is for a limited group of testers. It describes check build 0.2.72. Check builds are for testing, not for production. Do not share this link outside the test group.
+    This section is for a limited group of testers. It describes check build 0.2.82. Check builds are for testing, not for production. Do not share this link outside the test group.
 
 AppVentiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
@@ -31,6 +31,8 @@ You build the worker once, from Windows media that you supply. The product ships
 The Automated Packaging service runs every job, from the window, the command line and MCP. In **Services** its name is **AppVentiX Automated Packaging**.
 
 ## The order of the work
+
+The first time, go to [First use](first-use.md). It takes you from a bare host to your first package, step by step. [Initial configuration](initial-configuration.md) is the part about the settings: what is needed, what is recommended, and each default.
 
 The order is fixed. The first time, allow half a day. Most of that time is a Windows installation.
 

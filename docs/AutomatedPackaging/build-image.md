@@ -21,7 +21,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     Click **Build image**, at the bottom of the window. If something is in the way, the window shows each problem at the left of the button before anything starts.
 
-    During the build, a bar of twelve segments shows the steps. Each segment shows the number of its step. Hold the pointer on a segment to see its name. Under the bar, "Step N of 12: …" shows the current step, and each completed step shows its time. **Stop**, at the bottom of the window, cancels the build. You can close the window: the build goes on, and the **Workers** tab shows it.
+    During the build, a bar of thirteen segments shows the steps. Each segment shows the number of its step. Segment 4, **Install Windows updates**, shows **Skipped**: only an update of a worker uses it. Hold the pointer on a segment to see its name. Under the bar, "Step N of 13: …" shows the current step, and each completed step shows its time. **Stop**, at the bottom of the window, cancels the build. You can close the window: the build goes on, and the **Workers** tab shows it.
 
 === "CLI"
 
@@ -66,22 +66,25 @@ The address must be on the subnet of the internal switch. The address of the hos
 
 The choice starts from the newest image. After the build, the Update window of the worker shows it. You can change the KMS server there, before an **Update**.
 
-## The twelve steps
+## The steps of a build
+
+A build runs twelve steps. Their numbers go to 13, because step 4, **Install Windows updates**, is only for an update of a worker. A build skips it.
 
 | # | Step | What it does |
 |---|---|---|
 | 1 | Check this host | Runs the host checks. Stops if something blocks |
 | 2 | Build the answer file | Selects the address, makes and keeps the worker password, and makes `<name>-unattend.iso` |
 | 3 | Create the machine | 8 GB static memory, 4 processors, a 100 GB dynamic disk, media attached |
-| 4 | Install Windows | Unattended, with no network. Limit: 60 minutes |
-| 5 | Install the packaging tool | The tool, its licence, and the capture driver from the Features on Demand media |
-| 6 | Install the agent | The worker makes its own key, and the host signs the request. No private key moves |
-| 7 | Install the prerequisites | Installs the prerequisites of the image, in order |
-| 8 | Harden the image | Turns off what makes noise in a capture. Refuses if Tamper Protection is on |
-| 9 | Reboot and settle | Activates Windows, restarts, and waits five minutes |
-| 10 | Calibrate the exclusion set | Four empty captures. What they record becomes the exclusion set of the image |
-| 11 | Seal the image | Answers the first-run dialog of the tool, shuts down, and makes the checkpoint `baseline` |
-| 12 | Write the image record | Registers the image and the worker |
+| 4 | Install Windows updates | Skipped in a build. An update of a worker uses it, see [Internet for a worker](worker-internet.md) |
+| 5 | Install Windows | Unattended, with no network. Limit: 60 minutes |
+| 6 | Install the packaging tool | The tool, its licence, and the capture driver from the Features on Demand media |
+| 7 | Install the agent | The worker makes its own key, and the host signs the request. No private key moves |
+| 8 | Install the prerequisites | Installs the prerequisites of the image, in order |
+| 9 | Harden the image | Turns off what makes noise in a capture. Refuses if Tamper Protection is on |
+| 10 | Reboot and settle | Activates Windows, restarts, and waits five minutes |
+| 11 | Calibrate the exclusion set | Four empty captures. What they record becomes the exclusion set of the image |
+| 12 | Seal the image | Answers the first-run dialog of the tool, shuts down, and makes the checkpoint `baseline` |
+| 13 | Write the image record | Registers the image and the worker |
 
 A build always ends with the worker turned off. The full log is `<workingDir>\Logs\prep-<worker>-<run id>.log`.
 
@@ -89,7 +92,7 @@ A build always ends with the worker turned off. The full log is `<workingDir>\Lo
 
 === "GUI"
 
-    A build that worked shows all twelve steps as completed, each with its time. The new worker has a card on the Workers screen, with the state **Ready**. See [Image states](#image-states).
+    A build that worked shows the twelve steps as completed, each with its time. The new worker has a card on the Workers screen, with the state **Ready**. See [Image states](#image-states).
 
     A build that failed shows the `AP-` code and the reason at the step that failed. They are under the step list in the **Build a worker** window. Find the step and the code in [Troubleshooting](troubleshooting.md#building-a-worker-image).
 
