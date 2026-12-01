@@ -18,6 +18,16 @@ Host preparation checks the host for all of the items below. It also tells you w
 
 VMware PowerCLI and VMware Workstation on the same host give a warning, not a refusal.
 
+## How the parts fit together
+
+On a physical computer, Hyper-V runs the workers next to the Windows with the product. The internal switch connects the workers to the host service.
+
+![The parts on a physical computer](images/ov-detail-physical.png)
+
+In a virtual machine, the same parts are in that machine. The hypervisor below it can be any hypervisor that offers nested virtualization to the machine.
+
+![The parts in a virtual machine](images/ov-detail-nested.png)
+
 ## What you supply
 
 The product ships no Microsoft binaries. This is a licensing decision.

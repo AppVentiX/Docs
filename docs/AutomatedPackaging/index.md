@@ -7,7 +7,13 @@ AppVentiX Automated Packaging turns an installer (MSI or EXE) into a tested, sig
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
-For each job, the product does these steps:
+Think of it as a small workshop. The product is the office: it takes your orders, plans the work and keeps the signing keys. Each worker is a clean room, where one installer at a time is recorded and tested. A worker is a virtual machine: a separate Windows computer that exists only in software. So an installer never runs on the computer itself.
+
+![The packaging workshop: the office is Automated Packaging, the clean rooms are the workers, and Hyper-V is the foundation](images/ov-workshop.png)
+
+## How one job works
+
+For an MSIX package, the product does these steps:
 
 1. It puts a worker back to a clean baseline.
 2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine, the default on a new install, or Microsoft's MSIX Packaging Tool.
@@ -15,7 +21,17 @@ For each job, the product does these steps:
 4. It installs the signed package on a clean worker and starts the application. This is the smoke test.
 5. It puts the worker back to its baseline again.
 
+![A job in four steps: clean, record, sign and test](images/ov-job.png)
+
 You build the worker once, from Windows media that you supply. The product ships no Microsoft binaries.
+
+## Where it runs
+
+You install the product on one Windows computer, and the workers are on that same computer. It can be a physical computer, or a virtual machine on your server. In a virtual machine, "nested virtualization" must be on, because the workers are virtual machines in a virtual machine. The people who manage your server can turn it on.
+
+![Automated Packaging on a physical computer, and in a virtual machine](images/ov-where.png)
+
+Today, the workers always run on Hyper-V, which is a part of Windows. You do not need to know Hyper-V: [host preparation](prepare-host.md) turns it on and sets it up. [Requirements](requirements.md#how-the-parts-fit-together) has the pictures with all the parts.
 
 ## Three ways to use it
 
