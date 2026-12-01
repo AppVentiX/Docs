@@ -7,7 +7,7 @@ HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
 module_version: 2026.1117.2000
-ms.date: 11-17-2026
+ms.date: 12-01-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXUserSettingFolder
 ---
@@ -56,6 +56,22 @@ Set-AppVentiXUserSettingFolder -FolderName "Applications\Office" -Id "9e429a7c-4
 
 Assigns the UserSetting to subfolder "Office" of folder "Applications".
 Both folders are created when missing.
+
+### EXAMPLE 4
+
+$shortcut = New-AppVentiXShortcutUserSetting -FriendlyName "Notepad++" -ShortcutEntries @(
+    @{ ShortcutName = "Notepad++"; ExecutablePath = "C:\Program Files\Notepad++\notepad++.exe" }
+)
+Set-AppVentiXUserSettingFolder -FolderName "Applications\Accessories" -Id $shortcut.Id
+
+Creates a Shortcuts UserSetting and places it in folder "Applications\Accessories".
+
+### EXAMPLE 5
+
+$setting = Get-AppVentiXUserSettings -Type Shortcuts -FriendlyName "Notepad++"
+Set-AppVentiXUserSettingFolder -FolderName "Applications\Accessories" -Id $setting.Id
+
+Moves an existing UserSetting to folder "Applications\Accessories".
 
 ## PARAMETERS
 
@@ -110,7 +126,9 @@ HelpMessage: ''
 
 ### -Id
 
-The UserSettingID (GUID) of the UserSetting to assign.
+The UserSettingID (GUID) of an existing UserSetting.
+Use the Id returned by a
+New-AppVentiX*UserSetting function or Get-AppVentiXUserSettings.
 
 ```yaml
 Type: System.Guid

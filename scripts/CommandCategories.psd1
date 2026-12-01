@@ -46,8 +46,9 @@
 
     # Exact-name overrides win over patterns. Use for the odd ones out.
     Overrides  = @{
-        'Get-AppVentiXModuleVariable'     = 'diagnostics'
-        'Connect-AppVentiXAzureBlobStore' = 'configuration'
-        'Connect-AppVentiXAzure'          = 'configuration'
+        'Get-AppVentiXModuleVariable'        = 'diagnostics'
+        'Connect-AppVentiXAzureBlobStore'    = 'configuration'
+        'Connect-AppVentiXAzure'             = 'configuration'
+        'Invoke-AppVentiXUpdateContentCache' = 'package'
     }
 }

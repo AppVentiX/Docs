@@ -1,13 +1,13 @@
 ---
-category: uncategorized
-category_title: Other Commands
+category: package
+category_title: Package Commands
 document type: cmdlet
 external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
 module_version: 2026.1117.2000
-ms.date: 11-17-2026
+ms.date: 12-01-2026
 PlatyPS schema version: 2024-05-01
 title: Invoke-AppVentiXUpdateContentCache
 ---
