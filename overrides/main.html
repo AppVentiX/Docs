@@ -23,6 +23,11 @@
             <ul class="md-nav__list" data-md-scrollfix>
               {% for entry in ap_nav %}
                 {% for title, path in entry.items() %}
+                  {% if not path %}
+                  <li class="md-nav__item md-nav__item--section">
+                    <span class="md-nav__link"><strong class="md-ellipsis">{{ title }}</strong></span>
+                  </li>
+                  {% else %}
                   {% if path.endswith("/index.md") %}
                     {% set target = path[:-8] %}
                   {% else %}
@@ -34,6 +39,7 @@
                       <span class="md-ellipsis">{{ title }}</span>
                     </a>
                   </li>
+                  {% endif %}
                 {% endfor %}
               {% endfor %}
             </ul>

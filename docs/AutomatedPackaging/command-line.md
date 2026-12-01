@@ -86,7 +86,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--publisher <text>` | The publisher, as people know it. Default: the Manufacturer of the MSI, or the CompanyName of the EXE. The publisher of the package is always the subject of the signing certificate |
 | `--package-version <version>` | The package version, up to four numbers. The program fills missing parts with zeros. Default: the ProductVersion of the MSI or of the EXE |
 | `--target <target>` | `Windows11Only` (default), `Windows10And11` or `WindowsServer`. On a host with only a Windows 10 image, a job without `--target` is refused: give `--target Windows10And11` |
-| `--machine <name>` | The worker to use. A busy worker refuses the job. Without it, a free worker is selected |
+| `--machine <name>` | The worker to use. A job for a busy worker waits for it. Without it, a free worker is selected |
 | `--engine <engine>` | The conversion engine: `mpt` for Microsoft's MSIX Packaging Tool, or `builtin` for the built-in engine (experimental). Without it, the job uses the default engine of **Settings > Advanced**. A `builtin` job needs a worker whose image records the built-in engine (`AP-IM-026`). A name that the product does not know is refused before a worker is touched (`AP-IM-025`) |
 | `--recipe <name[@version]>` | A recipe of this host for the job (see `recipe list`). Without `@version`, the highest version. Microsoft's MSIX Packaging Tool takes only its exclusions. The built-in engine applies all of it. A recipe that is not on this host is refused before a worker is touched (`AP-IM-029`). See [Recipes](recipes.md) |
 | `--recipe-file <file>` | A recipe file (`.aprecipe`) to start the job from. The file is added to the recipes of this host. Its values fill the job, and each option on the command line wins. An installer that its `match` does not name is refused (`AP-IM-038`). A transform that is not found once beside the installer or below it is refused (`AP-IM-039`). Not with `--recipe`. See [Recipes](recipes.md) |
@@ -182,7 +182,7 @@ A batch file is JSON. Each item has the installer, and the `convert` options as 
 - An item can give `output` and `diskFormat`, for example `"output": "appattach", "diskFormat": "cim"`. They are `--output` and `--disk-format` in `options`, with the same refusals. Give each in one place only: a field that is also in `options` gives `AP-IM-036`.
 - A relative `installer` path is read from the folder of the batch file, not from the current folder. A path such as `\setup.msi` or `C:setup.msi` gives `AP-IM-036`: it depends on the current drive.
 - When an item has a problem, nothing goes into the queue. Correct the items and give the batch again.
-- When the last job ends, the service writes the report `batches\batch-<id>.json` in the output folder. It gives each item's job, status, package, failure code and detail. `machine` is the worker that ran the job, and `pinnedWorker` is the worker that the item named with `--machine`. For a job that ran during the upgrade to this version, `machine` is the pinned worker, or `not recorded`. It is empty for a job that did not start. Its `result` is `Built`, `PartlyBuilt` or `NotBuilt`.
+- When the last job ends, the service writes the report `batches\batch-<id>.json` in the output folder. It gives each item's job, status, package, failure code and detail. `machine` is the worker that ran the job, and `pinnedWorker` is the worker that the item named with `--machine`. It is empty for a job that did not start. Its `result` is `Built`, `PartlyBuilt` or `NotBuilt`.
 - Ctrl+C during `batch` cancels each job of the batch that waits or runs.
 
 ```
@@ -277,6 +277,6 @@ AutomatedPackaging.Cli resign D:\Packages\Vendor.App_2.1.0.0_x64.msix --package-
 
 - One installer for each call. For a list, use a loop in your script.
 - MCP does not start interactive jobs. Only `convert --interactive` and the Build screen do.
-- `check` does not ask for a free worker. The job asks that when `convert` runs. A worker given with `--machine` that is busy then refuses the job.
+- `check` does not ask for a free worker. The job asks that when `convert` runs. A job for a busy worker waits for it.
 - The command line listens on nothing. The service opens the worker listener.
 - Its log is `cli-<date>.log`, in `<workingDir>\Logs`.

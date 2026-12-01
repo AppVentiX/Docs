@@ -1,21 +1,37 @@
 # AppVentiX Automated Packaging
 
-!!! warning "Preview documentation"
-    This section is for a limited group of testers. It describes check build 0.2.83. Check builds are for testing, not for production. Do not share this link outside the test group.
+!!! note
+    Preview. This section describes version 1.0, which is not released yet.
 
 AppVentiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
-For each job, the product does these steps:
+Think of it as a small workshop. The product is the office: it takes your orders, plans the work and keeps the signing keys. Each worker is a clean room, where one installer at a time is recorded and tested. A worker is a virtual machine: a separate Windows computer that exists only in software. So an installer never runs on the computer itself.
+
+![The packaging workshop: the office is Automated Packaging, the clean rooms are the workers, and Hyper-V is the foundation](images/ov-workshop.png)
+
+## How one job works
+
+For an MSIX package, the product does these steps:
 
 1. It puts a worker back to a clean baseline.
-2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine, the default on a new install, or Microsoft's MSIX Packaging Tool.
+2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine or Microsoft's MSIX Packaging Tool. The built-in engine is experimental. It is the default on a new installation.
 3. It signs the package on the host.
 4. It installs the signed package on a clean worker and starts the application. This is the smoke test.
 5. It puts the worker back to its baseline again.
 
+![A job in four steps: clean, record, sign and test](images/ov-job.png)
+
 You build the worker once, from Windows media that you supply. The product ships no Microsoft binaries.
+
+## Where it runs
+
+You install the product on one Windows computer, and the workers are on that same computer. It can be a physical computer, or a virtual machine on your server. In a virtual machine, "nested virtualization" must be on, because the workers are virtual machines in a virtual machine. The people who manage your server can turn it on.
+
+![Automated Packaging on a physical computer, and in a virtual machine](images/ov-where.png)
+
+The workers run on Hyper-V, which is a part of Windows. You do not need to know Hyper-V: [host preparation](prepare-host.md) turns it on and sets it up. [Requirements](requirements.md#how-the-parts-fit-together) has the pictures with all the parts.
 
 ## Three ways to use it
 
@@ -52,7 +68,6 @@ After that:
 - [Prerequisites](prerequisites.md): runtimes that an application needs outside its package.
 - [Recipes](recipes.md): what a job changes for one application, written once and applied each time.
 - [Settings](settings.md), and [Troubleshooting](troubleshooting.md) when something stops.
-- [Report findings with an AI](tester-kit.md) when you test a build.
 
 ## The main window
 
@@ -67,17 +82,17 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 ## Licence
 
-A build that enforces a licence runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.
+The product runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.
 
 - The count stays. When you remove an image or a package, you do not get it back.
 - An update or a rebuild of an image that you have is not a new image.
 - A [test of a package](jobs.md#test-a-package) builds no package. The starter allowance does not limit tests.
 - After the allowance, a new build stops with `AP-LC-006`. All that you built before stays available.
-- A community licence is free. The use from MCP clients needs a Basic licence.
+- A community licence is free. The use from MCP clients needs a licence that includes MCP: see [AI agents (MCP)](mcp.md).
 
-**Settings > Licence** shows the state of the licence and the allowance. A check build made without a licence issuing key enforces no licence, and the Licence section says so.
+**Settings > Licence** shows the state of the licence and the allowance.
 
-## What is not supported yet
+## What is not supported
 
 | Not supported | What you see |
 |---|---|
@@ -86,4 +101,3 @@ A build that enforces a licence runs on the **starter allowance** until you inst
 | MSIs that install a driver | The job is refused before it starts (`AP-AN-013`). A package cannot install a driver |
 | Installers that need a real restart | With the packaging tool, files replaced at the next boot, or `RunOnceEx` work, refuse the package (`AP-IN-013`). The built-in engine (experimental) restarts the worker for the files |
 | Windows Server 2022 as a worker | Microsoft publishes no capture driver for build 20348 |
-| Release builds signed for shipping | A check build is signed for checking, not for shipping. Windows SmartScreen can show an unknown publisher |

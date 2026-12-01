@@ -63,7 +63,7 @@ You can see what the product reads from an installer before you start a job.
     | **Must run on** | The target: "Windows 10 and 11", "Windows 11 only" or "Windows Server". "Windows 11 only" is the default. On a host with only a Windows 10 image, select "Windows 10 and 11". A target that no image of this host serves is grey, and you cannot select it. Its tooltip says which worker adds it. An image counts when it exists, also when its worker is busy or off. When only one target has an image, a new form selects it. A target that a recipe, a Scheduler item, a new version or an earlier job brings stays selected, and **Build** refuses it. With no image on this host, no target is grey. "Captures on …" beside **Build** names the image that the target needs |
     | **Machine** | **Automatic** lets the product select a free worker when the job starts. It looks at the images for the target in order: the healthiest first, then the most recently calibrated. It takes the first free worker of an image that can build the job. Or select one worker. **Recommended** marks the worker that Automatic would select for the selected **Engine** and **Install mode**. The mark moves when you change one of them. **busy** marks a worker that runs a job. A job for a busy worker waits in the queue for that worker. A worker that the job cannot use is in the list too, without the mark. For example, its agent is too old for the job. With the **CIM** disk format, the list leaves out a worker of a build below 26100. The planner would refuse it (`AP-PK-030`) |
     | **Signing** | The certificate or Azure profile. A self-signed certificate shows **SELF-SIGNED** |
-    | **Engine** | A line shows the conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#advanced). A new installation starts with **Built-in (experimental)**. An upgrade keeps the default of the host: **Packaging tool** if nobody saved one. **Built-in (experimental)** is the product's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
+    | **Engine** | A line shows the conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#advanced). The built-in engine is experimental. It is the default on a new installation. An upgrade keeps the default of the host. **Built-in (experimental)** is the product's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
     | **Recipe** | **None** by default, or a recipe of this host. The line under the list shows its SHA-256. A new version of an application shows the recipe of the earlier job; **None** removes it. See [Recipes](recipes.md) |
     | **Built before** | A line above the form, when a job on this host built the same file, the same application or an application with the same name. **Fill from it** puts the settings of that job into the form; **Choose...** selects another kept recipe. The certificate and the output stay. See [Built before](recipes.md#the-recipes-of-earlier-jobs-built-before) |
     | **Program to start** | In column 3. One of three. **Automatic**, the default: the job makes an application from each shortcut that the installer makes. **This program**: the job adds an application on the program that you select in the list or type, for example `Contoso\Tool\tool.exe`, and the start test starts it. **No application**: the package gets no application. See [The program to start](#the-program-to-start) |
@@ -119,8 +119,8 @@ A job makes one package. **Output** is the first row of column 2:
 - **MSIX**: a signed MSIX package. The job starts it on a clean worker before it ends. This is the default.
 - **AppGo**: an AppVentiX AppGo package, one `.appgo` file. The AppGo Capture Tool of AppVentiX records the
   installation. The host names the file `<PackageName>_<Version>.appgo` from the job's package name and four-part
-  version, for example `7-Zip-26.03-x64-edition_26.3.0.0.appgo`. It does not use the name that the tool gave. An AppGo package is for Windows 11 only. It is not signed. This version does not start it on a clean
-  worker: the job ends with the warning "Not tested". Test the package with AppVentiX before you give it to users.
+  version, for example `7-Zip-26.03-x64-edition_26.3.0.0.appgo`. It does not use the name that the tool gave. An AppGo package is for Windows 11 only. It is not signed. The job does not start it on a clean
+  worker: it ends with the warning "Not tested". Test the package with AppVentiX before you give it to users.
 - **App Attach**: an App Attach image of the signed MSIX package, as a VHDX or CIM file, with an AppVentiX
   `.appattach` file. The job builds, signs and tests the MSIX package as usual. Then the host writes the image from
   it. No Microsoft tool is used. The worker then starts the package from the image. The `.appattach` file takes at
@@ -299,7 +299,7 @@ The smoke test starts the first application that the package shows in Start and 
 
 Use this for an installer that has no silent mode. The job does not run the installer. You use it, in a window onto the worker.
 
-The image must have the shortcut **Finish packaging** on the desktop of the worker. An image built or updated before this release does not have it, and the job stops before it touches a worker with `AP-IM-024`. Click **Update** for the worker on the **Workers** screen. See [Maintain images](maintain-images.md).
+The image must have the shortcut **Finish packaging** on the desktop of the worker. If an image does not have it, the job stops before it touches a worker with `AP-IM-024`. Click **Update** for the worker on the **Workers** screen. See [Maintain images](maintain-images.md).
 
 === "GUI"
 
@@ -456,10 +456,6 @@ where they come from.
     `appGoFilesMost` of the MCP tools `convert` and `check_job`.
 
 A Scheduler item keeps the values of its form, so its jobs use them: see [Scheduler](scheduler.md).
-
-From 0.2.79 an AppGo job needs an agent of version 0.2.79 or later, so that these files come back. On a worker with an
-older agent the job is refused before it starts: click **Update** for the worker on the **Workers** screen, or run
-`worker update <name>`.
 
 The export copies the companion beside the `.appgo`. **Free up space** and "remove the package after the export"
 remove it with the package.

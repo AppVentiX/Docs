@@ -1,6 +1,6 @@
 # Install
 
-The installer is `AutomatedPackaging-<version>.msi`, for example `AutomatedPackaging-0.2.83.msi`. It installs the program to `%ProgramFiles%\Automated Packaging`, always.
+The installer is `AutomatedPackaging-<version>.msi`. It installs the program to `%ProgramFiles%\Automated Packaging`, always.
 
 ## Before you start: two runtimes
 

@@ -1,6 +1,6 @@
 # Settings
 
-The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list and the installer repair rules are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
+The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status**, unless you or the product opened another page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
 
 | Section | What it holds |
 |---|---|
@@ -244,7 +244,7 @@ The **Installer repair rules** card is a list of its own, beside the exclusions.
 
 | Rule | What it removes | Why |
 |---|---|---|
-| `IR-001` | `HKLM\SYSTEM\CurrentControlSet\Services\bam\State` and all keys below it | Windows writes this key for each program that ran. Windows protects it, and the installation fails with error 1406. This was measured on an installation for one user |
+| `IR-001` | `HKLM\SYSTEM\CurrentControlSet\Services\bam\State` and all keys below it | Windows writes this key for each program that ran. Windows protects it, and the installation fails with error 1406. This occurs in an installation for one user |
 | `IR-002` | The values `ProxyEnable`, `ProxyServer` and `ProxyOverride` of `HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings`, and the key `Wpad` below it | The proxy settings of the user who made the MSI. On the worker, they send connections to a proxy that is not there |
 | `IR-003` | The values `PendingFileRenameOperations` and `PendingFileRenameOperations2` of `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` | The files that the computer which made the MSI had to rename or delete at its next start |
 | `IR-004` | The value `Inno Setup: User` of each key in `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall` whose name ends with `_is1` | The name of the user who ran the original setup on the computer that made the MSI. The package carries the name to each computer. The other values of the key stay |
@@ -321,8 +321,6 @@ The file has no passwords, no private keys and no certificate content. The messa
 - The import checks each rule as **Add** does. If a rule is not correct, the import does not add it, and adds the other rules. The message names each rule that it did not add, with the reason.
 
 If the file has built-in rules off that are on here, the import asks first. Click **Yes** to turn them off on this host too. Click **No** to keep them on: the import adds the other items. `FL-001` and `FL-002` always stay on. A rule that this version does not know also stays on.
-
-A file of an earlier version has no rules. The import reads it and adds the other items.
 
 ## Backup
 
@@ -505,15 +503,13 @@ msiexec /i AutomatedPackaging-<version>.msi /qn IMPROVEMENTDATA=Minimal
 
 The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automated Packaging`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
 
-**Records from before 0.2.47.** Before 0.2.47 the setting was on or off, and the records were in the database. The product removes those records at the first start of 0.2.47. On becomes Minimal.
-
 ## Advanced
 
 **Settings > Advanced** has four cards.
 
 **The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
 
-**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. A new installation starts with **Built-in engine (experimental)**. An upgrade keeps the default of the host: **Microsoft's MSIX Packaging Tool** if nobody saved one. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
+**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. A new installation starts with **Built-in engine (experimental)**. An upgrade keeps the default of the host. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
 **Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
 
@@ -532,4 +528,4 @@ The file `agent-channel.json` in the data folder holds four limits on what a wor
 | `agentHeartbeatSeconds` | `15` | How often the agent reports that it is there |
 | `missedHeartbeatsAllowed` | `12` | How many reports can be missing before the worker is lost. The default is three minutes |
 
-Before you raise the upload limit, look at the exclusion set of the image. The largest packages measured so far are about 2 GB.
+Before you raise the upload limit, look at the exclusion set of the image.

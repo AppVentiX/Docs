@@ -120,7 +120,7 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
 
     If you change only the schedule, the settings stay as they are, also when they need attention. The window says what is wrong. The window does not ask you to accept the terms again. You accepted them when you added the item. If somebody changes the item while the window is open, **Save** refuses. Close the window and click **Edit** again.
 
-    For an item that was made before items kept their form, the window shows the settings of its last built job, and says so. With no built job, the host service downloads the newest installer, and the window fills the settings from it. **Stop the download** stops it. If the download fails, the window says why, and you can still change the schedule. The item builds nothing until **Save** keeps the settings. A vendor's MSIX or APPX item has no form. **Edit** opens the **Edit scheduled item** window.
+    For an item that has no form, the window shows the settings of its last built job, and says so. With no built job, the host service downloads the newest installer, and the window fills the settings from it. **Stop the download** stops it. If the download fails, the window says why, and you can still change the schedule. The item builds nothing until **Save** keeps the settings. A vendor's MSIX or APPX item has no form. **Edit** opens the **Edit scheduled item** window.
 
 === "CLI"
 

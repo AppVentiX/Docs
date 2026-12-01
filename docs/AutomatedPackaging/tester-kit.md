@@ -64,6 +64,17 @@ When you are finished, type:
 I am finished for today. Close the session.
 ```
 
+## What is different in a check build
+
+You test a check build. These points are only for check builds, so the other pages do not have them:
+
+- The title bar shows the version, for example 0.2.84. The other pages describe version 1.0.
+- A check build is for testing, not for production. Do not share these pages outside the test group.
+- A check build is signed for checking. Windows SmartScreen can show "unknown publisher" when you start the MSI. This is normal.
+- **Settings > Product updates**: the box is not available. The card says "This build has no address for the update information." This is normal.
+- **Settings > Licence**: if the page says "This build carries no issuing key, so licensing is not enforced.", the build asks for no licence.
+- After each new check build, click **Update** on each worker that shows it. A worker with an older agent refuses some jobs (`AP-IM-030`).
+
 ## Send your findings
 
 1. Open each file in `findings` and read it. Make sure that it holds no computer names, user

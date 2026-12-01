@@ -135,7 +135,7 @@ After the Windows updates, step 4 updates Microsoft Edge and the WebView2 Runtim
 
 The step line shows the versions of Edge and WebView2 before and after. If the Edge update fails, the line says so, and the update continues. If the step cannot turn off the tasks and services again, the update stops before the seal.
 
-The Edge updater decides by itself when it checks for a new version. It can skip the check, and then the step line says that it did not reach its update service. An update of Edge through this step is not verified yet: on our test worker, the updater did not complete an update.
+The Edge updater decides by itself when it checks for a new version. It can skip the check, and then the step line says that it did not reach its update service. AppVentiX has not seen this step update Edge yet, so do not rely on it. After an Update, read the versions of Edge and WebView2 on the step line.
 
 Step 9, **Harden the image**, then sets `DoSvc` and `wuauserv` to Disabled again, and reads both back at that step.
 
