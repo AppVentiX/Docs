@@ -78,7 +78,7 @@ The smoke test trusts the certificate of the job in the worker. You do not need 
 
 Go to **Settings > Signing** and click **Remove** on the row of the certificate. **Remove** is also on the rows under **In your own certificate store**.
 
-- **Only a test certificate that this host made is removed.** For another certificate, the product says that this host did not make it. It removes nothing. To remove such a certificate, use `certlm.msc`.
+- **Only a test certificate that this host made is removed.** For another certificate, the product says that this host has no record that it made it. It removes nothing. This is also so for a certificate of another program with the same friendly name. The record is the file `certificates\<thumbprint>.cer` in the data folder. Keep that file until the certificate is removed. To remove such a certificate, use `certlm.msc`.
 - **A certificate in use is not removed.** The product names each item that uses it:
     - **Settings > AI agents (MCP)**, when AI agents can sign with it. Clear its tick and click **Save**.
     - A **Scheduler** item that signs with it. Give the item a different certificate, or remove the item.

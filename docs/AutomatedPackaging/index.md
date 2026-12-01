@@ -16,7 +16,7 @@ Think of it as a small workshop. The product is the office: it takes your orders
 For an MSIX package, the product does these steps:
 
 1. It puts a worker back to a clean baseline.
-2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine or Microsoft's MSIX Packaging Tool. The built-in engine is experimental. It is the default on a new installation.
+2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine or Microsoft's MSIX Packaging Tool. The built-in engine is experimental. It is the default until you save another one.
 3. It signs the package on the host.
 4. It installs the signed package on a clean worker and starts the application. This is the smoke test.
 5. It puts the worker back to its baseline again.
@@ -96,12 +96,12 @@ The product runs on the **starter allowance** until you install a licence. The s
 
 **The built-in engine supports a restart.** It restarts the worker, and the capture continues after the restart. Only the MSIX Packaging Tool cannot continue after a restart.
 
-| | Built-in engine (the default on a new installation) | MSIX Packaging Tool |
+| | Built-in engine (the default) | MSIX Packaging Tool |
 |---|---|---|
 | The installer asks for a restart (exit code 3010 or 1641) | **Supported.** The worker restarts and the capture continues | The worker does not restart. The `RunOnce` work runs in the capture |
 | Files that the installer replaces at the next start | **Supported.** In a silent install, the worker restarts and the capture continues. In an interactive install, click **Restart first** in the **Finish packaging** dialog | Refused (`AP-IN-013`) |
 | `RunOnceEx` work of the installer | Not refused. When an entry stays in the package, the job warns (`AP-PK-009`) | Refused (`AP-IN-013`) |
-| A restart in an interactive install | **Supported**, also when you or the installer restarts Windows | Not supported. Select the option to restart later |
+| A restart in an interactive install | **Supported**, also when you or the installer restarts Windows | Not supported (`AP-IN-009`). Select the option to restart later |
 | A silent installer that restarts Windows by itself | Not supported (`AP-IN-009`). Use an interactive install | Not supported (`AP-IN-009`) |
 
 [Installers that ask for a restart](convert.md#installers-that-ask-for-a-restart) and [A restart in an interactive install](convert.md#a-restart-in-an-interactive-install) have the details.
