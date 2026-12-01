@@ -9,7 +9,6 @@ Each `Import-IvantiWC*` command reads an Ivanti WC **Building Block XML** file a
 | Ivanti WC configuration | Import command |
 |-------------------------|----------------|
 | Applications (shortcuts + icons) | `Import-IvantiWCApplication` |
-| Shortcuts | `Import-IvantiWCShortcut` |
 | Network drive mappings | `Import-IvantiWCNetworkDrive` |
 | Printer mappings | `Import-IvantiWCPrinterMapping` |
 | Environment variables | `Import-IvantiWCEnvironmentVariable` |
@@ -85,12 +84,6 @@ Import-IvantiWCApplication -XmlFilePath "C:\Temp\IvantiWC-BuildingBlock.xml"
 # Or select interactively and assign to a specific machine group
 Import-IvantiWCApplication -XmlFilePath "C:\Temp\IvantiWC-BuildingBlock.xml" `
     -MachineGroupFriendlyName "Finance Desktops" -GUI
-```
-
-For standalone shortcuts:
-
-```powershell
-Import-IvantiWCShortcut -XmlFilePath "C:\Temp\IvantiWC-BuildingBlock.xml" -GUI
 ```
 
 ### Network Drives, Printers, and Environment Variables
@@ -178,7 +171,6 @@ After importing your Ivanti WC configuration, you may want to:
 ## Related Commands
 
 - [Import-IvantiWCApplication](../powershell-module/commands/Import-IvantiWCApplication.md)
-- [Import-IvantiWCShortcut](../powershell-module/commands/Import-IvantiWCShortcut.md)
 - [Import-IvantiWCNetworkDrive](../powershell-module/commands/Import-IvantiWCNetworkDrive.md)
 - [Import-IvantiWCPrinterMapping](../powershell-module/commands/Import-IvantiWCPrinterMapping.md)
 - [Import-IvantiWCEnvironmentVariable](../powershell-module/commands/Import-IvantiWCEnvironmentVariable.md)
