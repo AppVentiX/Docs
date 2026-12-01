@@ -6,7 +6,7 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1117.2000
+module_version: 2026.1201.1700
 ms.date: 12-01-2026
 PlatyPS schema version: 2024-05-01
 title: Enable-AppVentiXDebugLogging
@@ -47,6 +47,18 @@ Logging stays enabled for the current PowerShell session until Disable-AppVentiX
 is called or the session ends.
 The state is held in module scope, not in a global variable.
 
+The log can be sent to AppVentiX support.
+Access tokens, secrets and email addresses are not
+included.
+Names of storage accounts, containers, files, sites and groups, tenant and
+application ids, user names of supplied credentials, the computer name and local paths are
+included.
+
+To include the import of the module, set $Env:AppVentiXEnableDebugLogging to 1 or true before
+importing it.
+The log is written to $Env:AppVentiXDebugLoggingPath, or to $Env:TEMP when that
+variable is not set.
+
 ## EXAMPLES
 
 ### EXAMPLE 1
@@ -54,6 +66,14 @@ The state is held in module scope, not in a global variable.
 Enable-AppVentiXDebugLogging -Path 'C:\Temp'
 
 Enables debug logging and writes entries to 'C:\Temp\AppVentiX-PS-Debug.jsonl'.
+
+### EXAMPLE 2
+
+$Env:AppVentiXEnableDebugLogging = $true
+$Env:AppVentiXDebugLoggingPath = 'C:\Temp'
+Import-Module AppVentiX -Force
+
+Enables debug logging during the import of the module.
 
 ## PARAMETERS
 

@@ -127,6 +127,31 @@ Other useful parameters of `New-AppVentiXShortcutUserSetting`:
 | `-ProcessAtRefresh` | Also apply the setting when the user refreshes the workspace. Defaults to `$true`. |
 | `-ExecutionOrder` | Lower numbers run first. Defaults to `100`, the same as Central View. |
 
+## Skip shortcuts when the application is missing
+
+**Scenario:** not every machine has all applications installed, and users should not get shortcuts that do not work. With `-SkipWhenTargetMissing $true` the agent first checks that the executable exists, and does not create the shortcut when it is missing.
+
+!!! note
+    This option requires AppVentiX PowerShell module version 2026.1201.1700 or later.
+
+```powershell
+$sevenZip = New-AppVentiXShortcutUserSetting -FriendlyName '7-Zip' -SkipWhenTargetMissing $true `
+    -IconFile 'C:\Program Files\7-Zip\7zFM.exe' `
+    -ShortcutEntries @(
+        @{ ShortcutName = '7-Zip'; ExecutablePath = 'C:\Program Files\7-Zip\7zFM.exe' }
+    )
+```
+
+The option applies to all shortcuts in the User Setting and is off by default. In Central View it is the check box **Only create a shortcut when its local target exists on the machine** on the **Shortcuts** tab.
+
+Change it for existing shortcuts, with `-WhatIf` first to see which ones will change:
+
+```powershell
+$shortcuts = Get-AppVentiXUserSettings -Type Shortcuts -FriendlyName 'Notepad*'
+$shortcuts | Set-AppVentiXShortcutUserSetting -SkipWhenTargetMissing $true -WhatIf
+$shortcuts | Set-AppVentiXShortcutUserSetting -SkipWhenTargetMissing $true
+```
+
 ## Assign the shortcut
 
 A shortcut is only applied when it is assigned to users. Assign it to an Active Directory group, or to `Everyone`:

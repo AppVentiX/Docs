@@ -107,7 +107,8 @@ Set-AppVentiXUserSettingFolder -FolderName 'Applications\Browsers' -Id $edge.Id 
 
 - A User Setting is in one folder at a time. Running `Set-AppVentiXUserSettingFolder` again moves it.
 - Empty folders are kept, the same as in Central View. Moving the last setting out of a folder does not remove the folder.
-- Renaming and removing folders is done in Central View.
+- To remove a folder, use `Remove-AppVentiXUserSettingFolder` (module version 2026.1201.1700 or later). See [Remove User Settings with PowerShell](Remove-user-settings-with-PowerShell.md#remove-a-folder).
+- Renaming folders is done in Central View.
 
 ## Related
 

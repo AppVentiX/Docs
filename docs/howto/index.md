@@ -19,6 +19,8 @@ Step-by-step guides for common AppVentiX tasks and scenarios.
 | [Configure Prelaunch and Postlaunch Settings](Configure-prelaunch-and-postlaunch-settings.md) | Map a drive, set a variable or connect a printer only when an application starts, and clean up when it closes |
 | [Create Common User Settings](Create-user-settings-with-PowerShell.md) | Drive and printer mappings, environment variables, registry settings and files and folders, from creation to assignment |
 | [Organize User Settings in Folders](Organize-user-settings-in-folders.md) | Create folders and subfolders and move User Settings into them |
+| [Manage External Tasks](Manage-external-tasks-with-PowerShell.md) | Run applications and script files for the user, and add, change or remove tasks in existing settings |
+| [Remove User Settings](Remove-user-settings-with-PowerShell.md) | Remove User Settings, or only their user group assignments or folders |
 
 !!! note
     More content will be added soon

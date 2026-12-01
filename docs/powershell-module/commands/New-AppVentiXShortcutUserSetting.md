@@ -6,7 +6,7 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1117.2000
+module_version: 2026.1201.1700
 ms.date: 12-01-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXShortcutUserSetting
@@ -27,7 +27,8 @@ New-AppVentiXShortcutUserSetting -InputObject <psobject> [-FriendlyName <string>
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
  [-MachineGroupFriendlyName <string[]>] [-IconFile <string>] [-CaptureRules <hashtable[]>]
- [-EnforceFileTypeAssociations <bool>] [-ConfigShare <string>] [<CommonParameters>]
+ [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ### ShortcutEntries
@@ -37,7 +38,8 @@ New-AppVentiXShortcutUserSetting -FriendlyName <string> -ShortcutEntries <hashta
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
  [-MachineGroupFriendlyName <string[]>] [-IconFile <string>] [-CaptureRules <hashtable[]>]
- [-EnforceFileTypeAssociations <bool>] [-ConfigShare <string>] [<CommonParameters>]
+ [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -314,8 +316,8 @@ HelpMessage: ''
 ### -InputObject
 
 Pre-structured PSCustomObject containing shortcut metadata and entries.
-Optional properties CaptureRules and EnforceFileTypeAssociations are used when the matching
-parameter is not specified.
+Optional properties CaptureRules, EnforceFileTypeAssociations and SkipWhenTargetMissing are used
+when the matching parameter is not specified.
 
 ```yaml
 Type: System.Management.Automation.PSObject
@@ -474,6 +476,38 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -SkipWhenTargetMissing
+
+With $true the agent first checks if the ExecutablePath exists, and does not create the shortcut when
+it is missing.
+Applies to all shortcuts in the User Setting.
+Defaults to $false.
+Use
+Set-AppVentiXShortcutUserSetting to change it later.
+
+```yaml
+Type: System.Boolean
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: ShortcutEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### CommonParameters
 
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
@@ -493,5 +527,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 - [New-AppVentiXGroupPolicyUserSetting](New-AppVentiXGroupPolicyUserSetting.md)
 - [New-AppVentiXPrinterMappingUserSetting](New-AppVentiXPrinterMappingUserSetting.md)
 - [New-AppVentiXRegistryUserSetting](New-AppVentiXRegistryUserSetting.md)
+- [Set-AppVentiXShortcutUserSetting](Set-AppVentiXShortcutUserSetting.md)
 - [Set-AppVentiXUserSettingFolder](Set-AppVentiXUserSettingFolder.md)
 - [Set-AppVentiXUserSettingsAssignment](Set-AppVentiXUserSettingsAssignment.md)

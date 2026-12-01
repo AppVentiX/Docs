@@ -11,6 +11,7 @@ This guide shows common User Settings created with the AppVentiX PowerShell modu
 | Environment Variables | `New-AppVentiXEnvironmentVariableUserSetting` |
 | Registry Settings | `New-AppVentiXRegistryUserSetting` |
 | Files and Folders | `New-AppVentiXFilesAndFoldersUserSetting` |
+| External Tasks | `New-AppVentiXExternalTasksUserSetting`, see [Manage External Tasks with PowerShell](Manage-external-tasks-with-PowerShell.md) |
 | Global User State Roaming | `New-AppVentiXGlobalUserSetting` |
 | Assign to a user group | `Set-AppVentiXUserSettingsAssignment` |
 | Put in a folder | `Set-AppVentiXUserSettingFolder` |
@@ -332,6 +333,7 @@ Get-AppVentiXUserSettings -Type DriveMapping | ForEach-Object {
 ## Related
 
 - [Organize User Settings in Folders with PowerShell](Organize-user-settings-in-folders.md)
+- [Remove User Settings with PowerShell](Remove-user-settings-with-PowerShell.md)
 - [Create Managed Shortcuts with PowerShell](Create-managed-shortcuts-with-PowerShell.md)
 - [Import User Settings from Ivanti Workspace Control](Import-user-settings-from-Ivanti-Workspace-Control.md)
 - [User Settings Reference](../admin-guide/user-settings-detailed/index.md)
