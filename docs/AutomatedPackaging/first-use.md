@@ -314,7 +314,7 @@ A worker makes the package, but this host checks, corrects and signs it. For tha
 
 Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For this first package, a **test certificate** is sufficient. The product makes it, and it is free. The computer that gets the package must trust it first: you do that in part 9. An AppGo package does not need a certificate.
 
-For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppVentiX Agent can import it on the machines, see [MSIX certificates](../admin-guide/msix-certificates/index.md).
+For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppVentiX Agent automatically installs the certificates in the `Certificates` folder of the export location. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
 
 If you already have a certificate for production, see [Signing](initial-configuration.md#6-signing) instead.
 
@@ -495,7 +495,7 @@ Use a different computer with Windows 11. An MSIX package installs for one user,
 
 **How you know that it worked:** 7-Zip File Manager is in the Start menu and starts. To remove the package, use **Settings > Apps** of Windows.
 
-With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppVentiX Agent imports the certificate. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
+With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppVentiX Agent installs the certificate. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
 
 ## 10. Add the first scheduled item
 

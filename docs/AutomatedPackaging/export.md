@@ -61,6 +61,7 @@ An empty location turns export off.
 - A file with the same name is replaced. Nothing else in the folder changes.
 - Each file is written with a temporary `.partial` name, then renamed. A reader never sees half a package.
 - `dependencies.txt` lists what the target needs first: the dependencies of the package and the prerequisites of the job.
+- The AppVentiX Agent automatically installs the certificates that it finds in the `Certificates` folder of the share.
 - The certificate file holds only the public key. A certificate from a certificate authority is not exported.
 - A folder under the location that is a junction or a symbolic link is refused.
 

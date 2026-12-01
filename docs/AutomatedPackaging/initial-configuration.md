@@ -76,7 +76,7 @@ A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here, but each computer must trust it first. The AppVentiX Agent can import it there. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here, but each computer must trust it first. The AppVentiX Agent does that automatically when you export your packages to its share. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
 
 === "GUI"
 

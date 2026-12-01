@@ -60,7 +60,7 @@ For an evaluation, go to **Settings > Signing** and click **Generate a test cert
 
 When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. The card also gives the command for the target machines, with that path filled in.
 
-A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." On machines with the AppVentiX Agent, the agent can import the certificate, so that users can start the package: see [MSIX certificates](../admin-guide/msix-certificates/index.md). [Export](export.md) puts the `.cer` file in the `Certificates` folder of the export location. On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
+A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the export location. The AppVentiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 
 ```powershell
 Import-Certificate -FilePath '<path to the .cer>' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
