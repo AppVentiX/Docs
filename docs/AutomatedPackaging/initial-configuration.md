@@ -32,6 +32,8 @@ The buttons at the bottom of the window show the same in short: the working dire
 
 **How you know that it is correct:** the group **Service** shows **OK**.
 
+![Settings, Status: the groups Service, Versions and Connections](images/ic-status.png)
+
 ## 2. Licence
 
 Without a licence, the product works with the **starter allowance**: you can build one image and five packages. They are counted for good. An update or a rebuild of your worker is not a new image. This is sufficient to try the product. See [Licence](index.md#licence).

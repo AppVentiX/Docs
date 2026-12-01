@@ -279,11 +279,17 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
 ### The result of part 4
 
-**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so the bell says "This host has no worker, so no job can run. Build a worker on the Workers screen." **Settings > Status** shows a warning on the **Workers** line. Both are normal until part 7.
+**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line. This is normal until part 7.
 
 If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ![The main window after host preparation: all tabs are available](images/fu-unlocked.png)
+
+### Look at the bell
+
+The bell at the right of the top bar has one message: "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal until part 7. Click the bell to read it.
+
+![The bell: this host has no worker](images/fu-bell.png)
 
 ### Look at the next steps
 
