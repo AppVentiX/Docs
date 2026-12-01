@@ -92,12 +92,26 @@ The product runs on the **starter allowance** until you install a licence. The s
 
 **Settings > Licence** shows the state of the licence and the allowance.
 
+## Installers that need a restart
+
+**The built-in engine supports a restart.** It restarts the worker, and the capture continues after the restart. Only the MSIX Packaging Tool cannot continue after a restart.
+
+| | Built-in engine (the default on a new installation) | MSIX Packaging Tool |
+|---|---|---|
+| The installer asks for a restart (exit code 3010 or 1641) | **Supported.** The worker restarts and the capture continues | The worker does not restart. The `RunOnce` work runs in the capture |
+| Files that are replaced at the next start | **Supported.** The worker restarts and the capture continues | Refused (`AP-IN-013`) |
+| A restart in an interactive install | **Supported**, also when you or the installer restarts Windows | Not supported. Select the option to restart later |
+| A silent installer that restarts Windows by itself | Not supported (`AP-IN-009`). Use an interactive install | Not supported (`AP-IN-009`) |
+
+[Installers that ask for a restart](convert.md#installers-that-ask-for-a-restart) and [A restart in an interactive install](convert.md#a-restart-in-an-interactive-install) have the details.
+
 ## What is not supported
 
 | Not supported | What you see |
 |---|---|
-| A restart in an interactive install with the packaging tool | The MSIX Packaging Tool cannot continue a capture after a restart. Select the option to restart later. The built-in engine (experimental) continues after a restart |
+| A restart, **with the MSIX Packaging Tool only** | Use the built-in engine: it [supports a restart](#installers-that-need-a-restart) |
 | A network mode other than host-only | The **Advanced** settings show host-only, and you cannot change it |
 | MSIs that install a driver | The job is refused before it starts (`AP-AN-013`). A package cannot install a driver |
-| Installers that need a real restart | With the packaging tool, files replaced at the next boot, or `RunOnceEx` work, refuse the package (`AP-IN-013`). The built-in engine (experimental) restarts the worker for the files |
+| `RunOnceEx` work of an installer | The package is refused (`AP-IN-013`) |
+| A silent installer that restarts Windows by itself | The job fails (`AP-IN-009`). Use an interactive install with the built-in engine |
 | Windows Server 2022 as a worker | Microsoft publishes no capture driver for build 20348 |
