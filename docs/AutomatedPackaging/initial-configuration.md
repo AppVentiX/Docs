@@ -183,7 +183,7 @@ Keep the level that you selected at installation. A policy of your organization 
 Change nothing for the first package.
 
 - **MANAGED NAME PREFIX:** the names of the workers start with `PKGMGR-`. Change it only when other virtual machines on this host use that name, and before you build the first worker.
-- **CONVERSION ENGINE:** the built-in engine. You can select Microsoft's MSIX Packaging Tool here, or for one job in **Advanced…** on the Build screen.
+- **CONVERSION ENGINE:** the built-in engine. You can select Microsoft's MSIX Packaging Tool here, or for one job in **Advanced…** on the Build screen. The packaging tool is necessary also with the built-in engine: each worker build installs it.
 - **APPGO FILES:** 4 gigabytes and 100 files. Only for AppGo packages of large applications.
 - **WORKER INTERNET:** off. See [Internet for a worker](worker-internet.md) when an installer must download something.
 
@@ -211,5 +211,17 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
     ```
     AutomatedPackaging.Cli backup E:\Backups\first-backup
     ```
+
+## The Windows media
+
+A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, or later on the tab **OS media**. In short:
+
+1. Copy the two ISOs into the folder of their release. Do not move them.
+2. Copy the package and the licence file of the MSIX Packaging Tool into `Distro\Tools`.
+3. Click **Scan and prepare**.
+
+[First use](first-use.md#page-9-windows-media) shows each click.
+
+**How you know that it is correct:** the state of the release on **OS media** is **ready**.
 
 Next: [First use, part 6](first-use.md#6-prepare-the-os-media).

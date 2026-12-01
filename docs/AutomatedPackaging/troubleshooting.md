@@ -72,6 +72,11 @@ The application, the host service and the command line read the value when they 
 | Symptom | Cause | What to do |
 |---|---|---|
 | **Scan and prepare…** is not available | `oscdimg` is not installed | Install the ADK Deployment Tools, then click **Look again** |
+| "Another preparation of Windows media runs now: …" | Only one preparation runs at a time, in the application or in host preparation. The text names the other one | Wait until it is done, then try again |
+| "Another program still has this ISO open." | The copy is not complete | Wait, then scan again |
+| "… belongs to …, who is not an administrator of this host." | The file was moved here, or that person made it | Delete it. Copy the ISO again, with PowerShell as administrator |
+| "… is a link…" | The product does not read or write through a link | Delete the link. Make an ordinary folder, or copy the ISO itself |
+| **Working directory access** names an ISO in `_import`, and **Build**, **Workers** and **OS media** are grey | The ISO was moved and kept its permissions | **Apply the changes** in host preparation |
 | A release is not in the list | The list was read before you added the ISO | Click **Look again**. The ISOs must be directly in `_import\<release>` |
 | "… could not be prepared" | The ISO is not Windows installation media and not Features on Demand media | Check the download |
 | A release stays at "Installation media staged. Still needs the Features on Demand ISO…" | Only one of the two ISOs is in the drop folder | Add the other ISO, and scan again |

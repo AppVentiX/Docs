@@ -7,7 +7,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     1. Start **Automated Packaging** from the Start menu.
     2. Go to **Settings > This host**, and click **Prepare this host…**.
 
-    The wizard has eight pages, with a bar across the top. **Only the last page changes the host.** The coloured button at the bottom right is the next step: **Next** on pages 1 to 7, then **Apply the changes**.
+    The wizard has nine pages, with a bar across the top. The top right corner shows, for example, "Step 1 of 9". **Nothing changes this machine before page 8, Apply.** The coloured button at the bottom right is the next step: **Next** on pages 1 to 7, then **Apply the changes**. After the run, it is **Next** when the host is prepared and needs no restart. On a host that is prepared already, **Next** is there before the run too, but **Apply the changes** is the coloured button.
 
     ![Host preparation, page 1: What this will change, with the eight changes that it can make](images/wizard-what-changes.png)
 
@@ -17,10 +17,11 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it |
     | 3 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
     | 4 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
-    | 5 | **Media** | What a worker is built from, and the folder for each item. On a new host, **NEXT STEPS** lists what you do after host preparation. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
+    | 5 | **Media** | What a worker is built from, and the folder for each item. On a new host, **NEXT STEPS** lists what you do after Apply. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
     | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS** |
+    | 9 | **Windows media** | Helps you to put the media in its folders, and prepares it. Only on a prepared host that needs no restart. You can skip it |
 
     !!! warning "Leave the settings of pages 3 and 6 at their defaults"
         You can type in the fields, but the product uses only the defaults.
@@ -50,9 +51,24 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     At the first run, many items are in the way. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
 
-    **NEXT STEPS** is apart from the checks. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
+    **NEXT STEPS** is apart from the checks. It lists what you do after Apply: supply the Windows media and the MSIX Packaging Tool, and prepare the media. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
     **Hardware virtualisation** fails in a virtual machine without nested virtualization. The **Hyper-V role** is then not offered, and no restart is asked for. This check is only for Hyper-V on this host.
+
+    ### The Windows media page
+
+    Page 9 does the same as the **OS media** tab. It also shows what is in the folders while you copy. [First use](first-use.md#page-9-windows-media) has each click, and [Stage media](stage-media.md#what-the-windows-media-page-shows) has the states.
+
+    - **Open folder** makes the folder of the release when it is not there, opens it and selects the release.
+    - **Scan and prepare** prepares each selected release that is complete, one after the other. It needs the ADK Deployment Tools, which **Apply the changes** installs.
+    - **Cancel** stops the preparation. The ISO that was not complete is removed, and an ISO that was complete stays. The button then says **Try again**.
+    - **Skip, I do this later** leaves the steps and shows what is ready. When all is ready, the button says **Finish**. It is not available while a preparation runs.
+    - What you skip stays in **NEXT STEPS**, here and on **Settings > This host**.
+    - When you close the window during a preparation, it asks "Stop the preparation and close?"
+
+    The page does not build a worker.
+
+    <!-- PICTURE wizard-windows-media.png: page 9, Windows media -->
 
     ### After Apply
 
@@ -61,7 +77,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "This machine has to restart before they take effect…" | Click **Restart now**. The wizard opens again at your next sign-in, on the Apply page. Click **Apply the changes** again. Set again any value that you changed on the other pages |
     | "Sign out and back in before running a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
     | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
-    | "This host is prepared. Close the Automated Packaging window and open it again…" | Close the application and start it again. Then do the items of **NEXT STEPS** in order. A build is refused until they are done |
+    | "This host is prepared. Close the Automated Packaging window and open it again…" | Click **Next**: page 9 helps you with **NEXT STEPS**. Or close the application, start it again, and do them in order. A build is refused until they are done |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
@@ -95,7 +111,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     - `--apply` fixes what it can. After a change, it restarts the service **AppVentiX Automated Packaging** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
-    Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open.
+    Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open. `--check` and `--apply` do not prepare media.
 
     `--apply` writes `[Wait]` for a check that waits only for the restart or the sign-in, and then, for example, "The restart settles this."
 

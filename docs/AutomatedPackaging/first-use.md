@@ -23,7 +23,7 @@ The pages for later are linked. You do not need them now.
 **The files that you supply.** The product contains no files of Microsoft, so you bring them.
 
 - A Windows 11 25H2 installation ISO. The product installs Windows on the worker from it.
-- The Features on Demand ISO of Windows 11 25H2. It is the only source of the capture driver, and the worker cannot make packages without that driver.
+- The Features on Demand ISO of Windows 11 25H2. Microsoft calls it Languages and Optional Features. It is the only source of the capture driver, and the worker cannot make packages without that driver.
 - The MSIX Packaging Tool. It is necessary also when you use the built-in engine.
 - The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
 - A Windows licence for the worker. The worker is a real Windows computer, so it needs its own licence.
@@ -141,7 +141,7 @@ If the installer stops, see [Install](install.md).
 
 ## 4. Prepare the host
 
-The page of part 3, **Settings > This host**, is still open. Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with eight pages. You look at pages 1 to 7 and click **Next**. Only page 8 changes something, so you can close the wizard before that without a risk.
+The page of part 3, **Settings > This host**, is still open. Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with nine pages. You look at pages 1 to 7 and click **Next**. Nothing changes this computer before page 8, so you can close the wizard before that without a risk. Page 9 helps you with the Windows media.
 
 === "GUI"
 
@@ -168,7 +168,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Tools` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
 
-    You do not copy files now. That is part 6. Click **Next**.
+    You do not copy files now. Page 9 helps you with that. Click **Next**.
 
     ![Host preparation, page 2: Working directory](images/fu-prep-2.png)
 
@@ -199,7 +199,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
-    **NEXT STEPS** lists what you do after this wizard: the Windows media and the MSIX Packaging Tool. It is not a fault, and you do nothing about it now.
+    **NEXT STEPS** lists what comes after Apply: the Windows media and the MSIX Packaging Tool. It is not a fault, and you do nothing about it now.
 
     See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 
@@ -207,7 +207,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Page 5: Media
 
-    This page lists the files from Microsoft that a worker is built from, and the folder of each. The blue notice **NEXT STEPS** lists, in order, what you do after this wizard. **It is not a fault.** You copy the files and prepare them in part 6. You can put the files in the folders now, but you do not have to. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
+    This page lists the files from Microsoft that a worker is built from, and the folder of each. The blue notice **NEXT STEPS** lists, in order, what comes after Apply. **It is not a fault.** You copy the files and prepare them on page 9. You can put the files in the folders now, but you do not have to. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
 
     Click **Next**.
 
@@ -251,21 +251,94 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Apply again
 
-    Sign in to Windows. Host preparation opens by itself on its last page. Now that Hyper-V is there, it can make the internal switch and its address. It does not start by itself: click **Apply the changes** again.
+    Sign in to Windows. Host preparation opens by itself on page 8. Now that Hyper-V is there, it can make the internal switch and its address. It does not start by itself: click **Apply the changes** again.
 
     ![Host preparation after the restart: Continuing after the restart](images/fu-prep-continue.png)
 
-    ### Close host preparation
+    ### Apply is done
 
-    The page says "This host is prepared. Close the Automated Packaging window and open it again, so that it reads the new settings. Then do the next steps below." **NEXT STEPS** lists them: you do them in part 6. The table shows what the wizard did.
+    The page says "This host is prepared." **NEXT STEPS** lists what is left: the Windows media and the MSIX Packaging Tool. The next page helps you with them. The table shows what the wizard did. If the page says "Some things are still in the way", read that list: each line says what you do.
 
-    When the page asks you to sign out, sign out of Windows and sign in again: Windows reads your groups at sign-in. If the page says "Some things are still in the way", read that list: each line says what you do.
+    If the page asks you to sign out, do that after page 9.
+
+    Click **Next**.
+
+    <!-- PICTURE fu-prep-next.png: page 8 after the second run, with Next as the blue button -->
+
+    ### Page 9: Windows media
+
+    A worker is a Windows computer that the product builds itself. For that it needs two files of the same Windows release, and the MSIX Packaging Tool. The two files are ISOs. An ISO is one file that holds a full disc.
+
+    - **The Windows ISO** installs Windows on the worker.
+    - **The Features on Demand ISO** has the driver that records what an installer changes. For Windows 11, Microsoft calls it **Languages and Optional Features**. Windows 11 24H2 and 25H2 use the same one, and Windows Server 2025 uses that one too.
+
+    You get both with a volume licence, in the Microsoft 365 admin center: **Billing > Your products > Volume licensing**. You need the role VL Administrator or Product download manager. If you do not have that page, ask the person who manages the licences of your organization.
+
+    If you do not have the files yet, click **Skip, I do this later**, and go to [the end of the wizard](#the-end-of-the-wizard).
+
+    <!-- PICTURE fu-media9-new.png: page 9 on a new host, nothing in the folders -->
+
+    ### Open the folder
+
+    Click **Open folder** at **Windows 11 25H2**. File Explorer opens the folder of that release. The wizard also ticks the release.
+
+    Windows can ask for permission to the folder: click **Continue**. If your own account is not an administrator of this host, do not use File Explorer. Copy with PowerShell as administrator.
+
+    <!-- PICTURE fu-media9-folder.png: the empty folder in File Explorer beside the wizard -->
+
+    ### Copy both ISOs
+
+    Copy the Windows ISO and the Features on Demand ISO into the folder. **Copy them, do not move them.** A moved file can keep its old permissions.
+
+    Leave the wizard open. It looks in the folder every two seconds. At first, the line of an ISO says "Copying."
+
+    <!-- PICTURE fu-media9-copying.png: an ISO that is copying -->
+
+    After the copy, the wizard opens each ISO and reads what it is. The name of the file does not count. **Found** is green. **Missing** means that only the other ISO is there: copy this one into the same folder too.
+
+    <!-- PICTURE fu-media9-missing.png: one ISO found, the other Missing (amber) -->
+
+    Wait until both lines show **Found**. A red line says what is wrong and what you do: see [What the Windows media page shows](stage-media.md#what-the-windows-media-page-shows).
+
+    <!-- PICTURE fu-media9-found.png: both ISOs found (green) -->
+
+    ### The packaging tool
+
+    Each worker gets the MSIX Packaging Tool when it is built, also when your jobs use the built-in engine. It has two files, the package and its licence file. You copy them one time, for all releases. [Stage media](stage-media.md#1-the-packaging-tool) says where you download them.
+
+    1. In the card **THE MSIX PACKAGING TOOL**, click **Open folder**.
+    2. Copy the two files into the folder.
+    3. Wait until both lines show **Found**.
+
+    <!-- PICTURE fu-media9-tool.png: the card THE MSIX PACKAGING TOOL, both lines green -->
+
+    ### Scan and prepare the ISOs
+
+    The wizard now makes a copy of each ISO that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, it takes only the capture driver. Your own ISOs do not change.
+
+    1. Click **Scan and prepare**.
+    2. Wait. It takes some minutes for each release. A line shows the ISO, the percentage and the time.
+
+    **Cancel** stops it. The ISO that was not complete is removed, and an ISO that was complete stays prepared. **Try again** then continues with the rest.
+
+    <!-- PICTURE fu-media9-running.png: the preparation runs, with the percentage -->
+
+    The release shows **Ready**. Click **Finish**.
+
+    <!-- PICTURE fu-media9-ready.png: the release is Ready, Finish is the blue button -->
+
+    ### The end of the wizard
+
+    **WHAT IS READY** shows what you prepared. If you clicked **Skip, I do this later**, nothing is lost. The steps stay in **NEXT STEPS**, and you do them in [part 6](#6-prepare-the-os-media).
 
     1. Click **Close**.
     2. Close the application too, if it is open.
-    3. Start **Automated Packaging** again from the Start menu. It reads its new settings when it starts.
+    3. If page 8 asked you to sign out, sign out of Windows and sign in again. Windows reads your groups at sign-in.
+    4. Start **Automated Packaging** from the Start menu. It reads its new settings when it starts.
 
-    ![Host preparation, the last page after the second run](images/fu-prep-done.png)
+    <!-- PICTURE fu-media9-end.png: the end, all ready -->
+
+    <!-- PICTURE fu-media9-skipped.png: the end after Skip -->
 
 === "CLI"
 
@@ -293,7 +366,7 @@ The bell at the right of the top bar has one message: "This host has no worker, 
 
 ### Look at the next steps
 
-Click **Settings > This host**. **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** lists the work of part 6. The list is gone when the media and the MSIX Packaging Tool are there.
+Click **Settings > This host**. If you did page 9, **Result** says "This host is ready to build.", and there is no list. If you skipped it, **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
 
 ![Settings, This host: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
 
@@ -339,11 +412,13 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 ## 6. Prepare the OS media
 
+**If you prepared the media on page 9 of host preparation, go to [part 7](#7-build-the-first-worker).** If you skipped that page, you have two ways. Start host preparation again and go to page 9: on a prepared host, **Next** on page 8 goes there without a new **Apply**. Or do the steps below.
+
 ### Copy the files
 
 The folders are closed for normal programs, because the product trusts what is in them. So copy the files as administrator.
 
-**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs become grey again. If that happens, click **Prepare this host…** and apply.
+**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs can become grey again. If that happens, click **Prepare this host…** and apply.
 
 1. Open PowerShell **as administrator**.
 2. Copy the two Windows ISOs to `_import\Windows11-25H2` in the working directory.

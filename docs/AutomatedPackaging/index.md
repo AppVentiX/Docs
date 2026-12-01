@@ -55,7 +55,7 @@ The order is fixed. The first time, allow half a day. Most of that time is a Win
 1. [Check the requirements](requirements.md) of the host, and collect the media that you supply.
 2. [Install](install.md) the product.
 3. [Prepare the host](prepare-host.md): Hyper-V, the network switch, firewall rules and folder access.
-4. [Stage the media](stage-media.md): the Windows ISOs and the packaging tool.
+4. [Stage the media](stage-media.md): the Windows ISOs and the packaging tool. Each worker build needs the packaging tool, whichever engine your jobs use.
 5. [Build a worker image](build-image.md).
 6. [Add a signing certificate](signing.md).
 7. [Convert an installer](convert.md).

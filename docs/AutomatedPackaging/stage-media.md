@@ -1,10 +1,10 @@
 # Stage media
 
-A worker is built from media that you supply. You put the files in folders of the working directory. The application then prepares the Windows ISOs. Media is prepared only in the application window. The command line has no command for it.
+A worker is built from media that you supply. You put the files in folders of the working directory. The product then prepares the Windows ISOs. You do that on the last page of host preparation, **Windows media**, or on the **OS media** tab of the application. The command line has no command for it.
 
 ## 1. The packaging tool
 
-You need **two files** from Microsoft: the tool bundle **and** its licence file. Download them on a computer with internet access.
+Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file. Download them on a computer with internet access.
 
 1. Open Microsoft's page [Using the MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment).
 2. Under **Get the MSIX Packaging Tool**, click **Download 1.2024.405.0 MSIX Packaging Tool**. You get the bundle, for example `MSIXPackagingtoolv1.2024.405.0.msixbundle`.
@@ -77,11 +77,15 @@ For each release, put **both** ISOs in `<workingDir>\_import\<release>`. For exa
 - the Windows installation ISO,
 - the Features on Demand ISO of the same release.
 
+For Windows 11, Microsoft calls the second one Languages and Optional Features. Windows 11 24H2, Windows 11 25H2 and Windows Server 2025 use the same one. You get both with a volume licence: **Microsoft 365 admin center > Billing > Your products > Volume licensing**.
+
 The folder name tells the product the release of the two ISOs. See [Supported Windows releases](requirements.md#supported-windows-releases) for the folder names.
 
 In the window, a right-click on a row of the **OS media** list opens a menu with **Scan and prepare…**, **Open drop folder** and **Copy name**. See [The right-click menu of a list](jobs.md#the-right-click-menu-of-a-list).
 
 ## 4. Scan and prepare
+
+The **Windows media** page of host preparation does this too: see [The Windows media page](prepare-host.md#the-windows-media-page). This is the procedure in the application:
 
 1. In the application, click the **OS media** tab (Ctrl+5). While a release is not ready, the **OS media** tab shows a count, for example **2 waiting**. You see the count from all screens. The tab is grey until this host is prepared, as **Build** and **Workers** are.
 2. Click **Look again** after you add files or install the ADK. It reads the drop folders again, and checks again for `oscdimg`.
@@ -102,8 +106,26 @@ A rebuild takes several minutes for each ISO. A moving bar shows in the panel at
 - **Stop** stops after the current ISO. The current ISO is completed first.
 - The scan writes each ISO with a temporary name, `.iso.partial`. It renames the file only when it is complete. An ISO that was not completed never counts as staged.
 - A release with both ISOs staged is not read again.
+- Only one preparation runs at a time, in the application or in host preparation.
+- An ISO that another program still writes is not prepared.
+- When you close the application during a scan, the ISO that was not complete is removed and dismounted. Its folder goes too, if it is empty.
 
 The release is ready when the right panel says "Installation media and capture driver both staged — ready to build a worker". Its badge then shows **ready**. The other badges are **partway** (one of the two ISOs) and **not staged**.
+
+## What the Windows media page shows
+
+This is page 9 of host preparation. It looks again every two seconds, and shows one line for each ISO and each file of the packaging tool.
+
+| The line shows | Meaning | What you do |
+|---|---|---|
+| **Waits** | The file is not there yet | Copy it into the folder |
+| **Copying** | A program still writes the file | Wait |
+| "Copied. The product reads it in a moment." or "The product reads what it is." | The product opens the ISO and reads it. The file name does not count | Wait. It can take a minute |
+| **Found** (green) | The file is there | Nothing |
+| **Missing** (amber) | The other one of the two is there | Copy the one that the line names |
+| A red line | Two of a kind, an ISO of another Windows, a file that is not an ISO, or an ISO that the product cannot read | Do what the line says |
+
+The page cannot tell the 24H2 ISO from the 25H2 ISO. It also cannot tell the release of a Features on Demand ISO. So use the folder of the correct release.
 
 ## What the OS media screen shows
 
@@ -115,6 +137,10 @@ The release is ready when the right panel says "Installation media and capture d
 | The state **ready** | Both ISOs are prepared |
 | "Preparing media needs the ADK Deployment Tools (oscdimg), which are not installed…" | Apply host preparation again: it installs them. Then click **Look again** |
 
-Copy files into the working directory, do not move them. A moved file can keep the permissions of its old folder. The check **Working directory access** then fails, and **Build**, **Workers** and **OS media** are locked until you apply host preparation again.
+## A moved ISO
+
+Copy files into the working directory, do not move them. A file that you move on the same drive can keep the permissions of its old folder. The check **Working directory access** can then fail, and **Build**, **Workers** and **OS media** are locked until you apply host preparation again.
+
+The product repairs the permissions of such an ISO itself, before it reads it. It refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Delete that one and copy the ISO again, with PowerShell as administrator.
 
 Next: [Build a worker image](build-image.md).
