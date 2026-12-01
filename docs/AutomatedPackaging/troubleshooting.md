@@ -42,7 +42,10 @@ The application, the host service and the command line read the value when they 
 
 | Symptom | Cause | What to do |
 |---|---|---|
-| The service shows **Problem**: "The Automated Packaging service cannot run jobs: the worker listener is not set up correctly." Host preparation is done | The service reads the workers only when it starts. Without a worker in `agent-channel.json`, it does not start its listener | Build the first worker. If the service still shows **Problem**, restart **AppVentiX Automated Packaging** in **Services** |
+| The service shows **Problem**: "The Automated Packaging service cannot run jobs: the worker listener is not set up correctly." Host preparation is done | The channel configuration is incomplete, its certificate is missing, or this host does not have the address of the listener. The log of the service tells which | Run host preparation. If it did not restart the service, restart **AppVentiX Automated Packaging** in **Services** |
+| The service shows **Problem**: "The Automated Packaging service cannot run jobs: it cannot listen on port …" | Another program uses the port of the worker listener, or Windows keeps the port for another use. The message gives what Windows said | Stop that program, then restart the service |
+| "No image can build for … This host has no worker yet." | Host preparation is done. The first worker is next | Build a worker on **Workers**. A restart is not necessary |
+| `hyperv.virtualisation` (**Hardware virtualisation**) fails: "This host is a virtual machine without nested virtualisation." | The processor of the virtual machine does not offer VT-x or AMD-V | Turn off the virtual machine. Turn on nested virtualization (Hyper-V: `Set-VMProcessor <name> -ExposeVirtualizationExtensions $true`). Start it and run host preparation again |
 | The MSI stops: "needs the .NET 10 Runtime (x64)" or "the ASP.NET Core 10 Runtime (x64)" | A runtime is missing. An older MSI also asks for the .NET 10 Desktop Runtime | Install the runtime that the message names, then start the MSI again. See [Install](install.md) |
 | The MSI stops: "The data folder … is not safe to use" | Another account owns or can change the data folder | See [Install](install.md#what-the-installer-does) |
 | The MSI stops: "The working directory … is not safe to use" or "must be a folder, not a drive" | A first installation checks a working directory that is already there. An account that is not an administrator owns it or can change it, or it holds a link. Or `WORKINGDIR` is the root of a drive | See [Install](install.md). Delete or move the folder, or give a folder, for example `D:\AutomatedPackaging` |
@@ -79,6 +82,7 @@ The application, the host service and the command line read the value when they 
 | Step | Symptom | Cause | What to do |
 |---|---|---|---|
 | Before | **Build image** is not available, with a message about the name | The name rules | Use the prefix, 15 characters at most, letters, digits and hyphens |
+| 1 | "This host is prepared. Do the next steps before you build a worker." Nothing was built | The media or the packaging tool is not there yet | Do **NEXT STEPS** on **Settings > This host** |
 | 1 | "This host is not ready to build" | A host check fails | **Prepare this host…** on **Settings > This host** |
 | 3 | `AP-HV-008`, "A virtual machine named … already exists" | A failed build left the machine | Remove it in **Incomplete machines…** on the **Workers** screen, or use a different name |
 | 5 | `AP-IM-014` after 60 minutes | Windows Setup waits on a dialog. Often the edition is not on the media | Open the console of the worker in Hyper-V Manager, and read it |

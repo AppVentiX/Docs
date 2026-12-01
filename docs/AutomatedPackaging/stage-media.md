@@ -30,6 +30,8 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
     1. Go to **Settings > This host**, and click **Prepare this host…**.
     2. Go to page 4, **This host**. Find the row **Media**.
 
+    While no media and no tool are there, page 4 shows **NEXT STEPS** in place of the row.
+
     | The row **Media** says | Meaning |
     |---|---|
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |

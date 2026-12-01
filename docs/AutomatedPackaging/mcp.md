@@ -11,23 +11,20 @@ An MCP client does not connect to the service directly. It starts the relay, `Au
 ## Before you start
 
 - **The starter allowance, or a licence that includes MCP.** A Basic licence includes it. A community licence includes it when its file names `mcp`. With the starter allowance, packages that a client builds count toward the same five packages. After that, the client keeps every tool, but a tool that builds is refused at the call with `AP-LC-006`. An expired licence works the same way. With a licence that does not include MCP, `product_status` gives `AP-LC-007`. The service checks the licence when a client connects and again at each tool call.
-- **Your account in the local group `AppVentiX Packaging Operators`.** The installer creates the group, empty. Only its members can use the service. Membership of Administrators alone is not sufficient.
+- **Your account in the local group `AppVentiX Packaging Operators`.** The installer creates the group. It adds only the members that you ask for. Only its members can use the service. Membership of Administrators alone is not sufficient.
 - **The account of the service in Hyper-V Administrators,** for `worker_build`. Host preparation adds it: apply **Host service in Hyper-V Administrators**. The service uses the group after it starts again.
 
 ## Set it up
 
-1. Add your account to **AppVentiX Packaging Operators**. Use **Computer Management** > **Local Users and Groups** > **Groups**, or this command from an elevated prompt:
-
-    ```
-    net localgroup "AppVentiX Packaging Operators" <your account> /add
-    ```
-
+1. In the application, go to **Settings > AI agents (MCP)**. Look at **Members of AppVentiX Packaging Operators**. If your account is there, go to step 3. If not, type it in **Name or SID** and click **Add**.
 2. Sign out of Windows, then sign in again. Windows reads group membership at sign-in. On Remote Desktop, use **Start** > your account > **Sign out**. A disconnected session keeps the old groups.
-3. In the application, go to **Settings > AI agents (MCP)**. **Connect an AI agent** shows the path of the relay, and checks your account and the licence.
+3. Go to **Settings > AI agents (MCP)** again. **Connect an AI agent** shows the path of the relay, and checks your account and the licence.
 4. Click **Copy client setting**. This copies the `mcpServers` entry, with the path of the relay.
 5. Paste the entry into the configuration file of your MCP client. The relay takes no arguments.
 
 **Copy client setting** puts the full entry on the clipboard, with the relay path of this host. In a new file, the entry is the full content. If the file already has other servers, add only the `"automated-packaging"` entry inside its `"mcpServers"`.
+
+To remove a member, click **Remove** beside it, then click **OK**. An open session keeps its access until it signs out. An AI agent cannot change the members. If the card says that the group does not exist, repair the installation. An unattended installation can add members too: see [Install](install.md#run-the-installer).
 
 ### Claude Desktop
 

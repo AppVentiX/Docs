@@ -10,7 +10,7 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
 | **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…**. The cards **Packaging tools** and **Package Support Framework** |
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
-| **AI agents (MCP)** | How to connect an MCP client, and what an agent may do. See [AI agents (MCP)](mcp.md) |
+| **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
 | **Export** | The export location. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
@@ -71,6 +71,8 @@ The check is off, and the application sends no request, when you untick **Check 
 
 The page has seven groups: Service, Versions, Connections, Environment, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
 
+After host preparation and before the first worker, the service shows **OK**, and the line **Workers** shows a warning. **Host checks** can read "Prepared, 2 next steps on This host".
+
 - **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that the product puts on a worker. If it differs from the window, repair the product or install it again.
 - **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
 - **Recent problems** lists the newest failed jobs with their error code. MCP shows the job ID and the code only.
@@ -94,6 +96,15 @@ The page has seven groups: Service, Versions, Connections, Environment, Work, Li
     ```
 
     The exit code is 0 when the service is OK and no line failed, and 1 when it is not. A warning alone gives 0. The command shows "Not checked yet" for the host checks: only the window runs them.
+
+## Members of AppVentiX Packaging Operators
+
+On **Settings > AI agents (MCP)**, this card shows the accounts that can use this host through MCP. Each account has its name, its kind and its SID. When Windows does not know a SID, or a domain does not answer, the card says so.
+
+- **Name or SID** and **Add** add one account: a user, a domain group or an Entra account. The account must sign out of Windows and sign in again.
+- **Remove** removes one member, after a question. An open session keeps its access until it signs out.
+
+Add only accounts that you trust: the service that runs their jobs is an administrator. See [AI agents (MCP)](mcp.md).
 
 ## Appearance
 

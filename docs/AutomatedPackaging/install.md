@@ -1,6 +1,6 @@
 # Install
 
-The installer is `AutomatedPackaging-<version>.msi`, for example `AutomatedPackaging-0.2.41.msi`. It installs the program to `%ProgramFiles%\Automated Packaging`, always.
+The installer is `AutomatedPackaging-<version>.msi`, for example `AutomatedPackaging-0.2.83.msi`. It installs the program to `%ProgramFiles%\Automated Packaging`, always.
 
 ## Before you start: two runtimes
 
@@ -22,8 +22,11 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
     2. Read the welcome page and accept the licence.
     3. On the folder page, select the **working directory**. The default is `C:\AutomatedPackaging`.
     4. On the **Improvement data** page, select **Off**, **Minimal** or **All**. Off is selected. See [Improvement data](settings.md#improvement-data).
-    5. On the **Ready to install** page, click **Install**.
-    6. Complete the installation.
+    5. On the **AI agents** page, leave the box as it is, and click **Next**. This page shows only at the first installation on a host.
+    6. On the **Ready to install** page, click **Install**.
+    7. Complete the installation.
+
+    **The AI agents page.** Tick **Add my account to AppVentiX Packaging Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
     !!! note
         The folder page uses the standard WiX folder dialog, so it can look like the program folder. The folder that you select is the working directory.
@@ -39,6 +42,18 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
     Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AutomatedPackaging`.
 
     The installer asks which improvement data this host keeps: **Off**, **Minimal** or **All**. Off is selected. For an unattended installation, add `IMPROVEMENTDATA=Off`, `Minimal` or `All`.
+
+    `OPERATORS` adds accounts to **AppVentiX Packaging Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
+
+    ```
+    msiexec /i AutomatedPackaging-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
+    ```
+
+    - Start it elevated or as SYSTEM (Intune, Configuration Manager). An approval during the installation is not sufficient: the value is then not used.
+    - You can give users, domain groups, Entra accounts and their SIDs. Groups that stand for many accounts, local groups, computer accounts and service accounts are refused.
+    - Give at most 50 names, 256 characters for each name, 8,192 in total.
+    - A name that cannot be added does not stop the installation. The log has a line with "Added" or "Not added" for each name.
+    - The installer never removes a member that was there. A repair and a removal change no member.
 
 The installer also creates the working directory, closed from the start, before it starts the service. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it. The virtual machines can write in it. When the folder is already there, the installer does not change it.
 
@@ -57,7 +72,7 @@ When the service starts, it examines the working directory again. The window and
 | The Start menu | **Automated Packaging** is there |
 | **Services** (`services.msc`) | **AppVentiX Automated Packaging** shows **Running**, with startup type **Automatic** |
 | The registry, `HKLM\Software\AppVentiX\Automated Packaging` | The value `WorkingDirectory` holds the folder that you selected |
-| `net localgroup "AppVentiX Packaging Operators"` | The group exists. It has no members yet |
+| `net localgroup "AppVentiX Packaging Operators"` | The group exists. It has no members, unless you added them at the installation |
 
 If the service is not running, start it in **Services**. If it does not start, read `<workingDir>\Logs\service-<date>.log`.
 
@@ -69,7 +84,7 @@ The working directory holds tens of gigabytes of media and all worker disks. **Y
 
 - It installs the application, the command line, the host preparation wizard and the MCP relay.
 - It adds the Windows service **AppVentiX Automated Packaging**. The service runs every job.
-- It creates the local group **AppVentiX Packaging Operators**, empty. Members can use the product from MCP clients.
+- It creates the local group **AppVentiX Packaging Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
 - It creates the data folder `%ProgramData%\AppVentiX\Automated Packaging`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
 
 If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file.

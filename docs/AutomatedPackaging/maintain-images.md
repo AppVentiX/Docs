@@ -116,7 +116,7 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 
 ## Rebuild from media
 
-**Rebuild from media…** deletes the machine and its disks. It then runs all twelve steps again, from the same media and edition.
+**Rebuild from media…** deletes the machine and its disks. It then runs the steps of a build again, from the same media and edition.
 
 - The product checks the host, the media and the edition before it deletes anything.
 - A rebuild that would install a different edition is refused.

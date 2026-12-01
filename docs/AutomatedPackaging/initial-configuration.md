@@ -22,7 +22,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
     **Start** shows only when the service is stopped. **Copy status** copies the text without private names. On the line **Host checks**, **Open This host** shows the checks.
 
-    Before the first worker, the service shows **Problem**. This is normal. If it still shows **Problem** after the first worker, restart the service in **Services**: see [Build the first worker](first-use.md#7-build-the-first-worker).
+    Before the first worker, the service shows **OK**, and the line **Workers** shows a warning. The line **Host checks** can say "Prepared, 2 next steps on This host". Both are normal. If the service shows **Problem**, read the text on that page.
 
 === "CLI"
 
@@ -30,7 +30,7 @@ The buttons at the bottom of the window show the same in short: the working dire
     AutomatedPackaging.Cli status
     ```
 
-**How you know that it is correct:** after the first worker, the group **Service** shows **OK**.
+**How you know that it is correct:** the group **Service** shows **OK**.
 
 ## 2. Licence
 
@@ -119,7 +119,9 @@ A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with
 
 Skip this page when you do not use an AI agent. An AI agent, such as Claude, can use this host for you through MCP: it can read your jobs, build packages and build workers. On this page you decide what it may do. The safe choices are already selected.
 
-1. Add your account to the group **AppVentiX Packaging Operators**. Sign out and sign in. See [Set it up](mcp.md#set-it-up).
+An agent uses the account that starts it. That account must be a member of the local group **AppVentiX Packaging Operators**. Add only accounts that you trust, because the service that runs their jobs is an administrator. If you ticked the box in the installer, your account is in the list already.
+
+1. Look at **Members of AppVentiX Packaging Operators**. If your account is not there, type it in **Name or SID** and click **Add**. Sign out of Windows and sign in again.
 2. Click **Copy client setting**. Paste it into the settings of your AI agent.
 3. Keep **Off: agents use a test certificate** until you know the agent. Then no package of an agent has your own signature.
 4. Keep the two ticks under **Workers** off. Then an agent cannot remove a worker or give a job internet.

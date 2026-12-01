@@ -68,7 +68,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `repair-rules turn-off <IR-nnn>` | Turns off a built-in repair rule on this host. The next job keeps the rows that it removes |
 | `repair-rules turn-on <IR-nnn>` | Turns on a built-in repair rule again |
 | `improvement [--json]` | Shows the improvement data level of this host: Off, Minimal or All, and how many records the outbox has. If a policy of your organisation limits the level, it says "Set by your organisation" |
-| `improvement set <Off\|Minimal\|All> [--json]` | Sets the improvement data level, as **Settings > Diagnostics** does. A level above the policy of your organisation is refused with exit code 1. Off removes the records. The level is also written for the question at an upgrade. See [Improvement data](settings.md#improvement-data) |
+| `improvement set <Off\|Minimal\|All> [--json]` | Sets the improvement data level, as **Settings > Improvement data** does. A level above the policy of your organisation is refused with exit code 1. Off removes the records. The level is also written for the question at an upgrade. See [Improvement data](settings.md#improvement-data) |
 | `backup <folder> [--json]` | Backs up the job history and the settings of this host to a new folder. It holds no passwords and no certificates. See [Back up, restore and move](backup-restore.md) |
 | `restore <folder> [--confirm] [--json]` | Checks a backup against this host and tells what a restore would do. With `--confirm`, it restores the backup. Stop the service and close the application first |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |

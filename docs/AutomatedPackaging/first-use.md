@@ -12,7 +12,8 @@ The pages for later are linked. You do not need them now.
 **The host.** This is the computer that runs the product. Select a computer that you can restart. It must not do other important work, because host preparation changes Windows on it.
 
 - Windows Pro, Enterprise, Education or Business. Windows Home has no Hyper-V.
-- Virtualization (VT-x or AMD-V) is on in the firmware. No software can turn it on for you.
+- Virtualization (VT-x or AMD-V) is on in the firmware. No software can turn it on for you. To check it, open **Task Manager > Performance > CPU**: it shows **Virtualization: Enabled**.
+- If the host is a virtual machine, **nested virtualization** is on for it, on the computer that runs it. Without it, no worker can start. On Hyper-V, run `(Get-VMProcessor <name>).ExposeVirtualizationExtensions` on that computer: it shows `True`.
 - 16 GB of memory at least. A worker uses 8 GB of it while it runs.
 - 60 GB of free disk space at least, for one worker. 200 GB is better.
 - A local administrator account. The application always runs as administrator.
@@ -35,7 +36,7 @@ The pages for later are linked. You do not need them now.
 
 === "GUI"
 
-    First install the two .NET runtimes. Then start `AutomatedPackaging-<version>.msi`. The installer has six pages.
+    First install the two .NET runtimes. Then start `AutomatedPackaging-<version>.msi`. The installer has seven pages at a first installation.
 
     ### Welcome
 
@@ -70,6 +71,12 @@ The pages for later are linked. You do not need them now.
 
     ![The installer: the Improvement data page](images/fu-msi-improvement.png)
 
+    ### AI agents
+
+    An AI agent is a program, such as Claude, that can build packages on this host for you. It is optional. The box gives your account access for that, and you can do it later on **Settings > AI agents (MCP)**. Leave the box as it is, and click **Next**. [AI agents (MCP)](mcp.md) has the details.
+
+    ![The installer: the AI agents page](images/fu-msi-agents.png)
+
     ### Ready to install
 
     Click **Install**. When Windows asks for permission, click **Yes**. The installation takes about a minute. It also adds a Windows service, which runs your jobs. [What the installer does](install.md#what-the-installer-does) lists all changes.
@@ -94,12 +101,6 @@ The pages for later are linked. You do not need them now.
 
 **How you know that it worked:** the Start menu has **Automated Packaging**.
 
-**Only for AI agents:** add your account to the group **AppVentiX Packaging Operators**. Then sign out and sign in. Without an AI agent, skip this.
-
-```
-net localgroup "AppVentiX Packaging Operators" <your account> /add
-```
-
 If the installer stops, see [Install](install.md).
 
 ## 3. Start the application
@@ -120,9 +121,9 @@ If the installer stops, see [Install](install.md).
 
     ### Then the window goes to Settings > This host
 
-    When the check is ready, the application goes by itself to **Settings > This host**. It does this because a new host is not prepared. The tabs **Build**, **Workers** and **OS media** are now grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs most of them.
+    When the check is ready, the application goes by itself to **Settings > This host**. It does this because a new host is not prepared. The tabs **Build**, **Workers** and **OS media** are now grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs them. The service, at the bottom of the window, shows **OK** after part 4.
 
-    **Service: Problem**, at the bottom, is also normal now. The service runs, but it has no worker.
+    **NEXT STEPS**, at the end of the list, is for after host preparation. Do not do these steps now.
 
     ![Settings, This host: the host is not ready to build](images/fu-start-this-host.png)
 
@@ -146,7 +147,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Open host preparation
 
-    Scroll to the end of the card **HOST CHECKS**. Click **Prepare this host…**.
+    The button is at the end of the card **HOST CHECKS**. Scroll down if you do not see it. Click **Prepare this host…**.
 
     ![The button Prepare this host, at the end of the card HOST CHECKS](images/fu-start-prepare-button.png)
 
@@ -196,7 +197,9 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
     - **Worth knowing:** the product can work, but look at it.
     - **Fine:** nothing to do.
 
-    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **Needs you** means that the wizard cannot do it: read the line, it says what you do. On a new host, leave the lines **Channel configuration**, **Working directory** and **Media**, and the lines about Hyper-V and the host address. The next steps and the restart settle them. Repair other red lines first, for example too little memory.
+    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **Needs you** means that the wizard cannot do it: read the line, it says what you do. On a new host, leave the lines about the virtual switch and the host address: they wait for the restart. The line about the PowerShell module waits for it too. Repair other red lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+
+    **NEXT STEPS** lists what you do after this wizard: the Windows media and the MSIX Packaging Tool. It is not a fault, and you do nothing about it now.
 
     See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 
@@ -204,7 +207,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Page 5: Media
 
-    This page lists the files from Microsoft that a worker is built from, and the folder of each. The yellow notice says that something is missing. **You can do nothing about it here, and it is not a fault.** It is the next step: you copy the files and prepare them in part 6, after this wizard. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
+    This page lists the files from Microsoft that a worker is built from, and the folder of each. The blue notice **NEXT STEPS** lists, in order, what you do after this wizard. **It is not a fault.** You copy the files and prepare them in part 6. You can put the files in the folders now, but you do not have to. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
 
     Click **Next**.
 
@@ -252,7 +255,9 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Close host preparation
 
-    The page can say "Some things are still in the way". With only **Working directory** and **Media** in that list, nothing is wrong: they are the next steps, in parts 6 and 7. When the page asks you to sign out, sign out of Windows and sign in again.
+    The page says "This host is prepared. Close the Automated Packaging window and open it again, so that it reads the new settings. Then do the next steps below." **NEXT STEPS** lists them: you do them in part 6. The table shows what the wizard did.
+
+    When the page asks you to sign out, sign out of Windows and sign in again: Windows reads your groups at sign-in. If the page says "Some things are still in the way", read that list: each line says what you do.
 
     1. Click **Close**.
     2. Close the application too, if it is open.
@@ -268,15 +273,21 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
     AutomatedPackaging.PrepareHost.exe --apply
     ```
 
-    With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal. See [Prepare the host](prepare-host.md).
+    With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal: the output then lists "Next steps, before you build a worker:". See [Prepare the host](prepare-host.md).
 
 ### The result of part 4
 
-**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey.
+**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line.
 
-**Service: Problem** stays until you have a worker. This is normal. If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ![The main window after host preparation: all tabs are available](images/fu-unlocked.png)
+
+### Look at the next steps
+
+Click **Settings > This host**. **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** lists the work of part 6. The list is gone when the media and the MSIX Packaging Tool are there.
+
+![Settings, This host: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
 
 ## 5. Do the initial configuration
 
@@ -391,26 +402,17 @@ You build a worker one time. Later you only update it: see [Keep images current]
 
     A bar shows the steps. Step 4 shows **Skipped**: this is correct, it is only for an update. You can close this window, but do not close the application. [The steps of a build](build-image.md#the-steps-of-a-build) describes each step.
 
-    ### Restart the service
-
-    Look at the bottom of the window after your **first** worker is ready. If the service shows **Problem**, restart it. It reads its workers when it starts.
-
-    1. Open **Services** of Windows.
-    2. Right-click **AppVentiX Automated Packaging**. Click **Restart**.
-
 === "CLI"
 
     Close the application. Then, in an elevated prompt:
 
     ```
     AutomatedPackaging.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
-    net stop AutomatedPackaging
-    net start AutomatedPackaging
     ```
 
 ### The result of part 7
 
-**How you know that it worked:** the worker shows **Ready** on the **Workers** screen. At the bottom of the window, the service shows **OK**. The worker is off: a job starts it.
+**How you know that it worked:** the worker shows **Ready** on the **Workers** screen. The service uses the first worker immediately. The worker is off: a job starts it.
 
 If a step fails, see [When a build fails](build-image.md#when-a-build-fails).
 

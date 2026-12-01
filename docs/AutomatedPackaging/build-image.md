@@ -68,7 +68,7 @@ The choice starts from the newest image. After the build, the Update window of t
 
 ## The steps of a build
 
-A build runs twelve steps. Their numbers go to 13, because step 4, **Install Windows updates**, is only for an update of a worker. A build skips it.
+The steps of a build have the numbers 1 to 13. Step 4, **Install Windows updates**, is only for an update of a worker: a build skips it.
 
 | # | Step | What it does |
 |---|---|---|
@@ -92,7 +92,7 @@ A build always ends with the worker turned off. The full log is `<workingDir>\Lo
 
 === "GUI"
 
-    A build that worked shows the twelve steps as completed, each with its time. The new worker has a card on the Workers screen, with the state **Ready**. See [Image states](#image-states).
+    A build that worked shows the steps of a build as completed, each with its time. The new worker has a card on the Workers screen, with the state **Ready**. See [Image states](#image-states).
 
     A build that failed shows the `AP-` code and the reason at the step that failed. They are under the step list in the **Build a worker** window. Find the step and the code in [Troubleshooting](troubleshooting.md#building-a-worker-image).
 

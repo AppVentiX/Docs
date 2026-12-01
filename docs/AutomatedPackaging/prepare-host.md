@@ -17,10 +17,10 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it |
     | 3 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
     | 4 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
-    | 5 | **Media** | What a worker is built from, the folder for each item, and what is missing. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
+    | 5 | **Media** | What a worker is built from, and the folder for each item. On a new host, **NEXT STEPS** lists what you do after host preparation. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
-    | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way |
+    | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. Apart from that, it shows the **NEXT STEPS** |
 
     !!! warning "Leave the settings of pages 3 and 6 at their defaults"
         You can type in the fields, but the product uses only the defaults in this version.
@@ -47,9 +47,11 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
     | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
 
-    At the first run, many items are in the way. This is normal. **Channel configuration** can say that it needs you on a new host. Apply the changes first: they write its certificate thumbprints. Then read the checks again. **Virtual switch** and **Host address** wait for the restart when Hyper-V is off.
+    At the first run, many items are in the way. This is normal. **Virtual switch** and **Host address** wait for the restart when Hyper-V is off.
 
-    The items **Media** and **Working directory** stay in the way until you supply the media and prepare it. They do not lock a tab.
+    **NEXT STEPS** is apart from the checks. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
+
+    **Hardware virtualisation** fails in a virtual machine without nested virtualization. The **Hyper-V role** is then not offered, and no restart is asked for. This check is only for Hyper-V on this host.
 
     ### After Apply
 
@@ -57,7 +59,8 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     |---|---|
     | "This machine has to restart before they take effect…" | Click **Restart now**. The wizard opens again at your next sign-in, on the Apply page. Click **Apply the changes** again. Set again any value that you changed on the other pages |
     | "Sign out and back in before running a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
-    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again. Media that is missing does not prevent the next part |
+    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
+    | "This host is prepared. Close the Automated Packaging window and open it again…" | Close the application and start it again. Then do the items of **NEXT STEPS** in order. A build is refused until they are done |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     Below the result, the Apply page says what host preparation did with the service **AppVentiX Automated Packaging**:
@@ -89,6 +92,8 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     - `--apply` fixes what it can. After a change, it restarts the service **AppVentiX Automated Packaging** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
+    Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open.
+
     | Exit code | Meaning |
     |---|---|
     | 0 | The host is ready |
@@ -110,13 +115,14 @@ After host preparation, **Settings > This host** shows one of these:
 
 | **Result** says | Tabs | Meaning |
 |---|---|---|
-| "This host is not ready to build: … check(s) fail, … of which Prepare this host can put right." | Locked | Run host preparation, or run it again |
-| "This host is not ready to build: … check(s) fail, and none of them can be put right automatically." | Available | Each line says what you do. With only **Media** and **Working directory** in the list, prepare the media |
+| "This host is not ready to build: … checks fail, … of which Prepare this host can put right." | Locked | Run host preparation, or run it again |
+| "This host is not ready to build: … checks fail, and none of them can be put right automatically." | Available | Each line says what you do |
+| "This host is prepared. Do the next steps before you build a worker." | Available | Do **NEXT STEPS** on the page, in order |
 | "This host is ready to build." | Available | The host is ready |
 
 The locked tabs are **Build**, **Workers** and **OS media**. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host says what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
-The service button in the status bar shows **Problem** until the first worker is there. If it still shows **Problem** then, restart the service. See [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+The service button in the status bar shows **OK** after host preparation, also before the first worker. If it shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ## The account of a worker
 
