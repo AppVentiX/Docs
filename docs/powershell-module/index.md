@@ -121,7 +121,7 @@ Connect-AppVentiXAzure -ForceLogin
 
 `Connect-AppVentiXAzure` shows a code and a URL. Open the URL in a browser, enter the code and sign in. You only need to sign in again when the cached sign-in can no longer be refreshed.
 
-The device code sign-in always uses the home tenant of your account. If you are a guest in the tenant that holds the storage account or the groups, use the Azure CLI or Azure PowerShell and choose the tenant there.
+The first device code sign-in uses the home tenant of your account. The module learns the tenant of a storage account the first time that storage account rejects the sign-in, and then requests a token for that tenant. If this does not work, run `Connect-AppVentiXAzure -ForceLogin` with the `-ConfigShare` of that store, which signs in to the tenant of the store. If you are a guest in the tenant that holds the groups, use the Azure CLI or Azure PowerShell and choose the tenant there.
 
 ### Azure CLI or Azure PowerShell
 
@@ -166,7 +166,8 @@ Running `Connect-AppVentiXAzure` without parameters keeps the current cached sig
 - **"Access blocked" or `AADSTS53003` during the device code sign-in.** Conditional Access blocks device code sign-in. Use the Azure CLI, Azure PowerShell or an app registration instead.
 - **403 `AuthorizationPermissionMismatch` on the configuration store.** The sign-in worked, but the account or app registration has no data access to the storage account. The Owner or Contributor role alone is not enough, assign **Storage Blob Data Contributor**.
 - **403 `AuthorizationFailure` on the configuration store.** The storage account firewall or a private endpoint blocks the machine you run the module on. Run the module from a machine with access to the storage account, or allow its network.
-- **Groups or the storage account cannot be found.** You are signed in to a different tenant, for example the home tenant of a guest account. Sign in to the right tenant with `az login --tenant` or `Connect-AzAccount -Tenant`.
+- **Groups cannot be found.** You are signed in to a different tenant, for example the home tenant of a guest account. Sign in to the right tenant with `az login --tenant` or `Connect-AzAccount -Tenant`, and run `Connect-AppVentiXAzure` again with `-UseAzureCli` or `-UseAzPowerShell`.
+- **"Azure Storage rejected the access token".** The sign-in belongs to a different tenant than the storage account, and the module could not get a token for the right tenant. The message contains that tenant and the cause. Sign in to that tenant with `az login --tenant` or `Connect-AzAccount -Tenant`, and run `Connect-AppVentiXAzure` again with `-UseAzureCli` or `-UseAzPowerShell`. An app registration must be from that tenant.
 
 ## Environment Variables
 
@@ -247,6 +248,69 @@ Things to know:
 - `Set-AppVentiXPublishingTask` and `Copy-AppVentiXPublishingTask` replace all groups of the task when you specify a new AD or Entra ID group. Specify both parameters to keep a mix.
 - When `New-AppVentiXPublishingTask` gets only `-EntraIDGroup`, the default `Everyone` group is not added. Without any group parameter, the task is assigned to `Everyone`.
 - With Entra ID integration enabled, the `Everyone` group applies to both AD and Entra ID users.
+
+## Troubleshooting
+
+For Azure sign-in errors, first see [When the sign-in does not work](#when-the-sign-in-does-not-work). If the problem remains, record it in a debug log and send the log to AppVentiX support.
+
+### Recording a problem
+
+1. Enable debug logging. The folder is created if it does not exist:
+
+    ```powershell
+    Enable-AppVentiXDebugLogging -Path "C:\Temp\AppVentiX"
+    ```
+
+2. Run the command that fails.
+
+3. Disable debug logging:
+
+    ```powershell
+    Disable-AppVentiXDebugLogging
+    ```
+
+The log is written to `AppVentiX-PS-Debug.jsonl` in the folder you chose. Debug logging only applies to the current PowerShell session, and new entries are added to an existing file.
+
+### Recording the module import
+
+If the problem occurs while the module is imported, set these environment variables in a new PowerShell session, before the import:
+
+```powershell
+$Env:AppVentiXEnableDebugLogging = $true                  # "1" or "true" enables the log
+$Env:AppVentiXDebugLoggingPath   = "C:\Temp\AppVentiX"    # Optional, the default is $Env:TEMP
+
+Import-Module AppVentiX
+```
+
+The module shows a warning with the location of the log. Logging stays on after the import, so you can also run the command that fails. When you are done, disable it and remove the variables:
+
+```powershell
+Disable-AppVentiXDebugLogging
+Remove-Item Env:AppVentiXEnableDebugLogging, Env:AppVentiXDebugLoggingPath -ErrorAction SilentlyContinue
+```
+
+If the log cannot be written, the module shows a warning and the import continues without logging. Errors that occur before the module code starts, for example when the execution policy blocks the module, are not in the log. Send the error message itself in that case.
+
+Do not set these variables permanently. The log has no size limit.
+
+### Viewing the log
+
+```powershell
+Show-AppVentiXLog -Path "C:\Temp\AppVentiX"
+```
+
+Each line of the file is a separate JSON entry, so you can also open it in a text editor.
+
+### Sending the log to support
+
+Send `AppVentiX-PS-Debug.jsonl` to [support@appventix.com](mailto:support@appventix.com), together with the command you ran, the error message, and the approximate time of the problem.
+
+Review the file before you send it:
+
+- **Masked:** Entra ID access tokens and email addresses.
+- **Can be included:** computer name, local paths (which can contain your Windows user name), user names of supplied credentials, configuration store paths, names of storage accounts, containers, files, sites and groups, and tenant and application IDs.
+
+The module does not write the passwords, client secrets and refresh tokens it uses to sign in to the log.
 
 ## Next Steps
 
