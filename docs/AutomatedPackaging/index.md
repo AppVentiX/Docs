@@ -16,7 +16,7 @@ Think of it as a small workshop. The product is the office: it takes your orders
 For an MSIX package, the product does these steps:
 
 1. It puts a worker back to a clean baseline.
-2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine, the default on a new install, or Microsoft's MSIX Packaging Tool.
+2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine or Microsoft's MSIX Packaging Tool. The built-in engine is experimental. It is the default on a new installation.
 3. It signs the package on the host.
 4. It installs the signed package on a clean worker and starts the application. This is the smoke test.
 5. It puts the worker back to its baseline again.
