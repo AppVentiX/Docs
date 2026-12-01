@@ -22,7 +22,7 @@ In the window, a right-click on a worker opens a menu with **Build again**, **Up
 
 ## Update
 
-An update runs steps 7 to 13 again on the existing machine, and writes the image record again. It does not install Windows or the packaging tool again. When the host proxy is on, step 4 first installs the Windows updates of the worker, and then updates Microsoft Edge and the WebView2 Runtime. See [Windows updates in an Update](worker-internet.md#windows-updates-in-an-update).
+An update runs steps 7 to 13 again on the existing machine, and writes the image record again. It does not install Windows or the packaging tool again. When the host proxy is on, step 4 comes before them: it installs the Windows updates of the worker, and then updates Microsoft Edge and the WebView2 Runtime. See [Windows updates in an Update](worker-internet.md#windows-updates-in-an-update).
 
 - Update after you install a newer build of the product. The worker then gets the new agent.
 - For a KMS image, an update activates Windows again. This renews the activation.
@@ -60,17 +60,13 @@ The product compares each image with this version of the product and with the se
 
 | Reason | Mark | Remedy |
 |---|---|---|
-| The agent in the image is older than 0.2.14 | Red | **Update** |
 | The agent in the image does not have a feature of this version of the product. The reason names each feature: "Update this worker to use: …" | Orange | **Update** |
 | A worker of the image connects to a different address or port than the listener of this host | Red | **Update** |
 | The channel authority that signed the certificate of the worker is no longer trusted | Red | **Update** |
 | An earlier channel authority, which is still trusted, signed the certificate of the worker. The agent in the worker does not trust the current authority | Red | **Update** |
-| The image does not record its channel authority, and its last update was before this host made its current authority | Red | **Update** |
 | The packaging account of the worker is not the account of the image | Red | **Rebuild from media…** |
 | The exclusion set does not leave out the cache of Windows Installer | Orange | **Update** |
 | The image was calibrated 180 days ago or more | Orange | **Update** |
-
-A development build of the product counts as current. An older image does not record its channel authority. For such an image, the product compares the date of its last update with the date of the current authority of this host. The next update of the image records the authority.
 
 Each feature that needs the agent names the agent version that brought it. These features need the agent in the worker:
 
@@ -134,7 +130,7 @@ Removing deletes the machine and its disks, and forgets the worker. If no other 
     2. Read the question. It names the machine, says what goes, and says if jobs for the target can still run.
     3. Click **OK** to go on. **Cancel**, Enter or Esc changes nothing.
 
-    **Incomplete machines…** on the **Workers** screen opens a window with the machines that no image includes. A row marked **password only** there is a stored packaging-account password with no worker and no machine. An older build left it. **Remove** in its row deletes only that password. The product keeps it when a worker has the name, a build holds the name, or a virtual machine has the name. It also keeps it when Hyper-V does not answer.
+    **Incomplete machines…** on the **Workers** screen opens a window with the machines that no image includes. A row marked **password only** there is a stored packaging-account password with no worker and no machine. **Remove** in its row deletes only that password. The product keeps it when a worker has the name, a build holds the name, or a virtual machine has the name. It also keeps it when Hyper-V does not answer.
 
 === "CLI"
 
@@ -190,7 +186,7 @@ Do this when host preparation says "This host has no channel authority", or when
 
 **With the window of host preparation.** On page 7, select **Create another and issue from it from now on**, then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.
 
-After step 2, each worker that is not updated reads **Update required**, and the product starts no job on it (`AP-IM-023`). An older image does not record its channel authority. It also reads **Update required**, because its last update was before this host made the new authority.
+After step 2, each worker that is not updated reads **Update required**, and the product starts no job on it (`AP-IM-023`).
 
 An update copies each trusted authority into the worker. It skips one that this host does not have, and its step 7 names it. Step 7 stops before it changes the worker when the first thumbprint in `trustedAuthorityThumbprints` is not the newest authority of this host. Then run host preparation.
 

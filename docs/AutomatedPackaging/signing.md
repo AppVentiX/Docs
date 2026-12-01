@@ -6,7 +6,7 @@ You can sign with:
 
 - a code signing certificate in the computer store of the host,
 - an Azure Artifact Signing profile,
-- a test certificate that the product makes, for evaluation.
+- a test certificate that the product makes.
 
 ## The packaging tools of the host
 
@@ -52,13 +52,15 @@ Only the **computer** store signs a job: `LocalMachine\My`. The Automated Packag
 
 ## A test certificate
 
-For an evaluation, go to **Settings > Signing** and click **Generate a test certificate**.
+A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the export location. An AppGo package does not need it.
+
+Go to **Settings > Signing** and click **Generate a test certificate**.
 
 - The default subject is `CN=Automated Packaging Test Signing`. You can change it first. The subject becomes the publisher of each package that it signs.
 - The certificate goes into the computer store, with a key that cannot be exported. It is valid for two years.
 - It shows as **self-signed** on Settings and on the Build screen.
 
-When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. The card also gives the command for the target machines, with that path filled in.
+When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
 A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the export location. The AppVentiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 

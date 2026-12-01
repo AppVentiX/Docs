@@ -4,7 +4,7 @@ This page goes through the settings of a new host, page by page, in the order of
 
 For the first package you need only two pages: [This host](#5-this-host) and [Signing](#6-signing). Look at the others when you have time. [Settings](settings.md) describes each setting in full.
 
-Click the **Settings** tab. Click a page in the list at the left. **Find a setting**, above the list, finds a setting by a word.
+Click the **Settings** tab. It opens on **Status**. Click a page in the list at the left. **Find a setting**, above the list, finds a setting by a word.
 
 !!! note
     You change settings in the window. Where the command line can do a step too, there is a **CLI** tab.
@@ -49,9 +49,9 @@ With a licence file:
 
 Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
-To send nothing, untick **Check for product updates**. In a check build, the box is not available.
+To send nothing, untick **Check for product updates**.
 
-![Settings, Product updates, in a check build](images/ic-updates.png)
+![Settings, Product updates](images/ic-updates.png)
 
 ## 4. Folders
 
@@ -76,7 +76,7 @@ A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here, but each computer must trust it first. The AppVentiX Agent does that automatically when you export your packages to its share. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the export location. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
 
 === "GUI"
 

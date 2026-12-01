@@ -20,10 +20,10 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 5 | **Media** | What a worker is built from, and the folder for each item. On a new host, **NEXT STEPS** lists what you do after host preparation. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
-    | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. Apart from that, it shows the **NEXT STEPS** |
+    | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS** |
 
     !!! warning "Leave the settings of pages 3 and 6 at their defaults"
-        You can type in the fields, but the product uses only the defaults in this version.
+        You can type in the fields, but the product uses only the defaults.
 
         - **Virtual switch** and **Host address**: workers always use the switch `PkgRobot-Internal`, and may connect only to `172.31.7.1`. With other values, host preparation makes a switch or an address that no worker uses.
         - **Host port**: the page does not keep a different value. Workers may connect only to port `8443`.
@@ -45,9 +45,10 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     |---|---|
     | "Nothing to do." | The check passes |
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
+    | "The restart settles this. Then apply the changes again." | Nothing now. Apply, restart, and apply again |
     | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
 
-    At the first run, many items are in the way. This is normal. **Virtual switch** and **Host address** wait for the restart when Hyper-V is off.
+    At the first run, many items are in the way. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
 
     **NEXT STEPS** is apart from the checks. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
@@ -63,6 +64,8 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "This host is prepared. Close the Automated Packaging window and open it again…" | Close the application and start it again. Then do the items of **NEXT STEPS** in order. A build is refused until they are done |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
+    **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
+
     Below the result, the Apply page says what host preparation did with the service **AppVentiX Automated Packaging**:
 
     | The Apply page says | Do this |
@@ -72,7 +75,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "…because the service did not say whether a job runs…" | When no job runs, restart the service in **Services** |
     | "The AppVentiX Automated Packaging service is stopped…" | Nothing. The service reads the new settings when it starts |
     | "Host preparation removed … earlier listener certificate(s) and the key of each one: …" | Nothing. After a new listener certificate, the earlier one and its key are of no use. Host preparation removes them when the service uses the new one |
-    | "Host preparation did not remove … earlier listener certificate(s)…" | The service does not use the new listener certificate yet, or it is from an earlier version and does not say. Restart the service in **Services** when no job runs. Then run host preparation again and apply |
+    | "Host preparation did not remove … earlier listener certificate(s)…" | The service does not use the new listener certificate yet. Restart the service in **Services** when no job runs. Then run host preparation again and apply |
     | "Host preparation removed the key of the earlier listener certificate …, but the certificate stays in the store." | Another program wrote the store at the same time. The certificate has no key now and cannot be used. Open **Manage computer certificates**, then **Personal** > **Certificates**, and delete it |
 
     Host preparation restarts the service only when the service says that no job runs, because a stop of the service stops each job. When the machine has to restart, it leaves the service alone.
@@ -93,6 +96,8 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
     Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open.
+
+    `--apply` writes `[Wait]` for a check that waits only for the restart or the sign-in, and then, for example, "The restart settles this."
 
     | Exit code | Meaning |
     |---|---|
@@ -120,9 +125,11 @@ After host preparation, **Settings > This host** shows one of these:
 | "This host is prepared. Do the next steps before you build a worker." | Available | Do **NEXT STEPS** on the page, in order |
 | "This host is ready to build." | Available | The host is ready |
 
+On a host without Hyper-V, some rows say "Host preparation turns on the Hyper-V role, and the restart settles this. After the restart, run host preparation again."
+
 The locked tabs are **Build**, **Workers** and **OS media**. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host says what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
-The service button in the status bar shows **OK** after host preparation, also before the first worker. If it shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+The service button in the status bar shows **OK** after host preparation, also before the first worker. The bell then says "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ## The account of a worker
 
@@ -177,6 +184,6 @@ AppVentiX gave you to:
 
 Only an administrator can write in the `Tools` folder. Each job checks the file before it uses it: it must be signed
 by AppVentiX B.V., or be a build that the product knows. Otherwise the job stops before a worker starts
-(`AP-PK-031`). The workers need the agent of this version: update each Windows 11 worker on the **Workers** screen.
+(`AP-PK-031`). After an upgrade of the product, update each Windows 11 worker on the **Workers** screen.
 
 Next: [Stage media](stage-media.md).

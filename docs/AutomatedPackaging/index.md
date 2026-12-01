@@ -1,7 +1,7 @@
 # AppVentiX Automated Packaging
 
-!!! warning "Preview documentation"
-    This section is for a limited group of testers. It describes check build 0.2.83. Check builds are for testing, not for production. Do not share this link outside the test group.
+!!! note
+    Preview. This section describes version 1.0, which is not released yet.
 
 AppVentiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
@@ -31,7 +31,7 @@ You install the product on one Windows computer, and the workers are on that sam
 
 ![Automated Packaging on a physical computer, and in a virtual machine](images/ov-where.png)
 
-Today, the workers always run on Hyper-V, which is a part of Windows. You do not need to know Hyper-V: [host preparation](prepare-host.md) turns it on and sets it up. [Requirements](requirements.md#how-the-parts-fit-together) has the pictures with all the parts.
+The workers run on Hyper-V, which is a part of Windows. You do not need to know Hyper-V: [host preparation](prepare-host.md) turns it on and sets it up. [Requirements](requirements.md#how-the-parts-fit-together) has the pictures with all the parts.
 
 ## Three ways to use it
 
@@ -68,7 +68,6 @@ After that:
 - [Prerequisites](prerequisites.md): runtimes that an application needs outside its package.
 - [Recipes](recipes.md): what a job changes for one application, written once and applied each time.
 - [Settings](settings.md), and [Troubleshooting](troubleshooting.md) when something stops.
-- [Report findings with an AI](tester-kit.md) when you test a build.
 
 ## The main window
 
@@ -83,17 +82,17 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 ## Licence
 
-A build that enforces a licence runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.
+The product runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.
 
 - The count stays. When you remove an image or a package, you do not get it back.
 - An update or a rebuild of an image that you have is not a new image.
 - A [test of a package](jobs.md#test-a-package) builds no package. The starter allowance does not limit tests.
 - After the allowance, a new build stops with `AP-LC-006`. All that you built before stays available.
-- A community licence is free. The use from MCP clients needs a Basic licence.
+- A community licence is free. The use from MCP clients needs a licence that includes MCP: see [AI agents (MCP)](mcp.md).
 
-**Settings > Licence** shows the state of the licence and the allowance. A check build made without a licence issuing key enforces no licence, and the Licence section says so.
+**Settings > Licence** shows the state of the licence and the allowance.
 
-## What is not supported yet
+## What is not supported
 
 | Not supported | What you see |
 |---|---|
@@ -102,4 +101,3 @@ A build that enforces a licence runs on the **starter allowance** until you inst
 | MSIs that install a driver | The job is refused before it starts (`AP-AN-013`). A package cannot install a driver |
 | Installers that need a real restart | With the packaging tool, files replaced at the next boot, or `RunOnceEx` work, refuse the package (`AP-IN-013`). The built-in engine (experimental) restarts the worker for the files |
 | Windows Server 2022 as a worker | Microsoft publishes no capture driver for build 20348 |
-| Release builds signed for shipping | A check build is signed for checking, not for shipping. Windows SmartScreen can show an unknown publisher |

@@ -107,7 +107,7 @@ The Automated Packaging pages are written from the product repository (its custo
 1. Add its pages to `nav:` in `properdocs.yml`. For Automated Packaging, the entries of `extra.automated_packaging_nav` can move there as they are.
 2. Remove its line under `not_in_nav`, and its prefix under `extra.hidden_url_prefixes`.
 3. For Automated Packaging, remove `extra.automated_packaging_nav` and `overrides/main.html`.
-4. Remove the "Preview documentation" note from `docs/AutomatedPackaging/index.md`, and link the section from the home page.
+4. Remove the note "Preview. This section describes version 1.0…" from `docs/AutomatedPackaging/index.md`. Leave out the entries **For testers** and **Report findings with an AI** when you move the sidebar. Link the section from the home page.
 5. Optional: add a section label for the Pagefind filter in `SECTION_BY_URL_PREFIX` in `hooks.py`.
 6. Run `python -m properdocs build --strict` and check that the pages are now in `sitemap.xml` and in search.
 

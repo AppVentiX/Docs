@@ -39,6 +39,7 @@ The bell collects these notifications:
 - A job is complete, fails, is cancelled, or stops before its end. Click **Open in Jobs** to see the job.
 - The Scheduler held a new version. It waits for your answer on the **Scheduler** screen.
 - The licence expires soon or is in its grace period. Click **Licence…** to open **Settings > Licence**.
+- The host is prepared and has no worker, so no job can run. It comes when the window starts and when the last worker goes. It goes when a worker is there. Click **Workers** to open the screen.
 - A newer release of the Package Support Framework is available (**This host…**, **Not now**). See [Settings](settings.md).
 - A newer version of the product is available (**Download page…**, **Release notes…**, **Not now**).
 - What an action did, for example that a tab is not available until this host is prepared.
@@ -128,7 +129,7 @@ A job fails with `AP-PK-005` when its capture has no application: the installer 
 
 The product refuses the new job before a worker starts when:
 
-- The earlier job did not fail with `AP-PK-005`, or a version before this one ran it.
+- The earlier job did not fail with `AP-PK-005`.
 - The captured package is gone from the folder of the job, or it changed: `AP-PK-019`. **Free up space…** removes captured packages.
 - The program is not a program of the capture, by its whole path.
 
@@ -170,7 +171,6 @@ The product refuses the new version when:
 - The earlier job did not build a package.
 - The new installer is not the same type (MSI or EXE) as the earlier installer.
 - A transform of the earlier job is not at its path now. Put the file back.
-- A version of the product before 0.2.40 built the earlier job. That version did not record the settings of a job. Build the new version on the Build screen, and enter the settings again.
 
 !!! warning "A different Publisher makes a different application"
     A note tells you when this host does not have the certificate of the earlier job. A package with a different publisher does not update the earlier package.
@@ -242,7 +242,7 @@ A test installs an `.msix` or `.appx` file on a clean worker, starts it and remo
 
 What the job does:
 
-- It reverts the worker to its baseline, as every job does. The agent of the worker must be of version 0.2.71 or later. A worker with an older agent gets no test (`AP-IM-030`): update the worker.
+- It reverts the worker to its baseline, as every job does.
 - It installs the frameworks that the package needs, for example VCLibs or the Windows App Runtime. It takes each one from the Prerequisites library, type **Framework package (MSIX)** (see [A framework package (MSIX)](prerequisites.md#a-framework-package-msix)). When the library has no item for a framework, the test does not start (`AP-PK-024`). The message names the framework, its lowest version, its architecture, its publisher and its WinGet ID.
 - It trusts the certificate that signed the package, on the worker only. The revert at the end of the job removes this trust.
 - It installs the package, starts its first application, and removes it. A package with no application is installed and removed.

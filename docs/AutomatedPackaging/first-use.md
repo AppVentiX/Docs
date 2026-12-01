@@ -176,7 +176,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     The hypervisor is the part of Windows that runs virtual machines. The product uses Microsoft Hyper-V. A worker is a virtual machine, and it is connected to an **internal switch**. That is a network inside this computer. A worker can talk to this host on it, but not to your network or the internet. So an installer that runs in a worker cannot reach your network. You can allow internet later: see [Internet for a worker](worker-internet.md).
 
-    The page shows the settings of that network. You can type in the fields, but this version of the product uses only the defaults. **Leave each field as it is.**
+    The page shows the settings of that network. You can type in the fields, but the product uses only the defaults. **Leave each field as it is.**
 
     - **Hypervisor:** where the workers run. The only choice is **Microsoft Hyper-V**. Leave this.
     - **Virtual switch:** the name of the internal switch. Workers always use `PkgRobot-Internal`. Leave this. With a different name, host preparation makes a switch that no worker uses.
@@ -197,7 +197,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
     - **Worth knowing:** the product can work, but look at it.
     - **Fine:** nothing to do.
 
-    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **Needs you** means that the wizard cannot do it: read the line, it says what you do. On a new host, leave the lines about the virtual switch and the host address: they wait for the restart. The line about the PowerShell module waits for it too. Repair other red lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
     **NEXT STEPS** lists what you do after this wizard: the Windows media and the MSIX Packaging Tool. It is not a fault, and you do nothing about it now.
 
@@ -245,6 +245,8 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
     2. Click **Restart now**.
     3. Click **Yes**.
 
+    **SETTLED BY THE RESTART** lists the lines that wait only for it. They are not a fault.
+
     ![Host preparation: the changes are in place, and this machine has to restart](images/fu-prep-restart.png)
 
     ### Apply again
@@ -277,7 +279,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
 ### The result of part 4
 
-**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line.
+**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so the bell says "This host has no worker, so no job can run. Build a worker on the Workers screen." **Settings > Status** shows a warning on the **Workers** line. Both are normal until part 7.
 
 If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 

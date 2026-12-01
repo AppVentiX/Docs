@@ -40,7 +40,7 @@ You select a recipe on the **Build** screen, from the command line (`--recipe`),
 | Field | Required | What it is |
 |---|---|---|
 | `format` | Yes | Always `automated-packaging-recipe` |
-| `formatVersion` | Yes | Always `1` in this version |
+| `formatVersion` | Yes | `1` for this format. Format 2 has its own section: [A recipe to share](#a-recipe-to-share-format-version-2) |
 | `name` | Yes | A letter or digit, then letters, digits, `.`, `-` and `_`. 64 characters at most |
 | `version` | Yes | A whole number from 1 to 999999. Give a changed recipe a higher version |
 | `application` | No | The name of the application, for the list of recipes |
@@ -191,7 +191,7 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
 ## The recipes of earlier jobs: Built before
 
-The host keeps the recipe of each job that succeeds, also after housekeeping removes the job. A test job and a job from an earlier capture are not kept. Jobs that succeeded before the product kept recipes are not kept.
+The host keeps the recipe of each job that succeeds, also after housekeeping removes the job. A test job and a job from an earlier capture are not kept.
 
 - **Application.** An MSI is known by its UpgradeCode. A signed EXE is known by its signer and the product name of its version information. Any other installer is known by the application name.
 - **Variant.** Other arguments, MSI properties or transforms make a new variant of the application.

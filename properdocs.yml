@@ -99,8 +99,9 @@ extra:
     - Settings: AutomatedPackaging/settings.md
     - Command line: AutomatedPackaging/command-line.md
     - Troubleshooting: AutomatedPackaging/troubleshooting.md
-    - Report findings with an AI: AutomatedPackaging/tester-kit.md
     - Error codes: AutomatedPackaging/error-codes.md
+    - For testers:
+    - Report findings with an AI: AutomatedPackaging/tester-kit.md
 
 # Pages that exist but are not in the navigation. Without this, the build
 # reports them; with it, they are built and reachable by URL only.
