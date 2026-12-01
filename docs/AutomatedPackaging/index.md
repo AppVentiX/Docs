@@ -99,7 +99,7 @@ The product runs on the **starter allowance** until you install a licence. The s
 | | Built-in engine (the default on a new installation) | MSIX Packaging Tool |
 |---|---|---|
 | The installer asks for a restart (exit code 3010 or 1641) | **Supported.** The worker restarts and the capture continues | The worker does not restart. The `RunOnce` work runs in the capture |
-| Files that are replaced at the next start | **Supported.** The worker restarts and the capture continues | Refused (`AP-IN-013`) |
+| Files that the installer replaces at the next start | **Supported.** In a silent install, the worker restarts and the capture continues. In an interactive install, click **Restart first** in the **Finish packaging** dialog | Refused (`AP-IN-013`) |
 | `RunOnceEx` work of the installer | Not refused. When an entry stays in the package, the job warns (`AP-PK-009`) | Refused (`AP-IN-013`) |
 | A restart in an interactive install | **Supported**, also when you or the installer restarts Windows | Not supported. Select the option to restart later |
 | A silent installer that restarts Windows by itself | Not supported (`AP-IN-009`). Use an interactive install | Not supported (`AP-IN-009`) |
