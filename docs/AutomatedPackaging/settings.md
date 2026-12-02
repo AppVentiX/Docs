@@ -89,7 +89,7 @@ After host preparation and before the first worker, the service shows **OK**, an
     - **Copy status** copies the text without names that identify your organisation or your host.
     - On the line **Host checks**, click **Open This host** to see the checks.
 
-    <!-- PICTURE settings-status.png: Settings > Status with the eight groups, and the group Packaging tools open -->
+    ![Settings, Status: the group Packaging tools](images/settings-status.png)
 
     The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 

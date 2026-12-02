@@ -29,7 +29,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
     **The AI agents page.** Tick **Add my account to AppVentiX Packaging Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
     !!! note
-        The folder page uses the standard WiX folder dialog, so it can look like the program folder. The folder that you select is the working directory.
+        The folder page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." The program always goes to `%ProgramFiles%\Automated Packaging`.
 
 === "CLI"
 

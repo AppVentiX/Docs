@@ -161,7 +161,7 @@ The page cannot tell the 24H2 ISO from the 25H2 ISO. It also cannot tell the rel
 
 The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it, with 2025-10-14.
 
-<!-- PICTURE os-media-end-of-support.png: the OS media screen with a release that shows End of support and its date -->
+![The OS media screen: a release with End of support and its date](images/os-media-end-of-support.png)
 
 ## A moved ISO
 

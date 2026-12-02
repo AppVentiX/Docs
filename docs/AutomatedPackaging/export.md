@@ -67,7 +67,7 @@ Some shares do not know the account of this host. Examples are an Azure file sha
 3. Enter the **Password or key**. Click **Save credentials**.
 4. Click **Check location**. The service does there what an export does, with these credentials.
 
-<!-- PICTURE export-share-credentials.png: Settings > Export with a share as the Content Store, and the card CREDENTIALS OF THE SHARE -->
+![Settings, Export: a share as the Content Store, and the card CREDENTIALS OF THE SHARE](images/export-share-credentials.png)
 
 Where the credentials are used:
 
@@ -231,4 +231,4 @@ A job waits for its export as long as data arrives at the Content Store. When no
 - The job log shows the time and where it comes from. While the export moves, the log shows the amount and the percentage each minute.
 - **Export again** and a re-sign have no such limit.
 
-<!-- PICTURE settings-advanced-export.png: Settings > Advanced, the card EXPORT with Give up after and Save export limit -->
+![Settings, Advanced: the card EXPORT](images/settings-advanced-export.png)
