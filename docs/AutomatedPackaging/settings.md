@@ -12,13 +12,13 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
 | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
-| **Export** | The export location. See [Export packages](export.md) |
+| **Export** | The Content Store: a share, a folder or a container in Azure Blob. Also the credentials of a share. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
 | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
 | **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
 | **Improvement data** | **Off**, **Minimal** or **All**. See [Improvement data](#improvement-data) |
-| **Advanced** | The managed name prefix and the default conversion engine |
+| **Advanced** | The managed name prefix, the default conversion engine, the AppGo files, the export limit and the worker internet. See [Advanced](#advanced) |
 | **Configuration** | The configuration bundle, and **Backup**. See [Configuration bundle](#configuration-bundle) and [Back up, restore and move](backup-restore.md) |
 
 ## This host
@@ -54,7 +54,7 @@ The application can tell you when AppVentiX publishes a newer version of the pro
 
 When the check is on, the application sends one request when it starts. The request goes to an AppVentiX address over HTTPS. The server sees the IP address of this host and the product version. The application sends nothing else.
 
-The answer is a file that AppVentiX signs with the key that also signs licences. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
+The answer is the file `ap-releases.json`, which AppVentiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
 - **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.
@@ -63,18 +63,23 @@ The answer is a file that AppVentiX signs with the key that also signs licences.
 
 The check is off, and the application sends no request, when you untick **Check for product updates**. It is also off in a build without an address for the update information: only a release of the product sets the address. Then the box is not available, and the card says why.
 
+**Also show pre-releases** is off by default. A pre-release is a version that AppVentiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification names the highest version, and says when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
+
+<!-- PICTURE settings-product-updates.png: Settings > Product updates in a release, with Check for product updates and Also show pre-releases -->
+
 **Check for updates** on the **Prerequisites** screen is a different check. It looks for newer prerequisites.
 
 ## Status
 
 **Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
 
-The page has seven groups: Service, Versions, Connections, Environment, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
+The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
 
 After host preparation and before the first worker, the service shows **OK**, and the line **Workers** shows a warning. **Host checks** can read "Prepared, 2 next steps on This host".
 
 - **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that the product puts on a worker. If it differs from the window, repair the product or install it again.
 - **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
+- **Packaging tools** shows each tool that a job or an image build can use, with its version. These are the built-in engine, the MSIX Packaging Tool with its licence, and the AppGo Capture Tool. The others are the Package Support Framework, the Windows SDK tools and the ADK Deployment Tools. A tool that is not on this host is information only. A tool that is there and that a job refuses is a warning, with the reason. The AppGo Capture Tool shows its signer. A known unsigned build shows its file date and the start of its SHA-256. The status reads the files, and runs no tool.
 - **Recent problems** lists the newest failed jobs with their error code. MCP shows the job ID and the code only.
 
 === "GUI"
@@ -83,6 +88,8 @@ After host preparation and before the first worker, the service shows **OK**, an
     - **Refresh** reads the status again.
     - **Copy status** copies the text without names that identify your organisation or your host.
     - On the line **Host checks**, click **Open This host** to see the checks.
+
+    <!-- PICTURE settings-status.png: Settings > Status with the eight groups, and the group Packaging tools open -->
 
     The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 
@@ -505,7 +512,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automa
 
 ## Advanced
 
-**Settings > Advanced** has four cards.
+**Settings > Advanced** has five cards.
 
 **The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
 
@@ -513,7 +520,9 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automa
 
 **Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
 
-**AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). Click **Save limits**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
+**AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also holds two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
+
+**Export** holds how long a job waits for its export when no data moves: 1 to 1440 minutes, default 30. Click **Save export limit**. See [How long an export may take](export.md#how-long-an-export-may-take).
 
 **Settings > Configuration** has the card **Configuration bundle**. It holds the configuration of this host, with its package identities. A package identity is how Windows knows that a new package updates an installed application. **Export configuration…** writes it, and **Import configuration…** reads it. The bundle holds no passwords, no private keys and no certificates.
 

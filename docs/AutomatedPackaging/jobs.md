@@ -53,8 +53,8 @@ The list is kept only while the application is open. A job that ended before the
 | Result | Meaning |
 |---|---|
 | **Built** | The package is built, signed and smoke-tested |
-| **Built, exporting** | The package is built. The copy to the export location runs now |
-| **Built, not exported** | The package is built, and the copy to the export location failed. The reason is under the facts of the job. See [Export packages](export.md) |
+| **Built, exporting** | The package is built. The copy to the Content Store runs now |
+| **Built, not exported** | The package is built, and the copy to the Content Store failed, or the job gave up on it. The reason is under the facts of the job. See [Export packages](export.md) |
 | Failed | The job failed. The detail of the job gives the code and what to try |
 | Cancelled | Somebody stopped the job |
 | Abandoned | The program that ran the job ended before the job did |
@@ -304,7 +304,7 @@ While `host.json` cannot be used as written, housekeeping removes nothing. The a
 
 - **Build folders of jobs**: the three build folders of each job that still has them.
 - **Job logs**: the logs of each job that ended.
-- **Exported packages in the output folder**: a package in `<workingDir>\Packages\` that its job exported. The product removes it only when it is the same file that was exported, and the copy is still at the export location.
+- **Exported packages in the output folder**: a package in `<workingDir>\Packages\` that its job exported. The product removes it only when it is the same file that was exported, and the copy is still at the Content Store. For an AppGo package, it compares each file in the `.appgo` file, and each file beside it, with the copy at the Content Store. It does this just before it removes the package. From Azure Blob, it reads the whole package for this.
 - **Entries in the Jobs list**: the line of each ended job whose folder is no longer in the jobs folder. **Retry signing**, **Export again** and **New version…** need the entry. Removing entries does not change the starter allowance: each package that a job built still counts.
 
 1. Tick what to remove.

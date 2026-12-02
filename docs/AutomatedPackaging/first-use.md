@@ -207,7 +207,7 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     ### Page 5: Media
 
-    This page lists the files from Microsoft that a worker is built from, and the folder of each. The blue notice **NEXT STEPS** lists, in order, what comes after Apply. **It is not a fault.** You copy the files and prepare them on page 9. You can put the files in the folders now, but you do not have to. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
+    This page lists the files from Microsoft that a worker is built from, and the folder of each. The blue notice **NEXT STEPS** lists, in order, what comes after Apply. **It is not a fault.** You add the files and prepare them on page 9. You can put the files in the folders now, but you do not have to. Page 8 also downloads the ADK Deployment Tools, so you do not need the **Download** button.
 
     Click **Next**.
 
@@ -278,39 +278,43 @@ The page of part 3, **Settings > This host**, is still open. Host preparation ma
 
     <!-- PICTURE fu-media9-new.png: page 9 on a new host, nothing in the folders -->
 
-    ### Open the folder
+    ### Add the two ISOs
 
-    Click **Open folder** at **Windows 11 25H2**. File Explorer opens the folder of that release. The wizard also ticks the release.
+    At **Windows 11 25H2**, click **Add ISO files…**. Select both files: hold Ctrl and click the second one. The product copies them into the folder of that release itself, and ticks the release. You do not need permission to that folder.
 
-    Windows can ask for permission to the folder: click **Continue**. If your own account is not an administrator of this host, do not use File Explorer. Copy with PowerShell as administrator.
+    The window shows the drives of the account that runs host preparation. If you have a separate administrator account, your network drive can be missing. Then type the path of the share as the file name, for example `\\server\share`.
 
-    <!-- PICTURE fu-media9-folder.png: the empty folder in File Explorer beside the wizard -->
+    <!-- PICTURE media-add-picker.png: the file picker over page 9, with the two ISOs selected -->
 
-    ### Copy both ISOs
+    ### Wait for the copy
 
-    Copy the Windows ISO and the Features on Demand ISO into the folder. **Copy them, do not move them.** A moved file can keep its old permissions.
+    The line of each ISO shows how much is copied. **Cancel** removes the file that is not complete. A file that was complete stays.
 
-    Leave the wizard open. It looks in the folder every two seconds. At first, the line of an ISO says "Copying."
+    <!-- PICTURE media-adding.png: an ISO that is copying, with the amount and Cancel -->
 
-    <!-- PICTURE fu-media9-copying.png: an ISO that is copying -->
+    ### The product reads the ISOs
 
-    After the copy, the wizard opens each ISO and reads what it is. The name of the file does not count. **Found** is green. **Missing** means that only the other ISO is there: copy this one into the same folder too.
+    After the copy, the wizard opens each ISO and reads what it is. The name of the file does not count. **Found** is green. **Missing** (amber) means that only the other ISO is there: add the ISO that the line names.
 
     <!-- PICTURE fu-media9-missing.png: one ISO found, the other Missing (amber) -->
 
-    Wait until both lines show **Found**. A red line says what is wrong and what you do: see [What the Windows media page shows](stage-media.md#what-the-windows-media-page-shows).
+    Wait until both lines show **Found**. Then all is correct.
 
-    <!-- PICTURE fu-media9-found.png: both ISOs found (green) -->
+    <!-- PICTURE media-added-found.png: both ISOs found (green), after Add ISO files… -->
+
+    A red line says what is wrong and what you do. **Remove…** deletes that file from the folder, after a question. See [What the Windows media page shows](stage-media.md#what-the-windows-media-page-shows).
+
+    <!-- PICTURE media-wrong-remove.png: one red line, with Remove… -->
 
     ### The packaging tool
 
     Each worker gets the MSIX Packaging Tool when it is built, also when your jobs use the built-in engine. It has two files, the package and its licence file. You copy them one time, for all releases. [Stage media](stage-media.md#1-the-packaging-tool) says where you download them.
 
-    1. In the card **THE MSIX PACKAGING TOOL**, click **Open folder**.
-    2. Copy the two files into the folder.
+    1. In the card **THE MSIX PACKAGING TOOL**, click **Add files…**.
+    2. Select the package and the licence file. Hold Ctrl and click the second one.
     3. Wait until both lines show **Found**.
 
-    <!-- PICTURE fu-media9-tool.png: the card THE MSIX PACKAGING TOOL, both lines green -->
+    <!-- PICTURE media-add-tool.png: the card THE MSIX PACKAGING TOOL after Add files…, both lines green -->
 
     ### Scan and prepare the ISOs
 
@@ -395,7 +399,7 @@ A worker makes the package, but this host checks, corrects and signs it. For tha
 
 Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For this first package, a **test certificate** is sufficient. The product makes it, and it is free. The computer that gets the package must trust it first: you do that in part 9. An AppGo package does not need a certificate.
 
-For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppVentiX Agent automatically installs the certificates in the `Certificates` folder of the export location. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
+For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppVentiX Agent automatically installs the certificates in the `Certificates` folder of the Content Store. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
 
 If you already have a certificate for production, see [Signing](initial-configuration.md#6-signing) instead.
 
@@ -414,15 +418,17 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 **If you prepared the media on page 9 of host preparation, go to [part 7](#7-build-the-first-worker).** If you skipped that page, you have two ways. Start host preparation again and go to page 9: on a prepared host, **Next** on page 8 goes there without a new **Apply**. Or do the steps below.
 
-### Copy the files
+### Put the files in place
 
-The folders are closed for normal programs, because the product trusts what is in them. So copy the files as administrator.
+The **OS media** tab has no button that adds files. **Add ISO files…** and **Add files…** are on page 9 of host preparation: see [Page 9: Windows media](#page-9-windows-media).
 
-**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs can become grey again. If that happens, click **Prepare this host…** and apply.
+You can also copy the files yourself, with File Explorer. The folders are closed to other accounts, because the product trusts what is in them.
 
-1. Open PowerShell **as administrator**.
+1. Use an account that is an administrator of this host. Click **Continue** when Windows asks for permission to a folder.
 2. Copy the two Windows ISOs to `_import\Windows11-25H2` in the working directory.
 3. Copy the two files of the MSIX Packaging Tool to `Distro\Tools` in the working directory.
+
+**Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs can become grey again. If that happens, click **Prepare this host…** and apply.
 
 ### Scan and prepare
 

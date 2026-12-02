@@ -52,7 +52,7 @@ Only the **computer** store signs a job: `LocalMachine\My`. The Automated Packag
 
 ## A test certificate
 
-A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the export location. An AppGo package does not need it.
+A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need it.
 
 Go to **Settings > Signing** and click **Generate a test certificate**.
 
@@ -62,7 +62,7 @@ Go to **Settings > Signing** and click **Generate a test certificate**.
 
 When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
-A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the export location. The AppVentiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
+A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppVentiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 
 ```powershell
 Import-Certificate -FilePath '<path to the .cer>' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
@@ -110,7 +110,7 @@ An Azure Artifact Signing profile signs with a certificate that stays in Azure. 
 
 **Get the client tools** gets the Artifact Signing client tools from NuGet. **Test** also gets them when they are missing.
 
-The service principal needs the *Artifact Signing Certificate Profile Signer* role on the certificate profile. The product keeps the client secret encrypted in the data folder.
+The service principal needs the *Artifact Signing Certificate Profile Signer* role on the certificate profile. The product keeps the client secret encrypted in the data folder, in `secrets\azure-signing`. Only Administrators and SYSTEM can open that folder, as for the credentials of a share ([Export packages](export.md#credentials-of-the-share)).
 
 A profile must pass **Test** before it can sign a job. The publisher of the package is the subject that the last test signed as. A Private Trust package shows a warning on the host (`AP-VF-004`), because its root is not trusted there. This is not a failure.
 

@@ -16,7 +16,7 @@ AutomatedPackaging.Cli <command> [arguments]
 - **The service must run.** `convert` gives the job to the service **AppVentiX Automated Packaging**, and follows it to its end. With the service stopped, `convert` exits with code 3.
 - **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window.
 - **Keep the working directory safe.** When the program starts, it examines the working directory as the service does. An account that is not an administrator must not own it or change it, and it must hold no link. If it is not safe, the program writes nothing in it, and its log goes to the data folder. Each command that uses the working directory then exits with code 3 and names each problem. `certificates`, `machines`, `exclusions`, `repair-rules`, `recipe` and `improvement` use only the data folder, and they still run. See [Troubleshooting](troubleshooting.md#running-a-job).
-- **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the export location.
+- **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the Content Store.
 
 Before it converts, `convert` finds jobs that a stopped program left. It marks them **Abandoned**, and shows a warning for each. It does not touch their workers. Revert them on the **Jobs** screen.
 
@@ -29,9 +29,9 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `batch <file> [--no-wait] [--json]` | Adds the installers of a batch file to the queue, all of them or none. Then it waits for each job and shows the result of the batch. See [The queue and batches](#the-queue-and-batches) |
 | `status <job-id\|batch-id> [--wait] [--json]` | Shows a job or a batch: waiting, running, or how it ended. With `--wait`, it waits for the end and gives the exit code of `convert` or `batch` |
 | `check <installer> [options]` | Lists what stops a conversion, as the Build screen lists it. Starts nothing. It asks what the job asks before it starts. Can somebody who is not an administrator change the signing tools, the packages or the jobs folder (`AP-SG-010`)? Is there an image and a worker for the target? Must the image be updated (`AP-IM-023`)? For an interactive job, does the image have **Finish packaging** (`AP-IM-024`)? Does the image record the engine (`AP-IM-026`)? Does its agent have each feature that the job uses (`AP-IM-030`)? With `--machine`, it asks about the image of that worker. It does not ask for a free worker |
-| `inspect <installer> [--certificate-thumbprint <thumbprint> \| --signing-profile <id>] [--json]` | Shows what the Build screen shows about an installer, and what `convert` uses with no options. It names the source of the name, publisher and version. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the ProductName, CompanyName and ProductVersion of its version resource |
+| `inspect <installer> [--certificate-thumbprint <thumbprint> \| --signing-profile <id>] [--json]` | Shows what the Build screen shows about an installer, and what `convert` uses with no options. It names the source of the name, publisher and version. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the ProductName, CompanyName and ProductVersion of its version resource. It can also give the FileVersion of the EXE, or the name in its signature. The source says which |
 | `certificates [--json]` | Lists the certificates and the Azure Artifact Signing profiles that this host can sign with |
-| `machines [--json]` | Lists the workers: name, image, Windows release, target, state and activation |
+| `machines [--json]` | Lists the workers: name, image, Windows release, target, state and activation. The last column says `End of support` with a date when Microsoft stopped the updates of that Windows release (`endOfSupport` in JSON) |
 | `worker build <name> [options]` | Builds a worker and its image, as **Build a worker** does |
 | `worker update <name> [options]` | Updates a worker, as **Update** does |
 | `worker remove <name> [--confirm]` | Removes a worker and its disks, or a machine from **Incomplete machines** |
@@ -71,20 +71,24 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `improvement set <Off\|Minimal\|All> [--json]` | Sets the improvement data level, as **Settings > Improvement data** does. A level above the policy of your organisation is refused with exit code 1. Off removes the records. The level is also written for the question at an upgrade. See [Improvement data](settings.md#improvement-data) |
 | `backup <folder> [--json]` | Backs up the job history and the settings of this host to a new folder. It holds no passwords and no certificates. See [Back up, restore and move](backup-restore.md) |
 | `restore <folder> [--confirm] [--json]` | Checks a backup against this host and tells what a restore would do. With `--confirm`, it restores the backup. Stop the service and close the application first |
+| `export show [--json]` | Shows the Content Store of **Settings > Export**, whether each package is exported, and whether credentials of the share are saved. For Azure Blob, it shows the connection and when its certificate ends. It shows no user name and no password. See [Export packages](export.md) |
+| `export check [--json]` | Has the service do at the Content Store what an export does, as **Check location** on **Settings > Export** does. The exit code is 0 when the service can write there. No command sets the Content Store or the credentials: use the window |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |
-| `version` | Shows the version. Also `--version` |
+| `version` | Shows the version, for example `v1.0.0`. A version for tests also says `(Internal build)`. Also `--version` |
 
 ## Options for convert and check
 
-First, the program fills in what the installer tells, as the Build screen does. The ProductName, Manufacturer and ProductVersion of an MSI become the name, publisher and version, unless an option gives a different value. For an EXE, the ProductName, CompanyName and ProductVersion of its version resource do the same. A version that a package cannot have stays empty, so give it. An EXE that only wraps the installer, such as Adobe's self-extractor, gives none of them.
+First, the program fills in what the installer tells, as the Build screen does. The ProductName, Manufacturer and ProductVersion of an MSI become the name, publisher and version, unless an option gives a different value. For an EXE, the ProductName, CompanyName and ProductVersion of its version resource do the same. The program uses the FileVersion in two cases. The ProductVersion is the same digits with fewer dots (8.981 for 8.9.8.1). Or the ProductVersion is missing, or is not a version that a package can have. If that is also not usable, the version stays empty, so give it. An EXE with no CompanyName gives the name of its signer as the publisher. The program does not check the signature for this. An EXE that only wraps the installer, such as Adobe's self-extractor, gives none of them.
 
 | Option | What it does |
 |---|---|
 | `--from-capture <job-id>` | Continue from the capture of an earlier job that failed with `AP-PK-005`. The new job does not run the installer; it installs the prerequisites of the earlier job. It packs that capture with the program of `--application`, given by its whole path in the package. See [Select the program of a capture](jobs.md#select-the-program-of-a-capture) |
 | `--from-job <job-id>` | Build a new version of the application of an earlier job. The job must have built a package. The job gives the settings, and the other options change them. See [Build a new version of an application](jobs.md#build-a-new-version-of-an-application) |
 | `--name <text>` | The name of the application. Default: the ProductName of the MSI or of the version resource of the EXE |
-| `--publisher <text>` | The publisher, as people know it. Default: the Manufacturer of the MSI, or the CompanyName of the EXE. The publisher of the package is always the subject of the signing certificate |
-| `--package-version <version>` | The package version, up to four numbers. The program fills missing parts with zeros. Default: the ProductVersion of the MSI or of the EXE |
+| `--publisher <text>` | The publisher, as people know it. Default: the Manufacturer of the MSI, or the CompanyName of the EXE. An EXE with no CompanyName gives the name of its signer. The publisher of the package is always the subject of the signing certificate |
+| `--package-version <version>` | The package version, up to four numbers. The program fills missing parts with zeros. Default: the ProductVersion of the MSI or of the EXE, or the FileVersion of the EXE (see above) |
+| `--output <format>` | What the job makes: `msix` (the default), `appgo` for an AppVentiX AppGo package, or `appattach` for an App Attach image. An AppGo package is not signed, so it needs no certificate. The worker starts the package before the job is built (`AP-PK-038`, `AP-VF-002`, `AP-VF-003`). An export writes the files that are in the `.appgo` file. See [The output](convert.md#the-output-msix-appgo-or-app-attach) |
+| `--disk-format <format>` | The disk image of an AppGo package or an App Attach image: `vhdx` (the default) or `cim`. A CIM job needs a worker of Windows 11 24H2 (build 26100) or later. Only with `--output appgo` or `--output appattach` |
 | `--target <target>` | `Windows11Only` (default), `Windows10And11` or `WindowsServer`. On a host with only a Windows 10 image, a job without `--target` is refused: give `--target Windows10And11` |
 | `--machine <name>` | The worker to use. A job for a busy worker waits for it. Without it, a free worker is selected |
 | `--engine <engine>` | The conversion engine: `mpt` for Microsoft's MSIX Packaging Tool, or `builtin` for the built-in engine (experimental). Without it, the job uses the default engine of **Settings > Advanced**. A `builtin` job needs a worker whose image records the built-in engine (`AP-IM-026`). A name that the product does not know is refused before a worker is touched (`AP-IM-025`) |
@@ -116,11 +120,16 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--restart-wait-minutes <n>` | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. 5 to 30 (default 5) |
 | `--appgo-files-gb <n>` | With `--output appgo`: the gigabytes of all files beside the `.appgo` file, for this job. 1 to 1024. Without it, the job uses the limit of its recipe (a format 2 recipe can carry one), then Settings (default 4). With `--from-job`, the value of the earlier job stays |
 | `--appgo-files-most <n>` | With `--output appgo`: the most files beside the `.appgo` file, for this job. 1 to 10000. Without it, Settings (default 100) |
+| `--appgo-user-settings` | For an AppGo job only: bring back the user settings, a zip beside the `.appgo` file. Look at the zip before you import it in Central View. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
+| `--no-appgo-user-settings` | Do not ask for the user settings, whatever the recipe or Settings says |
+| `--appgo-user-files` | For an AppGo job only: put the files of the user in the package |
+| `--no-appgo-user-files` | Do not ask for the user files, whatever the recipe or Settings says |
 | `--internet-host <name>` | A host name that the worker can reach through the host proxy while the installer runs: `download.example.com`, `*.example.com`, an optional `:port`, or `lan:name` for a host on your network. The proxy must be on. You can give it more than once. See [Internet for a worker](worker-internet.md) |
 | `--package-name <name>` | The Name of the package, instead of the name made from `--name` |
 | `--change-identity` | Allows a `--package-name` that is different from the last Name of this application |
-| `--export` | Copies the package to the export location. Refused when no location is set |
+| `--export` | Copies the package to the Content Store. Refused when no Content Store is set |
 | `--no-export` | Does not export |
+| `--export-idle-minutes <n>` | For a job that exports: how many minutes its export may move no data before the job gives up on it. 1 to 1440. The default is on **Settings > Advanced** (30 minutes). See [How long an export may take](export.md#how-long-an-export-may-take) |
 | `--psf` | Puts the Package Support Framework in front of the programs of the package, as **Package Support Framework** in Advanced. Get PSF first on Settings > This host. Without it, the job stops with `AP-PK-011` after the capture |
 | `--no-psf` | Does not use the Package Support Framework, also when the job of `--from-job` used it. Not with `--psf` |
 | `--internal` | The application is your own. Its name stays out of the improvement data |
@@ -200,7 +209,7 @@ AutomatedPackaging.Cli status <batch-id> --wait
 | 1 | Refused before anything started. The reasons follow, one on each line. For `inspect`: the installer could not be read. Also `worker remove` without `--confirm` |
 | 2 | The job or the command ran and failed. The `AP-` code and the detail follow |
 | 3 | Cannot run here: not elevated, the service does not run, or the host cannot run jobs yet. A worker or image command also stops here while the window or another command line is open. Each command that uses the working directory also stops here when the working directory is not safe to use |
-| 4 | Built, but the package did not reach the export location, or not completely. The warning `AP-PK-010` gives the reason |
+| 4 | Built, but the package did not reach the Content Store, or not completely. The warning `AP-PK-010` gives the reason |
 | 5 | `batch`: some packages were built and some were not. The report of the batch says which |
 | 64 | The command line is not correct: an unknown option, an option given twice, or a missing value |
 | 130 | Cancelled with Ctrl+C |
@@ -231,7 +240,8 @@ With `--json`, the standard output holds one object and nothing else:
 | Field | Meaning |
 |---|---|
 | `result` | `Built`, `NotExported`, `ExportIncomplete`, `Ready` (a `check` with nothing in the way), `Refused`, `Failed`, `Cancelled` or `CannotRunHere` |
-| `exported` | `null` when the job did not export, `true` when the package reached the export location, `false` when it did not |
+| `exported` | `null` when the job did not export, `true` when the package reached the Content Store, `false` when it did not |
+| `exportPath` | The file in the Content Store, when `exported` is `true`. For an AppGo package, it is the `.appgo.json` file |
 | `package` | The package in the output folder. `null` when the package was removed from the output folder after the export |
 | `problems` | What stopped a refused run |
 | `warnings` | What you must know about a job that ran |

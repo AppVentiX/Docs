@@ -57,18 +57,23 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     ### The Windows media page
 
-    Page 9 does the same as the **OS media** tab. It also shows what is in the folders while you copy. [First use](first-use.md#page-9-windows-media) has each click, and [Stage media](stage-media.md#what-the-windows-media-page-shows) has the states.
+    Page 9 does the same as the **OS media** tab. It also copies your files into the folders, and shows what is in them. [First use](first-use.md#page-9-windows-media) has each click, and [Stage media](stage-media.md#what-the-windows-media-page-shows) has the states.
 
-    - **Open folder** makes the folder of the release when it is not there, opens it and selects the release.
+    - **Add ISO files…** at a release copies the ISOs that you select into its folder, and selects the release. **Add files…** copies the two files of the packaging tool. The product copies as an administrator, so your own account needs no permission to the folder.
+    - The product asks for the space first, and keeps 512 MB free. Before it replaces a file with the same name, it asks. If it is the same file, it says so and copies nothing.
+    - **Open folder** is for a copy by hand. It makes the folder of the release when it is not there, opens it and selects the release. Copy the files, do not move them.
+    - Only one preparation or copy runs at a time, in the application or in host preparation.
     - **Scan and prepare** prepares each selected release that is complete, one after the other. It needs the ADK Deployment Tools, which **Apply the changes** installs.
     - **Cancel** stops the preparation. The ISO that was not complete is removed, and an ISO that was complete stays. The button then says **Try again**.
     - **Skip, I do this later** leaves the steps and shows what is ready. When all is ready, the button says **Finish**. It is not available while a preparation runs.
     - What you skip stays in **NEXT STEPS**, here and on **Settings > This host**.
     - When you close the window during a preparation, it asks "Stop the preparation and close?"
 
-    The page does not build a worker.
+    The page does not build a worker. A release whose support ended shows **End of support** with a date. You can still build and use such a worker.
 
-    <!-- PICTURE wizard-windows-media.png: page 9, Windows media -->
+    <!-- PICTURE wizard-windows-media.png: page 9, Windows media, with Add ISO files… at each release and Add files… in the card of the packaging tool -->
+
+    <!-- PICTURE wizard-windows-media-end-of-support.png: page 9 with a release that shows End of support and its date -->
 
     ### After Apply
 
@@ -126,6 +131,8 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     !!! note "In a script"
         The program is a window program that uses your console. In `cmd`, the prompt comes back before the report shows. To get the exit code, wait for the process: `start /wait` in `cmd`, or `Start-Process -Wait -PassThru` in PowerShell.
 
+    Each `--apply` writes its record to `<workingDir>\Logs\host-preparation-<date>-<time>.json`, with or without `--report`. The record keeps the full error of a fix that failed.
+
     The `--working-dir <path>` option is ignored on a host installed from the MSI. The registry value of the installer wins. Select the working directory with `WORKINGDIR=` at installation.
 
 Each run writes a record to `<workingDir>\Logs\host-preparation-<date>-<time>.json`.
@@ -174,13 +181,17 @@ This check gives a warning when `NT SERVICE\AutomatedPackaging` is not in Hyper-
 
 ## Folder access
 
-The application runs elevated. It runs the signing tools in `<workingDir>\Tools`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Two checks on the **This host** page show the state.
+The application runs elevated. It runs the signing tools in `<workingDir>\Tools`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **This host** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
 
-**Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result names each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it and copy it again.
+**Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result names each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it, and add it again with **Add ISO files…** on the **Windows media** page.
+
+The check also finds a file or a folder that was **moved** into the working directory and kept the permissions of its earlier place. **Apply the changes** gives it the permissions of the folder. It does not change the owner.
 
 When the working directory does not exist, the product creates it closed: only `Administrators`, `SYSTEM`, `Hyper-V Administrators` and the virtual machines that Hyper-V runs can change it. A working directory that exists already is not changed when the product starts.
 
 **Data folder access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators` only. Standard users can then not read the data folder.
+
+**Password folder** checks `secrets\export` in the data folder. It holds the credentials of a share for the export. Only `Administrators` and `SYSTEM` can open it. `Hyper-V Administrators` cannot. The secret of an Azure signing profile, in `secrets\azure-signing`, is closed in the same way.
 
 Host preparation stops and changes nothing if the folder tree holds a link: a junction, a symbolic link or a hard link. Remove the link, or move its target into the tree. Host preparation does not change the folders above the working directory. If another account can change one of them, the check says so. Correct that folder yourself.
 

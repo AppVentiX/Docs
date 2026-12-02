@@ -6,9 +6,9 @@ Host preparation checks the host for all of the items below. It also tells you w
 
 | Requirement | Detail |
 |---|---|
-| Windows edition | An edition with Hyper-V: Pro, Enterprise, Education or Business. Windows Home is refused |
+| Windows edition | Windows client with Hyper-V (Pro, Enterprise, Education or Business), or Windows Server 2025 with Desktop Experience. Home and Server Core are refused. See [Windows Server](#windows-server) |
 | Hardware virtualization | VT-x or AMD-V, on in the firmware. No software can turn it on for you. On a virtual machine: nested virtualization, turned on on the computer that runs it |
-| Hyper-V role | `Microsoft-Hyper-V-All`. Host preparation can turn it on. The host then restarts |
+| Hyper-V role | `Microsoft-Hyper-V-All` on Windows client, the role `Hyper-V` with its management tools on Windows Server. Host preparation can turn it on. The host then restarts |
 | Memory | 16 GB minimum, 32 GB recommended. A worker uses 8 GB of static memory |
 | Worker volume | NTFS or ReFS. At least 60 GB free for one worker, 200 GB recommended for more. Between the two, host preparation shows a warning. exFAT and FAT32 are refused |
 | BitLocker | If the system drive is encrypted and Hyper-V is still off, suspend BitLocker for one restart. Or keep the recovery key available |
@@ -17,6 +17,14 @@ Host preparation checks the host for all of the items below. It also tells you w
 | ADK Deployment Tools | Necessary to prepare Windows media (`oscdimg`). Host preparation can download and install them |
 
 VMware PowerCLI and VMware Workstation on the same host give a warning, not a refusal.
+
+### Windows Server
+
+- **Windows Server 2025** is the Server version for a packaging host.
+- **Windows Server 2022 and earlier** cause a warning. They are not tested. Microsoft supports a Windows 11 worker from Windows Server 2019, and a Windows Server 2025 worker from Windows Server 2022.
+- **Server Core** is refused, and host preparation does not turn on Hyper-V there. It has no desktop and no Hyper-V Manager. The application and a manual installation need them.
+- **A domain controller** is not tested as a packaging host.
+- **The role without its module.** If you installed the role without the management tools, run `Install-WindowsFeature -Name RSAT-Hyper-V-Tools -IncludeAllSubFeature`.
 
 ## How the parts fit together
 

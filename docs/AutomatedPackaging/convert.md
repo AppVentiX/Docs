@@ -44,9 +44,12 @@ You can see what the product reads from an installer before you start a job.
     |---|---|
     | **Installer folder** | "Include the other files and folders". Off by default: then only the installer goes to the worker. The product ticks it for you when the `Media` table of the MSI names a cabinet beside the MSI. A line under the box tells which cabinet. When you remove the tick, the product does not tick it again for this installer. A mark after the box tells you more: point to it, or press Tab to it. A warning mark and an orange border tell you that the job fails. The MSI then needs a cabinet that is not included or not beside the MSI. An information mark and a blue border tell you that other files are beside the installer and the job does not include them. The same text shows in the list above **Build**, with a button: **Include files** ticks the box. The marks do not turn **Build** off |
 
-    The identity of the package is in column 1 too:
+    The identity of the package is in column 1 too. You can change each value:
 
-    - **Publisher**, **Name** and **Version** come from the installer. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the ProductName, CompanyName and ProductVersion of its version resource. A value that you type wins. An EXE that only wraps the installer gives none of them: then type them. When the Name holds the version of the installer, a short warning under **Name** says that the package identity is made from the name and never changes. You decide; the product changes nothing.
+    - **Publisher**, **Name** and **Version** come from the installer. **FROM MSI** or **FROM EXE** marks a box that holds the value of the file. A value that you type wins. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the product name, the company name and the product version of its version resource. An EXE that only wraps the installer gives none of them: then type them.
+    - The version of an EXE is its file version in two cases. The first: the product version is the same digits with fewer dots, for example 8.981 for 8.9.8.1. The second: the product version is missing, or a package cannot have it. The product does not use a file version of 0.0.0.0 or 1.0.0.0, or one with a different first number. If neither version is usable, the box stays empty. Type the version.
+    - An EXE with no company name gives the name of its signer as the **Publisher**. The product does not check the signature for this. The name is only a suggestion. A signer that signs for others, such as SignPath Foundation, gives nothing.
+    - With an installer from WinGet, the version and the publisher of the catalogue take the place of the file version and the signer. The Name can hold the version of the installer. Then a short warning under **Name** says that the package identity is made from the name and never changes. You decide; the product changes nothing.
     - **Version** becomes four numbers, each 0 to 65535. Missing parts become zeros.
     - **Identity** shows under **Version**. It is remembered. The same application gets the same identity next time, so a new package is an update.
     - **Manifest publisher**, under **Identity**, comes from the signing certificate, not from the **Publisher** field.
@@ -107,8 +110,10 @@ You can see what the product reads from an installer before you start a job.
     | `--no-install-log` | **Logs** | Does not collect the verbose conversion log |
     | `--collect-log <path>` | **Logs** | A log file in the worker to collect. You can give it more than once |
     | `--name <text>` | **Name** | Default: the ProductName of the MSI or of the version resource of the EXE |
-    | `--publisher <text>` | **Publisher** | Default: the Manufacturer of the MSI, or the CompanyName of the EXE |
-    | `--package-version <version>` | **Version** | Default: the ProductVersion of the MSI or of the EXE |
+    | `--publisher <text>` | **Publisher** | Default: the Manufacturer of the MSI, or the CompanyName of the EXE. An EXE with no CompanyName gives the name of its signer |
+    | `--package-version <version>` | **Version** | Default: the ProductVersion of the MSI or of the EXE, or the FileVersion of the EXE |
+
+    `inspect` gives the source of each value: the ProductVersion, FileVersion or CompanyName of the EXE, or its signature.
 
     The options of the **Advanced** window are in the next section. [Command line](command-line.md) has all options.
 
@@ -119,8 +124,8 @@ A job makes one package. **Output** is the first row of column 2:
 - **MSIX**: a signed MSIX package. The job starts it on a clean worker before it ends. This is the default.
 - **AppGo**: an AppVentiX AppGo package, one `.appgo` file. The AppGo Capture Tool of AppVentiX records the
   installation. The host names the file `<PackageName>_<Version>.appgo` from the job's package name and four-part
-  version, for example `7-Zip-26.03-x64-edition_26.3.0.0.appgo`. It does not use the name that the tool gave. An AppGo package is for Windows 11 only. It is not signed. The job does not start it on a clean
-  worker: it ends with the warning "Not tested". Test the package with AppVentiX before you give it to users.
+  version, for example `7-Zip-26.03-x64-edition_26.3.0.0.appgo`. It does not use the name that the tool gave. An AppGo package is for Windows 11 only. The job does not sign the package. It starts the package on a clean worker
+  before the job ends: see [The start test of an AppGo package](#the-start-test-of-an-appgo-package).
 - **App Attach**: an App Attach image of the signed MSIX package, as a VHDX or CIM file, with an AppVentiX
   `.appattach` file. The job builds, signs and tests the MSIX package as usual. Then the host writes the image from
   it. No Microsoft tool is used. The worker then starts the package from the image. The `.appattach` file takes at
@@ -173,6 +178,26 @@ start, it stops with `AP-PK-037`.
 
     `check`, `schedule add` and MCP `convert`, `check_job` and `schedule_package` take the same values.
 
+### The start test of an AppGo package
+
+After the capture, the worker goes back to its baseline. The job installs the package there, starts it, checks that it
+still runs, and removes it. It starts the program that the job named, else the main program of the package, else the
+first shortcut. A package with only a service is tested by that service. A package with no program is installed and
+removed, with a warning.
+
+- The test uses a test file that the AppGo Capture Tool writes in the same capture. The job deletes it on the worker and
+  on the host. It is never in the output folder, the export or the support bundle.
+- A test that fails fails the job: `AP-PK-038` when the package does not install, `AP-VF-002` or `AP-VF-003` when it
+  does not start or does not stay open. The `.appgo` file is then not in the output folder and is not exported. It
+  stays in the job folder, and the job names it.
+- With VHDX, the host checks that the test file has the bytes of the `.appgo` file in it. It does not check the program
+  in front of them. With CIM, the job warns: "The application was tested, not the CIM image."
+- A build of the AppGo Capture Tool that writes no test file gives a package with the warning "Not tested", and the
+  reason. Test that package with AppVentiX before you give it to users.
+- A worker with an agent that is too old is refused (`AP-IM-030`). Update it on the **Workers** screen.
+- For a short time, the drive of the working directory needs about twice the size of the `.appgo` file. With less, the
+  job stops and names the drive.
+
 ## The program to start
 
 A package starts a program through an application in its manifest. The product makes an application from each shortcut that the installer makes. An installer with no shortcut gives a package with no application, and the job fails with `AP-PK-005`.
@@ -224,7 +249,8 @@ These settings apply to one job.
 | Minimum free disk space | `--min-free-disk-gb <n>` | Free space that the worker needs before the capture | 1 to 1024 GB (default 10) |
 | Packaging tool timeout | `--timeout-minutes <n>` | How long the packaging tool can take | 5 to 480 minutes (default 40) |
 | Package identity | `--package-name <name>` | The Name of the package. To Windows, a different Name is a different application | 3 to 50 characters: letters, digits, `.` and `-` |
-| Export the package | `--export`, `--no-export` | Copies the package to the export location. See [Export packages](export.md) | Default: the Settings value |
+| Export the package | `--export`, `--no-export` | Copies the package to the Content Store. See [Export packages](export.md) | Default: the Settings value |
+| Give up on the export after | `--export-idle-minutes <n>` | How many minutes the export of this job may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) | 1 to 1440 minutes. Default: **Settings > Advanced** (30) |
 | Package Support Framework | `--psf`, `--no-psf` | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF. The window shows the choice as off, with a line that says so | On or off (default off) |
 | Restarts | `--restarts <n>` | How many times the worker can restart during a capture with the built-in engine. The installer, you or a shutdown can cause a restart. One restart more stops the job with `AP-IN-020` | 1 to 10 (default 3) |
 | Wait after a restart (minutes) | `--restart-wait-minutes <n>` | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. If the worker is off, start it in this time. A restart that installs updates can take longer | 5 to 30 minutes (default 5) |
@@ -422,18 +448,19 @@ An installer that restarts Windows by itself fails the job with `AP-IN-009`. Use
 | What the built-in engine found | `<workingDir>\jobs\<job id>\engine\`. See below |
 
 An AppGo job puts its `<Name>_<Version>.appgo` file in the output folder, as a package. The host gives the file this name
-from the package name and version of the job, not from the name that the AppGo Capture Tool gave. The export folder is
-that name without `.appgo`. The export copies the file to `<export location>\<Name>_<Version>\`, with no certificate and
-no list of dependencies. Import the file in AppVentiX Central View.
+from the package name and version of the job, not from the name that the AppGo Capture Tool gave. The output folder
+keeps the `.appgo` file. See [The export of an AppGo package](#the-export-of-an-appgo-package).
 
 A job whose package name or version cannot name a file is refused before the worker starts (`AP-PK-030`). A file from the
 worker that is empty or not a zip file fails the job (`AP-PK-013`).
 
 The job also brings back each file that the AppGo Capture Tool writes beside the `.appgo` file. Files in a folder
 below it do not come back. Each file keeps its name and its bytes, and the host does not open it. The files go beside
-the package in the output folder and in the export folder. When the output folder has a file with that name, the new
+the package in the output folder, and beside the unpacked files in the export folder. The export stops when one of them
+has a name that is in the package too, with other content. When the output folder has a file with that name, the new
 file gets `_2`, as the package does. When the package is removed after the export, or with **Free up space**, its files
-are removed too. The AppGo Capture Tool 6.0.4 writes only the `.appgo` file there.
+are removed too. The AppGo Capture Tool 6.0.4 writes the `.appgo` file and the test file there. The test file is never
+brought back.
 
 At most 100 files and 4 GB for all files together come back. The host refuses a file above a limit, and the job is still
 built, with a warning. For a large application, for example AutoCAD, raise the limits in
@@ -468,9 +495,6 @@ where they come from.
 
 A Scheduler item keeps the values of its form, so its jobs use them: see [Scheduler](scheduler.md).
 
-The export copies the companion beside the `.appgo`. **Free up space** and "remove the package after the export"
-remove it with the package.
-
 An App Attach job puts a folder `<Name>_<Version>_<arch>\` in the output folder, as AppVentiX lays it out:
 
 - the image: `<Name>_<Version>.vhdx`, or `<Name>_<Version>.cim` with its `region_` and `objectid_` files;
@@ -478,13 +502,102 @@ An App Attach job puts a folder `<Name>_<Version>_<arch>\` in the output folder,
 - `Backup\<Name>_<Version>_<arch>.msix`, the signed MSIX package.
 
 When a folder of that name is already there, the new folder gets `_2`. The export copies the whole folder to the
-export location. It checks every file against the job first, and copies the `.appattach` file last. If the copy stops, the files
-at the export location stay as they were. The folder stays
+Content Store. It checks every file against the job first, and copies the `.appattach` file last. If the copy stops, the files
+at the Content Store stay as they were. The folder stays
 in the output folder after the export, also after **Export again**. **Settings > Export**, "remove exported packages", does
 not remove it, and **Free up space** does not offer it. Remove it by hand when you no longer need it.
 
 When an App Attach job fails after its folder was placed (start test, revert or cancel), the folder is renamed
 `<folder>.<job ID>.failed`, so it does not look finished. The product keeps it for the log.
+
+### The export of an AppGo package
+
+The output folder keeps the `.appgo` file. An export writes the files that are in it to one folder of the Content
+Store:
+
+- the image: a `.vhdx` file, or a `.cim` file with its `objectid_` and `region_` files;
+- the `.capture-report.txt` file;
+- the `.appgo.json` file, which is written last;
+- the files that the AppGo Capture Tool wrote beside the `.appgo` file, if there are any.
+
+The export adds no certificate. This is the form that the AppGo Capture Tool itself writes, and that Central View and
+the AppVentiX Agent read. It is the same for a job, **Export again** and a Scheduler item. It is also the same for a
+folder, a share and Azure Blob.
+
+The folder is `<package name>_<version>`. If the package in the output folder has a number in its name, such as `_2`,
+the folder has it too. The files keep the names that the tool gave them, so they can differ from the name of the folder.
+
+- **Checks.** The host does not trust the files, because an installer ran on the worker that made them. Automated
+  Packaging compares the `.appgo` file with the one that the job built. It refuses a name that is not a plain file name,
+  and two names that differ only in case. It checks each name and each size. It compares the image with the size and
+  the SHA-256 in the `.appgo.json` file. It never mounts the image. If a check does not pass, the job is **Built, not
+  exported**, and nothing at the Content Store changes.
+- **Limits.** A package has at most 1000 files and 512 GB in all. When the files are over 4 GB, they can be at most
+  100 times as large as the `.appgo` file.
+- **Space.** On a folder or a share, the host first asks for the free space there: the unpacked files, and 64 MB more.
+- **A new export** of the same package replaces all files of the earlier one, when all new files are there. Other files
+  in the folder stay. If the folder has the files of another package, they stay, and the job is **Built, not
+  exported**. Move that folder, then click **Export again**.
+- **An earlier export** that is one `.appgo` file stays as it is. A new export to that folder replaces it with the
+  unpacked files.
+- The job and **Free up space** name the `.appgo.json` file as the exported package. In the JSON answer of `convert`,
+  `exportPath` is that file.
+
+### What the installer wrote for the user
+
+The job log says what the installer wrote for the user.
+
+- **MSIX and App Attach.** The log says what the package has of the user: the number of files and registry values, the
+  largest folders, and the keys with the most values. Some of it can be from Windows. You do nothing. The test of a
+  vendor package has no such lines.
+- **AppGo.** The log has the list of the AppGo Capture Tool: the folders and the registry keys that the installer wrote
+  for the packaging account. This list is not complete. LocalLow, Documents, the desktop, the root of the profile,
+  `HKCU\Software\Classes` and the `Run` key are not in it. The package does not have this data. Most applications make
+  it again when a user starts them.
+
+### User settings and user files (AppGo)
+
+Two choices add the data of the user to an AppGo job. Both are off by default. The order is the job, then its recipe,
+then Settings.
+
+| Choice | What it gives |
+|---|---|
+| **User settings** | A zip beside the `.appgo` file, `<package name>_<version>_usersettings.zip`. Import it in Central View |
+| **User files** | The files of the user, in the package, in a read-only folder of the machine |
+
+=== "GUI"
+
+    1. For every AppGo job, go to **Settings > Advanced > AppGo files**.
+    2. Tick **User settings: a zip for Central View, beside the .appgo file**, **User files: put them in the package**, or both.
+    3. Click **Save AppGo settings**. The next job uses the choice.
+
+    For one job, click **Advanced…** on the **Build** screen, and tick them in the **AppGo files** card.
+
+=== "CLI"
+
+    ```
+    AutomatedPackaging.Cli convert D:\Installers\7z2603-x64.msi --output appgo --appgo-user-settings --appgo-user-files
+    ```
+
+    `--no-appgo-user-settings` and `--no-appgo-user-files` turn the choices off for the job, whatever the recipe or
+    Settings says. A recipe of format version 2 can carry them: see [Recipes](recipes.md#a-recipe-to-share-format-version-2).
+
+The limits:
+
+- **Look at the zip before you import it.** It can hold tokens or passwords of the installation. The product does not
+  change it. An export of the zip goes where the package goes. So each person who can read the Content Store can read it.
+- The zip has only `AppData\Local`, `AppData\Roaming` and `HKCU\Software\<application>`. LocalLow, Documents, the
+  desktop, the root of the profile, `HKCU\Software\Classes` and the `Run` key are not in it.
+- Its values keep the paths of the packaging account, for example `C:\Users\pkgbuilder`.
+- User files reach a user only through a Manage Files user setting. The zip has that setting when you tick both choices.
+  Without it, the files do nothing for a user.
+- When the installer wrote nothing for the user, there is no zip. The job log says so.
+- The zip is a file beside the package. The limits for these files, the export and **Free up space** include it.
+- If you build the package again without this choice, an earlier zip in the Content Store stays there. Remove it
+  yourself.
+- A job that an AI agent starts never asks for this data. Settings and a recipe do not change that.
+- An older agent in the worker cannot give this data. The job is then refused (`AP-IM-030`). Click **Update** for the
+  worker on the **Workers** screen.
 
 ### What the built-in engine found
 

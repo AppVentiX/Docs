@@ -51,7 +51,7 @@ With a licence file:
 
 Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
-To send nothing, untick **Check for product updates**.
+To send nothing, untick **Check for product updates**. Keep **Also show pre-releases** off, unless you want to test a version before its release.
 
 ![Settings, Product updates](images/ic-updates.png)
 
@@ -78,7 +78,7 @@ A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the export location. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
 
 === "GUI"
 
@@ -140,10 +140,10 @@ Select **Follow Windows**, **Light** or **Dark**. The change is immediate, and o
 
 ## 9. Export
 
-Optional. A package is always in the folder of the finished packages on this host. Export also copies it to a share, for example for AppVentiX Central View. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
+Optional. A package is always in the folder of the finished packages on this host. Export also copies it to the **Content Store** that AppVentiX uses: a share, a folder, or a container in Azure Blob. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
 
-1. Enter the **Export location**, for example `\\server\share\packages`.
-2. Give the computer account of this host write access to it.
+1. Enter the **Content Store**, for example `\\server\share\packages`.
+2. Give the computer account of this host write access to it. A share that does not know this account, for example a NAS in a workgroup, needs saved credentials. See [Credentials of the share](export.md#credentials-of-the-share).
 3. Tick **Export every successful package…** if you want that.
 4. Click **Save export**.
 
@@ -184,7 +184,8 @@ Change nothing for the first package.
 
 - **MANAGED NAME PREFIX:** the names of the workers start with `PKGMGR-`. Change it only when other virtual machines on this host use that name, and before you build the first worker.
 - **CONVERSION ENGINE:** the built-in engine. You can select Microsoft's MSIX Packaging Tool here, or for one job in **Advanced…** on the Build screen. The packaging tool is necessary also with the built-in engine: each worker build installs it.
-- **APPGO FILES:** 4 gigabytes and 100 files. Only for AppGo packages of large applications.
+- **APPGO FILES:** 4 gigabytes and 100 files. Only for AppGo packages of large applications. **User settings** and **User files** are off.
+- **EXPORT:** a job gives up on its export after 30 minutes without progress.
 - **WORKER INTERNET:** off. See [Internet for a worker](worker-internet.md) when an installer must download something.
 
 ![Settings, Advanced](images/ic-advanced.png)
@@ -214,11 +215,13 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
 
 ## The Windows media
 
-A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, or later on the tab **OS media**. In short:
+A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, or later on the tab **OS media**. The tab **OS media** has no button that adds files. In short, on the last page of host preparation:
 
-1. Copy the two ISOs into the folder of their release. Do not move them.
-2. Copy the package and the licence file of the MSIX Packaging Tool into `Distro\Tools`.
+1. At the release, click **Add ISO files…**, and select the two ISOs. The product copies them into the folder of that release.
+2. In the card of the packaging tool, click **Add files…**, and select the package and the licence file of the MSIX Packaging Tool.
 3. Click **Scan and prepare**.
+
+**Open folder** is for a copy by hand. Copy the files, do not move them.
 
 [First use](first-use.md#page-9-windows-media) shows each click.
 
