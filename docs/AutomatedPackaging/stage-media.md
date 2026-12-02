@@ -6,7 +6,7 @@ A worker is built from media that you supply. The files go in folders of the wor
 
 Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file.
 
-**On a host with internet,** click **Download** in the card **THE MSIX PACKAGING TOOL** on the **Media** page of host preparation. It gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither. A new version of the tool needs a new version of the product.
+**On a host with internet,** click **Download** in the card **THE MSIX PACKAGING TOOL** on the **Media** page of host preparation. It gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
 
 **On a host with no internet,** download the two files on a computer with internet access:
 
