@@ -87,7 +87,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | **Windows SDK tools** (`makeappx`, `signtool`) | Yes | **Download** gets the pinned package from Microsoft into `<workingDir>\Tools`, and keeps only files signed by Microsoft. An installed Windows SDK is found too |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | **Download** puts `adksetup.exe` in `<workingDir>\Tools`. **Apply the changes** installs it. When the row says **Installed:**, the ADK is there |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | **Download** gets the pinned release and the Visual C++ runtime into `<workingDir>\Tools\psf` |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | **Copy from console** copies the AppGo Capture Tool of the AppVentiX Management Console on this host. **Add file…** copies the file that AppVentiX gave you. See [The AppGo Capture Tool](#the-appgo-capture-tool) |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | **Copy from console** copies the AppGo Capture Tool of the AppVentiX Management Console on this host. **Add file…** copies the file that AppVentiX gave you. See [The AppGo Capture Tool](#the-appgo-capture-tool). Jobs use the console's own file when it passes the same check, else this copy. |
     | **MSIX Packaging Tool** (its own card, below the rows) | Yes | **Download** gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. **Add files…** copies files that you downloaded on another computer |
 
     The MSIX Packaging Tool card keeps the package only when Microsoft signed it. It keeps the licence file only when it is the file that the product knows. It gets only a file that is not there. If one of the two fails, it keeps neither, and the card says why in one line. When both files are there, the card has no **Download**.
@@ -243,7 +243,9 @@ What this means every day:
 
 ### The AppGo Capture Tool
 
-An AppGo job needs the AppGo Capture Tool of AppVentiX. The product does not install it. Jobs use only this copy:
+An AppGo job needs the AppGo Capture Tool of AppVentiX. The product does not install it.
+
+When the AppVentiX Management Console is installed on this host, a job uses the console's own file where it is. Thus an update of the console also updates the tool. The product finds the console through its entry in **Installed apps**. A job uses the console's file only when it passes the check below and only administrators can change it. If not, the job uses the copy in the tools folder, and the job log and the status say why:
 
     <working directory>\Tools\appgo\AppGo Capture Tool.exe
 
@@ -257,7 +259,8 @@ Both copy the file only when it is signed by AppVentiX B.V., or is a build that 
 says why and copies nothing. You can also copy the file yourself. Only an administrator can write in the `Tools`
 folder.
 
-Each job checks the file in the same way before it uses it. If the check fails, the job stops before a worker starts
-(`AP-PK-031`). After an upgrade of the product, update each Windows 11 worker on the **Workers** screen.
+Each job checks the file in the same way before it uses it. If no file passes the check, the job stops before a worker
+starts (`AP-PK-031`). The message gives the reason for each file. The job log names the file that the job used, with its
+SHA-256. **Settings** > **Status**, group **Packaging tools**, shows the file that jobs use. After an upgrade of the product, update each Windows 11 worker on the **Workers** screen.
 
 Next: [Stage media](stage-media.md).

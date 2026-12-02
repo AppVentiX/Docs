@@ -319,7 +319,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **Windows SDK tools** | Yes | Click **Download**. The product gets `makeappx` and `signtool` from Microsoft, and keeps only files signed by Microsoft. It also finds an installed Windows SDK |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Nothing: **Apply the changes** installs them. When the row says **Installed:**, they are there |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Click **Download** if your jobs need it |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Copy from console** when the AppVentiX Management Console is on this host. Or click **Add file…**, and select the file that AppVentiX gave you |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Copy from console** when the AppVentiX Management Console is on this host. Or click **Add file…**, and select the file that AppVentiX gave you. Jobs use the console's own file when it passes the same check, else this copy. |
     | **MSIX Packaging Tool** (its own card, below the rows) | Yes | See [The packaging tool](#the-packaging-tool) below |
 
     A download shows that it runs, and then one line: what came, or why it did not complete. On a host with no internet, the line says so, and nothing changes.
