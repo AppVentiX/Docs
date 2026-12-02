@@ -42,6 +42,7 @@ Select a row that says **Not downloaded**, then click **Download**. The product 
 | Item | Source |
 |---|---|
 | Visual C++ v14 Redistributable (x64, x86) | Microsoft's permanent links |
+| Visual C++ 2013, 2012, 2010, 2008 and 2005 Redistributable (x64, x86) | Microsoft's links to the last release of each. These files do not change. End of life |
 | Edge WebView2 Runtime (x64, x86) | The Evergreen standalone installer |
 | .NET Framework 4.8.1 | The offline installer |
 | .NET Desktop Runtime 6.0, 7.0, 8.0, 9.0 and 10.0 (x64) | Microsoft's .NET release data |
@@ -49,7 +50,11 @@ Select a row that says **Not downloaded**, then click **Download**. The product 
 | ASP.NET Core Runtime 6.0, 7.0, 8.0, 9.0 and 10.0 (x64) | Microsoft's .NET release data |
 | PowerShell 7 (x64) | The newest release on `github.com/PowerShell/PowerShell` that has a Windows MSI and a `hashes.sha256` file. Drafts and prereleases are not used |
 
-An item that Microsoft no longer supports shows **End of life** beside its name, before and after the download. The product uses the end date that Microsoft gives for each .NET version: 6.0 on 2024-11-12, 7.0 on 2024-05-14, 8.0 and 9.0 on 2026-11-10, and 10.0 on 2028-11-14. You can still use the item. Use it only for an application that needs that version.
+An item that Microsoft no longer supports shows **End of life** beside its name, before and after the download. The product uses the end date that Microsoft gives for each .NET version: 6.0 on 2024-11-12, 7.0 on 2024-05-14, 8.0 and 9.0 on 2026-11-10, and 10.0 on 2028-11-14. A Visual C++ runtime before v14 has the end date of its Visual Studio: 2013 on 2024-04-09, 2012 on 2023-01-10, 2010 on 2020-07-14, 2008 on 2018-04-10 and 2005 on 2016-04-12.
+
+The list does not show the items to download that are end of life. To see them, select **Show end-of-life items** above the list. Beside the box, the screen tells you how many items it does not show. The box is clear when the application starts. An item in the library always shows, with its label.
+
+You can still download and use an end-of-life item. Use it only for an application that needs that version.
 
 The product does not keep a download in these conditions:
 
@@ -61,7 +66,9 @@ In each case, click **Download** again.
 
 After the download, check the **On the target** text of the item, under **Edit…**.
 
-**Check for updates**, above the list, asks the vendors for newer versions of these items. An item with an update shows **Update available**, and a button **Update to …**. For PowerShell 7, the check uses the same rule as the download: the newest release with a Windows MSI. The result tells you which release that is.
+**Check for updates**, above the list, asks the vendors for newer versions of these items. An item with an update shows **Update available**, and a button **Update to …**. For PowerShell 7, the check uses the same rule as the download: the newest release with a Windows MSI. The result tells you which release that is. The Visual C++ runtimes before v14 do not change, so the check does not ask about them.
+
+<!-- PICTURE prerequisites.png: take again. The screen now has the check box "Show end-of-life items" above the list, beside "Check for updates" -->
 
 ### Add your own
 
@@ -144,7 +151,7 @@ The [Scheduler](scheduler.md) tests a vendor MSIX from WinGet as it is. WinGet c
 
 - The test takes the newest item of that download that is not retired. It installs the item as a conversion installs a prerequisite, with its arguments, success codes and detection rule. Then the worker restarts one time, before the test installs the package. The worker is reverted after the test.
 - An item that its detection rule finds on the worker does not run, and the worker does not restart.
-- With no such item in the library, the version is not tested (`AP-PK-028`). The message names the library entry with its vendor, as the list shows it. For `Microsoft.DotNet.DesktopRuntime.8`, download "Microsoft .NET Desktop Runtime 8.0 (x64)" on the **Prerequisites** screen.
+- With no such item in the library, the version is not tested (`AP-PK-028`). The message names the library entry with its vendor, as the list shows it. For `Microsoft.DotNet.DesktopRuntime.8`, download "Microsoft .NET Desktop Runtime 8.0 (x64)" on the **Prerequisites** screen. For an end-of-life runtime, the message tells you to select **Show end-of-life items** on that screen first, then to download the item.
 - The product does not install other packages that WinGet names, for example PowerToys, Teams or Intel OpenVINO.
 
 ## On an image
