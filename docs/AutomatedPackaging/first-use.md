@@ -26,9 +26,9 @@ The pages for later are linked. You do not need them now.
 - The Features on Demand ISO of Windows 11 25H2. Microsoft calls it Languages and Optional Features. It is the only source of the capture driver, and the worker cannot make packages without that driver.
 - The MSIX Packaging Tool. It is necessary also when you use the built-in engine.
 - The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
-
-On a host with internet, host preparation downloads the MSIX Packaging Tool and its licence file for you, from Microsoft.
 - A Windows licence for the worker. The worker is a real Windows computer, so it needs its own licence.
+
+On a host with internet, host preparation can download the MSIX Packaging Tool and its licence file from Microsoft. It does this only when you click **Download**.
 
 **A second computer with Windows 11.** You install the package there. Do not use the host or a worker: you want to see that the package works on a computer that did not make it.
 
