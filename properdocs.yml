@@ -99,6 +99,7 @@ extra:
     - Settings: AutomatedPackaging/settings.md
     - Command line: AutomatedPackaging/command-line.md
     - Troubleshooting: AutomatedPackaging/troubleshooting.md
+    - Release notes: AutomatedPackaging/release-notes/index.md
     - Error codes: AutomatedPackaging/error-codes.md
     - For testers:
     - Report findings with an AI: AutomatedPackaging/tester-kit.md
