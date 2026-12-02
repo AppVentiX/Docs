@@ -21,7 +21,9 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     Click **Build image**, at the bottom of the window. If something is in the way, the window shows each problem at the left of the button before anything starts.
 
-    During the build, a bar of thirteen segments shows the steps. Each segment shows the number of its step. Segment 4, **Install Windows updates**, shows **Skipped**: only an update of a worker uses it. Hold the pointer on a segment to see its name. Under the bar, "Step N of 13: …" shows the current step, and each completed step shows its time. **Stop**, at the bottom of the window, cancels the build. You can close the window: the build goes on, and the **Workers** tab shows it.
+    During the build, a bar of thirteen segments shows the steps. Each segment shows the number of its step. Segment 4, **Install Windows updates**, shows **Skipped**: only an update of a worker uses it. Hold the pointer on a segment to see its name. Under the bar, "Step N of 13: …" shows the current step, and each completed step shows its time. **Stop**, at the bottom of the window, cancels the build. You can close the window: the build goes on. While it runs, the button **Build a worker…** on the Workers screen shows the machine and the step, for example **Building PKGMGR-VMW001, step 6 of 13**. Click the button to open the window of the build again.
+
+    One build runs at a time. When the build ends, the button shows **Build a worker…** again. The next click opens the window on the form, with the values of the last build. The steps and the result of the last build are not shown again.
 
 === "CLI"
 
