@@ -1,15 +1,19 @@
 # Stage media
 
-A worker is built from media that you supply. The files go in folders of the working directory. The **Windows media** page of host preparation copies them there for you, or you copy them yourself. The product then prepares the Windows ISOs. You do that on the last page of host preparation, **Windows media**, or on the **OS media** tab of the application. The command line has no command for it.
+A worker is built from media that you supply. The files go in folders of the working directory. The **Media** page of host preparation downloads the packaging tool and copies the ISOs there for you, or you copy them yourself. The product then prepares the Windows ISOs. You do that on the last page of host preparation, **Media**, or on the **OS media** tab of the application. The command line has no command for it.
 
 ## 1. The packaging tool
 
-Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file. Download them on a computer with internet access.
+Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file.
+
+**On a host with internet,** click **Download** in the card **THE MSIX PACKAGING TOOL** on the **Media** page of host preparation. It gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither. A new version of the tool needs a new version of the product.
+
+**On a host with no internet,** download the two files on a computer with internet access:
 
 1. Open Microsoft's page [Using the MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment).
 2. Under **Get the MSIX Packaging Tool**, click **Download 1.2024.405.0 MSIX Packaging Tool**. You get the bundle, for example `MSIXPackagingtoolv1.2024.405.0.msixbundle`.
 3. Below it, click **Offline copy of the license**. You get the licence, for example `MSIXPackagingtoolv1.2024.405.0.License.xml`.
-4. Put both files in `<workingDir>\Distro\Tools`. One copy serves all releases. **Add files…** on the **Windows media** page of host preparation copies them there for you.
+4. Put both files in `<workingDir>\Distro\Tools`. One copy serves all releases. **Add files…** on the **Media** page of host preparation copies them there for you.
 
 The two links go directly to `download.microsoft.com`. No sign-in is necessary. The version in the link text changes when Microsoft publishes a new release. Use the bundle and the licence of the same version.
 
@@ -37,7 +41,7 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |
     | "No packaging tool package. The product ships no Microsoft binaries." | The bundle or the licence is missing. The text does not say which. Look in `<workingDir>\Distro\Tools` for both files |
 
-    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. Page 5, **Media**, also counts only whether the folder has files: "This page does not check which tool files are there."
+    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. Page 8, **Media**, shows one line for the package and one for the licence file.
 
 === "CLI"
 
@@ -56,6 +60,7 @@ If you build an image while a file is missing, the build stops at step 1, **Chec
 The application rebuilds the Windows ISOs with `oscdimg`, from the ADK Deployment Tools.
 
 - **Apply the changes** in host preparation downloads `adksetup.exe` into `<workingDir>\Tools`. It then installs only the Deployment Tools.
+- The row **Windows ADK Deployment Tools** on the **Media** page says **Installed:** when they are there. Its **Download** only gets `adksetup.exe` for Apply.
 - On a host with no internet, put `adksetup.exe` in `<workingDir>\Tools` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
 
 To install the Deployment Tools manually:
@@ -79,7 +84,7 @@ For each release, put **both** ISOs in `<workingDir>\_import\<release>`. For exa
 
 For Windows 11, Microsoft calls the second one Languages and Optional Features. Windows 11 24H2, Windows 11 25H2 and Windows Server 2025 use the same one. You get both with a volume licence: **Microsoft 365 admin center > Billing > Your products > Volume licensing**.
 
-**Add ISO files…** on the **Windows media** page of host preparation copies the two ISOs into the folder of a release for you. See [What the Windows media page shows](#what-the-windows-media-page-shows). The **OS media** tab has no such button.
+**Add ISO files…** on the **Media** page of host preparation copies the two ISOs into the folder of a release for you. See [What the Media page shows](#what-the-media-page-shows). The **OS media** tab has no such button.
 
 The folder name tells the product the release of the two ISOs. See [Supported Windows releases](requirements.md#supported-windows-releases) for the folder names.
 
@@ -87,7 +92,7 @@ In the window, a right-click on a row of the **OS media** list opens a menu with
 
 ## 4. Scan and prepare
 
-The **Windows media** page of host preparation does this too: see [The Windows media page](prepare-host.md#the-windows-media-page). This is the procedure in the application:
+The **Media** page of host preparation does this too: see [The Media page](prepare-host.md#the-media-page). This is the procedure in the application:
 
 1. In the application, click the **OS media** tab (Ctrl+5). While a release is not ready, the **OS media** tab shows a count, for example **2 waiting**. You see the count from all screens. The tab is grey until this host is prepared, as **Build** and **Workers** are.
 2. Click **Look again** after you add files or install the ADK. It reads the drop folders again, and checks again for `oscdimg`.
@@ -114,11 +119,11 @@ A rebuild takes several minutes for each ISO. A moving bar shows in the panel at
 
 The release is ready when the right panel says "Installation media and capture driver both staged — ready to build a worker". Its badge then shows **ready**. The other badges are **partway** (one of the two ISOs) and **not staged**.
 
-## What the Windows media page shows
+## What the Media page shows
 
-This is page 9 of host preparation. It copies your files into the folders, and tells you what is in them.
+This is page 8 of host preparation. First it gets the software: see [The Media page](prepare-host.md#the-media-page). Then it copies your files into the folders, and tells you what is in them.
 
-- **Add ISO files…** at a release copies the ISOs that you select into the folder of that release. **Add files…** does the same for the two files of the packaging tool, into `Distro\Tools`. The product copies as an administrator. Your own account needs no permission to the folder.
+- **Add ISO files…** at a release copies the ISOs that you select into the folder of that release. **Add files…** does the same for the two files of the packaging tool, into `Distro\Tools`. **Download** in the card of the packaging tool gets both files from Microsoft. The product copies as an administrator. Your own account needs no permission to the folder.
 - The window shows the drives of the account that runs host preparation. If a network drive is not there, type the path of the share as the file name, for example `\\server\share`.
 - A file that OneDrive keeps online is downloaded while it is copied.
 - The product asks for the space of all files first, and keeps 512 MB free on the drive.
@@ -167,6 +172,6 @@ The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it
 
 **Add ISO files…** always copies. If you put files in the folder yourself, copy them, do not move them. A file that you move on the same drive can keep the permissions of its old folder. The check **Working directory access** can then fail, and **Build**, **Workers** and **OS media** are locked until you apply host preparation again.
 
-The product repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. The product refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on the **Windows media** page of host preparation.
+The product repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. The product refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on the **Media** page of host preparation.
 
 Next: [Build a worker image](build-image.md).

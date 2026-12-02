@@ -4,39 +4,57 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
 === "GUI"
 
+    Host preparation starts by itself in two cases:
+
+    - At a first installation, the last page of the installer has the box **Prepare this host now**, ticked. Click **Finish**, and host preparation starts. At an upgrade, the box is not ticked. An unattended installation starts nothing.
+    - On a host where host preparation never applied its changes, the application starts it at once when it opens. It goes to **Settings > This host** first. It does not start a second wizard when one is open already.
+
+    To start it yourself:
+
     1. Start **Automated Packaging** from the Start menu.
     2. Go to **Settings > This host**, and click **Prepare this host…**.
 
-    The wizard has nine pages, with a bar across the top. The top right corner shows, for example, "Step 1 of 9". **Nothing changes this machine before page 8, Apply.** The coloured button at the bottom right is the next step: **Next** on pages 1 to 7, then **Apply the changes**. After the run, it is **Next** when the host is prepared and needs no restart. On a host that is prepared already, **Next** is there before the run too, but **Apply the changes** is the coloured button.
+    If you close the wizard before **Apply the changes**, nothing changes. The application asks you nothing, and checks this host. Its next start opens the wizard again, until you apply.
+
+    The wizard has eight pages, with a bar across the top. The top right corner shows, for example, "Step 1 of 8". **Nothing changes this machine before page 7, Apply.** The coloured button at the bottom right is the next step: **Next** on pages 1 to 6, then **Apply the changes**. After the run, it is **Next** when the host is prepared and needs no restart. On a host that is prepared already, **Next** is there before the run too, but **Apply the changes** is the coloured button.
+
+    The bar marks each page behind you with a tick. **This host** has its own mark:
+
+    | Mark at **This host** | Meaning |
+    |---|---|
+    | Blue circular arrow | **Apply the changes** puts right what is in the way |
+    | Orange warning mark | Something needs you |
+    | Tick, after **Apply the changes** | Nothing is left |
+    | Red cross, after **Apply the changes** | A change failed |
+    | Blue circular arrow, after **Apply the changes** | The restart or the sign-in settles the rest |
+
+    <!-- PICTURE wizard-what-changes.png: page 1, What this will change, with the bar of eight steps and the sentence about step 8, Media -->
 
     ![Host preparation, page 1: What this will change, with the eight changes that it can make](images/wizard-what-changes.png)
 
     | # | Page | What it does |
     |---|---|---|
-    | 1 | **What this will change** | Lists every change to the host that host preparation can make |
+    | 1 | **What this will change** | Lists every change to the host that host preparation can make. After Apply, step 8 gets the software and the ISO files. Step 8 downloads nothing until you click **Download** |
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it |
     | 3 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
-    | 4 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
-    | 5 | **Media** | What a worker is built from, and the folder for each item. On a new host, **NEXT STEPS** lists what you do after Apply. **Download** gets `adksetup.exe` into `<workingDir>\Tools` |
-    | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
-    | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
-    | 8 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS** |
-    | 9 | **Windows media** | Helps you to put the media in its folders, and prepares it. Only on a prepared host that needs no restart. You can skip it |
+    | 4 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The page opens on **In the way** when something is in the way. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
+    | 5 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
+    | 6 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
+    | 7 | **Apply** | Lists what **Apply the changes** fixes. After the run, it shows what is done, what did not work, and what is still in the way. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS** |
+    | 8 | **Media** | First the software that the product does not include. Then the Windows ISO files: it copies them into their folders and prepares them. At the end, one sentence tells if this host can build a worker and run a job. Only on a prepared host that needs no restart. You can skip it |
 
-    !!! warning "Leave the settings of pages 3 and 6 at their defaults"
+    !!! warning "Leave the settings of pages 3 and 5 at their defaults"
         You can type in the fields, but the product uses only the defaults.
 
         - **Virtual switch** and **Host address**: workers always use the switch `PkgRobot-Internal`, and may connect only to `172.31.7.1`. With other values, host preparation makes a switch or an address that no worker uses.
         - **Host port**: the page does not keep a different value. Workers may connect only to port `8443`.
         - **Managed name prefix**: the page shows `PKG-`, and does not keep a different value. The product uses the prefix under **Settings > Advanced**, `PKGMGR-` by default.
         - **Worker folder**: workers always go to `<workingDir>\Workers`.
-        - Page 6: workers built from the Workers screen always use the account `pkgbuilder` and a generated password.
+        - Page 5: workers built from the Workers screen always use the account `pkgbuilder` and a generated password.
+
+    <!-- PICTURE wizard-hypervisor.png: page 3, The hypervisor, with the bar of eight steps. Managed name prefix shows PKG- -->
 
     ![Host preparation, page 3: The hypervisor. Managed name prefix shows PKG-](images/wizard-hypervisor.png)
-
-    Page 5, **Media**, shows what a worker is built from, and the folder for each item:
-
-    ![Host preparation, page 5: Media](images/wizard-media.png)
 
     ### What happens to each line
 
@@ -47,42 +65,62 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "Nothing to do." | The check passes |
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
     | "The restart settles this. Then apply the changes again." | Nothing now. Apply, restart, and apply again |
+    | "Step 8, Media, helps you with this." | A next step, not in the way. The item has a blue information mark. After Apply, page 8 helps you with it |
     | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
 
     At the first run, many items are in the way. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
 
-    **NEXT STEPS** is apart from the checks. It lists what you do after Apply: supply the Windows media and the MSIX Packaging Tool, and prepare the media. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
+    On a new host, **Apply the changes** creates the working directory, and then page 8 gets the media. So the **Media** item says **Step 8, Media, helps you with this.** A warning about the media or the ADK says it too. Without a working directory, page 8 cannot help, and the item needs you.
+
+    **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after Apply: supply the Windows media and the MSIX Packaging Tool, and prepare the media. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
     **Hardware virtualisation** fails in a virtual machine without nested virtualization. The **Hyper-V role** is then not offered, and no restart is asked for. This check is only for Hyper-V on this host.
 
-    ### The Windows media page
+    ### The Media page
 
-    Page 9 does the same as the **OS media** tab. It also copies your files into the folders, and shows what is in them. [First use](first-use.md#page-9-windows-media) has each click, and [Stage media](stage-media.md#what-the-windows-media-page-shows) has the states.
+    Page 8 comes after **Apply the changes**, with **Next**. It has three parts: **Software**, **Windows ISO files**, and at the end one sentence about this host. The bottom bar of the page shows that sentence too. [First use](first-use.md#page-8-media) has each click, and [Stage media](stage-media.md#what-the-media-page-shows) has the states.
 
-    - **Add ISO files…** at a release copies the ISOs that you select into its folder, and selects the release. **Add files…** copies the two files of the packaging tool. The product copies as an administrator, so your own account needs no permission to the folder.
+    **Software.** One row for each program that the product does not include. Each row shows if the program is on this host, as a job judges it, and **Required** or **Optional**. Nothing is downloaded until you click **Download**. A download shows that it runs, and then one line: what came, or why it did not complete. A row whose program is there has no button.
+
+    | Row | Required | The button |
+    |---|---|---|
+    | **Windows SDK tools** (`makeappx`, `signtool`) | Yes | **Download** gets the pinned package from Microsoft into `<workingDir>\Tools`, and keeps only files signed by Microsoft. An installed Windows SDK is found too |
+    | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | **Download** puts `adksetup.exe` in `<workingDir>\Tools`. **Apply the changes** installs it. When the row says **Installed:**, the ADK is there |
+    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | **Download** gets the pinned release and the Visual C++ runtime into `<workingDir>\Tools\psf` |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | **Copy from console** copies the AppGo Capture Tool of the AppVentiX Management Console on this host. **Add file…** copies the file that AppVentiX gave you. See [The AppGo Capture Tool](#the-appgo-capture-tool) |
+    | **MSIX Packaging Tool** (its own card, below the rows) | Yes | **Download** gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. **Add files…** copies files that you downloaded on another computer |
+
+    The MSIX Packaging Tool card keeps the package only when Microsoft signed it. It keeps the licence file only when it is the file that the product knows. It gets only a file that is not there. If one of the two fails, it keeps neither, and the card says why in one line. When both files are there, the card has no **Download**.
+
+    **Windows ISO files.** This part does the same as the **OS media** tab. It also copies your files into the folders, and shows what is in them.
+
+    - **Add ISO files…** at a release copies the ISOs that you select into its folder, and selects the release. The product copies as an administrator, so your own account needs no permission to the folder.
     - The product asks for the space first, and keeps 512 MB free. Before it replaces a file with the same name, it asks. If it is the same file, it says so and copies nothing.
     - **Open folder** is for a copy by hand. It makes the folder of the release when it is not there, opens it and selects the release. Copy the files, do not move them.
     - Only one preparation or copy runs at a time, in the application or in host preparation.
     - **Scan and prepare** prepares each selected release that is complete, one after the other. It needs the ADK Deployment Tools, which **Apply the changes** installs.
     - **Cancel** stops the preparation. The ISO that was not complete is removed, and an ISO that was complete stays. The button then says **Try again**.
+
+    **This host.** At the end, one sentence tells if this host can build a worker and run a job. That needs the Windows SDK tools, the MSIX Packaging Tool with its licence file, and one prepared Windows release. If something is missing, the page lists it. An optional program that is not there is named, but does not stop the host.
+
     - **Skip, I do this later** leaves the steps and shows what is ready. When all is ready, the button says **Finish**. It is not available while a preparation runs.
     - What you skip stays in **NEXT STEPS**, here and on **Settings > This host**.
     - When you close the window during a preparation, it asks "Stop the preparation and close?"
 
     The page does not build a worker. A release whose support ended shows **End of support** with a date. You can still build and use such a worker.
 
-    <!-- PICTURE wizard-windows-media.png: page 9, Windows media, with Add ISO files… at each release and Add files… in the card of the packaging tool -->
+    <!-- PICTURE wizard-media-page.png: page 8, Media, with the Software rows, Add ISO files… at each release, the card of the packaging tool with Download, and the sentence about this host -->
 
-    <!-- PICTURE wizard-windows-media-end-of-support.png: page 9 with a release that shows End of support and its date -->
+    <!-- PICTURE wizard-media-end-of-support.png: page 8 with a release that shows End of support and its date -->
 
     ### After Apply
 
     | The Apply page says | Do this |
     |---|---|
     | "This machine has to restart before they take effect…" | Click **Restart now**. The wizard opens again at your next sign-in, on the Apply page. Click **Apply the changes** again. Set again any value that you changed on the other pages |
-    | "Sign out and back in before running a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
+    | "Sign out and sign in again before you run a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
     | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
-    | "This host is prepared. Close the Automated Packaging window and open it again…" | Click **Next**: page 9 helps you with **NEXT STEPS**. Or close the application, start it again, and do them in order. A build is refused until they are done |
+    | "This host is prepared. Close the Automated Packaging window and open it again…" | Click **Next**: page 8, **Media**, helps you with the software and **NEXT STEPS**. Or close the application, start it again, and do them in order. A build is refused until they are done |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
@@ -127,6 +165,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 2 | It could not run: incorrect arguments, or no hypervisor |
     | 3010 | Fixes applied. Restart the host, then run `--apply` again |
     | 3011 | Fixes applied. Sign out of Windows and sign in again |
+    | 1602 | The window only: it was closed before **Apply the changes** |
 
     !!! note "In a script"
         The program is a window program that uses your console. In `cmd`, the prompt comes back before the report shows. To get the exit code, wait for the process: `start /wait` in `cmd`, or `Start-Process -Wait -PassThru` in PowerShell.
@@ -183,7 +222,7 @@ This check gives a warning when `NT SERVICE\AutomatedPackaging` is not in Hyper-
 
 The application runs elevated. It runs the signing tools in `<workingDir>\Tools`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **This host** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
 
-**Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result names each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it, and add it again with **Add ISO files…** on the **Windows media** page.
+**Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result names each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it, and add it again with **Add ISO files…** on the **Media** page.
 
 The check also finds a file or a folder that was **moved** into the working directory and kept the permissions of its earlier place. **Apply the changes** gives it the permissions of the folder. It does not change the owner.
 
@@ -204,13 +243,21 @@ What this means every day:
 
 ### The AppGo Capture Tool
 
-An AppGo job needs the AppGo Capture Tool of AppVentiX. The product does not install it. Copy the file that
-AppVentiX gave you to:
+An AppGo job needs the AppGo Capture Tool of AppVentiX. The product does not install it. Jobs use only this copy:
 
     <working directory>\Tools\appgo\AppGo Capture Tool.exe
 
-Only an administrator can write in the `Tools` folder. Each job checks the file before it uses it: it must be signed
-by AppVentiX B.V., or be a build that the product knows. Otherwise the job stops before a worker starts
+The **Media** page of host preparation puts it there, in the row **AppGo Capture Tool**:
+
+- **Copy from console**: when the AppVentiX Management Console is installed on this host, the page copies its AppGo
+  Capture Tool. After an update of the console, the page shows the button again if the console has a different build.
+- **Add file…**: select the file that AppVentiX gave you.
+
+Both copy the file only when it is signed by AppVentiX B.V., or is a build that the product knows. If not, the page
+says why and copies nothing. You can also copy the file yourself. Only an administrator can write in the `Tools`
+folder.
+
+Each job checks the file in the same way before it uses it. If the check fails, the job stops before a worker starts
 (`AP-PK-031`). After an upgrade of the product, update each Windows 11 worker on the **Workers** screen.
 
 Next: [Stage media](stage-media.md).

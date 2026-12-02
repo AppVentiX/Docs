@@ -24,7 +24,9 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
     4. On the **Improvement data** page, select **Off**, **Minimal** or **All**. Off is selected. See [Improvement data](settings.md#improvement-data).
     5. On the **AI agents** page, leave the box as it is, and click **Next**. This page shows only at the first installation on a host.
     6. On the **Ready to install** page, click **Install**.
-    7. Complete the installation.
+    7. On the last page, leave **Prepare this host now** ticked, and click **Finish**. Host preparation starts. Windows asks for an administrator first. See [Prepare the host](prepare-host.md).
+
+    **The last page.** At a first installation, the box **Prepare this host now** is ticked. At an upgrade, it is not ticked. A repair or a removal does not show it. If you untick the box, the application starts host preparation at its first start.
 
     **The AI agents page.** Tick **Add my account to AppVentiX Packaging Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
@@ -40,6 +42,8 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
     ```
 
     Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AutomatedPackaging`.
+
+    An unattended installation shows no last page, and does not start host preparation. The application starts host preparation at its first start on this host. Or run `AutomatedPackaging.PrepareHost.exe --apply`: see [Prepare the host](prepare-host.md).
 
     The installer asks which improvement data this host keeps: **Off**, **Minimal** or **All**. Off is selected. For an unattended installation, add `IMPROVEMENTDATA=Off`, `Minimal` or `All`.
 
