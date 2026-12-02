@@ -265,3 +265,21 @@ html {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* The version menu of the Automated Packaging pages (overrides/main.html, BL-540). */
+.ap-version-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+}
+.ap-version-menu select {
+  flex: 1;
+  padding: 0.2rem 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--md-default-bg-color);
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.1rem;
+}

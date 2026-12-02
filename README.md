@@ -102,11 +102,28 @@ The Automated Packaging pages are written from the product repository (its custo
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1 -ProductRepo 'C:\path\to\AutomatedPackaging'
 ``` Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` links the tabs of a page, but each page of the section opens on `GUI` (`overrides/partials/javascripts/content.html`).
 
+### Versions of Automated Packaging (BL-540)
+
+The pages in `docs/AutomatedPackaging/` are the **Latest** version. A frozen version is a folder `docs/AutomatedPackaging/<major.minor>/` with a copy of them, made at a release by the product's release steps:
+
+```powershell
+.\scripts\New-AutomatedPackagingVersion.ps1 -Version 1.1.0
+```
+
+Nothing else lists the versions: `hooks.py` takes each folder whose name is `x.y` as a frozen version. Then:
+
+- `overrides/main.html` shows a **Version** menu in the sidebar of every Automated Packaging page (it shows once a copy exists), the banner "An earlier version" on a frozen page, and the sidebar of that version, with the entries whose page the copy has.
+- A frozen page is left out of both search indexes, the sitemap and search engines (`noindex`). A search finds the latest version only.
+- The copy has no `release-notes/`, `downloads/` or tester kit pages. A frozen version is changed by hand, in its folder, and only to correct it.
+- `ap-releases.json`, which the product reads at `https://docs.appventix.com/ap-releases.json`, is `docs/ap-releases.json`, outside the folder that is copied. The build puts each file of `docs/` at the root of the site.
+
+The release notes are `docs/AutomatedPackaging/release-notes/<x-y-z>.md`, one file for each version, with `index.md` as the list. The product's `scripts/New-ReleaseNotesDraft.ps1` drafts a file and adds the line to the index; the form is in the product's `guides/releasing.md`.
+
 ### Bring a hidden section into the site
 
 1. Add its pages to `nav:` in `properdocs.yml`. For Automated Packaging, the entries of `extra.automated_packaging_nav` can move there as they are.
 2. Remove its line under `not_in_nav`, and its prefix under `extra.hidden_url_prefixes`.
-3. For Automated Packaging, remove `extra.automated_packaging_nav` and `overrides/main.html`.
+3. For Automated Packaging, keep `extra.automated_packaging_nav` and `overrides/main.html`: they carry the version menu and the sidebar of the frozen versions. Replace `/AutomatedPackaging/` under `not_in_nav` with `/AutomatedPackaging/[0-9]*/`, so that the frozen copies stay out of `nav:`. `hooks.py` keeps the frozen pages out of search, the sitemap and search engines, hidden section or not.
 4. Remove the note "Preview. This section describes version 1.0…" from `docs/AutomatedPackaging/index.md`. Leave out the entries **For testers** and **Report findings with an AI** when you move the sidebar. Link the section from the home page.
 5. Optional: add a section label for the Pagefind filter in `SECTION_BY_URL_PREFIX` in `hooks.py`.
 6. Run `python -m properdocs build --strict` and check that the pages are now in `sitemap.xml` and in search.

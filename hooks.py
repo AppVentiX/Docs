@@ -3,6 +3,9 @@
 Registered via `hooks:` in properdocs.yml.
 """
 
+import os
+import re
+
 # Maps a page's top-level URL segment to the section label used by the
 # Pagefind search filter checkbox (see overrides/partials/search.html and
 # docs/assets/js/pagefind-search.js). Admin Guide, How To, and Quickstart are
@@ -36,13 +39,95 @@ def is_hidden(page, config):
     return bool(prefixes) and page.url.startswith(prefixes)
 
 
+# Versions of the Automated Packaging pages (BL-540, CH-1461). The pages in
+# docs/AutomatedPackaging/ are the latest version. At a release,
+# scripts/New-AutomatedPackagingVersion.ps1 copies them to
+# docs/AutomatedPackaging/<major.minor>/: a frozen version. A folder whose
+# name is a version is a frozen version; nothing else is listed anywhere.
+# For the pages of a frozen version this hook:
+#   - sets page.meta["ap_version"], which overrides/main.html turns into the
+#     banner, the sidebar of that version and the version menu,
+#   - leaves them out of both search indexes (Material's and Pagefind) and
+#     asks search engines not to index them. A search shows the latest
+#     version only, so a reader never meets two answers for one question.
+# overrides/sitemap.xml leaves them out of the sitemap.
+
+AP_ROOT = "AutomatedPackaging"
+FROZEN_RE = re.compile(r"^" + AP_ROOT + r"/(\d+\.\d+)/")
+
+
+def _version_key(version):
+    return tuple(int(part) for part in version.split("."))
+
+
+def on_config(config):
+    folder = os.path.join(config["docs_dir"], AP_ROOT)
+    found = []
+    if os.path.isdir(folder):
+        found = [
+            name
+            for name in os.listdir(folder)
+            if re.fullmatch(r"\d+\.\d+", name) and os.path.isdir(os.path.join(folder, name))
+        ]
+    found.sort(key=_version_key, reverse=True)
+    config["extra"]["ap_versions"] = found
+    # The pages of each frozen version, for the sidebar (overrides/main.html).
+    config["extra"]["ap_frozen_pages"] = {
+        version: [
+            (AP_ROOT + "/" + version + "/" + os.path.relpath(os.path.join(root, name), os.path.join(folder, version))).replace(os.sep, "/")
+            for root, _, names in os.walk(os.path.join(folder, version))
+            for name in names
+            if name.endswith(".md")
+        ]
+        for version in found
+    }
+    return config
+
+
+def frozen_version(page):
+    match = FROZEN_RE.match(page.url)
+    if match is None:
+        match = FROZEN_RE.match(page.file.src_uri)
+    return match.group(1) if match else None
+
+
 def on_page_markdown(markdown, page, config, files):
     if is_hidden(page, config):
         page.meta["search"] = {"exclude": True}
+    version = frozen_version(page)
+    if version:
+        page.meta["search"] = {"exclude": True}
+        page.meta["ap_version"] = version
+    if page.file.src_uri.startswith(AP_ROOT + "/"):
+        # The page in each version, so that the version menu stays on the page
+        # that the reader is on. A version that has no such page gets its start page.
+        rest = page.file.src_uri[len(AP_ROOT) + 1 :]
+        if version:
+            rest = rest[len(version) + 1 :]
+        links = [("Latest", "", rest, version is None)]
+        for each in config["extra"].get("ap_versions") or []:
+            links.append((each, each + "/", rest, each == version))
+        menu = []
+        for label, folder, path, current in links:
+            target = files.get_file_from_path(AP_ROOT + "/" + folder + path)
+            if target is None:
+                target = files.get_file_from_path(AP_ROOT + "/" + folder + "index.md")
+            if target is not None:
+                menu.append({"label": label, "url": target.url, "current": current})
+        page.meta["ap_menu"] = menu
+        latest = files.get_file_from_path(AP_ROOT + "/" + rest)
+        page.meta["ap_latest_url"] = latest.url if latest is not None else None
     return markdown
 
 
 def on_post_page(output, page, config):
+    if page.meta.get("ap_version"):
+        if output.count("<head>") != 1 or output.count("<body ") != 1:
+            raise ValueError(f"Cannot mark frozen page {page.url}: unexpected <head>/<body>")
+        output = output.replace(
+            "<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1
+        )
+        return output.replace("<body ", '<body data-pagefind-ignore="all" ', 1)
     if not is_hidden(page, config):
         return output
     if output.count("<head>") != 1 or output.count("<body ") != 1:

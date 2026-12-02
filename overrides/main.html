@@ -3,7 +3,10 @@
   (see `not_in_nav` and `extra.hidden_url_prefixes` in properdocs.yml), so
   Material has no sidebar for them. This gives them their own, from
   `extra.automated_packaging_nav`. Every other page gets Material's sidebar
-  unchanged. On release the section moves into `nav:` and this file can go.
+  unchanged. On release the section moves into `nav:`; this file stays, because
+  it also carries the version menu and the banner of a frozen version
+  (hooks.py, BL-540). A frozen copy, docs/AutomatedPackaging/<major.minor>/,
+  gets the same entries under its own folder, and only those whose page exists in it.
 -#}
 {% extends "base.html" %}
 
@@ -20,18 +23,37 @@
               </a>
               Automated Packaging
             </label>
+            {% set menu = page.meta.ap_menu %}
+            {% if menu and menu | length > 1 %}
+            <div class="ap-version-menu">
+              <label for="ap-version-select">Version</label>
+              <select id="ap-version-select" onchange="if (this.value) { window.location.href = this.value; }">
+                {% for item in menu %}
+                <option value="{{ item.url | url }}"{% if item.current %} selected{% endif %}>{{ item.label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endif %}
+            {% set frozen = page.meta.ap_version %}
             <ul class="md-nav__list" data-md-scrollfix>
               {% for entry in ap_nav %}
                 {% for title, path in entry.items() %}
-                  {% if not path %}
+                  {% if frozen and (not path or path.startswith("AutomatedPackaging/tester-kit")) %}
+                  {% elif not path %}
                   <li class="md-nav__item md-nav__item--section">
                     <span class="md-nav__link"><strong class="md-ellipsis">{{ title }}</strong></span>
                   </li>
                   {% else %}
-                  {% if path.endswith("/index.md") %}
-                    {% set target = path[:-8] %}
+                  {% set shown = path %}
+                  {% if frozen %}
+                    {% set shown = "AutomatedPackaging/" ~ frozen ~ "/" ~ path[19:] %}
+                  {% endif %}
+                  {% if frozen and shown not in config.extra.ap_frozen_pages[frozen] %}
                   {% else %}
-                    {% set target = path[:-3] ~ "/" %}
+                  {% if shown.endswith("/index.md") %}
+                    {% set target = shown[:-8] %}
+                  {% else %}
+                    {% set target = shown[:-3] ~ "/" %}
                   {% endif %}
                   {% set active = page.url == target %}
                   <li class="md-nav__item{% if active %} md-nav__item--active{% endif %}">
@@ -39,6 +61,7 @@
                       <span class="md-ellipsis">{{ title }}</span>
                     </a>
                   </li>
+                  {% endif %}
                   {% endif %}
                 {% endfor %}
               {% endfor %}
@@ -59,4 +82,15 @@
   {% else %}
     {{ super() }}
   {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta.ap_version %}
+    <div class="admonition warning ap-frozen-banner">
+      <p class="admonition-title">An earlier version</p>
+      <p>This page describes version {{ page.meta.ap_version }} of Automated Packaging.
+        <a href="{{ (page.meta.ap_latest_url or "AutomatedPackaging/") | url }}">Open the latest version.</a></p>
+    </div>
+  {% endif %}
+  {{ super() }}
 {% endblock %}
