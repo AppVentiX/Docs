@@ -47,7 +47,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
         - **Virtual switch** and **Host address**: workers always use the switch `PkgRobot-Internal`, and may connect only to `172.31.7.1`. With other values, host preparation makes a switch or an address that no worker uses.
         - **Host port**: the page does not keep a different value. Workers may connect only to port `8443`.
-        - **Managed name prefix**: the page shows `PKG-`, and does not keep a different value. The product uses the prefix under **Settings > Advanced**, `PKGMGR-` by default.
+        - **Managed name prefix**: the page shows `PKG-`, and does not keep a different value. The product uses the prefix under **Settings > Workers**, `PKGMGR-` by default.
         - **Worker folder**: workers always go to `<workingDir>\Workers`.
         - Page 6: workers built from the Workers screen always use the account `pkgbuilder` and a generated password.
 

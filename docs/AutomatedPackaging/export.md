@@ -230,11 +230,11 @@ It never offers a package that no location has. Each copy is read back just befo
 
 A job waits for its export as long as data arrives at the Content Store. When no data moves for 30 minutes, the job gives up on the export and shows **Built, not exported**. This counts for a share, a folder and Azure Blob. A part that is sent again is not progress.
 
-- The time is on **Settings > Advanced**, card **EXPORT**: 1 to 1440 minutes. Click **Save export limit**. A job reads the time when its export begins.
+- The time is on **Settings > Export**, card **Time limit for an export**: 1 to 1440 minutes. Click **Save export limit**. A job reads the time when its export begins.
 - One job can have its own time: **Advanced…** on the Build screen, below **Export the package**. On the command line, use `--export-idle-minutes`. The value goes with a new version, a scheduled item and a recipe made from the job.
 - An AI agent can make a job give up sooner than the host does, and not later.
 - An export that moves ends after 24 hours at most. A cancel, or a stop of the service, ends it too.
 - The job log shows the time and where it comes from. While the export moves, the log shows the amount and the percentage each minute.
 - **Export again** and a re-sign have no such limit.
 
-![Settings, Advanced: the card EXPORT](images/settings-advanced-export.png)
+![Settings, Export: the card Time limit for an export](images/settings-export-time-limit.png)

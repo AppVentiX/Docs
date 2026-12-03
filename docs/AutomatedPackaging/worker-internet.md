@@ -17,7 +17,7 @@ The proxy is **off** until you turn it on. While it is off, a job with internet 
 
 === "GUI"
 
-    1. Open **Settings**, then **Advanced**.
+    1. Open **Settings**, then **Workers**.
     2. On the **Worker internet** card, tick **Let jobs reach their internet hosts through this host**.
     3. Optional: change the **Port** (default 3128), the **Limit per job** (default 2048 MB and 30 minutes), or set an **Upstream proxy**.
     4. Click **Save worker internet**.

@@ -1,6 +1,6 @@
 # Settings
 
-The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status**, unless you or the product opened another page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
+The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status** each time you go to it. A link from another screen, for example the **Licence** button, opens its own page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
 
 | Section | What it holds |
 |---|---|
@@ -13,13 +13,14 @@ The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
 | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
-| **Export** | The list of export locations, and **After an export**. See [Export packages](export.md) |
+| **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
 | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
 | **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
 | **Improvement data** | **Off**, **Minimal** or **All**. See [Improvement data](#improvement-data) |
-| **Advanced** | The managed name prefix, the default conversion engine, the AppGo files, the export limit and the worker internet. See [Advanced](#advanced) |
+| **Jobs** | The defaults of each new job: the conversion engine and the AppGo files. See [Jobs](#jobs) |
+| **Workers** | The managed name prefix and the worker internet. See [Workers](#workers) |
 | **Configuration** | The configuration bundle, and **Backup**. See [Configuration bundle](#configuration-bundle) and [Back up, restore and move](backup-restore.md) |
 
 ## This host
@@ -97,6 +98,10 @@ The check is off, and the application sends no request, when you untick **Check 
 ## Status
 
 **Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
+
+The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. The groups follow under **Everything else**.
+
+![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
 The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
 
@@ -535,19 +540,31 @@ msiexec /i AutomatedPackaging-<version>.msi /qn IMPROVEMENTDATA=Minimal
 
 The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automated Packaging`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
 
-## Advanced
+## Jobs
 
-**Settings > Advanced** has five cards.
-
-**The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
+**Settings > Jobs** holds the defaults of each new job. The Build screen and the Scheduler start from them. You can change them for one job in **Advanced…** on the Build screen.
 
 **The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. An item of the Scheduler with no engine uses it too. Until you save one, it is **Built-in engine (experimental)**. An upgrade keeps a default that you saved. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
-**Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
-
 **AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also holds two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
 
-**Export** holds how long a job waits for its export when no data moves: 1 to 1440 minutes, default 30. Click **Save export limit**. See [How long an export may take](export.md#how-long-an-export-may-take).
+![Settings, Jobs](images/ic-jobs.png)
+
+## Workers
+
+**Settings > Workers** holds the names that the product gives its workers, and how a worker gets to the internet.
+
+**The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
+
+**Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
+
+![Settings, Workers](images/ic-workers.png)
+
+## Export time limit
+
+**Time limit for an export**, on **Settings > Export**, holds how long a job waits for its export when no data moves: 1 to 1440 minutes, default 30. Click **Save export limit**. See [How long an export may take](export.md#how-long-an-export-may-take).
+
+## Configuration
 
 **Settings > Configuration** has the card **Configuration bundle**. It holds the configuration of this host, with its package identities. A package identity is how Windows knows that a new package updates an installed application. **Export configuration…** writes it, and **Import configuration…** reads it. The bundle holds no passwords, no private keys and no certificates.
 

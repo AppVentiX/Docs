@@ -97,7 +97,7 @@ You can see what the product reads from an installer before you start a job.
     | `--machine <name>` | **Machine** | The worker to use, by name. See `machines`. A job for a busy worker waits for it |
     | `--certificate-thumbprint <thumbprint>` | **Signing** | Necessary when the host has more than one certificate |
     | `--signing-profile <id>` | **Signing** | An Azure profile that passed **Test**, instead of a certificate |
-    | `--engine <engine>` | **Engine** | `mpt` for Microsoft's MSIX Packaging Tool, or `builtin` for the built-in engine (experimental). Without it, the default of **Settings > Advanced**. A name that the product does not know is refused before a worker is touched (`AP-IM-025`) |
+    | `--engine <engine>` | **Engine** | `mpt` for Microsoft's MSIX Packaging Tool, or `builtin` for the built-in engine (experimental). Without it, the default of **Settings > Jobs**. A name that the product does not know is refused before a worker is touched (`AP-IM-025`) |
     | `--application <path>` | **Program to start** | The program that the package starts, as a path that ends in `.exe`. `inspect` lists the programs of an MSI |
     | `--no-application` | **No application** | Builds the package with no application. The job installs and removes it instead of the start test |
     | `--internal` | **Internal** | Keeps the name of your own application out of the improvement data |
@@ -250,7 +250,7 @@ These settings apply to one job.
 | Packaging tool timeout | `--timeout-minutes <n>` | How long the packaging tool can take | 5 to 480 minutes (default 40) |
 | Package identity | `--package-name <name>` | The Name of the package. To Windows, a different Name is a different application | 3 to 50 characters: letters, digits, `.` and `-` |
 | Export the package | `--export`, `--no-export`, `--export-to <name>` | Copies the package to export locations of the list. See [Export packages](export.md) | Default: the defaults of the list |
-| Give up on the export after | `--export-idle-minutes <n>` | How many minutes the export of this job may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) | 1 to 1440 minutes. Default: **Settings > Advanced** (30) |
+| Give up on the export after | `--export-idle-minutes <n>` | How many minutes the export of this job may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) | 1 to 1440 minutes. Default: **Settings > Export** (30) |
 | Package Support Framework | `--psf`, `--no-psf` | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF. The window shows the choice as off, with a line that says so | On or off (default off) |
 | Restarts | `--restarts <n>` | How many times the worker can restart during a capture with the built-in engine. The installer, you or a shutdown can cause a restart. One restart more stops the job with `AP-IN-020` | 1 to 10 (default 3) |
 | Wait after a restart (minutes) | `--restart-wait-minutes <n>` | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. If the worker is off, start it in this time. A restart that installs updates can take longer | 5 to 30 minutes (default 5) |
@@ -498,7 +498,7 @@ brought back.
 
 At most 100 files and 4 GB for all files together come back. The host refuses a file above a limit, and the job is still
 built, with a warning. For a large application, for example AutoCAD, raise the limits in
-[Settings > Advanced](settings.md#advanced), under **AppGo files**. These limits are not for the `.appgo` file itself:
+[Settings > Jobs](settings.md#jobs), under **AppGo files**. These limits are not for the `.appgo` file itself:
 see [Worker limits](settings.md#worker-limits).
 
 You can also set the limits for one job. A value that you leave as shown uses Settings. **New version...** and
@@ -601,7 +601,7 @@ then Settings.
 
 === "GUI"
 
-    1. For every AppGo job, go to **Settings > Advanced > AppGo files**.
+    1. For every AppGo job, go to **Settings > Jobs > AppGo files**.
     2. Tick **User settings: a zip for Central View, beside the .appgo file**, **User files: put them in the package**, or both.
     3. Click **Save AppGo settings**. The next job uses the choice.
 

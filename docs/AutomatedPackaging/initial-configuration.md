@@ -13,6 +13,8 @@ Click the **Settings** tab. It opens on **Status**. Click a page in the list at 
 
 Look here first when something does not work. The page reads the service, the versions, the certificates and the disk. Each line has a mark: **OK**, **Warning** or **Failed**. A line that needs action says what you do. The page changes nothing.
 
+The page starts with **Needs attention**: each entry of Settings with a warning mark, with the reason. **Open** goes to that entry. With no mark, it says "Nothing needs attention."
+
 The buttons at the bottom of the window show the same in short: the working directory, the service, the licence and the version. Each opens its page. The service button shows **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed**.
 
 === "GUI"
@@ -178,17 +180,23 @@ Keep the level that you selected at installation. A policy of your organization 
     AutomatedPackaging.Cli improvement set Minimal
     ```
 
-## 12. Advanced
+## 12. Jobs and Workers
 
 Change nothing for the first package.
 
-- **MANAGED NAME PREFIX:** the names of the workers start with `PKGMGR-`. Change it only when other virtual machines on this host use that name, and before you build the first worker.
+On **Settings > Jobs**:
+
 - **CONVERSION ENGINE:** the built-in engine. You can select Microsoft's MSIX Packaging Tool here, or for one job in **Advanced…** on the Build screen. The packaging tool is necessary also with the built-in engine: each worker build installs it.
 - **APPGO FILES:** 4 gigabytes and 100 files. Only for AppGo packages of large applications. **User settings** and **User files** are off.
-- **EXPORT:** a job gives up on its export after 30 minutes without progress.
+
+On **Settings > Workers**:
+
+- **MANAGED NAME PREFIX:** the names of the workers start with `PKGMGR-`. Change it only when other virtual machines on this host use that name, and before you build the first worker.
 - **WORKER INTERNET:** off. See [Internet for a worker](worker-internet.md) when an installer must download something.
 
-![Settings, Advanced](images/ic-advanced.png)
+On **Settings > Export**, the card **Time limit for an export**: a job gives up on its export after 30 minutes without progress.
+
+![Settings, Jobs](images/ic-jobs.png)
 
 ## 13. Configuration
 

@@ -277,7 +277,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     - **Virtual switch:** the name of the internal switch. Workers always use `PkgRobot-Internal`. Leave this. With a different name, host preparation makes a switch that no worker uses.
     - **Host address:** the address of this host on that switch. Workers may connect only to `172.31.7.1`. Leave this.
     - **Host port:** the port that the workers connect to, `8443`. The page does not keep a different value. Leave this.
-    - **Managed name prefix:** the page shows `PKG-`, but the product does not use this value. Leave this. The real prefix is `PKGMGR-`. The product changes only virtual machines with that prefix. **You can change that one** on **Settings > Advanced**, before you build the first worker.
+    - **Managed name prefix:** the page shows `PKG-`, but the product does not use this value. Leave this. The real prefix is `PKGMGR-`. The product changes only virtual machines with that prefix. **You can change that one** on **Settings > Workers**, before you build the first worker.
     - **Worker folder:** where the disks of the workers go. They always go to the folder `Workers` in the working directory. Leave this. For a different disk, select a different working directory when you install.
 
     Click **Next**. If **Next** is not available, a field is empty or not valid: put the default back.
