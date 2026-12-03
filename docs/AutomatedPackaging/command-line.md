@@ -226,7 +226,7 @@ With `--json`, the standard output holds one object and nothing else:
   "exitCode": 0,
   "result": "Built",
   "jobId": "20260922-205809-c1c288",
-  "package": "D:\\AutomatedPackaging\\Packages\\7-Zip-26.03-x64-edition_26.3.0.0.msix",
+  "package": "D:\\AutomatedPackaging\\Packages\\7-Zip-26.03-x64-edition_26.3.0.0\\7-Zip-26.03-x64-edition_26.3.0.0.msix",
   "exported": true,
   "exportPath": "\\\\server\\packages\\7-Zip_26.3.0.0_x64\\7-Zip_26.3.0.0_x64.msix",
   "failureCode": null,

@@ -441,13 +441,45 @@ An installer that restarts Windows by itself fails the job with `AP-IN-009`. Use
 
 | What | Where |
 |---|---|
-| The package | `<workingDir>\Packages\<PackageName>_<Version>.msix` |
-| Notes of the package | `<PackageName>_<Version>.notes.txt` and `.PackageInfo.json`, beside the package |
+| The package | `<workingDir>\Packages\<PackageName>_<Version>\<PackageName>_<Version>.msix`. See [Where a finished package is](#where-a-finished-package-is) |
+| Notes of the package | `<PackageName>_<Version>.notes.txt` and `<PackageName>_<Version>.PackageInfo.json`, in the folder of the package |
 | The job log | `<workingDir>\jobs\<job id>\job.log`, and on the **Jobs** screen |
 | Collected logs | `<workingDir>\jobs\<job id>\Collected files\` |
 | What the built-in engine found | `<workingDir>\jobs\<job id>\engine\`. See below |
 
-An AppGo job puts its `<Name>_<Version>.appgo` file in the output folder, as a package. The host gives the file this name
+### Where a finished package is
+
+Each package is in a folder of its own under `<workingDir>\Packages`:
+
+```text
+Packages\<PackageName>_<Version>\<PackageName>_<Version>.msix
+                                 <PackageName>_<Version>.notes.txt
+                                 <PackageName>_<Version>.PackageInfo.json
+```
+
+An AppGo package (`.appgo`) and the files that come with it are in the same kind of folder. An App Attach job writes its folder `<Name>_<Version>_<arch>\` as before.
+
+A second package of the same name and version does not replace a package that a job still needs. It goes to `<PackageName>_<Version>_2\<PackageName>_<Version>_2.msix`, or the next free number.
+
+A package that an earlier version of the product built stays in `Packages\` itself. **Export again** and **Free up space** still find it. **Free up space** removes the folder of a package when the folder is empty.
+
+=== "GUI"
+
+    On **Jobs**, select a job that built a package. Click **Open package folder** in the detail pane, or right-click the job and click **Open package folder**. File Explorer opens with the package selected.
+
+    The button is off when the package is no longer in the output folder: for example, after **Free up space**, or after an export that removes the local copy.
+
+    <!-- PICTURE jobs-open-package-folder.png: the Jobs screen with a built job selected, and Open package folder in the detail pane -->
+
+=== "CLI"
+
+    `convert --json` gives the full path of the package in `package`. `status <job id>` and the MCP tool `job_status` show it too.
+
+    ```text
+    "package": "D:\\AutomatedPackaging\\Packages\\7-Zip_26.3.0.0\\7-Zip_26.3.0.0.msix"
+    ```
+
+An AppGo job puts its `<Name>_<Version>.appgo` file, and the files that come with it, in a folder of its own in the output folder, as a package does. The host gives the file this name
 from the package name and version of the job, not from the name that the AppGo Capture Tool gave. The output folder
 keeps the `.appgo` file. See [The export of an AppGo package](#the-export-of-an-appgo-package).
 

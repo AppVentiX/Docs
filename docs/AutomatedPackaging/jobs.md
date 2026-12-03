@@ -14,6 +14,7 @@
 
         ![The detail of a waiting job: Queued, why it waits with Priority High, and Raise and Lower under that line](images/jobs-waiting.png)
 
+    - **Open package folder** opens File Explorer with the package of a job that built. It is also in the right-click menu. It is off when the package is no longer in the output folder. See [Where a finished package is](convert.md#where-a-finished-package-is).
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
     - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. The product sends nothing. If the job left the list, or the file cannot be written, the message says why.
     - The detail of a failed job shows the failure under the step bar: the code, a headline, what to try and **Copy diagnostic**. The step bar shows the step that failed, with the number of each step in its segment.
@@ -213,7 +214,7 @@ Before you sign, read what the package asks for:
 
 The product works on a copy of the package. It removes the old signature and catalog, packs the package again, signs it, and reads it back. The name, version, Publisher and signer must agree, or the product does not keep the package.
 
-The signed package goes to the output folder, with a `.notes.txt` file. It names the old and the new Publisher and signer, the capabilities, the extensions and the SHA-256 before. The product never replaces a package in the output folder: a second package gets `_2` in its name. It does not export the package, and it does not smoke-test it. Install and start the package one time before you use it.
+The signed package goes to the output folder, with a `.notes.txt` file. It names the old and the new Publisher and signer, the capabilities, the extensions and the SHA-256 before. The product never replaces a package in the output folder: a second package gets `_2` in its name. This package is not in a folder of its own: Re-sign a package writes `<Name>_<version>.msix` in `Packages`. It does not export the package, and it does not smoke-test it. Install and start the package one time before you use it.
 
 The product refuses a bundle file (`.msixbundle` or `.appxbundle`): re-sign each package in it. It also refuses a test certificate for AI agents, and a package that needs more free space than the drive of the working directory has. It refuses a package whose name or version the MSIX format does not allow. A name has 3 to 50 letters, digits, dots or hyphens.
 

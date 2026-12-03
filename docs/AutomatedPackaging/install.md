@@ -123,7 +123,7 @@ The application creates these folders under the working directory. It does this 
   Tools\               the packaging tools of the host; adksetup.exe goes here too
   Workers\<name>\      one folder for each worker, with its disks
   jobs\<job id>\       one folder for each job
-  Packages\            finished packages
+  Packages\            finished packages, each in a folder of its own
   Logs\                logs of the application, the service and the preparations
 ```
 
