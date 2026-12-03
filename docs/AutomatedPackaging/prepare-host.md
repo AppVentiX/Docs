@@ -92,7 +92,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     The MSIX Packaging Tool card keeps the package only when Microsoft signed it. It keeps the licence file only when it is the file that the product knows. It gets only a file that is not there. If one of the two fails, it keeps neither, and the card says why in one line. When both files are there, the card has no **Download**.
 
-    **Windows ISO files.** This part does the same as the **OS media** tab. It also copies your files into the folders, and shows what is in them.
+    **Windows ISO files.** This part does the same as **Settings > Media**, card **Windows releases**. It also copies your files into the folders, and shows what is in them.
 
     - **Add ISO files…** at a release copies the ISOs that you select into its folder, and selects the release. The product copies as an administrator, so your own account needs no permission to the folder.
     - The product asks for the space first, and keeps 512 MB free. Before it replaces a file with the same name, it asks. If it is the same file, it says so and copies nothing.
@@ -189,7 +189,7 @@ After host preparation, **Settings > This host** shows one of these:
 
 On a host without Hyper-V, some rows say "Host preparation turns on the Hyper-V role, and the restart settles this. After the restart, run host preparation again."
 
-The locked tabs are **Build**, **Workers** and **OS media**. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host says what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
+The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons says what it waits for. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host says what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
 The service button in the status bar shows **OK** after host preparation, also before the first worker. The bell then says "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 

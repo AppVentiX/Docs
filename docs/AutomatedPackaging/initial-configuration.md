@@ -67,14 +67,14 @@ Look only. You cannot change the folders here. **Finished packages** is where yo
 
 **Needed for the first package.** A worker makes the package, but this host checks, corrects and signs it. For that, it uses three tools of Microsoft: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you get them here one time.
 
-A host with the Windows SDK shows "from an installed Windows SDK". Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the card **PACKAGE SUPPORT FRAMEWORK** now.
+A host with the Windows SDK finds the tools there. Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the row **Package Support Framework (PSF)** now.
 
-1. At the right, under **ON THIS PAGE**, click **Packaging tools**.
-2. Click **Get the packaging tools**. The product checks the signature of each tool.
+1. In the list, click **Media**.
+2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**. The product checks the signature of each tool.
 
-**How you know that it is correct:** the three tools have a green mark.
+**How you know that it is correct:** the row has a green mark and says "Ready. Each file is signed by Microsoft."
 
-![Settings, This host: the card PACKAGING TOOLS](images/fu-tools.png)
+![Settings, Media: the card SOFTWARE](images/media-software.png)
 
 ## 6. Signing
 
@@ -215,7 +215,7 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
 
 ## The Windows media
 
-A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, **Media**, or later on the tab **OS media**. The tab **OS media** has no button that adds files. In short, on the **Media** page of host preparation:
+A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, **Media**, or later on **Settings > Media**. In short, on the **Media** page of host preparation:
 
 1. In the card of the packaging tool, click **Download**. The product gets the package and the licence file of the MSIX Packaging Tool from Microsoft. On a host with no internet, click **Add files…**, and select the two files.
 2. At the release, click **Add ISO files…**, and select the two ISOs. The product copies them into the folder of that release.
@@ -225,6 +225,6 @@ A worker needs the Windows ISO and the Features on Demand ISO of one release, an
 
 [First use](first-use.md#page-8-media) shows each click.
 
-**How you know that it is correct:** the state of the release on **OS media** is **ready**.
+**How you know that it is correct:** the state of the release on **Settings > Media** is **ready**.
 
-Next: [First use, part 6](first-use.md#6-prepare-the-os-media).
+Next: [First use, part 6](first-use.md#6-prepare-the-windows-media).

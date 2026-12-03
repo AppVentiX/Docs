@@ -1,6 +1,6 @@
 # Settings
 
-The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status**, unless you or the product opened another page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
+The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status**, unless you or the product opened another page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
 
 | Section | What it holds |
 |---|---|
@@ -8,7 +8,8 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 | **Licence** | The licence state and the starter allowance. **Install licence…** installs a licence file |
 | **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
 | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
-| **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…**. The cards **Packaging tools** and **Package Support Framework** |
+| **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
+| **Media** | The software that the product does not ship, and the Windows releases: see [Media](#media) |
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
 | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
@@ -33,7 +34,7 @@ An AppGo job does not use PSF.
 
 The product uses Tim Mangan's release of PSF, pinned at `v2026.07.01`. It does not ship PSF. Most jobs do not need it.
 
-1. On the card **Package Support Framework**, click **Get PSF**. The product downloads the release from GitHub, and the Visual C++ runtime from Microsoft.
+1. On **Settings > Media**, row **Package Support Framework (PSF)**, click **Download**. The product downloads the release from GitHub, and the Visual C++ runtime from Microsoft.
 2. In the **Advanced** settings of a job, turn on **Package Support Framework**. On the command line, give `--psf` to `convert`.
 
 The product keeps the files only when each PSF file is signed by TMurgent Technologies LLP, and each runtime file by Microsoft. Before each job with PSF, it checks the files again. A file that fails stops the job with `AP-PK-011`.
@@ -47,6 +48,30 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 - **Not now** hides the notification for that release. It comes again only for a newer release.
 - **On a host with no internet**, the question gets no answer, and nothing shows.
 - If **Adopt** refuses a release, the product says why, under **LAST ACTION** at the right of the section. It gives each reason one time, with the files under it. The product keeps the release that you have, and it does not offer the refused release again.
+
+## Media
+
+**Settings > Media** has the software that the product does not ship, and the Windows releases that workers are built from. It opens also on a host that is not prepared. Each button then says what it waits for.
+
+=== "GUI"
+
+    The card **Software** has a row for each program: the MSIX Packaging Tool, the Windows SDK tools (MakeAppx, SignTool, MakeCat), the Windows ADK Deployment Tools, the Package Support Framework (PSF), the AppGo Capture Tool, and the Azure Artifact Signing client tools. Each row says if this host has the program, where it comes from, and its folder.
+
+    - **Download**, **Download again**, **Download and install** (the ADK) and **Check for a newer release** (PSF) go to the network only when you click them.
+    - Each click shows its result under its row, with its time. **LAST ACTION** keeps the last three results.
+    - While one download runs, its row shows a moving bar and **Cancel**. The other buttons wait.
+    - The product records each download that you click: your account, the time, the item and its version. The support information contains this record.
+    - The row of the Azure client tools only shows them. **Open Signing** opens **Settings > Signing**, which gets and checks them.
+
+    The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons says why one of them waits.
+
+    While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
+
+    ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
+
+=== "CLI"
+
+    The command line does not get software or prepare media. Use the window, or host preparation.
 
 ## Product updates
 
@@ -117,7 +142,7 @@ Add only accounts that you trust: the service that runs their jobs is an adminis
 
 The application follows the app mode of Windows by default. **Light** or **Dark** overrides it. The choice applies at once, and only for your account. Host preparation uses the same choice when it starts.
 
-The card **Keyboard shortcuts** lists the shortcuts of the window. Ctrl+1 to Ctrl+7 open the tabs, from **Build** to **Settings**.
+The card **Keyboard shortcuts** lists the shortcuts of the window. Ctrl+1 to Ctrl+6 open the tabs, from **Build** to **Settings**.
 
 ## Exclusions
 

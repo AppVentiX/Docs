@@ -139,11 +139,11 @@ Each tool tells the client if it only reads, and if it can stop or remove work. 
 
 ### Windows release names
 
-`worker_build` builds from one Windows release that is staged on this host. The `medium` parameter names that release. The name is the name of the release folder under `_import`, for example `Windows11-25H2` or `Server2025`. The **OS media** screen and the **Build a worker** window show the same names. Case does not matter: `windows11-25h2` is also correct. A short form such as `win11-25h2` is not a release name, and the tool refuses it.
+`worker_build` builds from one Windows release that is staged on this host. The `medium` parameter names that release. The name is the name of the release folder under `_import`, for example `Windows11-25H2` or `Server2025`. **Settings > Media** and the **Build a worker** window show the same names. Case does not matter: `windows11-25h2` is also correct. A short form such as `win11-25h2` is not a release name, and the tool refuses it.
 
 - **One release staged:** leave out `medium`. The tool uses that release.
 - **More than one release staged:** give `medium`. Without it, the tool stops and lists the staged releases.
-- **To see the staged releases:** open the **OS media** screen. Or look at the folders under `<working directory>\Distro\OS`. A refused `worker_build` also lists them, and it changes nothing.
+- **To see the staged releases:** open **Settings > Media**. Or look at the folders under `<working directory>\Distro\OS`. A refused `worker_build` also lists them, and it changes nothing.
 
 How to stage a release is in [Stage media](stage-media.md).
 

@@ -135,7 +135,7 @@ If the installer stops, see [Install](install.md).
 
     ### If you close host preparation before Apply
 
-    Nothing changes this computer, and the application asks you nothing. It checks this host and shows **Settings > This host**. The tabs **Build**, **Workers** and **OS media** are grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs them. The service, at the bottom of the window, shows **OK** after part 4.
+    Nothing changes this computer, and the application asks you nothing. It checks this host and shows **Settings > This host**. The tabs **Build** and **Workers** are grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs them. The service, at the bottom of the window, shows **OK** after part 4.
 
     The next start of the application opens host preparation again. Or click **Prepare this host…**: see [part 4](#4-prepare-the-host).
 
@@ -424,7 +424,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
 ### The result of part 4
 
-**How you know that it worked:** the tabs **Build**, **Workers** and **OS media** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line. This is normal until part 7.
+**How you know that it worked:** the tabs **Build** and **Workers** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line. This is normal until part 7.
 
 If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
@@ -444,26 +444,25 @@ Click **Settings > This host**. If you did page 8, **Result** says "This host is
 
 ## 5. Do the initial configuration
 
-Two settings are necessary for the first package: the packaging tools and a certificate. The others can wait: see [Initial configuration](initial-configuration.md).
+Two settings are necessary for the first package: the Windows SDK tools and a certificate. The others can wait: see [Initial configuration](initial-configuration.md).
 
-### Get the packaging tools
+### Get the Windows SDK tools
 
 A worker makes the package, but this host checks, corrects and signs it. For that, it uses three small tools of the Windows SDK: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you download them once. It downloads them from Microsoft and checks their signature. If this host has no internet, see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
 
 If you clicked **Download** at **Windows SDK tools** on page 8 of host preparation, the tools are there. Go to [Look at the tools](#look-at-the-tools).
 
 1. Click the **Settings** tab.
-2. In the list, click **This host**.
-3. At the right, under **ON THIS PAGE**, click **Packaging tools**.
-4. Click **Get the packaging tools**.
+2. In the list, click **Media**.
+3. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**. A moving bar shows on the row while it downloads, and the other buttons wait.
 
-![Settings, This host: the card PACKAGING TOOLS before the download](images/fu-tools.png)
+![Settings, Media: the card SOFTWARE](images/media-software.png)
 
 ### Look at the tools
 
-**How you know that it worked:** the three tools have a green mark.
+**How you know that it worked:** the row has a green mark and says "Ready. Each file is signed by Microsoft." The result of the download is under the row, with its time.
 
-![The card PACKAGING TOOLS after the download](images/fu-tools-ok.png)
+![Settings, Media: each program ready](images/media-ready.png)
 
 ### Make a test certificate
 
@@ -484,13 +483,13 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 ![The card TEST CERTIFICATE with the result](images/fu-signing-cert.png)
 
-## 6. Prepare the OS media
+## 6. Prepare the Windows media
 
 **If you prepared the media on page 8 of host preparation, go to [part 7](#7-build-the-first-worker).** If you skipped that page, you have two ways. Start host preparation again and go to page 8: on a prepared host, **Next** on page 7 goes there without a new **Apply**. Or do the steps below.
 
 ### Put the files in place
 
-The **OS media** tab has no button that adds files. **Add ISO files…**, **Download** and **Add files…** are on page 8 of host preparation: see [Page 8: Media](#page-8-media).
+On **Settings > Media**, **Add ISO files…** in the card **Windows releases** copies ISO files into the folder of the selected release. On the row **MSIX Packaging Tool**, **Download** gets the tool from Microsoft, and **Add files…** copies its two files. Page 8 of host preparation has the same buttons: see [Page 8: Media](#page-8-media).
 
 You can also copy the files yourself, with File Explorer. The folders are closed to other accounts, because the product trusts what is in them.
 
@@ -506,18 +505,16 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
 === "GUI"
 
-    1. Click the **OS media** tab.
-    2. Click **Look again**.
+    1. Click the **Settings** tab, then **Media** in the list.
+    2. In the card **Windows releases**, click **Look again**.
     3. Select **Windows11-25H2**.
     4. Click **Scan and prepare…**.
 
-    ![The OS media screen: the release is not staged](images/fu-media-waiting.png)
+    ![Settings, Media: a release that waits for Scan and prepare](images/media-releases-waiting.png)
 
     ### Wait
 
-    Each ISO takes some minutes. The panel at the right shows what the product does. You can use the other tabs, but do not close the application.
-
-    ![The OS media screen during the preparation](images/fu-media-busy.png)
+    Each ISO takes some minutes. A moving bar and a line in the card show what the product does. You can use the other tabs, but do not close the application.
 
 === "CLI"
 
@@ -525,9 +522,9 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
 ### The result of part 6
 
-**How you know that it worked:** the state of the release is **ready**. See [What the OS media screen shows](stage-media.md#what-the-os-media-screen-shows) for the other states. When a file is missing, see [Stage media](stage-media.md).
+**How you know that it worked:** the state of the release is **ready**. See [What Settings > Media shows](stage-media.md#what-settings-media-shows) for the other states. When a file is missing, see [Stage media](stage-media.md).
 
-![The OS media screen: the release is ready](images/fu-media-ready.png)
+![Settings, Media: the releases are ready](images/media-releases.png)
 
 ## 7. Build the first worker
 

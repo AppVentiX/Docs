@@ -37,7 +37,7 @@ The workers run on Hyper-V, which is a part of Windows. You do not need to know 
 
 | | What it is | Where to read |
 |---|---|---|
-| **The application window** | Seven tabs, Ctrl+1 to Ctrl+7: Build, Scheduler, Jobs, Workers, OS media, Prerequisites and Settings | All pages in this section, on the **GUI** tabs |
+| **The application window** | Six tabs, Ctrl+1 to Ctrl+6: Build, Scheduler, Jobs, Workers, Prerequisites and Settings | All pages in this section, on the **GUI** tabs |
 | **The command line** | `AutomatedPackaging.Cli.exe`, for scripts and pipelines | The **CLI** tabs, and [Command line](command-line.md) |
 | **MCP clients** | AI agents, such as Claude Desktop or Google Antigravity | [AI agents (MCP)](mcp.md) |
 
@@ -75,7 +75,7 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 | Part of the window | What it is |
 |---|---|
-| The seven tabs at the top | **Build**, **Scheduler**, **Jobs**, **Workers**, **OS media**, **Prerequisites** and **Settings**. Ctrl+1 to Ctrl+7 open them |
+| The six tabs at the top | **Build**, **Scheduler**, **Jobs**, **Workers**, **Prerequisites** and **Settings**. Ctrl+1 to Ctrl+6 open them. The Windows media is on **Settings > Media** |
 | **RUNNING**, **QUEUED**, **FAILED TODAY** and **WORKERS FREE** | Counters. A click opens the **Jobs** or the **Workers** screen |
 | The bell | [Notifications](jobs.md#notifications-the-bell) |
 | The status bar at the bottom | Four buttons: the working directory, the service, the licence and the version. Each opens its page of **Settings** |

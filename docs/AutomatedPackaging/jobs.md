@@ -256,7 +256,7 @@ On the **Jobs** screen, a test reads **Test:** before its name. Its steps 3, 4 a
 
 ## The right-click menu of a list
 
-Right-click a row of the **Scheduler**, **Jobs**, **Workers**, **OS media** or **Prerequisites** list. A menu opens with the actions of the buttons for that row. Each item does the same as its button, and asks the same questions. An item is not available when its button is not available. The tooltip of the item then tells why, where the button has a tooltip.
+Right-click a row of the **Scheduler**, **Jobs**, **Workers** or **Prerequisites** list, or of the releases of **Settings > Media**. A menu opens with the actions of the buttons for that row. Each item does the same as its button, and asks the same questions. An item is not available when its button is not available. The tooltip of the item then tells why, where the button has a tooltip.
 
 The right click selects the row first, because most buttons act on the selected row. A worker has no selection: the menu acts on the worker that you right-clicked.
 
@@ -269,7 +269,7 @@ To open the menu with the keyboard, select the row. Then press the Menu key or S
 | Scheduler | Check now, Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
 | Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
 | Workers | Build again, Update, Revert, Pause or Resume, Retire, Copy name, Remove… |
-| OS media | Scan and prepare…, Open drop folder, Copy name |
+| Settings > Media, Windows releases | Scan and prepare…, Open drop folder, Copy name |
 | Prerequisites | Update to…, Download, Edit…, New version…, Copy name, Copy ID, Copy SHA-256, Remove… |
 
 A Jobs item shows only where its button shows for that job, as in the job's panel.
