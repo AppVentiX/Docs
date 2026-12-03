@@ -64,12 +64,12 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "Nothing to do." | The check passes |
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
     | "The restart settles this. Then apply the changes again." | Nothing now. Apply, restart, and apply again |
-    | "Apply does this with the media of step 3. Or Settings > Media does it later." | A next step, not in the way. The item has a blue information mark. Apply does it with the media that you give on page 3. Or you do it later on **Settings > Media** |
+    | "Step 3, Media, asks about this. Or Settings > Media does it later." | A next step, not in the way. The item has a blue information mark. Apply does it with the media that you give on page 3. Or you do it later on **Settings > Media** |
     | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
 
     At the first run, many items are in the way. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
 
-    On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **Apply does this with the media of step 3. Or Settings > Media does it later.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
+    On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **Step 3, Media, asks about this. Or Settings > Media does it later.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
 
     **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
