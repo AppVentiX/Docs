@@ -12,7 +12,7 @@ The **Settings** tab (Ctrl+7) has these sections in a list at the left. **Find a
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
 | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
-| **Export** | The Content Store: a share, a folder or a container in Azure Blob. Also the credentials of a share. See [Export packages](export.md) |
+| **Export** | The list of export locations, and **After an export**. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
 | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |

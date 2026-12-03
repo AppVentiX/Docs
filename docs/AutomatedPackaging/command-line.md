@@ -16,7 +16,7 @@ AutomatedPackaging.Cli <command> [arguments]
 - **The service must run.** `convert` gives the job to the service **AppVentiX Automated Packaging**, and follows it to its end. With the service stopped, `convert` exits with code 3.
 - **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window.
 - **Keep the working directory safe.** When the program starts, it examines the working directory as the service does. An account that is not an administrator must not own it or change it, and it must hold no link. If it is not safe, the program writes nothing in it, and its log goes to the data folder. Each command that uses the working directory then exits with code 3 and names each problem. `certificates`, `machines`, `exclusions`, `repair-rules`, `recipe` and `improvement` use only the data folder, and they still run. See [Troubleshooting](troubleshooting.md#running-a-job).
-- **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the Content Store.
+- **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the export locations.
 
 Before it converts, `convert` finds jobs that a stopped program left. It marks them **Abandoned**, and shows a warning for each. It does not touch their workers. Revert them on the **Jobs** screen.
 
@@ -71,8 +71,8 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `improvement set <Off\|Minimal\|All> [--json]` | Sets the improvement data level, as **Settings > Improvement data** does. A level above the policy of your organisation is refused with exit code 1. Off removes the records. The level is also written for the question at an upgrade. See [Improvement data](settings.md#improvement-data) |
 | `backup <folder> [--json]` | Backs up the job history and the settings of this host to a new folder. It holds no passwords and no certificates. See [Back up, restore and move](backup-restore.md) |
 | `restore <folder> [--confirm] [--json]` | Checks a backup against this host and tells what a restore would do. With `--confirm`, it restores the backup. Stop the service and close the application first |
-| `export show [--json]` | Shows the Content Store of **Settings > Export**, whether each package is exported, and whether credentials of the share are saved. For Azure Blob, it shows the connection and when its certificate ends. It shows no user name and no password. See [Export packages](export.md) |
-| `export check [--json]` | Has the service do at the Content Store what an export does, as **Check location** on **Settings > Export** does. The exit code is 0 when the service can write there. No command sets the Content Store or the credentials: use the window |
+| `export show [--json]` | Shows each export location of the list on **Settings > Export**: its name, its address and whether it is a default. It also shows whether credentials of its share are saved. For Azure Blob it shows when the certificate of its connection ends. It shows no user name and no password. `--json` gives `locations`, `exportByDefault` and `removeExportedPackages`. See [Export packages](export.md) |
+| `export check [--json]` | Has the service do at each export location what an export does, as **Check location** on **Settings > Export** does. The exit code is 0 when the service can write to each location. No command adds a location or sets credentials: use the window |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |
 | `version` | Shows the version, for example `v1.0.0`. A version for tests also says `(Internal build)`. Also `--version` |
 
@@ -127,8 +127,9 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--internet-host <name>` | A host name that the worker can reach through the host proxy while the installer runs: `download.example.com`, `*.example.com`, an optional `:port`, or `lan:name` for a host on your network. The proxy must be on. You can give it more than once. See [Internet for a worker](worker-internet.md) |
 | `--package-name <name>` | The Name of the package, instead of the name made from `--name` |
 | `--change-identity` | Allows a `--package-name` that is different from the last Name of this application |
-| `--export` | Copies the package to the Content Store. Refused when no Content Store is set |
-| `--no-export` | Does not export |
+| `--export` | Exports the finished package to the default locations of the list on **Settings > Export**. Refused when the list is empty or has no default: then name the locations with `--export-to`. It takes no location itself. A path that follows it is read as a second installer, and the refusal tells you to use the list |
+| `--no-export` | Does not export, whatever the default on Settings is |
+| `--export-to <name>` | Exports to this location of the list, by its name, in place of the defaults. Repeat it, or separate names with commas, for more locations. A name that is not in the list is refused |
 | `--export-idle-minutes <n>` | For a job that exports: how many minutes its export may move no data before the job gives up on it. 1 to 1440. The default is on **Settings > Advanced** (30 minutes). See [How long an export may take](export.md#how-long-an-export-may-take) |
 | `--psf` | Puts the Package Support Framework in front of the programs of the package, as **Package Support Framework** in Advanced. Get PSF first on Settings > This host. Without it, the job stops with `AP-PK-011` after the capture |
 | `--no-psf` | Does not use the Package Support Framework, also when the job of `--from-job` used it. Not with `--psf` |

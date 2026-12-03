@@ -140,16 +140,16 @@ Select **Follow Windows**, **Light** or **Dark**. The change is immediate, and o
 
 ## 9. Export
 
-Optional. A package is always in the folder of the finished packages on this host. Export also copies it to the **Content Store** that AppVentiX uses: a share, a folder, or a container in Azure Blob. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
+Optional. A package is always in the folder of the finished packages on this host. Export also copies it to one or more **export locations** that AppVentiX uses: a share, a folder, or a container in Azure Blob. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
 
-1. Enter the **Content Store**, for example `\\server\share\packages`.
-2. Give the computer account of this host write access to it. A share that does not know this account, for example a NAS in a workgroup, needs saved credentials. See [Credentials of the share](export.md#credentials-of-the-share).
-3. Tick **Export every successful package…** if you want that.
-4. Click **Save export**.
+1. Go to **Settings > Export**, and click **Add…**.
+2. In the wizard, select **SMB share** and enter the path, for example `\\server\share\packages`.
+3. Give the computer account of this host write access to it. A share that does not know this account, for example a NAS in a workgroup, needs saved credentials. See [Credentials of the share](export.md#credentials-of-the-share).
+4. Click **Test**, then **Next**. Give the location a name, tick **Default** if jobs are to export there when they choose nothing, and click **Save**.
 
-**How you know that it is correct:** the page says "This host can write to …".
+**How you know that it is correct:** the test says that it wrote, read and removed a file at the path.
 
-![Settings, Export](images/ic-export.png)
+<!-- PICTURE ic-export.png: Settings, Export: the list with one location that is a default (replaces the old picture of the Content Store box) -->
 
 ## 10. Exclusions, Recipes, Diagnostics and Record steps
 

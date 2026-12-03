@@ -1,46 +1,46 @@
 # Export packages
 
-A job that succeeds can copy its package to the **Content Store** that AppVentiX uses. The Content Store is a share, a folder, or a container in Azure Blob. Use it for AppVentiX Central View, or for each tool that gets packages from a folder.
+A job that succeeds can copy its package to one or more **export locations**. An export location is a share, a folder, or a container in Azure Blob. Use them for AppVentiX Central View, or for each tool that gets packages from a folder.
 
-## Set the Content Store
+## The list of export locations
 
-Set the Content Store in the application. The command line uses it, but cannot set it.
+**Settings > Export** has the list. It starts empty: then no job exports. Add a location with the wizard. One or more locations can be a **default**: a job that chooses nothing exports to each default.
 
 === "GUI"
 
     1. Go to **Settings > Export**.
-    2. Enter the **Content Store**: a full path, for example `\\server\share\packages` or `D:\Packages`. For Azure Blob, see [A Content Store in Azure Blob](#a-content-store-in-azure-blob).
-    3. Set **Export every successful package**:
-        - On: each job exports, unless its **Advanced** setting is off.
-        - Off: a job exports only when its **Advanced** setting is on.
-    4. Optional: tick **Remove a package and its notes from the output folder after the export**. This does not remove an App Attach folder. Remove it by hand when you no longer need it.
-    5. Click **Save export**. The next job uses the settings. No restart is necessary.
+    2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
+    3. On the last step, give the location a **name**, for example `Packages` or `Central View`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name.
+    4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
+    5. Optional: under **After an export**, tick **Remove a package and its notes from the output folder after the export**, and click **Save export**. The product removes a package only when each location of the job has the whole package. This does not remove an App Attach folder.
 
-    ![Settings, Export: the Content Store, Every package and Output folder, with Save export and Check location](images/settings-export.png)
+    <!-- PICTURE settings-export-list.png: Settings, Export: the list with two locations, one a default, and Add, Check location, Edit and Remove -->
 
-    **Save export** also checks the Content Store. **Check location** does the same check alone. The service makes a test folder, writes a file, replaces it and removes both. It says that the Content Store can be written, or which step failed. A Content Store that fails is still saved, and Settings shows a warning.
+    - **Check location** has the service do there what an export does. The service makes a test folder, writes a file, replaces it and removes both. It says that the location can be written, or which step failed.
+    - **Edit** opens the wizard for that location. **Remove** asks first. The packages that are there stay.
 
-    An empty Content Store turns export off.
+    An upgrade from a version with one export location keeps it: it becomes the first item of the list. It is a default when **Export every successful package** was on.
 
 === "CLI"
 
-    No command sets the Content Store or the credentials. Use the window. Two commands show what is set:
+    No command adds a location or sets credentials. Use the window. Two commands show what is set:
 
     ```
     AutomatedPackaging.Cli export show
     AutomatedPackaging.Cli export check
     ```
 
-    - `export show` shows the Content Store of **Settings > Export**, whether each package is exported, and whether credentials of the share are saved. For Azure Blob, it shows the connection and when its certificate ends. It shows no user name and no password.
-    - `export check` has the service do at the Content Store what an export does, as **Check location** does. The exit code is 0 when the service can write there.
+    - `export show` shows each location: its name, its address, whether it is a default, and whether credentials of its share are saved. For Azure Blob, it shows when the certificate of its connection ends. It shows no user name and no password.
+    - `export check` has the service do at each location what an export does, as **Check location** does. The exit code is 0 when the service can write to each location.
 
     Both take `--json`.
 
 ## Safe by design
 
 - A reader never sees a part of a package. Each file is written with a temporary name, and gets its name when it is complete.
-- A package that did not arrive whole shows **Built, not exported** on the **Jobs** screen. **Export again** sends it.
-- An AI agent can export a job again with `export_job`, to the Content Store that is saved. No AI agent can change the Content Store, or read or change its credentials.
+- A package that did not reach each of its locations shows **Built, not exported** on the **Jobs** screen. The reason names the location. **Export again** sends it.
+- The wizard saves a location only after its test passed. A change after the test takes the test away.
+- An AI agent can choose locations of the list by name. No AI agent can add, change or remove a location, or read or change credentials.
 
 ## Permissions
 
@@ -55,19 +55,27 @@ Set the Content Store in the application. The command line uses it, but cannot s
 
     To test, make a folder in `\\server\share` in Explorer. Or run `Get-SmbShareAccess -Name <share>` on the machine with the share. For a share on the host itself, use the local path as the Content Store.
 
+## Add a share
+
+1. On **Settings > Export**, click **Add…**. Select **SMB share**, and click **Next**.
+2. Enter the full path, for example `\\server\share\packages` or `D:\Packages`. Click **Next**.
+3. By default, the service writes as the computer account. When the share does not know that account, select **Use another account on this share** (see [Credentials of the share](#credentials-of-the-share)). Click **Next**.
+4. Click **Test**. The service does there what an export does. Click **Next**.
+5. Give the location a name, tick **Default** if you want, and click **Save**.
+
+<!-- PICTURE export-wizard-share.png: the wizard on the Path step of a share, with the step bar, the result and Back, Next and Cancel -->
+
 ## Credentials of the share
 
-Some shares do not know the account of this host. Examples are an Azure file share that is not in a domain, and a NAS in a workgroup. For such a share, save a user name and a password, or a key. The host uses them only for exports to that share.
+Some shares do not know the account of this host. Examples are an Azure file share that is not in a domain, and a NAS in a workgroup. For such a share, save a user name and a password, or a key, in the wizard. The host uses them only for exports to that share.
 
-1. On **Settings > Export**, enter the Content Store, for example `\\account.file.core.windows.net\content`. Click **Save export**. The check can fail at this point.
-2. In the card **CREDENTIALS OF THE SHARE**, enter the **User name**:
-    - an Azure file share with a key: `localhost\<storage account>`, and the key as the password;
-    - an account of the NAS: `<NAS name>\<user>`, or only `<user>`;
-    - an account of another domain: `DOMAIN\user` or `user@domain`.
-3. Enter the **Password or key**. Click **Save credentials**.
-4. Click **Check location**. The service does there what an export does, with these credentials.
+On the **Account** step of the wizard, select **Use another account on this share**, and enter the **User name**:
 
-![Settings, Export: a share as the Content Store, and the card CREDENTIALS OF THE SHARE](images/export-share-credentials.png)
+- an Azure file share with a key: `localhost\<storage account>`, and the key as the password;
+- an account of the NAS: `<NAS name>\<user>`, or only `<user>`;
+- an account of another domain: `DOMAIN\user` or `user@domain`.
+
+Enter the **Password**. The **Test** step saves the credentials for this share, and the service tests with them. If you click **Cancel** after that, the credentials go again. Locations on the same share use the same credentials. They go when you remove the last location on that share.
 
 Where the credentials are used:
 
@@ -83,52 +91,40 @@ Where the credentials are kept:
 - After an update, the service closes the folder of an older version when it starts. Nothing is lost. **Prepare this host** checks the folder as **Password folder**.
 - They are not in `host.json`, a backup, the support information or a log. The window does not show them again.
 - A restore does not bring them back. Enter them again on the new host.
-- If this host cannot read them, an export fails with `AP-PK-010`. It does not use the computer account instead. Enter the credentials again, or click **Remove credentials**.
-- After **Remove credentials**, the service writes as the computer account again.
+- If this host cannot read them, an export fails with `AP-PK-010`. It does not use the computer account instead. Enter the credentials again, or click **Edit** on the location and enter them again.
 
 Use an account that has write access to this one share and nothing more. It must not be an administrator, and must not be able to sign in to other computers.
 
-## A Content Store in Azure Blob
+## Add a container in Azure Blob
 
 AppVentiX Central View and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. The product keeps no secret. Do not use the App Registration of the AppVentiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
 
-You need a storage account and a container that exists, for example `content`. On **Settings > Export**, click **Connect to Azure Blob...**. Use an App Registration that exists, or let the window make one. The App Registration gets one role on one container.
+On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and click **Next**.
 
-### Use an App Registration that exists
+1. **Sign in**: click **Sign in**, and sign in with your own account in the browser. If your tenant blocks the sign-in, or you do not have the rights, select **No sign-in, I type the details**. Then you type each step.
+2. **Directory**: select the directory, click **Read the list**, and select the subscription. Or type the **Directory (tenant) ID**.
+3. **Storage account**: select one from the list. Or, under **Make new**, enter a name, a resource group and a region, and click **Make new**. A new account is private: no anonymous read, HTTPS and TLS 1.2 only.
+4. **Container**: select one, or enter a name and click **Make new**. Enter a folder in the container if you use one.
+5. **App Registration**: select one of the directory, or click **Make new**. **Make new** also makes a certificate on this computer and gives the App Registration its public part. It makes no client secret.
+6. **Certificate**: **Make a certificate**, or select one. For an App Registration that you selected, click **Upload to the App Registration**, or **Save the public part (.cer)** and upload it in the Azure portal.
+7. **Role**: click **Check**. It checks that the App Registration has **Storage Blob Data Contributor** on the container, and gives it when it is missing. You need Owner, or User Access Administrator, there.
+8. **Test**: click **Test**. It writes, replaces, reads, lists and removes a file of its own. Azure can need some minutes to know a new role, so the test tries again until three tests in a row pass.
+9. **Summary**: give the location a name, tick **Default** if you want, and click **Save**. The summary lists what the wizard made in Azure.
 
-1. Enter the storage account, the container, and a folder if you use one.
-2. Enter the **Directory (tenant) ID** and the **Application (client) ID** of the App Registration.
-3. Click **Make a certificate**. Its key is in the Personal store of this computer and cannot be exported. Or select a certificate that is there.
-4. Click **Save .cer...**. In the Azure portal, open the App Registration. Then open **Certificates & secrets > Certificates**, and upload the file.
-5. In the Azure portal, open the container, then **Access Control (IAM)**. Give the App Registration the role **Storage Blob Data Contributor**.
-6. Click **Connect**.
+<!-- PICTURE export-wizard-azure-account.png: the wizard on the Storage account step, signed in, with the list and Make new -->
 
-<!-- PICTURE export-azure-existing.png: Connect to Azure Blob with an App Registration that exists, and a certificate that was made (account name contosostore) -->
+<!-- PICTURE export-wizard-azure-summary.png: the Summary step with the name, Default and what the wizard made -->
 
-### Make an App Registration
+Your own sign-in stays in the memory of the window, and goes when you close it. A certificate that the wizard made and did not save goes when you click **Cancel**.
 
-1. Select **Make an App Registration**. Click **Sign in**, and sign in with your own account in the browser. You need the right to make App Registrations. You also need the right to give roles on the storage account: Owner, or Contributor with User Access Administrator.
-2. Select the storage account and the container. Change the name if you want.
-3. Click **Make it**. The window shows the tenant, the subscription, the account, the container and what it would make. Click **Yes, make it**. It makes a certificate and the App Registration, and gives it the role on that one container. It gives no other right and makes no client secret.
-4. The window then lists what it made, and how to remove each item. If a step fails, it removes the App Registration again and says so.
-5. Click **Connect**. Azure can need some minutes to know a new role. So the window checks again until three checks in a row pass.
-
-<!-- PICTURE export-azure-make.png: Connect to Azure Blob with Make an App Registration, signed in (account name contosostore) -->
-
-<!-- PICTURE export-azure-make-question.png: the question that Make it asks, with the tenant, subscription, storage account and container -->
-
-<!-- PICTURE export-azure-made.png: the list of what the window made, and how to remove each item -->
-
-Your own sign-in stays in the memory of the window, and goes when you close it. If your tenant blocks the sign-in, the window shows what Entra says. Then click **Save script...**:
+**No sign-in.** Each step then has a box to type in. The **Role** step cannot check the role: give it yourself in the portal (**Access Control (IAM)** of the container), or with the script. Click **Save script**:
 
 - Save the script in a folder that only administrators can write.
-- Run it on this host, in an elevated PowerShell 7, after `az login`. It does the same as the window, and shows the IDs to enter in the window.
+- Run it on this host, in an elevated PowerShell 7, after `az login`. It makes the App Registration, the certificate and the role, and shows the IDs to type in the wizard.
 - It keeps what it made in `export-app.json` beside it. The script refuses that file when somebody else can write it.
-- `-Remove` removes only a certificate and an App Registration that the script made. If you gave a `-DisplayName`, give it again with `-Remove`.
+- `-Remove` removes only a certificate and an App Registration that the script made.
 
-**Connect** does in the container what an export does: it writes, replaces, reads, lists and removes a file of its own. Only when this works, it saves the connection, and the address becomes the Content Store. **Check location** does the same later, as the service.
-
-<!-- PICTURE export-azure-connected.png: Settings > Export connected to Azure Blob, with the date until which the certificate is valid -->
+Each Azure Blob location has its own connection, for its storage account and its container only. **Check location** does the test again later, as the service.
 
 ### What an export to Azure Blob does
 
@@ -148,47 +144,46 @@ Limits and requirements:
 
 ### Renew the certificate
 
-The bell and **Settings > Status** warn from 30 days before the certificate ends.
+The bell and **Settings > Status** warn from 30 days before a certificate ends.
 
-1. On **Settings > Export**, click **Change or renew...**.
-2. Click **Make a certificate**.
-3. Click **Sign in and upload**, or upload the `.cer` file yourself.
-4. Click **Connect**.
+1. On **Settings > Export**, click **Edit** on the location.
+2. On the **Certificate** step, click **Make a certificate**, then **Upload to the App Registration**, or upload the `.cer` file yourself.
+3. On the **Test** step, click **Test**. Then click **Save**.
 
-The host uses the old certificate until the new one works. Remove the old one from the App Registration when you do not need it.
+The host uses the old certificate until the new one passed the test. Remove the old one from the App Registration when you do not need it.
 
-<!-- PICTURE settings-status-content-store.png: Settings > Status with the line Content Store certificate -->
-
-**Another host, a restore, an import.** The connection is in `host.json`, so a backup has it. The key of the certificate cannot move. On another host, click **Change or renew...** and make a certificate there. **Disconnect** forgets the connection. It removes neither the certificate nor the App Registration.
+**Another host, a restore, an import.** The list is in `host.json`, so a backup has it. The key of a certificate cannot move. On another host, click **Edit** on each Azure Blob location and make a certificate there. **Remove** forgets a location. It removes neither the certificate nor the App Registration.
 
 When it fails, the message has `AP-PK-039` (the sign-in or the rights) or `AP-PK-040` (the store or the network) and the reason. See [Error codes](error-codes.md).
 
 ## Export one job
 
+A job exports to the defaults of the list, unless it chooses.
+
 === "GUI"
 
-    In **Advanced…**, under **More** on the Build screen, set **Export the package** on or off for this job. It is not available while no Content Store is set. Below it, you can give this job its own time limit for the export: see [How long an export may take](#how-long-an-export-may-take).
+    On the Build screen, click **Advanced…** under **More**, and set **Export the package** on or off for this job. With more than one location, a tick box for each location shows below it. The defaults are ticked. Tick the locations for this job. It is not available while the list is empty. Below it, you can give this job its own time limit for the export: see [How long an export may take](#how-long-an-export-may-take).
 
-    <!-- PICTURE build-advanced-export.png: Advanced on the Build screen, Export the package with its time, for a job that exports -->
-
-    <!-- PICTURE build-advanced-no-export.png: Advanced on the Build screen, Export the package off, for a job that does not export -->
+    <!-- PICTURE build-advanced-export-locations.png: Advanced on the Build screen, Export the package with a tick box for each location -->
 
 === "CLI"
 
-    Add `--export` or `--no-export` to `convert`. They override the Settings default for this job. `--export-idle-minutes <n>` gives this job its own time limit for the export.
+    Add `--export-to <name>` to `convert`, one time for each location, or with names separated by commas. `--export` exports to the defaults. `--no-export` exports nothing. `--export-idle-minutes <n>` gives this job its own time limit for the export.
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export
+    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Central View" --export-to Archive
     ```
 
-    `--export` takes no path. With no Content Store set, the run is refused. Exit code 4 means that the package is built, and did not reach the Content Store.
+    `--export-to` takes a name of the list, not a path. A name that is not in the list is refused, and the message names the list. `--export` is refused when the list has no default. Exit code 4 means that the package is built, and did not reach each of its locations.
+
+A scheduled item keeps the choice of its form. When a location that it chose is removed from the list, that export fails and the others go on. An AI agent uses `exportTo`: see [MCP](mcp.md).
 
 ## What an export writes
 
 ```
-<Content Store>\<Name>_<Version>_<Architecture>\<Name>_<Version>_<Architecture>.msix
-<Content Store>\<Name>_<Version>_<Architecture>\dependencies.txt     only with dependencies or prerequisites
-<Content Store>\Certificates\<certificate name>_<thumbprint>.cer     only for a self-signed certificate
+<export location>\<Name>_<Version>_<Architecture>\<Name>_<Version>_<Architecture>.msix
+<export location>\<Name>_<Version>_<Architecture>\dependencies.txt     only with dependencies or prerequisites
+<export location>\Certificates\<certificate name>_<thumbprint>.cer     only for a self-signed certificate
 ```
 
 - The name, version and architecture come from the manifest of the package. For example, `7-Zip_26.3.0.0_x64`.
@@ -203,22 +198,33 @@ An AppGo package is exported as the files that are in the `.appgo` file. A folde
 
 ## When the copy fails
 
-The job still ends as succeeded. The package is in the output folder. The job log ends with the warning `AP-PK-010` and the reason.
+The job still ends as succeeded. The package is in the output folder. The job log ends with the warning `AP-PK-010` and the reason. A failure at one location does not stop the export to the next.
 
-- The **Jobs** screen shows **Built, not exported**, with the reason under the facts of the job.
+- The **Jobs** screen shows **Built, not exported**, with the reason under the facts of the job. With more than one location, the reason names the location.
 - The command line ends with exit code 4.
 
 <!-- PICTURE jobs-not-exported.png: the Jobs screen with a job that shows Built, not exported, and the reason of AP-PK-039 -->
 
 To try again:
 
-1. Correct the Content Store. **Check location** on **Settings > Export** says if it works now.
+1. Correct the location. **Check location** on **Settings > Export** says if it works now.
 2. Select the job on the **Jobs** screen.
-3. Click **Export again**.
+3. Click **Export again**. A window shows the list. The locations of the job that do not have the package are ticked. You can tick other locations too. A location that has the package gets it again only after you agree.
+
+<!-- PICTURE export-again-window.png: Export again, with a location that has the package and one that does not -->
 
 **Export again** copies the package that the job built, with no worker and no new build. It works only while the package is still in the output folder. An App Attach folder stays in the output folder after **Export again**. Remove it by hand when you no longer need it.
 
 Two jobs with the same name and version write the same file in the output folder. Each job records the SHA-256 of its package. Each export compares it first. If the file is another package, the reason is "is not the package this job built". Then build the job again.
+
+## Free up space
+
+**Free up space** on the **Jobs** screen offers exported packages in two groups:
+
+- **Exported packages**: each location of the job has the whole package.
+- **Packages that only some export locations have**: the window names the locations that do not have them. After the removal, you cannot export them there again.
+
+It never offers a package that no location has. Each copy is read back just before the removal.
 
 ## How long an export may take
 

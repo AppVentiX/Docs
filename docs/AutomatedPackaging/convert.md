@@ -249,7 +249,7 @@ These settings apply to one job.
 | Minimum free disk space | `--min-free-disk-gb <n>` | Free space that the worker needs before the capture | 1 to 1024 GB (default 10) |
 | Packaging tool timeout | `--timeout-minutes <n>` | How long the packaging tool can take | 5 to 480 minutes (default 40) |
 | Package identity | `--package-name <name>` | The Name of the package. To Windows, a different Name is a different application | 3 to 50 characters: letters, digits, `.` and `-` |
-| Export the package | `--export`, `--no-export` | Copies the package to the Content Store. See [Export packages](export.md) | Default: the Settings value |
+| Export the package | `--export`, `--no-export`, `--export-to <name>` | Copies the package to export locations of the list. See [Export packages](export.md) | Default: the defaults of the list |
 | Give up on the export after | `--export-idle-minutes <n>` | How many minutes the export of this job may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) | 1 to 1440 minutes. Default: **Settings > Advanced** (30) |
 | Package Support Framework | `--psf`, `--no-psf` | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF. The window shows the choice as off, with a line that says so | On or off (default off) |
 | Restarts | `--restarts <n>` | How many times the worker can restart during a capture with the built-in engine. The installer, you or a shutdown can cause a restart. One restart more stops the job with `AP-IN-020` | 1 to 10 (default 3) |
