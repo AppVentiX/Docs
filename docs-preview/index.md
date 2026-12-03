@@ -1,6 +1,6 @@
 # AppventiX Technical Documentation
 
-AppventiX. One platform for application delivery and workspace control across your Microsoft environment. Continue using App-V, adopt MSIX at your own pace, and replace legacy workspace tools with a simpler, more secure approach.
+AppventiX. One platform for application delivery and workspace control across your Microsoft environment. Continue using App-V, adopt MSIX at your own pace, deliver classic applications with [AppGo](admin-guide/appgo/index.md), install MSI and EXE installers with [Local Installed Apps](admin-guide/local-installed-apps/index.md), and replace legacy workspace tools with a simpler, more secure approach.
 
 This site covers the technical documentation for AppventiX.
 
