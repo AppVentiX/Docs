@@ -33,7 +33,7 @@ Only applications that have a publishing task are attached to a machine.
 
 ## Agent settings for AppGo
 
-Besides **Enable AppGo management** (see [Initial configuration](#initial-configuration)), the agent settings of a machine group have the following AppGo settings. For the other agent settings, see [Machine group agent settings](../settings-machine-groups-agent/index.md).
+Besides **Enable AppGo management** (see [Initial configuration](#initial-configuration)), the agent settings of a machine group have the following AppGo settings. For the other agent settings, see [Agent settings](../agent-settings/index.md).
 
 The settings on the **AppGo** tab of the agent configuration:
 
@@ -58,7 +58,7 @@ Whatever the settings, an application is detached when it has no publishing task
 
 ## Create a package
 
-You create an AppGo package with the AppGo Capture Tool on a separate, clean packaging machine. The wizard is described step by step in [Create an AppGo application](../create-appgo-application/index.md). For the settings of the tool, see [AppGo Capture Tool settings](../settings-appgo-capture-tool/index.md).
+You create an AppGo package with the AppGo Capture Tool on a separate, clean packaging machine. The wizard is described step by step in [Create an AppGo application](../create-appgo-application/index.md).
 
 ## Convert an App-V or MSIX package
 
@@ -78,7 +78,7 @@ The image of the new package is built on the computer that runs the Management C
 
 ## Publish an AppGo package
 
-You publish an AppGo package the same way as an App-V or MSIX package: with user groups, global tasks, RemoteApp, auto start at login, pre-cache and the package options. See [Manage content](../manage-content/index.md) for content stores and pre-cache, and [App Delivery settings](../settings-app-delivery/index.md) for the package options.
+You publish an AppGo package the same way as an App-V or MSIX package: with user groups, global tasks, RemoteApp, auto start at login, pre-cache and the package options. See [Manage content](../manage-content/index.md) for content stores, pre-cache and the package options.
 
 Global tasks are available for MSIX and AppGo. A machine has one version of an application attached at a time, because all versions of an application have the same application ID. In the publishing task you choose what happens when the user has another version of the application:
 

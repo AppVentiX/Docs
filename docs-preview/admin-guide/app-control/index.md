@@ -328,4 +328,3 @@ When an application is blocked, an administrator can review the event in the App
 - With the **Folder Scan** rule type, you can connect to a remote UNC share to scan a whole folder at once. It extracts publisher information and falls back to file path or hash when files are not signed.
 - Creating policies from events is the easiest and most effective way to manage your App Control implementation.
 - Changes to App Control policies are recorded in the [Audit Trail](../audit-trail/index.md).
-- For the settings of this feature, see [App Protect and App Masking settings](../settings-app-protect-masking/index.md).

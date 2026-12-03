@@ -24,8 +24,6 @@ Here you enable the features for the machine group. You can enable App-V and MSI
 | Enable Workspace Control | Enable central management of User Settings, like registry keys, userprofile files and drive mappings. |
 | Enable local installed application management | Enable the management of local installed applications. MSI and EXE installers in the content store get an Install button in App Delivery, the agent installs them silently on the machine automatically for a machine or a user group, or on demand from the self-service window. See [Local Installed Apps](../local-installed-apps/index.md). |
 
-For a full list of the settings with their explanation and defaults, see [Machine groups and agent settings](../settings-machine-groups-agent/index.md).
-
 **General settings**
 
 | Setting | Description |

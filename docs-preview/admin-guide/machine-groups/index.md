@@ -24,4 +24,4 @@ A machine group that is based on an Active Directory group is matched on the SID
 
 When you close the agent settings of a machine group without clicking **Done**, the changes are discarded. When agent settings were changed but the machine group is not saved yet, the Management Console asks what to do: **Yes** saves the machine group now, **No** discards the changed agent settings, and **Cancel** goes back to the window.
 
-See [Agent settings](../agent-settings/index.md) for the agent settings and [Machine groups and agent settings](../settings-machine-groups-agent/index.md) for every setting with its explanation.
+See [Agent settings](../agent-settings/index.md) for the agent settings.

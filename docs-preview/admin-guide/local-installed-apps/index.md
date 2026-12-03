@@ -24,7 +24,7 @@ Local Installed Apps is off by default. You enable it per machine group in the a
 2. On the **General settings** tab, open the **Local Apps** tab.
 3. Select **Enable local installed application management**.
 
-The other **Local Apps** settings in the agent settings are described in [Local Installed Apps settings](../settings-local-installed-apps/index.md). The agent settings window is described in [Machine groups and agent settings](../settings-machine-groups-agent/index.md). The most important ones:
+The other **Local Apps** settings are in the [agent settings](../agent-settings/index.md). The most important ones:
 
 | Setting | Description |
 |---|---|

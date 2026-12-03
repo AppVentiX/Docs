@@ -88,8 +88,6 @@ When you click on **Configure Package Options**, you will see the following wind
 - **Cache this application locally before it is attached:** The package is cached on the local disk of the machine and attached from there instead of over the network, also when 'Cache packages locally' is switched off in the agent settings of the machine group. It applies to every version of this application. With pre-cache enabled on the content store the package is cached in advance, otherwise at the first logon of an assigned user.
 - **Machine group filter:** Filter on which machine group the configured package options should apply.
 
-See [Settings: App Delivery](../settings-app-delivery/index.md) for all publishing task and package option settings.
-
 ---
 
 ## After Stage Actions

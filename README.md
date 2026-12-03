@@ -135,7 +135,6 @@ The release notes are `docs/AutomatedPackaging/release-notes/<x-y-z>.md`, one fi
 - Build it locally with `python -m properdocs build --strict -f properdocs.preview.yml` (output in `site/preview/`). The deploy workflow builds it after the main site and after Pagefind, so the main search never indexes it.
 - Every page is hidden in the same way as a hidden section: the empty prefix under `extra.hidden_url_prefixes` matches all of them. Anybody with the URL can still open the pages.
 - Search in the preview uses the Pagefind index of the main site (`/pagefind/`), so it returns pages of the current release.
-- The `settings-*` pages under `docs-preview/admin-guide/` are generated from the "settings and tooltips" extract of the product: never edit them by hand. Run `python scripts/generate_settings_reference.py "<settings and tooltips.docx>" docs-preview/admin-guide`.
 
 On release: replace `docs/` with `docs-preview/` (keep `docs/CNAME` and `docs/AutomatedPackaging/`), make `properdocs.preview.yml` the new `properdocs.yml` (remove `docs_dir`, `site_dir`, the `/preview/` part of `site_url` and the empty hidden prefix, and put back the Automated Packaging settings), and remove the preview step from `.github/workflows/deploy.yml`.
 

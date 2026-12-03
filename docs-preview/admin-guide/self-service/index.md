@@ -34,8 +34,6 @@ The **Advanced** view shows more details and options per application:
 - **Start**: starts the application.
 - **Repair** (per application) and **Repair All**: repair one application or all applications. Before **Repair All** runs, the portal warns that application settings are reset to their defaults and asks whether to continue.
 
-For all of the texts and settings of the portal, see [Self-service window settings](../settings-self-service/index.md).
-
 ## Make an application available on demand
 
 You can offer three kinds of applications on demand: App-V, MSIX and AppGo applications through a publishing task, and installers through an installation task of [Local Installed Apps](../local-installed-apps/index.md).
@@ -87,7 +85,7 @@ The agent setting **Show on-demand applications in the self-service window** con
 - Enabled (default): applications with an on-demand installation task are offered to the assigned users in the self-service window of the agent, where the user installs them with one click.
 - Disabled: on-demand applications are not offered on the machines of this group.
 
-To manage local installed applications at all, the agent setting **Enable local installed application management** must be on. It is off by default. For the full list of agent settings, see [Machine groups and agent settings](../settings-machine-groups-agent/index.md).
+To manage local installed applications at all, the agent setting **Enable local installed application management** must be on. It is off by default. See [Agent settings](../agent-settings/index.md).
 
 ## Check it with Workspace Analyzer
 

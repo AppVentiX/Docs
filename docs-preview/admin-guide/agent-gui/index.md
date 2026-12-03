@@ -105,6 +105,3 @@ Click **Close**.
 When an entitled user logs in, the Agent GUI shortcut will be available.
 
 ![Agent GUI shortcut](agent-gui-14.png)
-
-
-See [Agent GUI settings](../settings-agent-gui/index.md) for the settings of the Agent GUI and [Machines, inventory and agent installation](../settings-machines-inventory/index.md) for the agent installation settings.

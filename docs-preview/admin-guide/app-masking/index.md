@@ -26,4 +26,3 @@ A hiding rule for App Masking is created from the console: right-click the AppGo
 
 Changes to App Masking rules are recorded in the [Audit Trail](../audit-trail/index.md).
 
-For the settings in the App Masking rule editor, see [App Protect and App Masking settings](../settings-app-protect-masking/index.md).

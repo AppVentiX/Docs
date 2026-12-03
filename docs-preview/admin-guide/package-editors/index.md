@@ -4,7 +4,7 @@ The Management Console converts App-V packages to MSIX and edits MSIX and App-V 
 
 All of this is in **App Delivery**. Most actions are in the right-click menu of a package. The entries follow the type of the package and your role: only users with the Admin or Operator role can edit packages.
 
-For the settings of the packages themselves, see [Package settings](../settings-packages/index.md). For how MSIX packages are signed and published, see [MSIX](../msix/index.md) and [MSIX certificates](../msix-certificates/index.md). For the content stores that hold the packages, see [Manage content](../manage-content/index.md).
+For how MSIX packages are signed and published, see [MSIX](../msix/index.md) and [MSIX certificates](../msix-certificates/index.md). For the content stores that hold the packages, see [Manage content](../manage-content/index.md).
 
 ## Convert App-V to MSIX
 

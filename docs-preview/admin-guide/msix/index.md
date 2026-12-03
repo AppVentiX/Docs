@@ -42,7 +42,6 @@ A package on the content store is replaced in one step, so an interrupted copy d
 - **Windows App Runtime 1.4 dependency:** You can remove the Windows App Runtime 1.4 dependency from a package.
 - **Import Wizard:** Import MSIX packages from the Microsoft Store with the **Import from Store** button. See [Import from a store or catalog](../import-wizard/index.md).
 - **Publishing:** MSIX packages can be published with a global task, offered on demand in [Self-Service](../self-service/index.md), and rolled back to a lower version. See the Manage Content page for the publishing task options.
-- **Settings:** See [Settings: Packages](../settings-packages/index.md) and [Settings: App Delivery](../settings-app-delivery/index.md).
 
 ---
 

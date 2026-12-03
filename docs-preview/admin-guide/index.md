@@ -18,7 +18,6 @@ The Management Console can be installed on any machine and does not need any (SQ
 | [Security and Access Control](security/index.md) | Console access, App Protect, App Masking, and audit logging |
 | [Integrations](integrations/index.md) | Entra ID, Azure Virtual Desktop, and the supported share types |
 | [Advanced Configuration](advanced-configuration/index.md) | Permissions, roaming profiles, image building, and firewall ports |
-| [Settings Reference](settings-reference/index.md) | Every setting in the Management Console, the agent, and its tools, with its tooltip |
 
 ---
 
