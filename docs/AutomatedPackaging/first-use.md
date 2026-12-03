@@ -617,7 +617,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     1. Look at **BEFORE THE JOB STARTS**. A red mark is a reason why you cannot build. An orange mark is a note.
     2. Click **Build**.
-    3. Click **Open in Jobs** to follow the job.
+    3. The **Jobs** screen opens with the job selected. Follow the job there. The bell also shows its state.
 
 === "CLI"
 
@@ -630,7 +630,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
 ### The result of part 8
 
-**How you know that it worked:** the job shows **Built** on the **Jobs** screen. **Open folder** opens the folder with your `.msix` file.
+**How you know that it worked:** the job shows **Built** on the **Jobs** screen. **Open package folder** opens File Explorer with your `.msix` file selected.
 
 If the job fails, the **Jobs** screen says why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, this package is one of your five packages: see [Licence](index.md#licence).
 

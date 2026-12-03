@@ -37,7 +37,8 @@ Click the bell to open the list. The list shows the newest 50 notifications, the
 
 The bell collects these notifications:
 
-- A job is complete, fails, is cancelled, or stops before its end. Click **Open in Jobs** to see the job.
+- A job that you started with **Build**: one notification that changes with the job, from queued to running to complete or failed. It has three buttons. **Open in Jobs** selects the job on the **Jobs** screen. **Fill the form again** fills the Build screen with the settings of that job, as **New version…** does. **Close** removes the notification. Up to 20 of these notifications stay. After that, the oldest one of an ended job goes first.
+- Another job is complete, fails, is cancelled, or stops before its end. Click **Open in Jobs** to see the job.
 - The Scheduler held a new version. It waits for your answer on the **Scheduler** screen.
 - The licence expires soon or is in its grace period. Click **Licence…** to open **Settings > Licence**.
 - The host is prepared and has no worker, so no job can run. It comes when the window starts and when the last worker goes. It goes when a worker is there. Click **Workers** to open the screen.
