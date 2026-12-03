@@ -1,0 +1,316 @@
+# Preview of the AppventiX 6 documentation, published at /preview/.
+# Built after the main site (see .github/workflows/deploy.yml) into
+# site/preview. Every page is hidden: noindex, no sitemap entry, no search
+# index. On release, docs-preview/ replaces docs/ and this file replaces
+# properdocs.yml (drop docs_dir, site_dir, the /preview/ site_url and the
+# empty hidden prefix).
+site_name: AppventiX Documentation (Preview)
+site_description: Technical documentation for AppventiX - Modern Workspace Control for Microsoft environments
+site_url: https://docs.appventix.com/preview/
+docs_dir: docs-preview
+site_dir: site/preview
+site_author: AppventiX
+
+repo_url: https://github.com/AppVentiX/Docs
+repo_name: AppVentiX/Docs
+edit_uri: ""
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.ico
+  language: en
+  font:
+    text: Open Sans
+    code: Roboto Mono
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+extra_css:
+  - assets/css/appventix.css
+  - assets/css/pagefind-search.css
+
+extra_javascript:
+  - assets/js/pagefind-search.js
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+
+hooks:
+  - hooks.py
+
+extra:
+  social:
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/AppVentiX
+      name: AppventiX on X
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/appventix
+      name: AppventiX on LinkedIn
+    - icon: fontawesome/brands/youtube
+      link: https://www.youtube.com/@appventix
+      name: AppventiX on YouTube
+  homepage: https://appventix.com
+  # The empty prefix matches every page, so hooks.py and
+  # overrides/sitemap.xml treat the whole preview as hidden.
+  hidden_url_prefixes:
+    - ""
+
+copyright: Copyright &copy; AppventiX
+
+plugins:
+  - search:
+      lang: en
+      # Extends Material's default separator with backslash/forward slash so
+      # Windows paths and registry keys (e.g. AppData\Roaming\AppVentiX) split
+      # into searchable words instead of indexing as one long token.
+      separator: '[\s\-,:!=\[\]()"/\\]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)'
+  # Generates the categorized command-reference nav (_nav.md) from the
+  # 'category' front matter stamped by scripts/Build-CommandReference.ps1.
+  - gen-files:
+      scripts:
+        - scripts/gen_nav.py
+  - literate-nav:
+      nav_file: _nav.md
+  # Keeps old published URLs working after a page is moved or merged. Each
+  # entry emits a small redirect page at the old path pointing at the new one.
+  - redirects:
+      redirect_maps:
+        admin-guide/azure-manual-sa-creation/index.md: admin-guide/azure-blob-storage/index.md#manual-setup
+        admin-guide/central-view/index.md: admin-guide/management-console/index.md
+        admin-guide/central-view-advanced/index.md: admin-guide/management-console-settings/index.md#advanced-settings
+        admin-guide/central-view-console/index.md: admin-guide/management-console-overview/index.md
+        admin-guide/central-view-inventory/index.md: admin-guide/management-console-inventory/index.md
+        admin-guide/central-view-settings/index.md: admin-guide/management-console-settings/index.md
+        admin-guide/firewall-and-communication-ports/index.md: admin-guide/firewall-ports/index.md
+        admin-guide/package-management/index.md: admin-guide/app-delivery/index.md
+        quickstart/appventix-central-view-installation.md: quickstart/appventix-management-console-installation.md
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      use_pygments: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.snippets
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+nav:
+  - Home: index.md
+  - Quickstart:
+    - quickstart/index.md
+    - 1. Management Console Installation: quickstart/appventix-management-console-installation.md
+    - 2. Create Machine Group(s): quickstart/create-machine-groups.md
+    - 3. Install AppventiX Agent: quickstart/agent-installation.md
+    - 4. Verify the Agent: quickstart/verify-agent.md
+    - (Optional) Optimize the Workspace: quickstart/optimization-script.md
+  - Admin Guide:
+    - admin-guide/index.md
+    - Architecture:
+      - admin-guide/architecture/index.md
+      - Technical Architecture: admin-guide/technical-architecture/index.md
+    - AppventiX Management Console:
+      - admin-guide/management-console/index.md
+      - Management Console Overview: admin-guide/management-console-overview/index.md
+      - Supported Operating Systems: admin-guide/supported-os/index.md
+      - Sites: admin-guide/sites/index.md
+      - Machine Groups: admin-guide/machine-groups/index.md
+      - Machine Group Agent Settings: admin-guide/agent-settings/index.md
+      - Manage Machines: admin-guide/manage-machines/index.md
+      - Workspace Analyzer: admin-guide/workspace-analyzer/index.md
+      - Branding: admin-guide/branding/index.md
+      - Azure Blob Storage Configuration: admin-guide/azure-blob-storage/index.md
+      - PowerShell Module: admin-guide/powershell-module/index.md
+    - AppventiX Agent:
+      - admin-guide/agent/index.md
+      - Agent Service: admin-guide/agent-service/index.md
+      - Agent GUI: admin-guide/agent-gui/index.md
+      - Refresh shortcut: admin-guide/agent-refresh-shortcut/index.md
+      - Upgrading the Agent: admin-guide/agent-upgrade/index.md
+    - App Delivery:
+      - admin-guide/app-delivery/index.md
+      - Manage Content and Publishing Tasks: admin-guide/manage-content/index.md
+      - MSIX and MSIX App Attach: admin-guide/msix/index.md
+      - MSIX Certificate Management: admin-guide/msix-certificates/index.md
+      - AppGo: admin-guide/appgo/index.md
+      - Create an AppGo Application: admin-guide/create-appgo-application/index.md
+      - Local Installed Apps: admin-guide/local-installed-apps/index.md
+      - Self-service Portal: admin-guide/self-service/index.md
+      - Import from a Store or Catalog: admin-guide/import-wizard/index.md
+      - Convert and Edit Packages: admin-guide/package-editors/index.md
+      - Application Overview: admin-guide/application-overview/index.md
+      - Reports: admin-guide/application-reports/index.md
+      - Deploy, Update and Remove: admin-guide/deploy-update-remove/index.md
+    - User Settings:
+      - admin-guide/user-settings/index.md
+      - Configuring User Settings: admin-guide/user-settings-general/index.md
+      - User Settings Reference: admin-guide/user-settings-detailed/index.md
+      - User Settings Filters: admin-guide/user-settings-filters/index.md
+      - Default User Settings: admin-guide/user-settings-default/index.md
+      - Prelaunch and Postlaunch Settings: admin-guide/user-settings-pre-post-launch/index.md
+      - Export and Import User Settings: admin-guide/user-settings-import-export/index.md
+    - Security and Access Control:
+      - admin-guide/security/index.md
+      - Role Based Access Control (RBAC): admin-guide/rbac/index.md
+      - Firewall and Communication Ports: admin-guide/firewall-ports/index.md
+      - FSLogix App Masking: admin-guide/app-masking/index.md
+      - App Protect (App Control and AppLocker): admin-guide/app-control/index.md
+      - App Control Signing Certificate: admin-guide/app-control-create-certificate/index.md
+      - Audit Trail: admin-guide/audit-trail/index.md
+    - Integrations:
+      - admin-guide/integrations/index.md
+      - Azure Virtual Desktop (AVD): admin-guide/azure-virtual-desktop/index.md
+      - Azure AD / Entra ID: admin-guide/entra-id/index.md
+      - Azure File Share: admin-guide/azure-file-share/index.md
+      - Custom (Azure) App Registration: admin-guide/custom-app-registration/index.md
+      - QUIC Share (Port 443): admin-guide/quic-share/index.md
+      - SMB Share: admin-guide/smb-share/index.md
+      - Client Certificate: admin-guide/client-certificate/index.md
+    - Advanced Configuration:
+      - admin-guide/advanced-configuration/index.md
+      - Configuration Store Folder Structure: admin-guide/folder-structure/index.md
+      - Share Permissions and Configuration: admin-guide/share-permissions/index.md
+      - Service Accounts: admin-guide/service-accounts/index.md
+      - Management Console Inventory: admin-guide/management-console-inventory/index.md
+      - Management Console (Advanced) settings: admin-guide/management-console-settings/index.md
+      - FSLogix and Roaming Profiles: admin-guide/fslogix-profiles/index.md
+      - Automated Image Building: admin-guide/automated-image-building/index.md
+      - Create (manual) storage account via Terraform (IaC): admin-guide/azure-blob-storage-terraform/index.md
+      - Example Agent Configurations: admin-guide/example-configurations/index.md
+    - Settings Reference:
+      - admin-guide/settings-reference/index.md
+      - "Main window and general dialogs": admin-guide/settings-main-window/index.md
+      - "Machine groups and agent settings": admin-guide/settings-machine-groups-agent/index.md
+      - "Machines, inventory and agent installation": admin-guide/settings-machines-inventory/index.md
+      - "App Delivery: publishing tasks, package options and content stores": admin-guide/settings-app-delivery/index.md
+      - "Local Installed Apps": admin-guide/settings-local-installed-apps/index.md
+      - "Import, convert, create and edit packages": admin-guide/settings-packages/index.md
+      - "Workspace Control (user settings)": admin-guide/settings-workspace-control/index.md
+      - "App Protect (App Control, AppLocker) and App Masking": admin-guide/settings-app-protect-masking/index.md
+      - "Reports, Workspace Analyzer and audit trail": admin-guide/settings-reports-analyzer/index.md
+      - "Management Console settings, Azure storage and branding": admin-guide/settings-console-settings/index.md
+      - "Azure Virtual Desktop": admin-guide/settings-avd/index.md
+      - "Agent GUI": admin-guide/settings-agent-gui/index.md
+      - "Self-service window": admin-guide/settings-self-service/index.md
+      - "User State Tracker": admin-guide/settings-user-state-tracker/index.md
+      - "Workspace Refresh": admin-guide/settings-workspace-refresh/index.md
+      - "Wrapper": admin-guide/settings-wrapper/index.md
+      - "License tool": admin-guide/settings-license-tool/index.md
+      - "AppGo Capture Tool": admin-guide/settings-appgo-capture-tool/index.md
+  - HowTo Guides:
+    - howto/index.md
+    - Migration Guides:
+      - Import from App-V Management Database: howto/Import-packages-from-AppV-Management-Database.md
+      - Import from Ivanti Workspace Control: howto/Import-user-settings-from-Ivanti-Workspace-Control.md
+    - User Settings with PowerShell:
+      - Create Managed Shortcuts: howto/Create-managed-shortcuts-with-PowerShell.md
+      - Configure Prelaunch and Postlaunch Settings: howto/Configure-prelaunch-and-postlaunch-settings.md
+      - Create Common User Settings: howto/Create-user-settings-with-PowerShell.md
+      - Organize User Settings in Folders: howto/Organize-user-settings-in-folders.md
+      - Manage External Tasks: howto/Manage-external-tasks-with-PowerShell.md
+      - Remove User Settings: howto/Remove-user-settings-with-PowerShell.md
+  - PowerShell Module:
+    - powershell-module/index.md
+    # Command reference nav is generated from the 'category' front matter of each
+    # command page (scripts/gen_nav.py -> literate-nav). Do not hand-edit; run
+    # scripts/Build-CommandReference.ps1 to regenerate the pages.
+    - Command Reference: powershell-module/commands/
+  - Release Notes:
+    - release-notes/index.md
+    - AppventiX 6.0:
+      - "6.0.10": release-notes/appventix-6-0-10.md
+    - AppVentiX 5.4:
+      - "5.4.32": release-notes/appventix-5-4-32.md
+    - AppVentiX 5.3:
+      - "5.3.25": release-notes/appventix-5-3-25.md
+    - AppVentiX 5.2:
+      - "5.2.56": release-notes/appventix-5-2-56.md
+      - "5.2.53": release-notes/appventix-5-2-53.md
+    - AppVentiX 5.1:
+      - "5.1.44": release-notes/appventix-5-1-44.md
+      - "5.1.36": release-notes/appventix-5-1-36.md
+      - "5.1.32": release-notes/appventix-5-1-32.md
+    - AppVentiX 5.0:
+      - "5.0.26": release-notes/appventix-5-0-26.md
+    - AppVentiX 4.1:
+      - "4.1.27": release-notes/appventix-4-1-27.md
+    - AppVentiX 4.0:
+      - "4.0.26": release-notes/appventix-4-0-26.md
+    - AppVentiX 3.8:
+      - "3.8.28": release-notes/appventix-3-8-28.md
+      - "3.8.27": release-notes/appventix-3-8-27.md
+      - "3.8.24": release-notes/appventix-3-8-24.md
+    - AppVentiX 3.7:
+      - "3.7.31": release-notes/appventix-3-7-31.md
+      - "3.7.28": release-notes/appventix-3-7-28.md
+      - "3.7.27": release-notes/appventix-3-7-27.md
+      - "3.7.26": release-notes/appventix-3-7-26.md
+      - "3.7.25": release-notes/appventix-3-7-25.md
+    - AppVentiX 3.6:
+      - "3.6.36": release-notes/appventix-3-6-36.md
+    - AppVentiX 3.5:
+      - "3.5.24": release-notes/appventix-3-5-24.md
+      - "3.5.23": release-notes/appventix-3-5-23.md
+    - AppVentiX 3.4:
+      - "3.4.32": release-notes/appventix-3-4-32.md
+    - AppVentiX 3.3:
+      - "3.3.29": release-notes/appventix-3-3-29.md
+      - "3.3.28": release-notes/appventix-3-3-28.md
+      - "3.3.23": release-notes/appventix-3-3-23.md
+    - AppVentiX 3.2:
+      - "3.2.24": release-notes/appventix-3-2-24.md
+    - AppVentiX 3.1:
+      - "3.1.27": release-notes/appventix-3-1-27.md
+      - "3.1.26": release-notes/appventix-3-1-26.md
+      - "3.1.25": release-notes/appventix-3-1-25.md
+      - "3.1.24": release-notes/appventix-3-1-24.md
+    - AppVentiX 3.0:
+      - "3.0.29": release-notes/appventix-3-0-29.md
+      - "3.0.28": release-notes/appventix-3-0-28.md
+      - "3.0.27": release-notes/appventix-3-0-27.md
+  - Support: support.md

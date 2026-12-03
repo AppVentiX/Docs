@@ -54,6 +54,14 @@ jobs:
         # equivalent of this step.
         run: npx --yes pagefind --site site
 
+      - name: Build preview
+        # The AppventiX 6 preview (docs-preview/) goes to site/preview after
+        # Pagefind ran, so the search index of the main site leaves it out.
+        # Its pages are noindex and not in a sitemap (properdocs.preview.yml).
+        # A failing preview build must never block a deploy of the main site.
+        continue-on-error: true
+        run: properdocs build --strict -f properdocs.preview.yml
+
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
