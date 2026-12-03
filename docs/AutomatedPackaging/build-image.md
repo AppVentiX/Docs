@@ -4,6 +4,8 @@ A worker is a Hyper-V virtual machine that the product builds and manages. An im
 
 A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
+**A next step stops every build.** While the MSIX Packaging Tool or a prepared Windows release is missing, the product refuses the build before it starts, and names the step. The **Settings** tab and its **Media** entry show the warning mark, and the bell has an entry with a **Media** button. Do the step on **Settings > Media**.
+
 === "GUI"
 
     On the **Workers** screen, click **Build a worker…** (Ctrl+N). The **Build a worker** window opens.
@@ -20,6 +22,10 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     When you open the Workers screen, it reads the staged media for the **Build a worker** window again. Meanwhile the window shows **Reading the staged media…**, and **Build image** waits.
 
     Click **Build image**, at the bottom of the window. If something is in the way, the window shows each problem at the left of the button before anything starts.
+
+    A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it says "Build image waits for the step above." With no worker yet, the **Workers** screen names the same step. When nothing remains, it offers **Build a worker…**.
+
+    ![Build a worker: a next step stops the build](images/build-next-step.png)
 
     During the build, a bar of thirteen segments shows the steps. Each segment shows the number of its step. Segment 4, **Install Windows updates**, shows **Skipped**: only an update of a worker uses it. Hold the pointer on a segment to see its name. Under the bar, "Step N of 13: …" shows the current step, and each completed step shows its time. **Stop**, at the bottom of the window, cancels the build. You can close the window: the build goes on. While it runs, the button **Build a worker…** on the Workers screen shows the machine and the step, for example **Building PKGMGR-VMW001, step 6 of 13**. Click the button to open the window of the build again.
 
@@ -44,6 +50,8 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     | `--confirm-licence` | With `--activation not-activated`: confirms that your organization has a valid Windows licence for the image |
     | `--prerequisite <PRQ-nnn>` | A prerequisite to install at step 8. You can give it more than once |
     | `--json` | Writes the result as one JSON object |
+
+    While a next step remains, the command stops before the build with "Do this step before you build a worker: …" and exit code 1.
 
     The command shows one line for each step when the step starts and ends. Ctrl+C stops the current step and leaves the machine part-way. A second Ctrl+C ends the program at once.
 

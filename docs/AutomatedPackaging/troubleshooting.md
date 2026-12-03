@@ -87,6 +87,7 @@ The application, the host service and the command line read the value when they 
 | **Add ISO files…** does not show a network drive | Windows connects a drive letter for one account. The account that runs host preparation can have other drives | Type the path of the share as the file name, for example `\\server\share` |
 | "… is a link…" | The product does not read or write through a link | Delete the link. Make an ordinary folder, or copy the ISO itself |
 | **Working directory access** names a file or folder, for example an ISO in `_import`, and **Build** and **Workers** are grey | It was moved, and kept the permissions of its earlier folder | **Apply the changes** in host preparation (**Working directory access**). The **Media** page also repairs an ISO that it reads |
+| "Do this step before you build a worker: …", and **Build image** waits | A next step remains: the MSIX Packaging Tool or a prepared Windows release is missing. Each such step stops every build, so the product refuses before the build | Click **Open Settings > Media** and do the step. Then open **Build a worker** again |
 | A release is not in the list | The list was read before you added the ISO | Click **Look again**. The ISOs must be directly in `_import\<release>` |
 | "… could not be prepared" | The ISO is not Windows installation media and not Features on Demand media | Check the download |
 | A release stays at "Installation media staged. Still needs the Features on Demand ISO…" | Only one of the two ISOs is in the drop folder | Add the other ISO, and scan again |
