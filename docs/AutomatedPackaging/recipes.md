@@ -157,7 +157,7 @@ The file has the values of the job and the packaging rules of the recipe of the 
 
 === "GUI"
 
-    Open **Settings > Recipes** and click **Add recipe...**. Select the file. The application checks the file first. A file with internet hosts or fix-ups shows a question that names each host and each fix-up, as **Open recipe file** on the Build screen does. Click **Yes** to add the file, or **No** to add nothing. **LAST ACTION** on the page says what happened.
+    Open **Settings > Recipes** and click **Add recipe...**. Select the file. The application checks the file first. A file with internet hosts or fix-ups shows a question that names each host and each fix-up, as **Open recipe file** on the Build screen does. Click **Yes** to add the file, or **No** to add nothing. The message under the list says what happened.
 
 === "CLI"
 
@@ -181,7 +181,19 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
 === "GUI"
 
-    Open **Settings > Recipes**. The **Recipes** card shows each file of the `recipes` folder: the name, the version, the application and the SHA-256. A file that a job cannot use shows why, for example `AP-IM-027`. You cannot change a recipe there.
+    **Settings > Recipes** shows one list: each file of the `recipes` folder (**Library**) and each recipe that the host kept of an earlier job (**Built before**, below). The columns are **Source**, **Application**, **Variant**, **Revision**, **Engine** and **Last job**. For a library file, **Variant** is the name of the recipe and **Revision** its version.
+
+    Type in **Filter** to show only the rows with that text in a column, for example `built before` or the name of an application.
+
+    Select a row to see its recipe under the list: the arguments, the MSI properties, the transforms, the exclusions and the jobs that used it. A value whose name looks like a password, key, serial, licence, token or credential is hidden. Click **Show** to see it. A file that a job cannot use shows why, for example `AP-IM-027`. You cannot change a recipe there. The buttons under the recipe:
+
+    - **Use on Build**: for a library recipe, the Build screen opens with that recipe in the **Recipe** box. The rest of the form stays. For a kept recipe, the Build screen is filled from the newest job that used it, as **Fill the form again** does. When that job is no longer in the job list, the screen says so.
+    - **Save as file…** writes the recipe as a recipe file. A hidden value of a kept recipe is replaced in the file, so the file does not build the job as it is. Click **Show** first to save the values as the host keeps them, and keep that file safe.
+    - **Remove** removes a library file, after a question. A job or a schedule that names the recipe cannot use it after this. A kept recipe cannot be removed: it records how its jobs were built.
+
+    **Add recipe...** adds a file to the library.
+
+    <!-- PICTURE settings-recipes-list.png: Settings, Recipes: the list with Library and Built before rows, the Filter box, and the detail pane with the buttons under it -->
 
 === "CLI"
 
@@ -198,7 +210,7 @@ The host keeps the recipe of each job that succeeds, also after housekeeping rem
 - **Revision.** Any other change makes a new revision of the variant, for example another engine, other exclusions or another program to start. A job with the settings of a revision adds a job to that revision. The host keeps every revision.
 - **Not kept:** the certificate, the output (MSIX, AppGo or App Attach) and the machine. The engine is kept.
 
-**Settings > Recipes** has the card **Built before**. It shows each revision with its arguments and MSI properties, its engine and its jobs. A value whose name looks like a password, key, serial, licence, token or credential is hidden. Click **Show** to see it. The host keeps the value as the job used it, because a new job needs it.
+**Settings > Recipes** lists each revision with the source **Built before**, with its arguments and MSI properties, its engine and its jobs. A value whose name looks like a password, key, serial, licence, token or credential is hidden. Click **Show** to see it. The host keeps the value as the job used it, because a new job needs it.
 
 On the Build screen, a line **Built before** shows after you select an installer, when a kept recipe can fit it:
 
@@ -210,11 +222,11 @@ When one variant fits as the same file or the same application, the line names t
 
 === "GUI"
 
-    **Settings > Recipes** has the card **Built before**, and the **Build** screen has the line **Built before**, as above.
+    **Settings > Recipes** lists the revisions with the source **Built before**, and the **Build** screen has the line **Built before**, as above.
 
 === "CLI"
 
-    `AutomatedPackaging.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the card does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
+    `AutomatedPackaging.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the detail pane does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
 
 An AI agent uses the MCP tool `kept_recipes`. It takes an optional `id` and an optional `application`. It never shows a secret value. An AI agent sees a revision only when one of its builds is a job that the agent queued, and it sees only those builds.
 
