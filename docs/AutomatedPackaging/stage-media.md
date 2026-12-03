@@ -1,19 +1,19 @@
 # Stage media
 
-A worker is built from media that you supply. The files go in folders of the working directory. The **Media** page of host preparation downloads the packaging tool and copies the ISOs there for you, or you copy them yourself. The product then prepares the Windows ISOs. You do that on the last page of host preparation, **Media**, or on **Settings > Media** in the application. The command line has no command for it.
+A worker is built from media that you supply. The files go in folders of the working directory. Page 3 of host preparation, **Media**, asks for the packaging tool and the ISOs. Apply then downloads and copies them there for you, and prepares the Windows ISOs. Or do it later on **Settings > Media** in the application. The command line has no command for it.
 
 ## 1. The packaging tool
 
 Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file.
 
-**On a host with internet,** click **Download** in the card **THE MSIX PACKAGING TOOL** on the **Media** page of host preparation. It gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
+**On a host with internet,** tick **MSIX Packaging Tool** on the **Media** page of host preparation. Or click **Download** on its row on **Settings > Media**. The product gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
 
 **On a host with no internet,** download the two files on a computer with internet access:
 
 1. Open Microsoft's page [Using the MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment).
 2. Under **Get the MSIX Packaging Tool**, click **Download 1.2024.405.0 MSIX Packaging Tool**. You get the bundle, for example `MSIXPackagingtoolv1.2024.405.0.msixbundle`.
 3. Below it, click **Offline copy of the license**. You get the licence, for example `MSIXPackagingtoolv1.2024.405.0.License.xml`.
-4. Put both files in `<workingDir>\Distro\Tools`. One copy serves all releases. **Add files…** on the **Media** page of host preparation copies them there for you.
+4. Put both files in `<workingDir>\Distro\Tools`. One copy serves all releases. **Add files…** on the **Media** page of host preparation, or on **Settings > Media**, copies them there for you.
 
 The two links go directly to `download.microsoft.com`. No sign-in is necessary. The version in the link text changes when Microsoft publishes a new release. Use the bundle and the licence of the same version.
 
@@ -32,16 +32,16 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
 === "GUI"
 
     1. Go to **Settings > This host**, and click **Prepare this host…**.
-    2. Go to page 4, **This host**. Find the row **Media**.
+    2. Go to page 5, **This host**. Find the row **Media**.
 
-    While no media and no tool are there, page 4 shows **NEXT STEPS** in place of the row.
+    While no media and no tool are there, page 5 shows **NEXT STEPS** in place of the row.
 
     | The row **Media** says | Meaning |
     |---|---|
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |
     | "No packaging tool package. The product ships no Microsoft binaries." | The bundle or the licence is missing. The text does not say which. Look in `<workingDir>\Distro\Tools` for both files |
 
-    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. Page 8, **Media**, shows one line for the package and one for the licence file.
+    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** says when the package or the licence file is missing.
 
 === "CLI"
 
@@ -59,8 +59,9 @@ If you build an image while a file is missing, the build stops at step 1, **Chec
 
 The application rebuilds the Windows ISOs with `oscdimg`, from the ADK Deployment Tools.
 
-- **Apply the changes** in host preparation downloads `adksetup.exe` into `<workingDir>\Tools`. It then installs only the Deployment Tools.
-- The row **Windows ADK Deployment Tools** on the **Media** page says **Installed:** when they are there. Its **Download** only gets `adksetup.exe` for Apply.
+- Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Tools`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
+- `AutomatedPackaging.PrepareHost.exe --apply` installs them when their check fails.
+- On **Settings > Media**, **Download and install** on the row **Windows ADK Deployment Tools** does the same.
 - On a host with no internet, put `adksetup.exe` in `<workingDir>\Tools` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
 
 To install the Deployment Tools manually:
@@ -84,7 +85,7 @@ For each release, put **both** ISOs in `<workingDir>\_import\<release>`. For exa
 
 For Windows 11, Microsoft calls the second one Languages and Optional Features. Windows 11 24H2, Windows 11 25H2 and Windows Server 2025 use the same one. You get both with a volume licence: **Microsoft 365 admin center > Billing > Your products > Volume licensing**.
 
-**Add ISO files…** on the **Media** page of host preparation copies the two ISOs into the folder of a release for you. See [What the Media page shows](#what-the-media-page-shows). On **Settings > Media**, **Add ISO files…** copies them into the folder of the selected release.
+**Add ISO files…** on the **Media** page of host preparation takes the ISOs of one or more releases. Apply copies them into the folder of their release for you. See [What the Media page shows](#what-the-media-page-shows). On **Settings > Media**, **Add ISO files…** copies them into the folder of the selected release.
 
 The folder name tells the product the release of the two ISOs. See [Supported Windows releases](requirements.md#supported-windows-releases) for the folder names.
 
@@ -92,7 +93,7 @@ In the window, a right-click on a release of **Settings > Media** opens a menu w
 
 ## 4. Scan and prepare
 
-The **Media** page of host preparation does this too: see [The Media page](prepare-host.md#the-media-page). This is the procedure in the application:
+Apply in host preparation does this too, for each complete release of its **Media** page: see [The Media page](prepare-host.md#the-media-page). This is the procedure in the application:
 
 1. In the application, open **Settings > Media**, card **Windows releases**. While a release is not ready, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
 2. Click **Look again** after you add files or install the ADK. It reads the drop folders again, and checks again for `oscdimg`.
@@ -121,37 +122,23 @@ The release is ready when its two ISOs show **staged**. Its badge then shows **r
 
 ## What the Media page shows
 
-This is page 8 of host preparation. First it gets the software: see [The Media page](prepare-host.md#the-media-page). Then it copies your files into the folders, and tells you what is in them.
+This is page 3 of host preparation. It only asks: nothing is copied on it. See [The Media page](prepare-host.md#the-media-page).
 
-- **Add ISO files…** at a release copies the ISOs that you select into the folder of that release. **Add files…** does the same for the two files of the packaging tool, into `Distro\Tools`. **Download** in the card of the packaging tool gets both files from Microsoft. The product copies as an administrator. Your own account needs no permission to the folder.
+- **Add ISO files…** takes the ISO files of one or more releases. The page reads each file at once: it mounts the ISO and reads what it is. The file name does not count.
+- A moving bar shows on the release and at the bottom of the window while a file is read. **Next** waits until it is read.
 - The window shows the drives of the account that runs host preparation. If a network drive is not there, type the path of the share as the file name, for example `\\server\share`.
-- A file that OneDrive keeps online is downloaded while it is copied.
-- The product asks for the space of all files first, and keeps 512 MB free on the drive.
-- If the same file is in the folder already, the page says so and copies nothing. If a different file has the same name, the page asks before it replaces that file.
-- **Cancel** removes the file that is not complete. A file that was complete stays.
-- **Open folder** is for a copy by hand. Copy the files, do not move them. File Explorer does not run as administrator. Use an account that is an administrator of this host, and click **Continue** when Windows asks.
-- Only one preparation or copy runs at a time, in the application or in host preparation.
+- **Remove** takes a file off the list. The file stays on the disk.
+- **Apply the changes**, on page 8, copies the files into `_import\<release>` and prepares each complete release.
 
-<!-- PICTURE media-replace-question.png: the question before Add ISO files… replaces a different file with the same name -->
+The page sorts the files into releases. A release or a group shows a badge:
 
-<!-- PICTURE media-add-cancelled.png: the line of an ISO after Cancel: the file that was not complete is gone -->
-
-The page looks again every two seconds, and shows one line for each ISO and each file of the packaging tool.
-
-| The line shows | Meaning | What you do |
+| The page shows | Meaning | What you do |
 |---|---|---|
-| **Waits** | The file is not there yet | Add it |
-| **Copying** | A program still writes the file | Wait |
-| "Copied. The product reads it in a moment." or "The product reads what it is." | The product opens the ISO and reads it. The file name does not count | Wait. It can take a minute |
-| **Found** (green) | The file is there | Nothing |
-| **Missing** (amber) | The other one of the two is there | Add the one that the line names |
-| A red line | Two of a kind, an ISO of another Windows, a file that is not an ISO, or an ISO that the product cannot read | Do what the line says. **Remove…** deletes that file from the folder, after a question |
-
-<!-- PICTURE media-remove-question.png: the question that Remove… asks before it deletes a file -->
-
-A release whose support ended shows **End of support** with a date, as on **Settings > Media**.
-
-The page cannot tell the 24H2 ISO from the 25H2 ISO. It also cannot tell the release of a Features on Demand ISO. So use the folder of the correct release.
+| **complete** | The Windows ISO and the Features on Demand ISO of the release are there | Nothing |
+| **one ISO missing** | One of the two is there | Add the other one, or add it later on **Settings > Media** |
+| **select a release** | A Features on Demand ISO does not tell its release. It is in the group **Features on Demand ISO without a release** | Select the release in **For release** |
+| **reading** | The page reads the file now. It is in the group **Not known yet** | Wait. It can take a minute |
+| **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or the product cannot use its build. At a release: two Windows ISO files | Do what the line says. Remove the file that is wrong |
 
 ## What Settings > Media shows
 
@@ -172,6 +159,6 @@ The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it
 
 **Add ISO files…** always copies. If you put files in the folder yourself, copy them, do not move them. A file that you move on the same drive can keep the permissions of its old folder. The check **Working directory access** can then fail, and **Build** and **Workers** are locked until you apply host preparation again.
 
-The product repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. The product refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on the **Media** page of host preparation.
+The product repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. The product refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on **Settings > Media**.
 
 Next: [Build a worker image](build-image.md).

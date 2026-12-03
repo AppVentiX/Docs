@@ -44,7 +44,7 @@ The product ships no Microsoft binaries. This is a licensing decision.
 |---|---|---|
 | Windows installation ISO | One for each Windows release that you want a worker for | Volume Licensing, Visual Studio subscriptions (MSDN), or an OEM channel |
 | Features on Demand ISO | One for each release. Only this ISO installs the capture driver. A standalone driver `.cab` file does not work (`0x800f0818`) | Volume Licensing |
-| MSIX Packaging Tool offline bundle, **and its licence file** | One copy for the host | Microsoft's page [MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment). The **Media** page of host preparation can download both for you |
+| MSIX Packaging Tool offline bundle, **and its licence file** | One copy for the host | Microsoft's page [MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment). Host preparation can download both for you, when you tick it on its **Media** page |
 | `adksetup.exe` | One | Microsoft's ADK download. Host preparation can download it for you |
 | A code signing certificate | One | Your certificate authority, Azure Artifact Signing, or a test certificate that the product makes |
 

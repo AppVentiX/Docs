@@ -28,7 +28,7 @@ The pages for later are linked. You do not need them now.
 - The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
 - A Windows licence for the worker. The worker is a real Windows computer, so it needs its own licence.
 
-On a host with internet, host preparation can download the MSIX Packaging Tool and its licence file from Microsoft. It does this only when you click **Download**.
+On a host with internet, host preparation can download the MSIX Packaging Tool and its licence file from Microsoft. It does this only when you tick it on the **Media** page.
 
 **A second computer with Windows 11.** You install the package there. Do not use the host or a worker: you want to see that the package works on a computer that did not make it.
 
@@ -157,7 +157,7 @@ If the installer stops, see [Install](install.md).
 
 ## 4. Prepare the host
 
-Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with eight pages. You look at pages 1 to 6 and click **Next**. Nothing changes this computer before page 7, **Apply**, so you can close the wizard before that without a risk. Page 8, **Media**, helps you with the software and the Windows media.
+Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with nine pages. You look at pages 1 to 7 and click **Next**. Nothing changes this computer before page 8, **Apply**, so you can close the wizard before that without a risk. Page 3, **Media**, asks what the product must get. Apply then gets the software and prepares the Windows media too. Page 9, **Result**, tells if this host can build a worker.
 
 === "GUI"
 
@@ -172,7 +172,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### The bar at the top
 
-    The bar at the top shows the eight pages. The top right corner shows, for example, "Step 1 of 8". A tick marks each page behind you. **This host** has its own mark:
+    The bar at the top shows the nine pages. The top right corner shows, for example, "Step 1 of 9". A tick marks each page behind you. **This host** has its own mark:
 
     - A blue circular arrow: **Apply the changes** puts right what is in the way.
     - An orange warning mark: something needs you.
@@ -180,30 +180,94 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 1: What this will change
 
-    This page lists all that host preparation can change on this computer. It changes only what is necessary: for example, it leaves Hyper-V as it is when Hyper-V is already on. Read the list, and show it to your security team if they must know. After Apply, page 8 gets the software and the ISO files. Page 8 downloads nothing until you click **Download**. [Prepare the host](prepare-host.md) has the details. Click **Next**.
-
-    <!-- PICTURE fu-prep-1.png: page 1, What this will change, with the bar of eight steps -->
+    This page lists all that host preparation can change on this computer. It changes only what is necessary: for example, it leaves Hyper-V as it is when Hyper-V is already on. Read the list, and show it to your security team if they must know. Page 3, **Media**, asks what to get. Apply downloads it, copies the ISO files and prepares them, after the changes to this host. [Prepare the host](prepare-host.md) has the details. Click **Next**.
 
     ![Host preparation, page 1: What this will change](images/fu-prep-1.png)
 
     ### Page 2: Working directory
 
-    The page shows the folder that you selected in the installer. You cannot change it here. Below it are the folders that **you** fill:
+    The page shows the folder that you selected in the installer. You cannot change it here. Below it are the folders for the media that you supply:
 
-    - **`_import`** has one folder for each Windows release that the product supports. A release has its own folder because each worker is built from the two ISOs of one release. Use only the folder of the release that you have. Leave the others empty.
+    - **`_import`** has one folder for each Windows release that the product supports. A release has its own folder because each worker is built from the two ISOs of one release. Apply copies the ISO files of page 3 into the folder of their release.
     - **`Distro\Tools`** is for the MSIX Packaging Tool and its licence file. One copy is sufficient for all releases.
 
     The release decides where your packages can run. **Windows 11 25H2**, **24H2** or **22H2** is for packages for Windows 11. **Windows 10 22H2** is for packages that must run on Windows 10 and 11. **Server 2025** is for packages for Windows Server.
 
     The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Tools` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
 
-    You do not copy files now. Page 8, **Media**, helps you with that after Apply. Click **Next**.
-
-    <!-- PICTURE fu-prep-2.png: page 2, Working directory, with the bar of eight steps -->
+    You do not copy files now. Apply puts the software and the ISO files of page 3 into these folders. Click **Next**.
 
     ![Host preparation, page 2: Working directory](images/fu-prep-2.png)
 
-    ### Page 3: The hypervisor
+    ### Page 3: Media
+
+    This page asks what the product must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**.
+
+    ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
+
+    ### Tick the software
+
+    Each row is a program that the product does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A program that is on this host already shows its state and has no tick. The ticks start off.
+
+    | Row | Required | What you do |
+    |---|---|---|
+    | **MSIX Packaging Tool** | Yes | Tick it. Apply downloads version 1.2024.405.0 and its licence file from Microsoft. Each worker gets this tool, also when your jobs use the built-in engine |
+    | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
+    | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
+    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it if your jobs need it. It comes from GitHub, signed by TMurgent Technologies LLP |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Add file…**, and select the file that AppVentiX gave you. You can also add it later on **Settings > Media** |
+
+    Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
+
+    **On a host with no internet,** download the two files of the MSIX Packaging Tool on another computer: [Stage media](stage-media.md#1-the-packaging-tool) says where. Then click **Add files…** on its row, and select the package and the licence file. Hold Ctrl and click the second one. Apply copies them. **Remove** takes them off the page.
+
+    ### The Windows ISO files
+
+    A worker is a Windows computer that the product builds itself. For that it needs two files of the same Windows release. The two files are ISOs. An ISO is one file that holds a full disc.
+
+    - **The Windows ISO** installs Windows on the worker.
+    - **The Features on Demand ISO** has the driver that records what an installer changes. For Windows 11, Microsoft calls it **Languages and Optional Features**. Windows 11 24H2 and 25H2 use the same one, and Windows Server 2025 uses that one too.
+
+    You get both with a volume licence, in the Microsoft 365 admin center: **Billing > Your products > Volume licensing**. You need the role VL Administrator or Product download manager. If you do not have that page, ask the person who manages the licences of your organization.
+
+    ### Add the ISO files
+
+    1. Click **Add ISO files…**.
+    2. Select the Windows ISO and the Features on Demand ISO. Hold Ctrl and click the second one. You can select the files of several releases at once.
+    3. Wait. The page reads each file at once: it mounts the ISO and reads what it is. The name of the file does not count.
+
+    A moving bar shows on the release and at the bottom of the window while a file is read. This can take a minute. **Next** waits until the file is read.
+
+    The window shows the drives of the account that runs host preparation. If you have a separate administrator account, your network drive can be missing. Then type the path of the share as the file name, for example `\\server\share`.
+
+    ![Host preparation, page 3: a file that is read, a Features on Demand ISO without a release, and a file that cannot be used. Next waits](images/fu-prep-media-reading.png)
+
+    ### What the page shows
+
+    The page sorts the files into releases. A release or a group shows a badge:
+
+    | The page shows | Meaning | Do this |
+    |---|---|---|
+    | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line names the edition and the build | Nothing |
+    | The release with **one ISO missing** | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
+    | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one |
+    | **Not known yet**, with **reading** | The page reads the file now | Wait |
+    | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or the product does not build its release | Do what the line says |
+    | The release with **wrong** | Two Windows ISO files of one release | Remove one of them |
+
+    **Remove** takes a file off the list. The file stays on the disk.
+
+    ### If you do not have the ISO files yet
+
+    Tick **I add the media later**. Then **Next** goes on without ISO files. The **Result** page names this step, and **Settings > Media** shows it with a mark. You add the media in [part 6](#6-prepare-the-windows-media).
+
+    ![Host preparation, page 3: I add the media later is ticked](images/fu-prep-media-later.png)
+
+    ### Go on
+
+    **Next** goes on when one release is complete, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for. Click **Next**.
+
+    ### Page 4: The hypervisor
 
     The hypervisor is the part of Windows that runs virtual machines. The product uses Microsoft Hyper-V. A worker is a virtual machine, and it is connected to an **internal switch**. That is a network inside this computer. A worker can talk to this host on it, but not to your network or the internet. So an installer that runs in a worker cannot reach your network. You can allow internet later: see [Internet for a worker](worker-internet.md).
 
@@ -218,11 +282,11 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     Click **Next**. If **Next** is not available, a field is empty or not valid: put the default back.
 
-    <!-- PICTURE fu-prep-3.png: page 3, The hypervisor, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-3.png: page 4, The hypervisor. Capture it again with the bar of nine steps -->
 
-    ![Host preparation, page 3: The hypervisor](images/fu-prep-3.png)
+    ![Host preparation, page 4: The hypervisor](images/fu-prep-3.png)
 
-    ### Page 4: This host
+    ### Page 5: This host
 
     The product now checks this computer: Windows, Hyper-V, memory, disk space, folders, certificates and firewall. Each line is one check. The buttons above the list filter it:
 
@@ -232,27 +296,27 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The page opens on **In the way** when something is in the way, and on **All** when nothing is.
 
-    The last column says who repairs a line. **Fixed when you apply the changes** means that page 7 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 8, Media, helps you with this** means that page 8 helps you after Apply. On a new host, the **Media** line says this. Such a line has a blue information mark: it is a next step, not in the way. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Apply does this with the media of step 3. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, not in the way. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
-    **NEXT STEPS**, above the tables, lists what comes after Apply: the Windows media and the MSIX Packaging Tool. It is not a fault, and you do nothing about it now. A filter button does not hide it.
+    **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 
     See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 
-    <!-- PICTURE fu-prep-4.png: page 4, This host, on a new host, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-4.png: page 5, This host, on a new host. Capture it again with the bar of nine steps -->
 
-    ![Host preparation, page 4: This host](images/fu-prep-4.png)
+    ![Host preparation, page 5: This host](images/fu-prep-4.png)
 
-    ### Page 5: Accounts
+    ### Page 6: Accounts
 
     The product uses this account to sign in to a worker and to run the capture there. The account is local to the worker: it does not exist on this host or in your domain. The product makes the password when it builds the worker, and keeps it encrypted on this host. Normally, you never need to know or use this account.
 
     Leave **Account name** and **Generate it** as they are. A worker that you build in the window always gets the account `pkgbuilder` and a generated password, so a different choice here changes nothing. See [The account of a worker](prepare-host.md#the-account-of-a-worker). Click **Next**.
 
-    <!-- PICTURE fu-prep-6.png: page 5, Accounts, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-6.png: page 6, Accounts. Capture it again with the bar of nine steps -->
 
-    ![Host preparation, page 5: Accounts](images/fu-prep-6.png)
+    ![Host preparation, page 6: Accounts](images/fu-prep-6.png)
 
-    ### Page 6: The authority
+    ### Page 7: The authority
 
     The authority is a private certificate authority of this host. Each worker gets a certificate from it, and uses that to prove who it is. So only workers of this host can connect to this host. It does not sign your packages, and your other computers do not trust it.
 
@@ -260,157 +324,85 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     There is nothing to select on a new host. Click **Next**.
 
-    <!-- PICTURE fu-prep-7.png: page 6, The authority, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-7.png: page 7, The authority. Capture it again with the bar of nine steps -->
 
-    ![Host preparation, page 6: The authority](images/fu-prep-7.png)
+    ![Host preparation, page 7: The authority](images/fu-prep-7.png)
 
-    ### Page 7: Apply
+    ### Page 8: Apply
 
-    The page lists the changes that it makes. The last column says which changes need a restart or a new sign-in. Click **Apply the changes**. This takes some minutes. Do not close the wizard while it runs.
+    The page lists the changes that it makes. The last column says which changes need a restart or a new sign-in. Under the changes, the table **Media** lists what Apply does with the media of page 3. Click **Apply the changes**. This takes some minutes.
 
-    <!-- PICTURE fu-prep-8.png: page 7, Apply, before the run, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-8.png: page 8, Apply, before the run, with the table Media. Capture it again with the bar of nine steps -->
 
-    ![Host preparation, page 7: Apply, before the run](images/fu-prep-8.png)
+    ![Host preparation, page 8: Apply, before the run](images/fu-prep-8.png)
+
+    ### The media rows
+
+    After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works.
+
+    1. Apply downloads each program that you ticked, and copies the files that you added. A program that is there already says **Already on this host.**
+    2. It copies the ISO files of each release into `_import\<release>` in the working directory.
+    3. It prepares each complete release with **Scan and prepare**. This needs the ADK Deployment Tools. It takes some minutes for each release.
+
+    **Scan and prepare** makes a copy of each ISO that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, it takes only the capture driver. Your own ISOs do not change.
+
+    **Stop** stops the media. What is complete stays. A row that did not run says **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
+
+    ![Host preparation, page 8: Apply while the media rows run, with Stop](images/fu-prep-apply-media.png)
 
     ### Restart
 
-    When Hyper-V was off, the page asks for a restart. Windows can only start Hyper-V when it starts. The wizard remembers where you are.
+    When Hyper-V was off, the page asks for a restart. Windows can only start Hyper-V when it starts. The wizard keeps your media choices in the data folder.
 
     1. Save your other work.
-    2. Click **Restart now**.
+    2. Click **Restart now**. It waits while the media runs.
     3. Click **Yes**.
 
     **SETTLED BY THE RESTART** lists the lines that wait only for it. They are not a fault.
 
-    <!-- PICTURE fu-prep-restart.png: page 7 after the first run, Restart now, with the bar of eight steps -->
+    <!-- PICTURE fu-prep-restart.png: page 8 after the first run, Restart now. Capture it again with the bar of nine steps -->
 
     ![Host preparation: the changes are in place, and this machine has to restart](images/fu-prep-restart.png)
 
     ### Apply again
 
-    Sign in to Windows. Host preparation opens by itself on page 7. Now that Hyper-V is there, it can make the internal switch and its address. It does not start by itself: click **Apply the changes** again.
+    Sign in to Windows. Host preparation opens by itself on page 8. It says "The changes from before the restart are in place. Apply goes on with the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
 
-    <!-- PICTURE fu-prep-continue.png: page 7 after the restart, Continuing after the restart, with the bar of eight steps -->
+    1. The other pages start from their defaults. If you changed an item there, set it again.
+    2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again.
 
-    ![Host preparation after the restart: Continuing after the restart](images/fu-prep-continue.png)
+    If the wizard cannot use your media choices, it opens on page 3, **Media**, and tells why. Add the media again there, or later on **Settings > Media**. A file that is not there any more after the restart is named, and its release waits for **Settings > Media**.
+
+    ![Host preparation after the restart: Apply goes on with the media that you chose](images/fu-prep-continue-media.png)
 
     ### Apply is done
 
-    The page says "This host is prepared." **NEXT STEPS** lists what is left: the Windows media and the MSIX Packaging Tool. The next page helps you with them. The table shows what the wizard did. If the page says "Some things are still in the way", read that list: each line says what you do.
+    The table shows what the wizard did. If the page says "Some things are still in the way", read that list: each line says what you do.
 
-    If the page asks you to sign out, do that after page 8.
+    If the page asks you to sign out, do that after the wizard.
 
     Click **Next**.
 
-    <!-- PICTURE fu-prep-next.png: page 7 after the second run, with Next as the blue button -->
+    ### Page 9: Result
 
-    ### Page 8: Media
+    This page is the end of host preparation. One sentence tells if this host can build a worker and run a job:
 
-    This page gets what the product does not include. It has three parts: **Software**, **Windows ISO files**, and at the end one sentence about this host. The bottom bar of the page shows that sentence too.
+    - "This host can build a worker and run a job." The button is **Open Automated Packaging**. The bottom bar says "Host preparation is done."
+    - "This host cannot build a worker yet. Do the steps below first." The page names each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done. Some steps remain."
 
-    <!-- PICTURE fu-media8-new.png: page 8, Media, on a new host: the Software rows, and nothing in the folders of the ISO files -->
+    **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the Windows releases, and the optional programs PSF and AppGo Capture Tool. An optional program that is not there does not stop the host.
 
-    ### Get the software
+    ![Host preparation, page 9: Result, this host can build a worker and run a job](images/fu-prep-result.png)
 
-    Each row is a program that the product does not include. The row shows if the program is on this host, and **Required** or **Optional**. Nothing is downloaded until you click **Download**. A row whose program is there has no button.
+    ![Host preparation, page 9: Result after I add the media later, with Open Settings > Media](images/fu-prep-result-later.png)
 
-    | Row | Required | What you do |
-    |---|---|---|
-    | **Windows SDK tools** | Yes | Click **Download**. The product gets `makeappx` and `signtool` from Microsoft, and keeps only files signed by Microsoft. It also finds an installed Windows SDK |
-    | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Nothing: **Apply the changes** installs them. When the row says **Installed:**, they are there |
-    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Click **Download** if your jobs need it |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Copy from console** when the AppVentiX Management Console is on this host. Or click **Add file…**, and select the file that AppVentiX gave you. Jobs use the console's own file when it passes the same check, else this copy. |
-    | **MSIX Packaging Tool** (its own card, below the rows) | Yes | See [The packaging tool](#the-packaging-tool) below |
+    ### After the wizard
 
-    A download shows that it runs, and then one line: what came, or why it did not complete. On a host with no internet, the line says so, and nothing changes.
+    The application reads its new settings only when it starts.
 
-    <!-- PICTURE fu-media8-software.png: the Software part after Download, with each required row ready -->
-
-    ### The packaging tool
-
-    Each worker gets the MSIX Packaging Tool when it is built, also when your jobs use the built-in engine. It has two files, the package and its licence file. You get them one time, for all releases.
-
-    1. In the card **THE MSIX PACKAGING TOOL**, click **Download**. The product gets version 1.2024.405.0 and its licence file from Microsoft.
-    2. Wait until both lines show **Found**.
-
-    The product keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither, and the card says why. When both files are there, the card has no **Download**.
-
-    On a host with no internet, download the two files on another computer: [Stage media](stage-media.md#1-the-packaging-tool) says where. Then click **Add files…**, and select the package and the licence file. Hold Ctrl and click the second one.
-
-    <!-- PICTURE media-add-tool.png: the card THE MSIX PACKAGING TOOL after Download, both lines green -->
-
-    ### The Windows ISO files
-
-    A worker is a Windows computer that the product builds itself. For that it needs two files of the same Windows release. The two files are ISOs. An ISO is one file that holds a full disc.
-
-    - **The Windows ISO** installs Windows on the worker.
-    - **The Features on Demand ISO** has the driver that records what an installer changes. For Windows 11, Microsoft calls it **Languages and Optional Features**. Windows 11 24H2 and 25H2 use the same one, and Windows Server 2025 uses that one too.
-
-    You get both with a volume licence, in the Microsoft 365 admin center: **Billing > Your products > Volume licensing**. You need the role VL Administrator or Product download manager. If you do not have that page, ask the person who manages the licences of your organization.
-
-    If you do not have the files yet, click **Skip, I do this later**, and go to [the end of the wizard](#the-end-of-the-wizard).
-
-    ### Add the two ISOs
-
-    At **Windows 11 25H2**, click **Add ISO files…**. Select both files: hold Ctrl and click the second one. The product copies them into the folder of that release itself, and ticks the release. You do not need permission to that folder.
-
-    The window shows the drives of the account that runs host preparation. If you have a separate administrator account, your network drive can be missing. Then type the path of the share as the file name, for example `\\server\share`.
-
-    <!-- PICTURE media-add-picker.png: the file picker over page 8, with the two ISOs selected -->
-
-    ### Wait for the copy
-
-    The line of each ISO shows how much is copied. **Cancel** removes the file that is not complete. A file that was complete stays.
-
-    <!-- PICTURE media-adding.png: an ISO that is copying, with the amount and Cancel -->
-
-    ### The product reads the ISOs
-
-    After the copy, the wizard opens each ISO and reads what it is. The name of the file does not count. **Found** is green. **Missing** (amber) means that only the other ISO is there: add the ISO that the line names.
-
-    <!-- PICTURE fu-media8-missing.png: one ISO found, the other Missing (amber) -->
-
-    Wait until both lines show **Found**. Then all is correct.
-
-    <!-- PICTURE media-added-found.png: both ISOs found (green), after Add ISO files… -->
-
-    A red line says what is wrong and what you do. **Remove…** deletes that file from the folder, after a question. See [What the Media page shows](stage-media.md#what-the-media-page-shows).
-
-    <!-- PICTURE media-wrong-remove.png: one red line, with Remove… -->
-
-    ### Scan and prepare the ISOs
-
-    The wizard now makes a copy of each ISO that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, it takes only the capture driver. Your own ISOs do not change.
-
-    1. Click **Scan and prepare**.
-    2. Wait. It takes some minutes for each release. A line shows the ISO, the percentage and the time.
-
-    **Cancel** stops it. The ISO that was not complete is removed, and an ISO that was complete stays prepared. **Try again** then continues with the rest.
-
-    <!-- PICTURE fu-media8-running.png: the preparation runs, with the percentage -->
-
-    The release shows **Ready**.
-
-    ### This host can build a worker
-
-    At the end of the page, one sentence tells if this host can build a worker and run a job. For that, the host needs the Windows SDK tools, the MSIX Packaging Tool with its licence file, and one prepared Windows release. When all is there, the sentence is "This host can build a worker and run a job." If something is missing, the page lists it. An optional program that is not there is named, but does not stop the host.
-
-    Click **Finish**.
-
-    <!-- PICTURE fu-media8-ready.png: the release is Ready, the sentence This host can build a worker and run a job, and Finish is the blue button -->
-
-    ### The end of the wizard
-
-    **WHAT IS READY** shows what you prepared. If you clicked **Skip, I do this later**, nothing is lost. The steps stay in **NEXT STEPS**, and you do them in [part 6](#6-prepare-the-os-media).
-
-    1. Click **Close**.
-    2. Close the application too, if it is open.
-    3. If page 7 asked you to sign out, sign out of Windows and sign in again. Windows reads your groups at sign-in.
-    4. Start **Automated Packaging** from the Start menu. It reads its new settings when it starts.
-
-    <!-- PICTURE fu-media8-end.png: the end, all ready -->
-
-    <!-- PICTURE fu-media8-skipped.png: the end after Skip -->
+    1. Close the application, if it is open.
+    2. If page 8 asked you to sign out, click **Close**. Sign out of Windows and sign in again: Windows reads your groups at sign-in. Then start **Automated Packaging** from the Start menu.
+    3. If not, click **Open Automated Packaging** or **Open Settings > Media**. The application starts, and host preparation closes.
 
 === "CLI"
 
@@ -420,7 +412,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     AutomatedPackaging.PrepareHost.exe --apply
     ```
 
-    With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal: the output then lists "Next steps, before you build a worker:". See [Prepare the host](prepare-host.md).
+    With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal: the output then lists "Next steps, before you build a worker:". `--apply` has no Media page: it installs the ADK Deployment Tools when their check fails, and gets no other media. See [Prepare the host](prepare-host.md).
 
 ### The result of part 4
 
@@ -438,7 +430,7 @@ The bell at the right of the top bar has one message: "This host has no worker, 
 
 ### Look at the next steps
 
-Click **Settings > This host**. If you did page 8, **Result** says "This host is ready to build.", and there is no list. If you skipped it, **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
+Click **Settings > This host**. When no step remains, **Result** says "This host is ready to build.", and there is no list. When a step remains, for example after **I add the media later**, **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
 
 ![Settings, This host: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
 
@@ -450,7 +442,7 @@ Two settings are necessary for the first package: the Windows SDK tools and a ce
 
 A worker makes the package, but this host checks, corrects and signs it. For that, it uses three small tools of the Windows SDK: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you download them once. It downloads them from Microsoft and checks their signature. If this host has no internet, see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
 
-If you clicked **Download** at **Windows SDK tools** on page 8 of host preparation, the tools are there. Go to [Look at the tools](#look-at-the-tools).
+If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got them, and the tools are there. Go to [Look at the tools](#look-at-the-tools).
 
 1. Click the **Settings** tab.
 2. In the list, click **Media**.
@@ -485,11 +477,11 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 ## 6. Prepare the Windows media
 
-**If you prepared the media on page 8 of host preparation, go to [part 7](#7-build-the-first-worker).** If you skipped that page, you have two ways. Start host preparation again and go to page 8: on a prepared host, **Next** on page 7 goes there without a new **Apply**. Or do the steps below.
+**If the Result page of host preparation said that a release is prepared, go to [part 7](#7-build-the-first-worker).** If you ticked **I add the media later**, or a step of the media remains, do the steps below on **Settings > Media**.
 
 ### Put the files in place
 
-On **Settings > Media**, **Add ISO files…** in the card **Windows releases** copies ISO files into the folder of the selected release. On the row **MSIX Packaging Tool**, **Download** gets the tool from Microsoft, and **Add files…** copies its two files. Page 8 of host preparation has the same buttons: see [Page 8: Media](#page-8-media).
+On **Settings > Media**, **Add ISO files…** in the card **Windows releases** copies ISO files into the folder of the selected release. On the row **MSIX Packaging Tool**, **Download** gets the tool from Microsoft, and **Add files…** copies its two files. [The Windows ISO files](#the-windows-iso-files) tells where you get them.
 
 You can also copy the files yourself, with File Explorer. The folders are closed to other accounts, because the product trusts what is in them.
 

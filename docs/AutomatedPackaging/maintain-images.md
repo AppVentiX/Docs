@@ -169,7 +169,7 @@ The channel authority is the private certificate authority of this host. It issu
 
 The workers do not move to a different host. Their passwords are encrypted for this computer only.
 
-1. Install the product and run host preparation. Page 6 creates a new authority. Host preparation also issues the certificate of the listener and writes `agent-channel.json`.
+1. Install the product and run host preparation. Page 7 creates a new authority. Host preparation also issues the certificate of the listener and writes `agent-channel.json`.
 2. Stage the media again. See [Stage media](stage-media.md).
 3. Restore a backup of the old host. The restore keeps each worker aside with its build settings. See [Back up, restore and move](backup-restore.md#move-to-a-new-host).
 4. Build each worker again: click **Build again** on its card on the Workers screen. Without a backup, build each worker as new. See [Build a worker image](build-image.md).
@@ -184,7 +184,7 @@ Do this when host preparation says "This host has no channel authority", or when
 4. Run host preparation again. All checks pass. Restart the service **AppVentiX Automated Packaging**.
 5. Click **Update** for each worker on the Workers screen. Step 7 of the update gives the worker a certificate from the new authority. If an update fails, use **Rebuild from media…**. Step 7 also removes the old authority from the Root store of the worker, when `agent-channel.json` no longer trusts it. The line of step 7 gives the number of certificates that it removed, and the thumbprint and subject of each.
 
-**With the window of host preparation.** On page 6, select **Create another and issue from it from now on**, then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.
+**With the window of host preparation.** On page 7, select **Create another and issue from it from now on**, then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.
 
 After step 2, each worker that is not updated reads **Update required**, and the product starts no job on it (`AP-IM-023`).
 

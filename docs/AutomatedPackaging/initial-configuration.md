@@ -215,15 +215,14 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
 
 ## The Windows media
 
-A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can prepare them on the last page of host preparation, **Media**, or later on **Settings > Media**. In short, on the **Media** page of host preparation:
+A worker needs the Windows ISO and the Features on Demand ISO of one release, and the MSIX Packaging Tool. You can give them on page 3 of host preparation, **Media**, or later on **Settings > Media**. In short, on the **Media** page of host preparation:
 
-1. In the card of the packaging tool, click **Download**. The product gets the package and the licence file of the MSIX Packaging Tool from Microsoft. On a host with no internet, click **Add files…**, and select the two files.
-2. At the release, click **Add ISO files…**, and select the two ISOs. The product copies them into the folder of that release.
-3. Click **Scan and prepare**.
+1. Tick **MSIX Packaging Tool**. Apply gets the package and the licence file from Microsoft. On a host with no internet, click **Add files…**, and select the two files.
+2. Tick **Windows ADK Deployment Tools** if the row has a tick. Apply needs them to prepare the ISOs.
+3. Click **Add ISO files…**, and select the two ISOs of the release. The page reads them and shows the release as **complete**.
+4. Click **Next** up to page 8, and click **Apply the changes**. Apply copies the ISOs into the folder of their release, and prepares them.
 
-**Open folder** is for a copy by hand. Copy the files, do not move them.
-
-[First use](first-use.md#page-8-media) shows each click.
+[First use](first-use.md#page-3-media) shows each click.
 
 **How you know that it is correct:** the state of the release on **Settings > Media** is **ready**.
 
