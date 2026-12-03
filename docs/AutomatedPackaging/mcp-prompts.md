@@ -139,4 +139,4 @@ To find the job, replace the first sentence with "Find the newest failed packagi
 
 - **Tools:** `list_jobs`, `collect_support_bundle`.
 - **What it can change:** It writes one file in the data folder of the host. It sends nothing.
-- **A good result:** The path of the file, the job whose log is in it, the host checks that failed, and what redaction replaced. Read the file, then send it to AppVentiX support. Add the result of the prompt **Why did a job fail?** to your problem report.
+- **A good result:** The path of the file, the job whose log is in it, the host checks that failed, and what redaction replaced. Read the file, then send it to AppventiX support. Add the result of the prompt **Why did a job fail?** to your problem report.

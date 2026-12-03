@@ -89,7 +89,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | **Windows SDK tools** (`makeappx`, `signtool`, `makecat`) | Yes | Tick it, and Apply gets the pinned package from NuGet into `<workingDir>\Tools`. It keeps only files signed by Microsoft. An installed Windows SDK is found too |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it, and Apply downloads `adksetup.exe` from Microsoft and installs the Deployment Tools. Without the tick, Apply leaves the ADK alone and does not list it as a change |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it, and Apply gets the pinned release and the Visual C++ runtime into `<workingDir>\Tools\psf` |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | **Add file…**: select the file that AppVentiX gave you. Apply copies it only when it passes the check in [The AppGo Capture Tool](#the-appgo-capture-tool). If not, Apply says why and copies nothing |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | **Add file…**: select the file that AppventiX gave you. Apply copies it only when it passes the check in [The AppGo Capture Tool](#the-appgo-capture-tool). If not, Apply says why and copies nothing |
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
@@ -127,14 +127,14 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
 
-    Below the result, the Apply page says what host preparation did with the service **AppVentiX Automated Packaging**:
+    Below the result, the Apply page says what host preparation did with the service **AppventiX Automated Packaging**:
 
     | The Apply page says | Do this |
     |---|---|
-    | "Host preparation restarted the AppVentiX Automated Packaging service…" | Nothing. The service uses the new settings |
+    | "Host preparation restarted the AppventiX Automated Packaging service…" | Nothing. The service uses the new settings |
     | "…because a restart stops the jobs that run: …" | Let the jobs that it names end. Then restart the service in **Services** |
     | "…because the service did not say whether a job runs…" | When no job runs, restart the service in **Services** |
-    | "The AppVentiX Automated Packaging service is stopped…" | Nothing. The service reads the new settings when it starts |
+    | "The AppventiX Automated Packaging service is stopped…" | Nothing. The service reads the new settings when it starts |
     | "Host preparation removed … earlier listener certificate(s) and the key of each one: …" | Nothing. After a new listener certificate, the earlier one and its key are of no use. Host preparation removes them when the service uses the new one |
     | "Host preparation did not remove … earlier listener certificate(s)…" | The service does not use the new listener certificate yet. Restart the service in **Services** when no job runs. Then run host preparation again and apply |
     | "Host preparation removed the key of the earlier listener certificate …, but the certificate stays in the store." | Another program wrote the store at the same time. The certificate has no key now and cannot be used. Open **Manage computer certificates**, then **Personal** > **Certificates**, and delete it |
@@ -153,7 +153,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     ```
 
     - `--check` changes nothing. It lists what `--apply` would do.
-    - `--apply` fixes what it can. After a change, it restarts the service **AppVentiX Automated Packaging** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
+    - `--apply` fixes what it can. After a change, it restarts the service **AppventiX Automated Packaging** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
     Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open. `--check` and `--apply` have no Media page, and do not prepare media. `--apply` installs the ADK Deployment Tools when their check fails, as before. It records that download as agreed on the command line.
@@ -199,7 +199,7 @@ The service button in the status bar shows **OK** after host preparation, also b
 
 The product makes one local account in each worker, `pkgbuilder`, when it builds the worker. It is an administrator of that worker only. The product signs in to the worker with it, and runs the installer and the capture there. The account does not exist on this host or in your domain.
 
-The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppVentiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
+The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppventiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
 
 Normally, you do not need this account. `worker build --account` on the command line gives a worker a different account name.
 
@@ -245,20 +245,20 @@ What this means every day:
 
 ### The AppGo Capture Tool
 
-An AppGo job needs the AppGo Capture Tool of AppVentiX. The product does not install it.
+An AppGo job needs the AppGo Capture Tool of AppventiX. The product does not install it.
 
-When the AppVentiX Management Console is installed on this host, a job uses the console's own file where it is. Thus an update of the console also updates the tool. The product finds the console through its entry in **Installed apps**. A job uses the console's file only when it passes the check below and only administrators can change it. If not, the job uses the copy in the tools folder, and the job log and the status say why:
+When the AppventiX Management Console is installed on this host, a job uses the console's own file where it is. Thus an update of the console also updates the tool. The product finds the console through its entry in **Installed apps**. A job uses the console's file only when it passes the check below and only administrators can change it. If not, the job uses the copy in the tools folder, and the job log and the status say why:
 
     <working directory>\Tools\appgo\AppGo Capture Tool.exe
 
 The row **AppGo Capture Tool** puts it there:
 
-- On **Settings > Media**, **Copy from console** copies the AppGo Capture Tool of the AppVentiX Management Console on
+- On **Settings > Media**, **Copy from console** copies the AppGo Capture Tool of the AppventiX Management Console on
   this host. After an update of the console, the button shows again if the console has a different build.
-- On **Settings > Media**, or on the **Media** page of host preparation, **Add file…** takes the file that AppVentiX gave
+- On **Settings > Media**, or on the **Media** page of host preparation, **Add file…** takes the file that AppventiX gave
   you. Host preparation copies it when you apply.
 
-Each copies the file only when it is signed by AppVentiX B.V., or is a build that the product knows. If not, it
+Each copies the file only when it is signed by AppventiX B.V., or is a build that the product knows. If not, it
 says why and copies nothing. You can also copy the file yourself. Only an administrator can write in the `Tools`
 folder.
 

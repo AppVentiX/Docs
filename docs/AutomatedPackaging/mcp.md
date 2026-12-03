@@ -4,7 +4,7 @@ MCP clients, such as Claude Desktop and Google Antigravity, can use Automated Pa
 
 ## How it works
 
-The service **AppVentiX Automated Packaging** starts with Windows. It runs as `NT SERVICE\AutomatedPackaging`, which the installer puts in the local Administrators group. So the service can use Hyper-V when nobody is signed in.
+The service **AppventiX Automated Packaging** starts with Windows. It runs as `NT SERVICE\AutomatedPackaging`, which the installer puts in the local Administrators group. So the service can use Hyper-V when nobody is signed in.
 
 An MCP client does not connect to the service directly. It starts the relay, `AutomatedPackaging.Mcp.exe`, in the installation folder. The relay connects to the service on this computer only. The relay does not need administrator rights.
 
@@ -178,7 +178,7 @@ The relay writes its message to the log of the client, not to the conversation. 
 
 | Message | What to do |
 |---|---|
-| The Automated Packaging host service does not answer. | In **Services**, make sure that **AppVentiX Automated Packaging** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppVentiX\Automated Packaging\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
+| The Automated Packaging host service does not answer. | In **Services**, make sure that **AppventiX Automated Packaging** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppventiX\Automated Packaging\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
 | The host service closed the connection. | Four MCP clients can use the service at one time. Close a client that you do not use. `<workingDir>\Logs\service-<date>.log` gives the reason |
 | Windows refused the connection to the host service. | Add your account to **AppVentiX Packaging Operators**. Then sign out and sign in again |
 | Another program made the pipe, not the host service. | Stop. Another program uses the name of the channel of the service. Tell an administrator of the host |

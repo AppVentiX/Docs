@@ -76,11 +76,11 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 
 ## Product updates
 
-The application can tell you when AppVentiX publishes a newer version of the product. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The command line does not check for product updates.
+The application can tell you when AppventiX publishes a newer version of the product. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The command line does not check for product updates.
 
-When the check is on, the application sends one request when it starts. The request goes to an AppVentiX address over HTTPS. The server sees the IP address of this host and the product version. The application sends nothing else.
+When the check is on, the application sends one request when it starts. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the product version. The application sends nothing else.
 
-The answer is the file `ap-releases.json`, which AppVentiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
+The answer is the file `ap-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
 - **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.
@@ -89,7 +89,7 @@ The answer is the file `ap-releases.json`, which AppVentiX signs with the key th
 
 The check is off, and the application sends no request, when you untick **Check for product updates**. It is also off in a build without an address for the update information: only a release of the product sets the address. Then the box is not available, and the card says why.
 
-**Also show pre-releases** is off by default. A pre-release is a version that AppVentiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification names the highest version, and says when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
+**Also show pre-releases** is off by default. A pre-release is a version that AppventiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification names the highest version, and says when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
 
 <!-- PICTURE settings-product-updates.png: Settings > Product updates in a release, with Check for product updates and Also show pre-releases -->
 
@@ -109,7 +109,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
 - **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that the product puts on a worker. If it differs from the window, repair the product or install it again.
 - **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
-- **Packaging tools** shows each tool that a job or an image build can use, with its version. These are the built-in engine, the MSIX Packaging Tool with its licence, and the AppGo Capture Tool. The others are the Package Support Framework, the Windows SDK tools and the ADK Deployment Tools. A tool that is not on this host is information only. A tool that is there and that a job refuses is a warning, with the reason. The AppGo Capture Tool shows its signer. A known unsigned build shows its file date and the start of its SHA-256. The line of the AppGo Capture Tool starts with where the file comes from: the AppVentiX Management Console or the tools folder. The line under it gives the path of the file that jobs use. When the console has the tool and jobs do not use it, the line is a warning with the reason. MCP shows the source, not the path. The status reads the files, and runs no tool.
+- **Packaging tools** shows each tool that a job or an image build can use, with its version. These are the built-in engine, the MSIX Packaging Tool with its licence, and the AppGo Capture Tool. The others are the Package Support Framework, the Windows SDK tools and the ADK Deployment Tools. A tool that is not on this host is information only. A tool that is there and that a job refuses is a warning, with the reason. The AppGo Capture Tool shows its signer. A known unsigned build shows its file date and the start of its SHA-256. The line of the AppGo Capture Tool starts with where the file comes from: the AppventiX Management Console or the tools folder. The line under it gives the path of the file that jobs use. When the console has the tool and jobs do not use it, the line is a warning with the reason. MCP shows the source, not the path. The status reads the files, and runs no tool.
 - **Recent problems** lists the newest failed jobs with their error code. MCP shows the job ID and the code only.
 
 === "GUI"
@@ -367,7 +367,7 @@ A backup is not the configuration bundle. The bundle carries settings between ho
 
 ## Diagnostics
 
-**Collect support information** writes one zip file for AppVentiX support to `<dataFolder>\diagnostics\`.
+**Collect support information** writes one zip file for AppventiX support to `<dataFolder>\diagnostics\`.
 
 1. Tick the jobs whose logs go in, at most 10. The newest failed job is ticked when you open the section.
 2. Click **Collect support information**.
@@ -456,7 +456,7 @@ screen showed, for example the state of a dialog. When a click closes a dialog, 
 
 !!! warning "Redaction cannot read a picture"
     A picture can show host names, user names, job names and paths. Look at each picture before
-    you keep it. Remove each picture that must not go to AppVentiX support.
+    you keep it. Remove each picture that must not go to AppventiX support.
 
 The pictures are in `<workingDir>\Logs\steps-<date>-<time>-captures\step-<n>.png`. The number is
 the step in the steps file. A picture shows only the window of the application, also when another
@@ -470,7 +470,7 @@ restarts, review the pictures again. In the zip file, the pictures are in `captu
 
 ### Improvement data
 
-**Improvement data** helps AppVentiX make the product better. Select a level: **Off**, **Minimal** or **All**. Off is the default. The installer asks for the level. While the level is not Off, the host keeps one record for each job, each worker build and each worker update. The support information does not contain these records.
+**Improvement data** helps AppventiX make the product better. Select a level: **Off**, **Minimal** or **All**. Off is the default. The installer asks for the level. While the level is not Off, the host keeps one record for each job, each worker build and each worker update. The support information does not contain these records.
 
 Settings and `improvement set` also write the level that they save to the value of the installer. Without `IMPROVEMENTDATA`, a silent installation uses the value that is there, or Off.
 
@@ -528,7 +528,7 @@ When you select **Off**, the product removes the records and the outbox folder.
 
 | Key | Value | Data |
 |---|---|---|
-| `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\AppVentiX\AutomatedPackaging` | `ImprovementDataLevel` | `0` or `Off`, `1` or `Minimal`, `2` or `All` (REG_DWORD or REG_SZ) |
+| `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\AppventiX\AutomatedPackaging` | `ImprovementDataLevel` | `0` or `Off`, `1` or `Minimal`, `2` or `All` (REG_DWORD or REG_SZ) |
 
 A value that is not one of these reads as Off. Set the value with Group Policy Preferences or with a script. The product reads it each time it writes a record, so a change applies at once.
 
@@ -538,7 +538,7 @@ A value that is not one of these reads as Off. Set the value with Group Policy P
 msiexec /i AutomatedPackaging-<version>.msi /qn IMPROVEMENTDATA=Minimal
 ```
 
-The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppVentiX\Automated Packaging`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
+The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\Automated Packaging`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
 
 ## Jobs
 

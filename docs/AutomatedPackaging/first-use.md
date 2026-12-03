@@ -67,7 +67,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Improvement data
 
-    The host can keep records that help AppVentiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with codes and durations, and no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them.
+    The host can keep records that help AppventiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with codes and durations, and no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them.
 
     Keep **Off** if you are not sure. You can change it later, on **Settings > Improvement data**. [Improvement data](settings.md#improvement-data) lists each item that a level keeps. Click **Next**.
 
@@ -215,7 +215,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it if your jobs need it. It comes from GitHub, signed by TMurgent Technologies LLP |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Add file…**, and select the file that AppVentiX gave you. You can also add it later on **Settings > Media** |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media** |
 
     Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
 
@@ -460,7 +460,7 @@ If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got the
 
 Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For this first package, a **test certificate** is sufficient. The product makes it, and it is free. The computer that gets the package must trust it first: you do that in part 9. An AppGo package does not need a certificate.
 
-For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppVentiX Agent automatically installs the certificates in the `Certificates` folder of the Content Store. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
+For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppventiX Agent automatically installs the certificates in the `Certificates` folder of the Content Store. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
 
 If you already have a certificate for production, see [Signing](initial-configuration.md#6-signing) instead.
 
@@ -628,7 +628,7 @@ If the job fails, the **Jobs** screen says why and what to try. See [Running a j
 Use a different computer with Windows 11. An MSIX package installs for one user, and Windows keeps its files apart from other applications. Before that, the computer must trust the certificate. Only an administrator can say that, so step 3 and step 4 use two different windows.
 
 1. Copy the `.msix` file to it.
-2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppVentiX\Automated Packaging\certificates`. Use PowerShell as administrator.
+2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppventiX\Automated Packaging\certificates`. Use PowerShell as administrator.
 3. On the test machine, open PowerShell as administrator. Trust the certificate:
 
     ```powershell
@@ -643,7 +643,7 @@ Use a different computer with Windows 11. An MSIX package installs for one user,
 
 **How you know that it worked:** 7-Zip File Manager is in the Start menu and starts. To remove the package, use **Settings > Apps** of Windows.
 
-With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppVentiX Agent installs the certificate. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
+With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppventiX Agent installs the certificate. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
 
 ## 10. Add the first scheduled item
 

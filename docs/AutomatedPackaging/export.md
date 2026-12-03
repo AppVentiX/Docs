@@ -1,6 +1,6 @@
 # Export packages
 
-A job that succeeds can copy its package to one or more **export locations**. An export location is a share, a folder, or a container in Azure Blob. Use them for AppVentiX Central View, or for each tool that gets packages from a folder.
+A job that succeeds can copy its package to one or more **export locations**. An export location is a share, a folder, or a container in Azure Blob. Use them for AppventiX Management Console, or for each tool that gets packages from a folder.
 
 ## The list of export locations
 
@@ -10,7 +10,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
 
     1. Go to **Settings > Export**.
     2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
-    3. On the last step, give the location a **name**, for example `Packages` or `Central View`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name.
+    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name.
     4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
     5. Optional: under **After an export**, tick **Remove a package and its notes from the output folder after the export**, and click **Save export**. The product removes a package only when each location of the job has the whole package. This does not remove an App Attach folder.
 
@@ -97,7 +97,7 @@ Use an account that has write access to this one share and nothing more. It must
 
 ## Add a container in Azure Blob
 
-AppVentiX Central View and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. The product keeps no secret. Do not use the App Registration of the AppVentiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
+AppventiX Management Console and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. The product keeps no secret. Do not use the App Registration of the AppventiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
 
 On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and click **Next**.
 
@@ -128,7 +128,7 @@ Each Azure Blob location has its own connection, for its storage account and its
 
 ### What an export to Azure Blob does
 
-- The folders and files are the same as on a share. Each folder also gets the empty file `.appventix-folder-marker`, as AppVentiX makes it. The export does not change `ContentCache.json`: Central View updates it.
+- The folders and files are the same as on a share. Each folder also gets the empty file `.appventix-folder-marker`, as AppventiX makes it. The export does not change `ContentCache.json`: Management Console updates it.
 - A certificate goes into the folder that the store has, also when it is named `certificates`. The export makes `Certificates` only when there is none.
 - If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job says so: "not known", or "exported, but not read back". Then click **Export again**.
 - A reader never sees a part of a package. Azure checks each part as it arrives. The package gets its name in one step, after the host compared its bytes with the job.
@@ -171,7 +171,7 @@ A job exports to the defaults of the list, unless it chooses.
     Add `--export-to <name>` to `convert`, one time for each location, or with names separated by commas. `--export` exports to the defaults. `--no-export` exports nothing. `--export-idle-minutes <n>` gives this job its own time limit for the export.
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Central View" --export-to Archive
+    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Management Console" --export-to Archive
     ```
 
     `--export-to` takes a name of the list, not a path. A name that is not in the list is refused, and the message names the list. `--export` is refused when the list has no default. Exit code 4 means that the package is built, and did not reach each of its locations.
@@ -190,7 +190,7 @@ A scheduled item keeps the choice of its form. When a location that it chose is 
 - A file with the same name is replaced. Nothing else in the folder changes.
 - Each file is written with a temporary `.partial` name, then renamed. A reader never sees half a package.
 - `dependencies.txt` lists what the target needs first: the dependencies of the package and the prerequisites of the job.
-- The AppVentiX Agent automatically installs the certificates that it finds in the `Certificates` folder of the share.
+- The AppventiX Agent automatically installs the certificates that it finds in the `Certificates` folder of the share.
 - The certificate file holds only the public key. A certificate from a certificate authority is not exported.
 - A folder under the Content Store that is a junction or a symbolic link is refused.
 

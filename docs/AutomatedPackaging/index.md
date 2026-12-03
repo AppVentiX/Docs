@@ -1,9 +1,9 @@
-# AppVentiX Automated Packaging
+# AppventiX Automated Packaging
 
 !!! note
     Preview. This section describes version 1.0, which is not released yet.
 
-AppVentiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
+AppventiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
@@ -44,7 +44,7 @@ The workers run on Hyper-V, which is a part of Windows. You do not need to know 
 !!! tip "GUI and CLI tabs"
     Where you can do a task in the window and on the command line, the page shows both as tabs. Select **GUI** or **CLI** once. The other pages then open on the same tab.
 
-The Automated Packaging service runs every job, from the window, the command line and MCP. In **Services** its name is **AppVentiX Automated Packaging**.
+The Automated Packaging service runs every job, from the window, the command line and MCP. In **Services** its name is **AppventiX Automated Packaging**.
 
 ## The order of the work
 
@@ -63,7 +63,7 @@ The order is fixed. The first time, allow half a day. Most of that time is a Win
 After that:
 
 - [Jobs and packages](jobs.md): follow jobs, sign again, free disk space.
-- [Export packages](export.md) to a share, for example for AppVentiX Central View.
+- [Export packages](export.md) to a share, for example for AppventiX Management Console.
 - [Keep images current](maintain-images.md): update, rebuild and remove workers.
 - [Prerequisites](prerequisites.md): runtimes that an application needs outside its package.
 - [Recipes](recipes.md): what a job changes for one application, written once and applied each time.

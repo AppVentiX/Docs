@@ -51,7 +51,7 @@ With a licence file:
 
 ## 3. Product updates
 
-Keep the tick. At each start, the application asks AppVentiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
+Keep the tick. At each start, the application asks AppventiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
 To send nothing, untick **Check for product updates**. Keep **Also show pre-releases** off, unless you want to test a version before its release.
 
@@ -80,7 +80,7 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppVentiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
 
 === "GUI"
 
@@ -142,7 +142,7 @@ Select **Follow Windows**, **Light** or **Dark**. The change is immediate, and o
 
 ## 9. Export
 
-Optional. A package is always in the folder of the finished packages on this host. Export also copies it to one or more **export locations** that AppVentiX uses: a share, a folder, or a container in Azure Blob. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
+Optional. A package is always in the folder of the finished packages on this host. Export also copies it to one or more **export locations** that AppventiX uses: a share, a folder, or a container in Azure Blob. The service writes the copy, not you. So the computer account of this host needs write access to the share. See [Export packages](export.md).
 
 1. Go to **Settings > Export**, and click **Add…**.
 2. In the wizard, select **SMB share** and enter the path, for example `\\server\share\packages`.
@@ -159,12 +159,12 @@ You do not need these four pages now.
 
 - **Exclusions:** what a capture must not put in a package. The product has a good set. See [Exclusions](settings.md#exclusions).
 - **Recipes:** what one application needs, kept for the next time. See [Recipes](recipes.md).
-- **Diagnostics:** makes a file for AppVentiX when you need help. See [The support information](troubleshooting.md#the-support-information).
+- **Diagnostics:** makes a file for AppventiX when you need help. See [The support information](troubleshooting.md#the-support-information).
 - **Record steps:** off. Writes what you do in the window to a file. See [Record steps](settings.md#record-steps).
 
 ## 11. Improvement data
 
-The host can keep records that help AppVentiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them. **Show** opens them.
+The host can keep records that help AppventiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them. **Show** opens them.
 
 Keep the level that you selected at installation. A policy of your organization can limit it. [Improvement data](settings.md#improvement-data) lists each item.
 

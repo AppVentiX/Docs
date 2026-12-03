@@ -13,7 +13,7 @@ AutomatedPackaging.Cli <command> [arguments]
 ## Before you run it
 
 - **Run it from an elevated prompt.** The program does not ask for elevation itself. If it is not elevated, it says so and exits with code 3.
-- **The service must run.** `convert` gives the job to the service **AppVentiX Automated Packaging**, and follows it to its end. With the service stopped, `convert` exits with code 3.
+- **The service must run.** `convert` gives the job to the service **AppventiX Automated Packaging**, and follows it to its end. With the service stopped, `convert` exits with code 3.
 - **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window.
 - **Keep the working directory safe.** When the program starts, it examines the working directory as the service does. An account that is not an administrator must not own it or change it, and it must hold no link. If it is not safe, the program writes nothing in it, and its log goes to the data folder. Each command that uses the working directory then exits with code 3 and names each problem. `certificates`, `machines`, `exclusions`, `repair-rules`, `recipe` and `improvement` use only the data folder, and they still run. See [Troubleshooting](troubleshooting.md#running-a-job).
 - **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the export locations.
@@ -87,7 +87,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--name <text>` | The name of the application. Default: the ProductName of the MSI or of the version resource of the EXE |
 | `--publisher <text>` | The publisher, as people know it. Default: the Manufacturer of the MSI, or the CompanyName of the EXE. An EXE with no CompanyName gives the name of its signer. The publisher of the package is always the subject of the signing certificate |
 | `--package-version <version>` | The package version, up to four numbers. The program fills missing parts with zeros. Default: the ProductVersion of the MSI or of the EXE, or the FileVersion of the EXE (see above) |
-| `--output <format>` | What the job makes: `msix` (the default), `appgo` for an AppVentiX AppGo package, or `appattach` for an App Attach image. An AppGo package is not signed, so it needs no certificate. The worker starts the package before the job is built (`AP-PK-038`, `AP-VF-002`, `AP-VF-003`). An export writes the files that are in the `.appgo` file. See [The output](convert.md#the-output-msix-appgo-or-app-attach) |
+| `--output <format>` | What the job makes: `msix` (the default), `appgo` for an AppventiX AppGo package, or `appattach` for an App Attach image. An AppGo package is not signed, so it needs no certificate. The worker starts the package before the job is built (`AP-PK-038`, `AP-VF-002`, `AP-VF-003`). An export writes the files that are in the `.appgo` file. See [The output](convert.md#the-output-msix-appgo-or-app-attach) |
 | `--disk-format <format>` | The disk image of an AppGo package or an App Attach image: `vhdx` (the default) or `cim`. A CIM job needs a worker of Windows 11 24H2 (build 26100) or later. Only with `--output appgo` or `--output appattach` |
 | `--target <target>` | `Windows11Only` (default), `Windows10And11` or `WindowsServer`. On a host with only a Windows 10 image, a job without `--target` is refused: give `--target Windows10And11` |
 | `--machine <name>` | The worker to use. A job for a busy worker waits for it. Without it, a free worker is selected |
@@ -120,7 +120,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--restart-wait-minutes <n>` | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. 5 to 30 (default 5) |
 | `--appgo-files-gb <n>` | With `--output appgo`: the gigabytes of all files beside the `.appgo` file, for this job. 1 to 1024. Without it, the job uses the limit of its recipe (a format 2 recipe can carry one), then Settings (default 4). With `--from-job`, the value of the earlier job stays |
 | `--appgo-files-most <n>` | With `--output appgo`: the most files beside the `.appgo` file, for this job. 1 to 10000. Without it, Settings (default 100) |
-| `--appgo-user-settings` | For an AppGo job only: bring back the user settings, a zip beside the `.appgo` file. Look at the zip before you import it in Central View. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
+| `--appgo-user-settings` | For an AppGo job only: bring back the user settings, a zip beside the `.appgo` file. Look at the zip before you import it in the Management Console. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
 | `--no-appgo-user-settings` | Do not ask for the user settings, whatever the recipe or Settings says |
 | `--appgo-user-files` | For an AppGo job only: put the files of the user in the package |
 | `--no-appgo-user-files` | Do not ask for the user files, whatever the recipe or Settings says |

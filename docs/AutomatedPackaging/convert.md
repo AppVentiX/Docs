@@ -1,6 +1,6 @@
 # Convert an installer
 
-A job converts one installer into one signed MSIX package. The Build screen and the `convert` command use the same checks and the same job. The service **AppVentiX Automated Packaging** must run.
+A job converts one installer into one signed MSIX package. The Build screen and the `convert` command use the same checks and the same job. The service **AppventiX Automated Packaging** must run.
 
 ## Before the job: read the installer
 
@@ -122,11 +122,11 @@ You can see what the product reads from an installer before you start a job.
 A job makes one package. **Output** is the first row of column 2:
 
 - **MSIX**: a signed MSIX package. The job starts it on a clean worker before it ends. This is the default.
-- **AppGo**: an AppVentiX AppGo package, one `.appgo` file. The AppGo Capture Tool of AppVentiX records the
+- **AppGo**: an AppventiX AppGo package, one `.appgo` file. The AppGo Capture Tool of AppventiX records the
   installation. The host names the file `<PackageName>_<Version>.appgo` from the job's package name and four-part
   version, for example `7-Zip-26.03-x64-edition_26.3.0.0.appgo`. It does not use the name that the tool gave. An AppGo package is for Windows 11 only. The job does not sign the package. It starts the package on a clean worker
   before the job ends: see [The start test of an AppGo package](#the-start-test-of-an-appgo-package).
-- **App Attach**: an App Attach image of the signed MSIX package, as a VHDX or CIM file, with an AppVentiX
+- **App Attach**: an App Attach image of the signed MSIX package, as a VHDX or CIM file, with an AppventiX
   `.appattach` file. The job builds, signs and tests the MSIX package as usual. Then the host writes the image from
   it. No Microsoft tool is used. The worker then starts the package from the image. The `.appattach` file takes at
   most 100 applications and 32 MiB of icons in all. A package over a limit fails the job (`AP-PK-035`).
@@ -193,7 +193,7 @@ removed, with a warning.
 - With VHDX, the host checks that the test file has the bytes of the `.appgo` file in it. It does not check the program
   in front of them. With CIM, the job warns: "The application was tested, not the CIM image."
 - A build of the AppGo Capture Tool that writes no test file gives a package with the warning "Not tested", and the
-  reason. Test that package with AppVentiX before you give it to users.
+  reason. Test that package with AppventiX before you give it to users.
 - A worker with an agent that is too old is refused (`AP-IM-030`). Update it on the **Workers** screen.
 - For a short time, the drive of the working directory needs about twice the size of the `.appgo` file. With less, the
   job stops and names the drive.
@@ -529,10 +529,10 @@ where they come from.
 
 A Scheduler item keeps the values of its form, so its jobs use them: see [Scheduler](scheduler.md).
 
-An App Attach job puts a folder `<Name>_<Version>_<arch>\` in the output folder, as AppVentiX lays it out:
+An App Attach job puts a folder `<Name>_<Version>_<arch>\` in the output folder, as AppventiX lays it out:
 
 - the image: `<Name>_<Version>.vhdx`, or `<Name>_<Version>.cim` with its `region_` and `objectid_` files;
-- `<Name>_<Version>.appattach`, the AppVentiX file with the names and icons of the package;
+- `<Name>_<Version>.appattach`, the AppventiX file with the names and icons of the package;
 - `Backup\<Name>_<Version>_<arch>.msix`, the signed MSIX package.
 
 When a folder of that name is already there, the new folder gets `_2`. The export copies the whole folder to the
@@ -554,8 +554,8 @@ Store:
 - the `.appgo.json` file, which is written last;
 - the files that the AppGo Capture Tool wrote beside the `.appgo` file, if there are any.
 
-The export adds no certificate. This is the form that the AppGo Capture Tool itself writes, and that Central View and
-the AppVentiX Agent read. It is the same for a job, **Export again** and a Scheduler item. It is also the same for a
+The export adds no certificate. This is the form that the AppGo Capture Tool itself writes, and that the Management Console and
+the AppventiX Agent read. It is the same for a job, **Export again** and a Scheduler item. It is also the same for a
 folder, a share and Azure Blob.
 
 The folder is `<package name>_<version>`. If the package in the output folder has a number in its name, such as `_2`,
@@ -596,13 +596,13 @@ then Settings.
 
 | Choice | What it gives |
 |---|---|
-| **User settings** | A zip beside the `.appgo` file, `<package name>_<version>_usersettings.zip`. Import it in Central View |
+| **User settings** | A zip beside the `.appgo` file, `<package name>_<version>_usersettings.zip`. Import it in the Management Console |
 | **User files** | The files of the user, in the package, in a read-only folder of the machine |
 
 === "GUI"
 
     1. For every AppGo job, go to **Settings > Jobs > AppGo files**.
-    2. Tick **User settings: a zip for Central View, beside the .appgo file**, **User files: put them in the package**, or both.
+    2. Tick **User settings: a zip for the Management Console, beside the .appgo file**, **User files: put them in the package**, or both.
     3. Click **Save AppGo settings**. The next job uses the choice.
 
     For one job, click **Advanced…** on the **Build** screen, and tick them in the **AppGo files** card.
@@ -647,6 +647,6 @@ A job on the built-in engine writes these files in `<workingDir>\jobs\<job id>\e
 
 The MCP tool `engine_evidence` gives a summary of these files.
 
-By default, the engine removes each entry that the installer did not write, when the trace is complete. To keep these entries in the package, set `"etwRemoval": false` in `host.json` in `%ProgramData%\AppVentiX\Automated Packaging`. Then start the next job. The entries are then listed only, as "ETW would remove". Do this if a package misses a change that Windows made for the installer.
+By default, the engine removes each entry that the installer did not write, when the trace is complete. To keep these entries in the package, set `"etwRemoval": false` in `host.json` in `%ProgramData%\AppventiX\Automated Packaging`. Then start the next job. The entries are then listed only, as "ETW would remove". Do this if a package misses a change that Windows made for the installer.
 
 Next: [Jobs and packages](jobs.md).
