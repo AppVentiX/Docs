@@ -242,7 +242,7 @@ With `--json`, the standard output holds one object and nothing else:
 |---|---|
 | `result` | `Built`, `NotExported`, `ExportIncomplete`, `Ready` (a `check` with nothing in the way), `Refused`, `Failed`, `Cancelled` or `CannotRunHere` |
 | `exported` | `null` when the job did not export, `true` when the package reached the Content Store, `false` when it did not |
-| `exportPath` | The file in the Content Store, when `exported` is `true`. For an AppGo package, it is the `.appgo.json` file |
+| `exportPath` | The file in the Content Store, when `exported` is `true`. For an AppGo package, it is the `.appgo` file |
 | `package` | The package in the output folder. `null` when the package was removed from the output folder after the export |
 | `problems` | What stopped a refused run |
 | `warnings` | What you must know about a job that ran |

@@ -490,8 +490,7 @@ worker that is empty or not a zip file fails the job (`AP-PK-013`).
 
 The job also brings back each file that the AppGo Capture Tool writes beside the `.appgo` file. Files in a folder
 below it do not come back. Each file keeps its name and its bytes, and the host does not open it. The files go beside
-the package in the output folder, and beside the unpacked files in the export folder. The export stops when one of them
-has a name that is in the package too, with other content. When the output folder has a file with that name, the new
+the package in the output folder and in the export folder. When the output folder has a file with that name, the new
 file gets `_2`, as the package does. When the package is removed after the export, or with **Free up space**, its files
 are removed too. The AppGo Capture Tool 6.0.4 writes the `.appgo` file and the test file there. The test file is never
 brought back.
@@ -546,35 +545,21 @@ When an App Attach job fails after its folder was placed (start test, revert or 
 
 ### The export of an AppGo package
 
-The output folder keeps the `.appgo` file. An export writes the files that are in it to one folder of the Content
-Store:
+The output folder keeps the `.appgo` file. An export copies the `.appgo` file, as it is, to one folder of the Content
+Store. The files that the AppGo Capture Tool wrote beside the `.appgo` file go with it, if there are any.
 
-- the image: a `.vhdx` file, or a `.cim` file with its `objectid_` and `region_` files;
-- the `.capture-report.txt` file;
-- the `.appgo.json` file, which is written last;
-- the files that the AppGo Capture Tool wrote beside the `.appgo` file, if there are any.
-
-The export adds no certificate. This is the form that the AppGo Capture Tool itself writes, and that the Management Console and
-the AppventiX Agent read. It is the same for a job, **Export again** and a Scheduler item. It is also the same for a
-folder, a share and Azure Blob.
+The export adds no certificate. The Management Console 6.0.8 and later reads the `.appgo` file itself. The export is the
+same for a job, **Export again** and a Scheduler item. It is also the same for a folder, a share and Azure Blob.
 
 The folder is `<package name>_<version>`. If the package in the output folder has a number in its name, such as `_2`,
-the folder has it too. The files keep the names that the tool gave them, so they can differ from the name of the folder.
+the folder has it too.
 
-- **Checks.** The host does not trust the files, because an installer ran on the worker that made them. Automated
-  Packaging compares the `.appgo` file with the one that the job built. It refuses a name that is not a plain file name,
-  and two names that differ only in case. It checks each name and each size. It compares the image with the size and
-  the SHA-256 in the `.appgo.json` file. It never mounts the image. If a check does not pass, the job is **Built, not
-  exported**, and nothing at the Content Store changes.
-- **Limits.** A package has at most 1000 files and 512 GB in all. When the files are over 4 GB, they can be at most
-  100 times as large as the `.appgo` file.
-- **Space.** On a folder or a share, the host first asks for the free space there: the unpacked files, and 64 MB more.
-- **A new export** of the same package replaces all files of the earlier one, when all new files are there. Other files
-  in the folder stay. If the folder has the files of another package, they stay, and the job is **Built, not
-  exported**. Move that folder, then click **Export again**.
-- **An earlier export** that is one `.appgo` file stays as it is. A new export to that folder replaces it with the
-  unpacked files.
-- The job and **Free up space** name the `.appgo.json` file as the exported package. In the JSON answer of `convert`,
+- **Checks.** Automated Packaging compares the `.appgo` file with the one that the job built. It does not open the
+  file. If the check does not pass, the job is **Built, not exported**.
+- **An earlier export** from version 0.2.85 to 0.2.89 has the files from the `.appgo` file. It stays as it is. A new
+  export to that folder adds the `.appgo` file. Remove the earlier files yourself. **Free up space** keeps the `.appgo`
+  file of such a job in the output folder.
+- The job and **Free up space** name the `.appgo` file as the exported package. In the JSON answer of `convert`,
   `exportPath` is that file.
 
 ### What the installer wrote for the user

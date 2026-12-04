@@ -132,7 +132,7 @@ Each Azure Blob location has its own connection, for its storage account and its
 - A certificate goes into the folder that the store has, also when it is named `certificates`. The export makes `Certificates` only when there is none.
 - If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job says so: "not known", or "exported, but not read back". Then click **Export again**.
 - A reader never sees a part of a package. Azure checks each part as it arrives. The package gets its name in one step, after the host compared its bytes with the job.
-- An App Attach folder gets its image and its `.appattach` file last. An AppGo folder gets its image, and then its `.appgo.json` file last. If a step fails, the files that were there come back.
+- An App Attach folder gets its image and its `.appattach` file last. An AppGo folder gets its `.appgo` file in one step. If a step fails, the files that were there come back.
 - Two exports of one package at the same time never make a mix. One of them fails, and says so.
 - **Free up space** removes a package from the output folder only when the bytes in the Content Store are the exported ones. It reads the whole package there to know this.
 
@@ -194,7 +194,7 @@ A scheduled item keeps the choice of its form. When a location that it chose is 
 - The certificate file holds only the public key. A certificate from a certificate authority is not exported.
 - A folder under the Content Store that is a junction or a symbolic link is refused.
 
-An AppGo package is exported as the files that are in the `.appgo` file. A folder or a share needs free space for these unpacked files, and 64 MB more. Automated Packaging asks for that space first. See [The export of an AppGo package](convert.md#the-export-of-an-appgo-package).
+An AppGo package is exported as the `.appgo` file. See [The export of an AppGo package](convert.md#the-export-of-an-appgo-package).
 
 ## When the copy fails
 
