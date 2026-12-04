@@ -38,7 +38,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
 ## 2. Licence
 
-Without a licence, the product works with the **starter allowance**: you can build one image and five packages. They are counted for good. An update or a rebuild of your worker is not a new image. This is sufficient to try the product. See [Licence](index.md#licence).
+Without a licence, the product is the **Free edition**: two applications, one job at a time and one worker image. An update of your worker image is not a new image. This is sufficient to try the product. See [Editions](editions.md).
 
 With a licence file:
 

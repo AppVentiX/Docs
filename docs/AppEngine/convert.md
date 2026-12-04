@@ -423,7 +423,7 @@ An installer that restarts Windows by itself fails the job with `AP-IN-009`. Use
 - Each job goes into one queue in the service, and gets its ID at once. A job waits when no worker for it is free. A free worker takes the highest priority job that it can build, and the oldest first. A running job is never stopped for a job with a higher priority.
 - A job that no worker can ever build is refused at once, with the reason.
 - The queue has limits: 500 waiting jobs from the window, 500 from the command line, 100 from AI agents, and 1000 in total. The copy of the installer must leave 20 GB free on the drive of the working directory. See [The queue and batches](command-line.md#the-queue-and-batches).
-- The starter allowance counts a job when it starts to build.
+- The limits of the edition are checked when a job is added and again when it starts to build. See [Editions](editions.md).
 - When the service stops while a job runs, the job ends with `AP-NW-010`. The service starts it again one time, as a new job. Waiting jobs stay in the queue.
 - The command line (`batch`) and MCP (`convert_batch`) add several installers at one time. See [The queue and batches](command-line.md#the-queue-and-batches).
 - You can close the window. The job continues in the service.

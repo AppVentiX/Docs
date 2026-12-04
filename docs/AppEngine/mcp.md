@@ -10,7 +10,7 @@ An MCP client does not connect to the service directly. It starts the relay, `Ap
 
 ## Before you start
 
-- **The starter allowance, or a licence that includes MCP.** A Basic licence includes it. A community licence includes it when its file names `mcp`. With the starter allowance, packages that a client builds count toward the same five packages. After that, the client keeps every tool, but a tool that builds is refused at the call with `AP-LC-006`. An expired licence works the same way. With a licence that does not include MCP, `product_status` gives `AP-LC-007`. The service checks the licence when a client connects and again at each tool call.
+- **The edition decides which tools run.** Every edition, Free included, has the Diagnostics tools: `service_status`, `product_status`, `list_jobs`, `job_status`, `job_log`, `explain_code` and `collect_support_bundle`. Trial and Pro have **MCP Automation**: every tool. A client sees every tool in every edition. In Free and Basic, a tool outside Diagnostics is refused at the call with `AP-LC-011`, and the message names the editions that have it. The service checks the licence at each tool call. A job that a client starts counts toward the applications of the edition, as every job does. See [Editions](editions.md).
 - **Your account in the local group `AppventiX AppEngine Operators`.** The installer creates the group. It adds only the members that you ask for. Only its members can use the service. Membership of Administrators alone is not sufficient.
 - **The account of the service in Hyper-V Administrators,** for `worker_build`. Host preparation adds it: apply **Host service in Hyper-V Administrators**. The service uses the group after it starts again.
 
@@ -182,7 +182,7 @@ The relay writes its message to the log of the client, not to the conversation. 
 | The host service closed the connection. | Four MCP clients can use the service at one time. Close a client that you do not use. `<workingDir>\Logs\service-<date>.log` gives the reason |
 | Windows refused the connection to the host service. | Add your account to **AppventiX AppEngine Operators**. Then sign out and sign in again |
 | Another program made the pipe, not the host service. | Stop. Another program uses the name of the channel of the service. Tell an administrator of the host |
-| `AP-LC-007` from `product_status` | Install a Basic licence under **Settings > Licence** |
+| `AP-LC-011` from a tool | The edition does not include the tool. Free and Basic have the Diagnostics tools; Trial and Pro have every tool. See [Editions](editions.md) |
 
 ## Security
 

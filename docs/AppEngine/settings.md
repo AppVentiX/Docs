@@ -5,7 +5,7 @@ The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a
 | Section | What it holds |
 |---|---|
 | **Status** | The state of the service and of this host. See [Status](#status) |
-| **Licence** | The licence state and the starter allowance. **Install licence…** installs a licence file |
+| **Licence** | The licence state, the edition, its use against the limits and the installation ID. **Install licence…** installs a licence file. See [Licence](#licence) |
 | **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
 | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
 | **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
@@ -74,6 +74,24 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 
     The command line does not get software or prepare media. Use the window, or host preparation.
 
+## Licence
+
+**Settings > Licence** shows what this installation is licensed for. See [Editions](editions.md) for the limits of each edition.
+
+=== "GUI"
+
+    - The **state** of the licence, and who it is for and until when. A licence that ends, or that the product cannot use, shows its code. The product then works as the Free edition.
+    - The **edition**: Free, Trial, Basic or Pro.
+    - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and the bell has a notification (`AP-LC-013`).
+    - **Workers**: the jobs that run now, against the limit. For example `2 of 4 running (Pro 3 + 1)`.
+    - **Worker images**, in Free only: for example `1 of 1`.
+    - The **installation ID**, with **Copy**. Send it when you order a licence.
+    - **Install licence…** installs a licence file. A file for another installation (`AP-LC-008`), with no installation (`AP-LC-009`), or for an edition that this version does not know (`AP-LC-015`) is not installed. The licence that you had stays.
+
+=== "CLI"
+
+    `status` shows the licence state and the installation ID in its Licence group. The command line does not install a licence: use the window.
+
 ## Product updates
 
 The application can tell you when AppventiX publishes a newer version of the product. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The command line does not check for product updates.
@@ -123,7 +141,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
     The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 
-    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: maintenance lapsed", "Licence: clock is wrong", "Starter" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
+    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: maintenance lapsed", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
 
 === "CLI"
 

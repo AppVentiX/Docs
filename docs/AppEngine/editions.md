@@ -1,0 +1,68 @@
+# Editions
+
+AppventiX AppEngine has four editions: **Free**, **Trial**, **Basic** and **Pro**. With no licence installed, the product is the Free edition. A licence names its edition. **Settings > Licence** shows the edition, the applications that it counts, the workers that run now and, in Free, the worker image.
+
+| | Free | Trial | Basic | Pro |
+|---|---|---|---|---|
+| **Applications** | 2, kept for good | 10 | 25 | 100, and application packs |
+| **How applications count** | The first two applications with a package keep their places | An application counts while it had a package in the last 12 months | As Trial | As Trial |
+| **Workers at the same time** | 1 | 2 | 1 | 3, and worker add-ons |
+| **Worker images** | 1 at a time | No limit | No limit | No limit |
+| **Hypervisors** | Hyper-V | Hyper-V | Hyper-V | Hyper-V |
+| **Output formats** | MSIX, App Attach, AppGo | All | All | All |
+| **Testing and signing** | Yes | Yes | Yes | Yes |
+| **Scheduler** | 2 scheduled items | Yes | Yes | Yes |
+| **Batches of conversions** | No | Yes | Yes | Yes |
+| **Command line** | Diagnostics | All commands | All commands | All commands |
+| **MCP** | Diagnostics | MCP Automation (all tools) | Diagnostics | MCP Automation (all tools) |
+| **Export targets** | All | All | All | All |
+| **Licence term** | No licence | 30 days, no grace period | Subscription or perpetual with maintenance | Subscription or perpetual with maintenance |
+| **Installation ID** | Not used | The licence names it | The licence names it | The licence names it |
+
+Application packs add applications to Basic or Pro, and they stack. A worker add-on adds one worker. An add-on is a new licence file for the same installation ID and end date.
+
+## Applications
+
+- **An application** is its package name and its publisher. Case is not a difference. All its versions are one application.
+- An application takes its place at its **first successful package**. A failed job takes no place.
+- These count: a conversion, a Scheduler build, and a vendor MSIX or APPX that the Scheduler tests and exports.
+- These do not count: [Test a package](jobs.md#test-a-package), and a re-sign of a package.
+- In Trial, Basic and Pro, an application leaves the count 12 months after its last successful package. In Free, the two places are kept for good.
+
+## Workers at the same time
+
+- The limit is on the **jobs that run at the same time**: conversions and tests. Maintenance of a worker (Update, Clean) does not count.
+- At the limit, a job waits in the queue until a job ends. The Jobs screen shows why it waits.
+- You can build more worker machines in every edition. More machines do not run more jobs at the same time than the edition allows.
+
+## Diagnostics
+
+Every edition has the Diagnostics tools, so that support can ask for a log or a support file:
+
+- On the [command line](command-line.md): `status`, `jobs`, `log`, `explain` and `support-bundle`. Also `help`, `version`, `recipe validate` and `restore`.
+- On [MCP](mcp.md): `service_status`, `product_status`, `list_jobs`, `job_status`, `job_log`, `explain_code` and `collect_support_bundle`.
+
+Free has the Diagnostics commands of the command line only. Basic has all commands. Free and Basic have the Diagnostics tools of MCP only. An AI agent sees all the tools in every edition. A tool that the edition does not include is refused when the agent calls it, and the message names the editions that include it.
+
+## At the limit
+
+| What | What happens |
+|---|---|
+| A job for a **new application** when every place is in use | It does not start (`AP-LC-010`). The message names the application and the editions that allow more. A new version of an application that the licence counts starts |
+| 80 percent of the applications | A warning on **Settings > Licence** and in the bell (`AP-LC-013`) |
+| Two jobs for two new applications and one place left | The first job takes the place. The second waits until the first ends. If the first succeeds, the second does not start |
+| All the workers of the edition run a job | The next job waits in the queue |
+| A second worker image in Free | Refused (`AP-LC-012`). Forget the image that you do not use on the Workers screen. An update of the image is not a new image |
+| A batch of conversions in Free | Refused (`AP-LC-011`). A test on several targets is not a batch |
+| A third scheduled item in Free | Refused (`AP-LC-014`) |
+| A command or an MCP tool that the edition does not include | Refused (`AP-LC-011`) |
+
+## At expiry
+
+- A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period).
+- A trial has no grace period. The day after its end date, the product works as the Free edition.
+- After the grace period, the product works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. The two applications that had their first package earliest keep their places.
+- A licence for another installation (`AP-LC-008`), one that names no installation (`AP-LC-009`) and one for an edition that this version does not know (`AP-LC-015`) are not installed. If such a file is in the data folder, the product works as the Free edition.
+- Nothing that you built is lost: job history, logs and packages stay available.
+
+See [Licence](index.md#licence) for the installation ID and how to install a licence.

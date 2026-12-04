@@ -178,7 +178,9 @@ This is the short list. [Error codes](error-codes.md) has every code, with its c
 | `AP-AN-012` | The file cannot be read as an installer. Often an incomplete download |
 | `AP-AN-013` | The installer installs a driver. The job is refused |
 | `AP-AN-015` | No shortcut of the MSI starts a program. Select the program to start, or **No application**. When a custom action of the MSI runs one of its programs, it is only a note. See [The program to start](convert.md#the-program-to-start) |
-| `AP-LC-006` | The starter allowance is used. Install a licence |
+| `AP-LC-010` | The edition allows no more applications. Build a new version of a counted application, or ask for a larger edition or an application pack. See [Editions](editions.md) |
+| `AP-LC-011` | The edition does not include the command, the MCP tool or the batch. The message names the editions that have it |
+| `AP-LC-012` | The Free edition has one worker image at a time. Forget the image that you do not use on the Workers screen |
 | `AP-PK-005` | The package has nothing to start. The installer made no Start menu shortcut. Give the program to start, or select **No application**. When the capture has programs, click **Select the program…** on the Jobs screen |
 | `AP-PK-019` | The capture of the earlier job is gone or changed. Build the application again from its installer |
 | `AP-SG-008` | The package could not be signed. Use **Retry signing** |

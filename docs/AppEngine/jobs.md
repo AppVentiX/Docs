@@ -248,7 +248,7 @@ What the job does:
 - It installs the frameworks that the package needs, for example VCLibs or the Windows App Runtime. It takes each one from the Prerequisites library, type **Framework package (MSIX)** (see [A framework package (MSIX)](prerequisites.md#a-framework-package-msix)). When the library has no item for a framework, the test does not start (`AP-PK-024`). The message names the framework, its lowest version, its architecture, its publisher and its WinGet ID.
 - It trusts the certificate that signed the package, on the worker only. The revert at the end of the job removes this trust.
 - It installs the package, starts its first application, and removes it. A package with no application is installed and removed.
-- It builds no package. The starter allowance does not limit tests. A licence that is not valid, for example an expired licence, refuses a test as it refuses a build.
+- It builds no package, so it does not count as an application. It counts as a job that runs at the same time as others. See [Editions](editions.md).
 
 The product refuses a file that is not an `.msix` or `.appx` package (`AP-PK-022`), and a bundle. It refuses a package with no signature, or with a file that changed after it was signed (`AP-PK-023`). A signer that this host does not trust is not refused: the job log warns. When no target that you selected is left, the test does not start (`AP-PK-025`).
 
@@ -308,7 +308,7 @@ While `host.json` cannot be used as written, housekeeping removes nothing. The a
 - **Job logs**: the logs of each job that ended.
 - **Exported packages in the output folder**: a package in `<workingDir>\Packages\` that its job exported to each of its locations. The product removes it only when it is the same file that was exported, and the copy is still at each location. For an AppGo package, it compares each file in the `.appgo` file, and each file beside it, with the copy at each location. It does this just before it removes the package. From Azure Blob, it reads the whole package for this.
 - **Packages that only some export locations have**: the window names the locations that do not have the package. After the removal, you cannot export it there again. See [Free up space](export.md#free-up-space).
-- **Entries in the Jobs list**: the line of each ended job whose folder is no longer in the jobs folder. **Retry signing**, **Export again** and **New version…** need the entry. Removing entries does not change the starter allowance: each package that a job built still counts.
+- **Entries in the Jobs list**: the line of each ended job whose folder is no longer in the jobs folder. **Retry signing**, **Export again** and **New version…** need the entry. Removing entries does not change the count of applications: each application that had a package still counts.
 
 1. Tick what to remove.
 2. Read the window. It names the amount, for example "Remove 1.2 GB from this host?", and what it is.

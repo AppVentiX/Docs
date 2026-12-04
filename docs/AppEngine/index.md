@@ -82,15 +82,17 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 ## Licence
 
-The product runs on the **starter allowance** until you install a licence. The starter allowance is one image and five packages. It includes MCP: packages that an AI client builds count toward the five.
+The product has four editions: **Free**, **Trial**, **Basic** and **Pro**. With no licence installed, the product is the Free edition: two applications, one job at a time and one worker image. See [Editions](editions.md) for what each edition allows, how applications count, and what happens at a limit and at expiry.
 
-- The count stays. When you remove an image or a package, you do not get it back.
-- An update or a rebuild of an image that you have is not a new image.
-- A [test of a package](jobs.md#test-a-package) builds no package. The starter allowance does not limit tests.
-- After the allowance, a new build stops with `AP-LC-006`. All that you built before stays available.
-- A community licence is free. The use from MCP clients needs a licence that includes MCP: see [AI agents (MCP)](mcp.md).
+**A licence is for one installation.** At its first start, the product makes an **installation ID**. Send this ID when you order a licence: the licence names it, and works on this installation only. A licence for another ID is refused with `AP-LC-008`, and one that names no ID with `AP-LC-009`. A restore from a backup brings back the ID of the backup, with its licence.
 
-**Settings > Licence** shows the state of the licence and the allowance.
+=== "GUI"
+
+    **Settings > Licence** shows the installation ID with a **Copy** button, the edition, the applications that the licence counts, the workers that run now and, in Free, the worker image. **Install licence…** installs the licence file that you get.
+
+=== "CLI"
+
+    `AppEngine.Cli.exe status` shows the installation ID in its Licence group (`licence.installationId` with `--json`). MCP `service_status` shows it too. A licence is installed in the window only.
 
 ## Installers that need a restart
 
