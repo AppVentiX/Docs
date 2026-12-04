@@ -165,7 +165,7 @@ Prerequisites on an image install at step 8, before hardening. Use this for a ru
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker build PKGMGR-002 --medium Windows11-25H2 --kms-server kms.example.com --prerequisite PRQ-001 --prerequisite PRQ-003
+    AppEngine.Cli worker build PKGMGR-002 --medium Windows11-25H2 --kms-server kms.example.com --prerequisite PRQ-001 --prerequisite PRQ-003
     ```
 
     `worker update` keeps the prerequisites of the image.
@@ -181,7 +181,7 @@ An update cannot remove a prerequisite from a machine. **Rebuild from media…**
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\app.msi --certificate-thumbprint <thumbprint> --prerequisite PRQ-002
+    AppEngine.Cli convert D:\installers\app.msi --certificate-thumbprint <thumbprint> --prerequisite PRQ-002
     ```
 
 For a job with prerequisites:

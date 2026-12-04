@@ -39,10 +39,10 @@ def is_hidden(page, config):
     return bool(prefixes) and page.url.startswith(prefixes)
 
 
-# Versions of the Automated Packaging pages (BL-540, CH-1461). The pages in
-# docs/AutomatedPackaging/ are the latest version. At a release,
+# Versions of the AppEngine pages (BL-540, CH-1461). The pages in
+# docs/AppEngine/ are the latest version. At a release,
 # scripts/New-AutomatedPackagingVersion.ps1 copies them to
-# docs/AutomatedPackaging/<major.minor>/: a frozen version. A folder whose
+# docs/AppEngine/<major.minor>/: a frozen version. A folder whose
 # name is a version is a frozen version; nothing else is listed anywhere.
 # For the pages of a frozen version this hook:
 #   - sets page.meta["ap_version"], which overrides/main.html turns into the
@@ -52,7 +52,7 @@ def is_hidden(page, config):
 #     version only, so a reader never meets two answers for one question.
 # overrides/sitemap.xml leaves them out of the sitemap.
 
-AP_ROOT = "AutomatedPackaging"
+AP_ROOT = "AppEngine"
 FROZEN_RE = re.compile(r"^" + AP_ROOT + r"/(\d+\.\d+)/")
 
 

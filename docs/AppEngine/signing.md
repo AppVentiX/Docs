@@ -21,7 +21,7 @@ On a host with no internet, install the Windows SDK. The product then uses the t
 
 ## Certificates
 
-Only the **computer** store signs a job: `LocalMachine\My`. The Automated Packaging service runs every job, and it cannot read your own store (`CurrentUser\My`).
+Only the **computer** store signs a job: `LocalMachine\My`. The AppEngine service runs every job, and it cannot read your own store (`CurrentUser\My`).
 
 === "GUI"
 
@@ -40,8 +40,8 @@ Only the **computer** store signs a job: `LocalMachine\My`. The Automated Packag
     List the certificates and the Azure profiles that this host can sign with:
 
     ```
-    AutomatedPackaging.Cli certificates
-    AutomatedPackaging.Cli certificates --json
+    AppEngine.Cli certificates
+    AppEngine.Cli certificates --json
     ```
 
     Give the thumbprint to `convert` with `--certificate-thumbprint`. When the host has exactly one certificate, `convert` uses it. Give the ID of an Azure profile with `--signing-profile` instead.
@@ -56,11 +56,11 @@ A test certificate is free, and you have it in one click. It also works for pack
 
 Go to **Settings > Signing** and click **Generate a test certificate**.
 
-- The default subject is `CN=Automated Packaging Test Signing`. You can change it first. The subject becomes the publisher of each package that it signs.
+- The default subject is `CN=AppEngine Test Signing`. You can change it first. The subject becomes the publisher of each package that it signs.
 - The certificate goes into the computer store, with a key that cannot be exported. It is valid for two years.
 - It shows as **self-signed** on Settings and on the Build screen.
 
-When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
+When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppventiX\AppEngine\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
 A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppventiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 

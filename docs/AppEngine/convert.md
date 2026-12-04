@@ -1,6 +1,6 @@
 # Convert an installer
 
-A job converts one installer into one signed MSIX package. The Build screen and the `convert` command use the same checks and the same job. The service **AppventiX Automated Packaging** must run.
+A job converts one installer into one signed MSIX package. The Build screen and the `convert` command use the same checks and the same job. The service **AppventiX AppEngine** must run.
 
 ## Before the job: read the installer
 
@@ -19,13 +19,13 @@ You can see what the product reads from an installer before you start a job.
     `inspect` shows what the Build screen shows, and what `convert` uses with no options:
 
     ```
-    AutomatedPackaging.Cli inspect D:\installers\7z2408-x64.msi
+    AppEngine.Cli inspect D:\installers\7z2408-x64.msi
     ```
 
     `check` lists what stops a conversion, as the Build screen lists it. It starts nothing:
 
     ```
-    AutomatedPackaging.Cli check D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint>
+    AppEngine.Cli check D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint>
     ```
 
     `check` takes the same options as `convert`. It does not ask for a free worker. With `--machine`, it checks that worker, but not if it is busy.
@@ -88,7 +88,7 @@ You can see what the product reads from an installer before you start a job.
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli convert <installer> [options]
+    AppEngine.Cli convert <installer> [options]
     ```
 
     | Option | Build screen | What it does |
@@ -166,7 +166,7 @@ start, it stops with `AP-PK-037`.
     Give `--output appgo`, and `--disk-format cim` for CIM. Without `--target`, the target is `windows11only`.
     An AppGo job needs no certificate.
 
-        AutomatedPackaging.Cli convert D:\Installers\7z2603-x64.msi --output appgo --disk-format cim
+        AppEngine.Cli convert D:\Installers\7z2603-x64.msi --output appgo --disk-format cim
 
     `check` takes the same options. `schedule add` takes `--output appgo` and `--disk-format`, and then needs no
     `--signing-profile`. MCP `convert`, `check_job` and `schedule_package` take `output` and `diskFormat`.
@@ -174,7 +174,7 @@ start, it stops with `AP-PK-037`.
     For App Attach, give `--output appattach`, and `--disk-format cim` for CIM. Without `--target`, a CIM job gets
     `windows11only`. Name the certificate as for an MSIX job.
 
-        AutomatedPackaging.Cli convert D:\Installers\7z2603-x64.msi --output appattach --disk-format vhdx --certificate-thumbprint <thumbprint>
+        AppEngine.Cli convert D:\Installers\7z2603-x64.msi --output appattach --disk-format vhdx --certificate-thumbprint <thumbprint>
 
     `check`, `schedule add` and MCP `convert`, `check_job` and `schedule_package` take the same values.
 
@@ -221,9 +221,9 @@ The job finds the program in the package by the end of its path. So the program 
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli inspect setup.msi
-    AutomatedPackaging.Cli convert setup.msi --application "Contoso\Tool\tool.exe"
-    AutomatedPackaging.Cli convert setup.msi --no-application
+    AppEngine.Cli inspect setup.msi
+    AppEngine.Cli convert setup.msi --application "Contoso\Tool\tool.exe"
+    AppEngine.Cli convert setup.msi --no-application
     ```
 
     `inspect` shows **Shortcuts** and **Programs** for an MSI. `--application` and `--no-application` cannot go together.
@@ -282,13 +282,13 @@ On the command line, a `--package-name` that is different from the last Name of 
     Run from an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --target Windows10And11 --export
+    AppEngine.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --target Windows10And11 --export
     ```
 
     For an EXE, give the name, publisher, version and silent arguments:
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --arguments "/S" --certificate-thumbprint <thumbprint> --json
+    AppEngine.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --arguments "/S" --certificate-thumbprint <thumbprint> --json
     ```
 
     The job goes into the queue of the service, and starts when a worker is free. `--priority low|normal|high` sets how soon a free worker takes it. The command shows the job log while it runs, then the result. The exit code tells a script the result: 0 is built, 1 is refused, 2 is failed. See [Exit codes](command-line.md#exit-codes).
@@ -338,7 +338,7 @@ The image must have the shortcut **Finish packaging** on the desktop of the work
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --interactive
+    AppEngine.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --interactive
     ```
 
     The command line opens the window onto the worker when the job waits, also with `--json`. `--arguments` and `--first-launch` are refused with `--interactive`.
@@ -374,7 +374,7 @@ With the built-in engine, the capture continues after a restart of the worker.
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --interactive --engine builtin
+    AppEngine.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --interactive --engine builtin
     ```
 
 In the worker:
@@ -478,7 +478,7 @@ A package that an earlier version of the product built stays in `Packages\` itse
     `convert --json` gives the full path of the package in `package`. `status <job id>` and the MCP tool `job_status` show it too.
 
     ```text
-    "package": "D:\\AutomatedPackaging\\Packages\\7-Zip_26.3.0.0\\7-Zip_26.3.0.0.msix"
+    "package": "D:\\AppEngine\\Packages\\7-Zip_26.3.0.0\\7-Zip_26.3.0.0.msix"
     ```
 
 An AppGo job puts its `<Name>_<Version>.appgo` file, and the files that come with it, in a folder of its own in the output folder, as a package does. The host gives the file this name
@@ -515,7 +515,7 @@ where they come from.
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli convert <installer> --output appgo --appgo-files-gb 40 --appgo-files-most 500
+    AppEngine.Cli convert <installer> --output appgo --appgo-files-gb 40 --appgo-files-most 500
     ```
 
     | Option | What it does |
@@ -554,7 +554,7 @@ same for a job, **Export again** and a Scheduler item. It is also the same for a
 The folder is `<package name>_<version>`. If the package in the output folder has a number in its name, such as `_2`,
 the folder has it too.
 
-- **Checks.** Automated Packaging compares the `.appgo` file with the one that the job built. It does not open the
+- **Checks.** AppEngine compares the `.appgo` file with the one that the job built. It does not open the
   file. If the check does not pass, the job is **Built, not exported**.
 - **An earlier export** from version 0.2.85 to 0.2.89 has the files from the `.appgo` file. It stays as it is. A new
   export to that folder adds the `.appgo` file. Remove the earlier files yourself. **Free up space** keeps the `.appgo`
@@ -595,7 +595,7 @@ then Settings.
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli convert D:\Installers\7z2603-x64.msi --output appgo --appgo-user-settings --appgo-user-files
+    AppEngine.Cli convert D:\Installers\7z2603-x64.msi --output appgo --appgo-user-settings --appgo-user-files
     ```
 
     `--no-appgo-user-settings` and `--no-appgo-user-files` turn the choices off for the job, whatever the recipe or
@@ -632,6 +632,6 @@ A job on the built-in engine writes these files in `<workingDir>\jobs\<job id>\e
 
 The MCP tool `engine_evidence` gives a summary of these files.
 
-By default, the engine removes each entry that the installer did not write, when the trace is complete. To keep these entries in the package, set `"etwRemoval": false` in `host.json` in `%ProgramData%\AppVentiX\Automated Packaging`. Then start the next job. The entries are then listed only, as "ETW would remove". Do this if a package misses a change that Windows made for the installer.
+By default, the engine removes each entry that the installer did not write, when the trace is complete. To keep these entries in the package, set `"etwRemoval": false` in `host.json` in `%ProgramData%\AppventiX\AppEngine`. Then start the next job. The entries are then listed only, as "ETW would remove". Do this if a package misses a change that Windows made for the installer.
 
 Next: [Jobs and packages](jobs.md).

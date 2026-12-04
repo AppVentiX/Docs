@@ -91,13 +91,13 @@ Before it signs, the product shows the certificate and its thumbprint, the publi
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli sign-for-release <job-id>
+    AppEngine.Cli sign-for-release <job-id>
     ```
 
     This shows the lines and signs nothing. To sign, run it again with `--confirm`:
 
     ```
-    AutomatedPackaging.Cli sign-for-release <job-id> --confirm
+    AppEngine.Cli sign-for-release <job-id> --confirm
     ```
 
     Exit code 0 when the package is signed, 1 when it is refused or not confirmed.
@@ -124,7 +124,7 @@ A job fails with `AP-PK-005` when its capture has no application: the installer 
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli convert --from-capture <job-id> --application <path>
+    AppEngine.Cli convert --from-capture <job-id> --application <path>
     ```
 
     Give the whole path of the program in the package, as the detail of `AP-PK-005` names it, for example `VFS\ProgramFilesX86\Contoso\Tool\tool.exe`. `check` takes `--from-capture` too. Only `--application`, `--no-application`, `--machine` and `--json` go with it.
@@ -157,7 +157,7 @@ The job gives these settings: the name and the publisher, the arguments, the MSI
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli convert <installer> --from-job <job-id> [options]
+    AppEngine.Cli convert <installer> --from-job <job-id> [options]
     ```
 
     `check` takes `--from-job` too. Each other option that you give changes only that setting. `--machine` replaces the machine of the earlier job. When that machine cannot take the job now, a warning tells you, and the planner selects a worker.
@@ -197,7 +197,7 @@ You can sign an `.msix` or `.appx` file that the product did not build. For exam
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli resign <package> [--certificate-thumbprint <thumbprint> | --signing-profile <id>] [--package-version <version>] [--json]
+    AppEngine.Cli resign <package> [--certificate-thumbprint <thumbprint> | --signing-profile <id>] [--package-version <version>] [--json]
     ```
 
     The certificate is selected as for `convert`. Exit code 0 when the package is signed, 1 when it is refused.
@@ -237,7 +237,7 @@ A test installs an `.msix` or `.appx` file on a clean worker, starts it and remo
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli test <package> [--target windows10,windows11,server] [--priority <p>] [--no-wait] [--json]
+    AppEngine.Cli test <package> [--target windows10,windows11,server] [--priority <p>] [--no-wait] [--json]
     ```
 
     Without `--target`, the test runs on each target that has a worker on this host. A target that the package cannot run on gets no job: the command writes **Not for this target** and the reason. When the jobs end, it writes one line for each target: the job, and `passed` or the code that it failed with.

@@ -1,28 +1,28 @@
 # AI agents (MCP)
 
-MCP clients, such as Claude Desktop and Google Antigravity, can use Automated Packaging on the host. An agent can read the state of the host, check and start jobs, and build workers.
+MCP clients, such as Claude Desktop and Google Antigravity, can use AppEngine on the host. An agent can read the state of the host, check and start jobs, and build workers.
 
 ## How it works
 
-The service **AppventiX Automated Packaging** starts with Windows. It runs as `NT SERVICE\AutomatedPackaging`, which the installer puts in the local Administrators group. So the service can use Hyper-V when nobody is signed in.
+The service **AppventiX AppEngine** starts with Windows. It runs as `NT SERVICE\AppEngineService`, which the installer puts in the local Administrators group. So the service can use Hyper-V when nobody is signed in.
 
-An MCP client does not connect to the service directly. It starts the relay, `AutomatedPackaging.Mcp.exe`, in the installation folder. The relay connects to the service on this computer only. The relay does not need administrator rights.
+An MCP client does not connect to the service directly. It starts the relay, `AppEngine.Mcp.exe`, in the installation folder. The relay connects to the service on this computer only. The relay does not need administrator rights.
 
 ## Before you start
 
 - **The starter allowance, or a licence that includes MCP.** A Basic licence includes it. A community licence includes it when its file names `mcp`. With the starter allowance, packages that a client builds count toward the same five packages. After that, the client keeps every tool, but a tool that builds is refused at the call with `AP-LC-006`. An expired licence works the same way. With a licence that does not include MCP, `product_status` gives `AP-LC-007`. The service checks the licence when a client connects and again at each tool call.
-- **Your account in the local group `AppVentiX Packaging Operators`.** The installer creates the group. It adds only the members that you ask for. Only its members can use the service. Membership of Administrators alone is not sufficient.
+- **Your account in the local group `AppventiX AppEngine Operators`.** The installer creates the group. It adds only the members that you ask for. Only its members can use the service. Membership of Administrators alone is not sufficient.
 - **The account of the service in Hyper-V Administrators,** for `worker_build`. Host preparation adds it: apply **Host service in Hyper-V Administrators**. The service uses the group after it starts again.
 
 ## Set it up
 
-1. In the application, go to **Settings > AI agents (MCP)**. Look at **Members of AppVentiX Packaging Operators**. If your account is there, go to step 3. If not, type it in **Name or SID** and click **Add**.
+1. In the application, go to **Settings > AI agents (MCP)**. Look at **Members of AppventiX AppEngine Operators**. If your account is there, go to step 3. If not, type it in **Name or SID** and click **Add**.
 2. Sign out of Windows, then sign in again. Windows reads group membership at sign-in. On Remote Desktop, use **Start** > your account > **Sign out**. A disconnected session keeps the old groups.
 3. Go to **Settings > AI agents (MCP)** again. **Connect an AI agent** shows the path of the relay, and checks your account and the licence.
 4. Click **Copy client setting**. This copies the `mcpServers` entry, with the path of the relay.
 5. Paste the entry into the configuration file of your MCP client. The relay takes no arguments.
 
-**Copy client setting** puts the full entry on the clipboard, with the relay path of this host. In a new file, the entry is the full content. If the file already has other servers, add only the `"automated-packaging"` entry inside its `"mcpServers"`.
+**Copy client setting** puts the full entry on the clipboard, with the relay path of this host. In a new file, the entry is the full content. If the file already has other servers, add only the `"appengine"` entry inside its `"mcpServers"`.
 
 To remove a member, click **Remove** beside it, then click **OK**. An open session keeps its access until it signs out. An AI agent cannot change the members. If the card says that the group does not exist, repair the installation. An unattended installation can add members too: see [Install](install.md#run-the-installer).
 
@@ -35,8 +35,8 @@ Add the entry, then quit Claude Desktop and start it again:
 ```json
 {
   "mcpServers": {
-    "automated-packaging": {
-      "command": "C:\\Program Files\\Automated Packaging\\AutomatedPackaging.Mcp.exe"
+    "appengine": {
+      "command": "C:\\Program Files\\AppventiX\\AppEngine\\AppEngine.Mcp.exe"
     }
   }
 }
@@ -51,7 +51,7 @@ Add the entry, then quit Claude Desktop and start it again:
 
 Antigravity asks you before it uses a tool of a new server. Do not add a permission rule that allows each tool of this server. With it, Antigravity uses each tool without a question, also the tools that build packages.
 
-The AI key is for your MCP client. Automated Packaging does not keep or read AI keys.
+The AI key is for your MCP client. AppEngine does not keep or read AI keys.
 
 ## What an agent may do
 
@@ -103,7 +103,7 @@ These tools read and change nothing:
 | `list_recipes` | The recipes of this host: name, version, SHA-256 and application. See [Recipes](recipes.md) |
 | `kept_recipes` | Lists the recipes that this host kept from jobs that succeeded, by application, variant and revision, with the builds of each. With `id`, gives the recipe file of that revision between the markers. With `application`, lists only the applications whose name holds that text. It shows a revision only when one of your own jobs built it, and it lists only your own builds. Other builds, and revisions that only others built, are not shown. Secret values are hidden. It changes nothing. See [Recipes](recipes.md#the-recipes-of-earlier-jobs-built-before) |
 | `validate_recipe` | Checks the text of a recipe file, and does not add it to the host. Only a person adds a recipe |
-| `recipe_schema` | The JSON Schema of the recipe format, for an AI agent that writes a recipe: format version 2 (`.aprecipe`), or 1 with `formatVersion` 1. `validate_recipe` is the check that counts |
+| `recipe_schema` | The JSON Schema of the recipe format, for an AI agent that writes a recipe: format version 2 (`.apprecipe`), or 1 with `formatVersion` 1. `validate_recipe` is the check that counts |
 | `export_recipe` | The settings of a finished job that an AI agent queued, as the text of a recipe file of format version 2, between markers. It writes no file and adds nothing to the host. A person saves the text and adds it |
 | `preview_recipe` | Runs a recipe on the capture of a finished job of the built-in engine, with no worker and no package. Gives what each rule matches and what the recipe drops or changes. See [Recipes](recipes.md) |
 
@@ -147,7 +147,7 @@ Each tool tells the client if it only reads, and if it can stop or remove work. 
 
 How to stage a release is in [Stage media](stage-media.md).
 
-Agents run one worker operation at a time. The service also gives the list of error codes as the resource `automatedpackaging://error-codes`.
+Agents run one worker operation at a time. The service also gives the list of error codes as the resource `appengine://error-codes`.
 
 ## Limits
 
@@ -167,25 +167,25 @@ Each account can write 16 MB of lines in a day. After that, one line with the re
 
 ## Check the connection
 
-1. In the application, go to **Settings > AI agents (MCP)**. **Connect an AI agent** must say "Your account is in AppVentiX Packaging Operators." If it says "Your account is not in AppVentiX Packaging Operators…", do steps 1 and 2 of [Set it up](#set-it-up) again.
+1. In the application, go to **Settings > AI agents (MCP)**. **Connect an AI agent** must say "Your account is in AppventiX AppEngine Operators." If it says "Your account is not in AppventiX AppEngine Operators…", do steps 1 and 2 of [Set it up](#set-it-up) again.
 2. Start your MCP client again. Ask the agent to call the tool `product_status`. It gives the state of the host.
 
 For prompts to start with, see [Example prompts](mcp-prompts.md).
 
 ## When it does not connect
 
-The relay writes its message to the log of the client, not to the conversation. Claude Desktop writes it to `%APPDATA%\Claude\logs\mcp-server-automated-packaging.log`.
+The relay writes its message to the log of the client, not to the conversation. Claude Desktop writes it to `%APPDATA%\Claude\logs\mcp-server-appengine.log`.
 
 | Message | What to do |
 |---|---|
-| The Automated Packaging host service does not answer. | In **Services**, make sure that **AppventiX Automated Packaging** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppVentiX\Automated Packaging\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
+| The AppEngine host service does not answer. | In **Services**, make sure that **AppventiX AppEngine** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppventiX\AppEngine\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
 | The host service closed the connection. | Four MCP clients can use the service at one time. Close a client that you do not use. `<workingDir>\Logs\service-<date>.log` gives the reason |
-| Windows refused the connection to the host service. | Add your account to **AppVentiX Packaging Operators**. Then sign out and sign in again |
+| Windows refused the connection to the host service. | Add your account to **AppventiX AppEngine Operators**. Then sign out and sign in again |
 | Another program made the pipe, not the host service. | Stop. Another program uses the name of the channel of the service. Tell an administrator of the host |
 | `AP-LC-007` from `product_status` | Install a Basic licence under **Settings > Licence** |
 
 ## Security
 
 - The channel is a named pipe on this computer. Windows refuses connections from other computers.
-- Only members of **AppVentiX Packaging Operators** can open it. Remove an account from the group to stop its access. This applies at its next sign-in.
+- Only members of **AppventiX AppEngine Operators** can open it. Remove an account from the group to stop its access. This applies at its next sign-in.
 - When you remove the product, the service leaves Administrators. The group and its members stay.

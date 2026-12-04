@@ -26,8 +26,8 @@ A job that succeeds can copy its package to one or more **export locations**. An
     No command adds a location or sets credentials. Use the window. Two commands show what is set:
 
     ```
-    AutomatedPackaging.Cli export show
-    AutomatedPackaging.Cli export check
+    AppEngine.Cli export show
+    AppEngine.Cli export check
     ```
 
     - `export show` shows each location: its name, its address, whether it is a default, and whether credentials of its share are saved. For Azure Blob, it shows when the certificate of its connection ends. It shows no user name and no password.
@@ -171,7 +171,7 @@ A job exports to the defaults of the list, unless it chooses.
     Add `--export-to <name>` to `convert`, one time for each location, or with names separated by commas. `--export` exports to the defaults. `--no-export` exports nothing. `--export-idle-minutes <n>` gives this job its own time limit for the export.
 
     ```
-    AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Management Console" --export-to Archive
+    AppEngine.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Management Console" --export-to Archive
     ```
 
     `--export-to` takes a name of the list, not a path. A name that is not in the list is refused, and the message names the list. `--export` is refused when the list has no default. Exit code 4 means that the package is built, and did not reach each of its locations.

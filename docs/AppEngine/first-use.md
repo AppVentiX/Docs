@@ -38,7 +38,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
 === "GUI"
 
-    First install the two .NET runtimes. Then start `AutomatedPackaging-<version>.msi`. The installer has seven pages at a first installation.
+    First install the two .NET runtimes. Then start `AppEngine-<version>.msi`. The installer has seven pages at a first installation.
 
     ### Welcome
 
@@ -56,11 +56,11 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Working directory
 
-    The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It holds all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. The product needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\Automated Packaging`.
+    The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It holds all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. The product needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
 
     The label above the box says: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
 
-    1. Enter a folder on a disk with much free space, for example `D:\AutomatedPackaging`. Do not use only a drive, such as `D:\`.
+    1. Enter a folder on a disk with much free space, for example `D:\AppEngine`. Do not use only a drive, such as `D:\`.
     2. Click **Next**.
 
     ![The installer: the folder page](images/fu-msi-folder.png)
@@ -106,14 +106,14 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
     In an elevated prompt:
 
     ```
-    msiexec /i AutomatedPackaging-<version>.msi /qn WORKINGDIR=D:\AutomatedPackaging IMPROVEMENTDATA=Off
+    msiexec /i AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine IMPROVEMENTDATA=Off
     ```
 
     An unattended installation shows no Completed page, and does not start host preparation. The application starts host preparation at its first start.
 
 ### After the installation
 
-**How you know that it worked:** the Start menu has **Automated Packaging**.
+**How you know that it worked:** the Start menu has **AppEngine**.
 
 If the installer stops, see [Install](install.md).
 
@@ -123,7 +123,7 @@ If the installer stops, see [Install](install.md).
 
     ### Open it
 
-    In the Start menu, click **Automated Packaging**. When Windows asks for permission, click **Yes**: the application needs administrator rights to control Hyper-V. A small window shows the start.
+    In the Start menu, click **AppEngine**. When Windows asks for permission, click **Yes**: the application needs administrator rights to control Hyper-V. A small window shows the start.
 
     ![The start window](images/fu-start-splash.png)
 
@@ -146,7 +146,7 @@ If the installer stops, see [Install](install.md).
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli status
+    AppEngine.Cli status
     ```
 
     The command line does not check the host. On a new host, the status is not OK. This is normal.
@@ -391,7 +391,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     This page is the end of host preparation. One sentence tells if this host can build a worker and run a job:
 
-    - "This host can build a worker and run a job." The button is **Open Automated Packaging**. The bottom bar says "Host preparation is done."
+    - "This host can build a worker and run a job." The button is **Open AppEngine**. The bottom bar says "Host preparation is done."
     - "This host cannot build a worker yet. Do the steps below first." The page names each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done. Some steps remain."
 
     **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the Windows releases, and the optional programs PSF and AppGo Capture Tool. An optional program that is not there does not stop the host.
@@ -405,15 +405,15 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     The application reads its new settings only when it starts.
 
     1. Close the application, if it is open.
-    2. If page 8 asked you to sign out, click **Close**. Sign out of Windows and sign in again: Windows reads your groups at sign-in. Then start **Automated Packaging** from the Start menu.
-    3. If not, click **Open Automated Packaging** or **Open Settings > Media**. The application starts, and host preparation closes.
+    2. If page 8 asked you to sign out, click **Close**. Sign out of Windows and sign in again: Windows reads your groups at sign-in. Then start **AppEngine** from the Start menu.
+    3. If not, click **Open AppEngine** or **Open Settings > Media**. The application starts, and host preparation closes.
 
 === "CLI"
 
     In an elevated prompt:
 
     ```
-    AutomatedPackaging.PrepareHost.exe --apply
+    AppEngine.PrepareHost.exe --apply
     ```
 
     With exit code 3010, restart the host and run it again. With 3011, sign out and sign in. Before part 6, exit code 1 is normal: the output then lists "Next steps, before you build a worker:". `--apply` has no Media page: it installs the ADK Deployment Tools when their check fails, and gets no other media. See [Prepare the host](prepare-host.md).
@@ -561,7 +561,7 @@ You build a worker one time. Later you only update it: see [Keep images current]
     Close the application. Then, in an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
+    AppEngine.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
     ```
 
 ### The result of part 7
@@ -615,8 +615,8 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli certificates
-    AutomatedPackaging.Cli convert D:\Installers\7z2603-x64.msi --certificate-thumbprint <thumbprint>
+    AppEngine.Cli certificates
+    AppEngine.Cli convert D:\Installers\7z2603-x64.msi --certificate-thumbprint <thumbprint>
     ```
 
     Exit code 0 means that the package is built. `convert` needs a file: it does not search WinGet.
@@ -632,7 +632,7 @@ If the job fails, the **Jobs** screen says why and what to try. See [Running a j
 Use a different computer with Windows 11. An MSIX package installs for one user, and Windows keeps its files apart from other applications. Before that, the computer must trust the certificate. Only an administrator can say that, so step 3 and step 4 use two different windows.
 
 1. Copy the `.msix` file to it.
-2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppVentiX\Automated Packaging\certificates`. Use PowerShell as administrator.
+2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppventiX\AppEngine\certificates`. Use PowerShell as administrator.
 3. On the test machine, open PowerShell as administrator. Trust the certificate:
 
     ```powershell
@@ -668,7 +668,7 @@ Optional. The Scheduler looks for new versions of an application in WinGet. When
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli schedule add 7zip.7zip --installer-type msi --signing-profile <id> --accept-terms
+    AppEngine.Cli schedule add 7zip.7zip --installer-type msi --signing-profile <id> --accept-terms
     ```
 
 ### The result of part 10

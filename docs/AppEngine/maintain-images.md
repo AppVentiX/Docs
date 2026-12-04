@@ -15,7 +15,7 @@ Each image has a card on the **Workers** screen. **Update**, **Revert**, **Pause
 The command line acts on workers by name. Run it from an elevated prompt, with the application window closed. To list the workers:
 
 ```
-AutomatedPackaging.Cli machines
+AppEngine.Cli machines
 ```
 
 In the window, a right-click on a worker opens a menu with **Build again**, **Update**, **Revert**, **Pause**, **Retire** and **Remove…**. See [The right-click menu of a list](jobs.md#the-right-click-menu-of-a-list).
@@ -40,8 +40,8 @@ An update runs steps 7 to 13 again on the existing machine, and writes the image
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker update PKGMGR-001
-    AutomatedPackaging.Cli worker update PKGMGR-001 --kms-server kms2.example.com
+    AppEngine.Cli worker update PKGMGR-001
+    AppEngine.Cli worker update PKGMGR-001 --kms-server kms2.example.com
     ```
 
     `--kms-server` changes the KMS server of a KMS image. `--activation` gives a method to an image that recorded none. The steps that an update does not run show as `skipped`.
@@ -100,8 +100,8 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker pause PKGMGR-001
-    AutomatedPackaging.Cli worker resume PKGMGR-001
+    AppEngine.Cli worker pause PKGMGR-001
+    AppEngine.Cli worker resume PKGMGR-001
     ```
 
     `machines` shows a paused worker as `paused`. A pause of a retired worker is refused.
@@ -135,8 +135,8 @@ Removing deletes the machine and its disks, and forgets the worker. If no other 
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker remove PKGMGR-001
-    AutomatedPackaging.Cli worker remove PKGMGR-001 --confirm
+    AppEngine.Cli worker remove PKGMGR-001
+    AppEngine.Cli worker remove PKGMGR-001 --confirm
     ```
 
     Without `--confirm`, the command says what the question in the window says, and removes nothing. It exits with code 1.
@@ -156,7 +156,7 @@ Forget removes an image record that no worker uses. It touches no machine.
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli image forget img-0123456789ab
+    AppEngine.Cli image forget img-0123456789ab
     ```
 
     The command is refused while a worker is built from the image. Remove the worker instead.
@@ -178,10 +178,10 @@ The workers do not move to a different host. Their passwords are encrypted for t
 
 Do this when host preparation says "This host has no channel authority", or when somebody could have a copy of the key. Run no job until the last step is done. A worker that is not updated cannot connect to the new listener.
 
-1. If the old authority is still there and you replace it, remove it. Open `certlm.msc`, **Personal > Certificates**. Delete the certificate with the friendly name **Automated Packaging channel authority**.
+1. If the old authority is still there and you replace it, remove it. Open `certlm.msc`, **Personal > Certificates**. Delete the certificate with the friendly name **AppEngine channel authority**.
 2. Run host preparation, and apply the changes. It creates a new authority and puts it first in `trustedAuthorityThumbprints`. "Listener certificate" fails, because the old authority issued the certificate of the listener. Host preparation issues a new one and writes its thumbprint in `agent-channel.json`. "Certificates of the service" still fails, because the file names the old authority. At the end, host preparation restarts the service when no job runs. Then it removes the old certificate of the listener and its key. If a job stopped the restart, it removes them at the next apply after the service's restart.
 3. Open `<dataFolder>\agent-channel.json`. Remove each old thumbprint from `trustedAuthorityThumbprints`. Keep the first one.
-4. Run host preparation again. All checks pass. Restart the service **AppventiX Automated Packaging**.
+4. Run host preparation again. All checks pass. Restart the service **AppventiX AppEngine**.
 5. Click **Update** for each worker on the Workers screen. Step 7 of the update gives the worker a certificate from the new authority. If an update fails, use **Rebuild from media…**. Step 7 also removes the old authority from the Root store of the worker, when `agent-channel.json` no longer trusts it. The line of step 7 gives the number of certificates that it removed, and the thumbprint and subject of each.
 
 **With the window of host preparation.** On page 7, select **Create another and issue from it from now on**, then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.

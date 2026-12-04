@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-    Copies the AppVentiX Automated Packaging tester kit into this docs site.
+    Copies the AppventiX AppEngine tester kit into this docs site.
 
 .DESCRIPTION
     The product keeps the tester kit in tester-kit/ (its CH-549). This script reads that folder
     from a product checkout, read-only, and writes two things:
 
-    - docs/AutomatedPackaging/downloads/automated-packaging-tester-kit.zip, the folder as
+    - docs/AppEngine/downloads/appengine-tester-kit.zip, the folder as
       committed (git archive), for AI tools that can write files;
-    - docs/AutomatedPackaging/tester-kit-instructions.md, AGENTS.md followed by questions.md,
+    - docs/AppEngine/tester-kit-instructions.md, AGENTS.md followed by questions.md,
       for a chat AI that a tester gives the page's link to.
 
     Never edit either by hand: change tester-kit/ in the product, commit it there, then run this
@@ -43,12 +43,12 @@ $commit = git -C $ProductRepo log -1 --format=%h -- tester-kit
 $date = git -C $ProductRepo log -1 --format=%cs -- tester-kit
 if ($LASTEXITCODE -ne 0 -or -not $commit) { throw "Cannot read the commit of tester-kit/ in $ProductRepo." }
 
-$section = Join-Path $PSScriptRoot '..\docs\AutomatedPackaging'
+$section = Join-Path $PSScriptRoot '..\docs\AppEngine'
 
 # The download: the folder exactly as committed.
 $downloads = Join-Path $section 'downloads'
 New-Item -ItemType Directory -Force -Path $downloads | Out-Null
-$zip = Join-Path $downloads 'automated-packaging-tester-kit.zip'
+$zip = Join-Path $downloads 'appengine-tester-kit.zip'
 git -C $ProductRepo archive --format=zip -o $zip $commit tester-kit
 if ($LASTEXITCODE -ne 0) { throw "git archive failed in $ProductRepo." }
 

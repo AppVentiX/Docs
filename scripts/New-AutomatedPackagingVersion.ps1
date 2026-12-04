@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Freezes the Automated Packaging pages as a version of the documentation (BL-540, CH-1461).
+    Freezes the AppEngine pages as a version of the documentation (BL-540, CH-1461).
 
 .DESCRIPTION
-    Copies docs/AutomatedPackaging/ to docs/AutomatedPackaging/<major.minor>/. The product's
+    Copies docs/AppEngine/ to docs/AppEngine/<major.minor>/. The product's
     release steps (guides/releasing.md, "A version of the customer documentation") run it once
     for each major.minor, at the release that starts it: 1.0.0 makes the folder 1.0.
 
@@ -29,7 +29,7 @@
     The release, as x.y.z. The folder is x.y.
 
 .PARAMETER AllowDirtyTree
-    Copies although docs/AutomatedPackaging/ has changes that are not committed. A frozen version
+    Copies although docs/AppEngine/ has changes that are not committed. A frozen version
     is the text of a commit: use this only to try the script.
 
 .EXAMPLE
@@ -49,7 +49,7 @@ if ($Version -notmatch '^(?<major>\d+)\.(?<minor>\d+)\.\d+$') {
 $name = "$($Matches['major']).$($Matches['minor'])"
 
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$source = Join-Path $repo 'docs/AutomatedPackaging'
+$source = Join-Path $repo 'docs/AppEngine'
 $target = Join-Path $source $name
 if (-not (Test-Path -LiteralPath $source -PathType Container)) { throw "No folder at $source." }
 if (Test-Path -LiteralPath $target) {
@@ -57,9 +57,9 @@ if (Test-Path -LiteralPath $target) {
 }
 
 if (-not $AllowDirtyTree) {
-    $dirty = git -C $repo status --porcelain -- 'docs/AutomatedPackaging'
+    $dirty = git -C $repo status --porcelain -- 'docs/AppEngine'
     if ($LASTEXITCODE -ne 0) { throw "git status failed in $repo." }
-    if ($dirty) { throw "docs/AutomatedPackaging has changes that are not committed. Commit them first, or use -AllowDirtyTree to try the script." }
+    if ($dirty) { throw "docs/AppEngine has changes that are not committed. Commit them first, or use -AllowDirtyTree to try the script." }
 }
 
 $leaveOut = @('release-notes', 'downloads', 'tester-kit.md', 'tester-kit-instructions.md')

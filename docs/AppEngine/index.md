@@ -1,15 +1,15 @@
-# AppventiX Automated Packaging
+# AppventiX AppEngine
 
 !!! note
     Preview. This section describes version 1.0, which is not released yet.
 
-AppventiX Automated Packaging turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
+AppventiX AppEngine turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
 Think of it as a small workshop. The product is the office: it takes your orders, plans the work and keeps the signing keys. Each worker is a clean room, where one installer at a time is recorded and tested. A worker is a virtual machine: a separate Windows computer that exists only in software. So an installer never runs on the computer itself.
 
-![The packaging workshop: the office is Automated Packaging, the clean rooms are the workers, and Hyper-V is the foundation](images/ov-workshop.png)
+![The packaging workshop: the office is AppEngine, the clean rooms are the workers, and Hyper-V is the foundation](images/ov-workshop.png)
 
 ## How one job works
 
@@ -29,7 +29,7 @@ You build the worker once, from Windows media that you supply. The product ships
 
 You install the product on one Windows computer, and the workers are on that same computer. It can be a physical computer, or a virtual machine on your server. In a virtual machine, "nested virtualization" must be on, because the workers are virtual machines in a virtual machine. The people who manage your server can turn it on.
 
-![Automated Packaging on a physical computer, and in a virtual machine](images/ov-where.png)
+![AppEngine on a physical computer, and in a virtual machine](images/ov-where.png)
 
 The workers run on Hyper-V, which is a part of Windows. You do not need to know Hyper-V: [host preparation](prepare-host.md) turns it on and sets it up. [Requirements](requirements.md#how-the-parts-fit-together) has the pictures with all the parts.
 
@@ -38,13 +38,13 @@ The workers run on Hyper-V, which is a part of Windows. You do not need to know 
 | | What it is | Where to read |
 |---|---|---|
 | **The application window** | Six tabs, Ctrl+1 to Ctrl+6: Build, Scheduler, Jobs, Workers, Prerequisites and Settings | All pages in this section, on the **GUI** tabs |
-| **The command line** | `AutomatedPackaging.Cli.exe`, for scripts and pipelines | The **CLI** tabs, and [Command line](command-line.md) |
+| **The command line** | `AppEngine.Cli.exe`, for scripts and pipelines | The **CLI** tabs, and [Command line](command-line.md) |
 | **MCP clients** | AI agents, such as Claude Desktop or Google Antigravity | [AI agents (MCP)](mcp.md) |
 
 !!! tip "GUI and CLI tabs"
     Where you can do a task in the window and on the command line, the page shows both as tabs. Select **GUI** or **CLI** once. The other pages then open on the same tab.
 
-The Automated Packaging service runs every job, from the window, the command line and MCP. In **Services** its name is **AppventiX Automated Packaging**.
+The AppEngine service runs every job, from the window, the command line and MCP. In **Services** its name is **AppventiX AppEngine**.
 
 ## The order of the work
 

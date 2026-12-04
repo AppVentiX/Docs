@@ -128,13 +128,13 @@ After host preparation and before the first worker, the service shows **OK**, an
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli status
-    AutomatedPackaging.Cli status --json
+    AppEngine.Cli status
+    AppEngine.Cli status --json
     ```
 
     The exit code is 0 when the service is OK and no line failed, and 1 when it is not. A warning alone gives 0. The command shows "Not checked yet" for the host checks: only the window runs them.
 
-## Members of AppVentiX Packaging Operators
+## Members of AppventiX AppEngine Operators
 
 On **Settings > AI agents (MCP)**, this card shows the accounts that can use this host through MCP. Each account has its name, its kind and its SID. When Windows does not know a SID, or a domain does not answer, the card says so.
 
@@ -168,8 +168,8 @@ An exclusion is a path that a capture leaves out of a package. **Settings > Excl
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli exclusions list
-    AutomatedPackaging.Cli exclusions list --json
+    AppEngine.Cli exclusions list
+    AppEngine.Cli exclusions list --json
     ```
 
     The list shows each built-in rule with its ID and its state: `on`, `off` or `always-on`. Then it shows the rules of this host with their IDs and notes. Then, for each image, it shows the set for the packaging tool and how many entries the built-in engine calibrated. Run the `exclusions` commands from an elevated prompt. They can run while the window is open.
@@ -201,9 +201,9 @@ Both engines use the same rules. The product gives each engine the rule in the f
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli exclusions add "C:\ProgramData\Vendor\Logs" --note "Logs of the vendor"
-    AutomatedPackaging.Cli exclusions change HO-001 "HKLM\SOFTWARE\Vendor\Telemetry"
-    AutomatedPackaging.Cli exclusions remove HO-001
+    AppEngine.Cli exclusions add "C:\ProgramData\Vendor\Logs" --note "Logs of the vendor"
+    AppEngine.Cli exclusions change HO-001 "HKLM\SOFTWARE\Vendor\Telemetry"
+    AppEngine.Cli exclusions remove HO-001
     ```
 
     `exclusions add` gives the ID of the new rule. `exclusions change` keeps the ID, and keeps the note when you give no `--note`. A rule that the screen refuses is refused here too, with the same reason, and exit code 1.
@@ -226,9 +226,9 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli exclusions turn-off FL-003
-    AutomatedPackaging.Cli exclusions turn-off FL-003 --confirm
-    AutomatedPackaging.Cli exclusions turn-on FL-003
+    AppEngine.Cli exclusions turn-off FL-003
+    AppEngine.Cli exclusions turn-off FL-003 --confirm
+    AppEngine.Cli exclusions turn-on FL-003
     ```
 
     Without `--confirm`, the command shows what the rule removes and the warning, and changes nothing.
@@ -263,8 +263,8 @@ The export file holds the rules of this host and the built-in rules that are off
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli exclusions export D:\Exports\exclusions.json
-    AutomatedPackaging.Cli exclusions import D:\Exports\exclusions.json
+    AppEngine.Cli exclusions export D:\Exports\exclusions.json
+    AppEngine.Cli exclusions import D:\Exports\exclusions.json
     ```
 
     `exclusions export` does not write over a file. Give the name of a new file.
@@ -304,9 +304,9 @@ To keep the rows that a built-in rule removes, turn off the rule. The next job k
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli repair-rules list
-    AutomatedPackaging.Cli repair-rules turn-off IR-002
-    AutomatedPackaging.Cli repair-rules turn-on IR-002
+    AppEngine.Cli repair-rules list
+    AppEngine.Cli repair-rules turn-off IR-002
+    AppEngine.Cli repair-rules turn-on IR-002
     ```
 
 #### Add a repair rule
@@ -329,8 +329,8 @@ A key starts with `HKLM`, `HKCU`, `HKCR` or `HKU`, and has at least two levels b
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli repair-rules add "HKCU\Software\Vendor\App\Recent Files" --reason "The recent files of the computer that made the MSI."
-    AutomatedPackaging.Cli repair-rules remove IH-001
+    AppEngine.Cli repair-rules add "HKCU\Software\Vendor\App\Recent Files" --reason "The recent files of the computer that made the MSI."
+    AppEngine.Cli repair-rules remove IH-001
     ```
 
     Run the `repair-rules` commands from an elevated prompt. Put each key in quotes: a space or the `|` character splits it in the shell otherwise. A rule that the screen refuses is refused here too, with the same reason, and exit code 1.
@@ -430,7 +430,7 @@ picture of the window for each step** (below). A message box is not a step.
 An example of the lines:
 
 ```
-# Automated Packaging Record steps. Names only, never values. It stops after 30 minutes or 2000 steps.
+# AppEngine Record steps. Names only, never values. It stops after 30 minutes or 2000 steps.
 # Time | Screen | Step | Control | State
 2026-11-14 00:00:47 | Settings > Appearance | screen opened | Settings > Appearance
 2026-11-14 00:00:47 | Settings > Appearance | selection changed | Settings sections | changed
@@ -519,7 +519,7 @@ If the product cannot write the value, Settings and `improvement set` save the l
 **The outbox.** Each record is a JSON file in `<dataFolder>\improvement\outbox`. The folder keeps the newest 5000 records.
 
 1. Click **Show**. The screen shows the full file, exactly as **Save** writes it.
-2. Click **Save**. The file goes to `<dataFolder>\diagnostics\automatedpackaging-improvement-<date>-<time>.json`.
+2. Click **Save**. The file goes to `<dataFolder>\diagnostics\appengine-improvement-<date>-<time>.json`.
 3. Read the file before you send it. The product does not send the file.
 
 When you select **Off**, the product removes the records and the outbox folder.
@@ -528,17 +528,17 @@ When you select **Off**, the product removes the records and the outbox folder.
 
 | Key | Value | Data |
 |---|---|---|
-| `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\AppventiX\AutomatedPackaging` | `ImprovementDataLevel` | `0` or `Off`, `1` or `Minimal`, `2` or `All` (REG_DWORD or REG_SZ) |
+| `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\AppventiX\AppEngine` | `ImprovementDataLevel` | `0` or `Off`, `1` or `Minimal`, `2` or `All` (REG_DWORD or REG_SZ) |
 
 A value that is not one of these reads as Off. Set the value with Group Policy Preferences or with a script. The product reads it each time it writes a record, so a change applies at once.
 
 **A silent install.** The property `IMPROVEMENTDATA` sets the level without the question:
 
 ```
-msiexec /i AutomatedPackaging-<version>.msi /qn IMPROVEMENTDATA=Minimal
+msiexec /i AppEngine-<version>.msi /qn IMPROVEMENTDATA=Minimal
 ```
 
-The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\Automated Packaging`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
+The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEngine`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
 
 ## Jobs
 
@@ -570,7 +570,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\Automa
 
 ## Worker limits
 
-The file `agent-channel.json` in the data folder holds four limits on what a worker can do during a job. Most hosts do not need to change them. The service `AutomatedPackaging` runs the jobs, and it reads these limits only when it starts. Edit the file, then restart the service, for example with `Restart-Service AutomatedPackaging` in an elevated PowerShell. Do this when no job runs: a stop of the service stops each job that runs.
+The file `agent-channel.json` in the data folder holds four limits on what a worker can do during a job. Most hosts do not need to change them. The service `AppEngineService` runs the jobs, and it reads these limits only when it starts. Edit the file, then restart the service, for example with `Restart-Service AppEngineService` in an elevated PowerShell. Do this when no job runs: a stop of the service stops each job that runs.
 
 | Setting | Default | What it does |
 |---|---|---|

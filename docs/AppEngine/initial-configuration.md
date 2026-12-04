@@ -29,7 +29,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli status
+    AppEngine.Cli status
     ```
 
 **How you know that it is correct:** the group **Service** shows **OK**.
@@ -110,7 +110,7 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli certificates
+    AppEngine.Cli certificates
     ```
 
     The command line shows the certificates. It does not make or remove them.
@@ -123,14 +123,14 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 
 Skip this page when you do not use an AI agent. An AI agent, such as Claude, can use this host for you through MCP: it can read your jobs, build packages and build workers. On this page you decide what it may do. The safe choices are already selected.
 
-An agent uses the account that starts it. That account must be a member of the local group **AppVentiX Packaging Operators**. Add only accounts that you trust, because the service that runs their jobs is an administrator. If you ticked the box in the installer, your account is in the list already.
+An agent uses the account that starts it. That account must be a member of the local group **AppventiX AppEngine Operators**. Add only accounts that you trust, because the service that runs their jobs is an administrator. If you ticked the box in the installer, your account is in the list already.
 
-1. Look at **Members of AppVentiX Packaging Operators**. If your account is not there, type it in **Name or SID** and click **Add**. Sign out of Windows and sign in again.
+1. Look at **Members of AppventiX AppEngine Operators**. If your account is not there, type it in **Name or SID** and click **Add**. Sign out of Windows and sign in again.
 2. Click **Copy client setting**. Paste it into the settings of your AI agent.
 3. Keep **Off: agents use a test certificate** until you know the agent. Then no package of an agent has your own signature.
 4. Keep the two ticks under **Workers** off. Then an agent cannot remove a worker or give a job internet.
 
-**How you know that it is correct:** the page says "Your account is in AppVentiX Packaging Operators."
+**How you know that it is correct:** the page says "Your account is in AppventiX AppEngine Operators."
 
 ![Settings, AI agents (MCP)](images/ic-agents.png)
 
@@ -177,7 +177,7 @@ Keep the level that you selected at installation. A policy of your organization 
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli improvement set Minimal
+    AppEngine.Cli improvement set Minimal
     ```
 
 ## 12. Jobs and Workers
@@ -218,7 +218,7 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli backup E:\Backups\first-backup
+    AppEngine.Cli backup E:\Backups\first-backup
     ```
 
 ## The Windows media

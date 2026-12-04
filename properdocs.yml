@@ -72,42 +72,42 @@ extra:
   # overrides/sitemap.xml keeps them out of the sitemap, and each prefix is
   # also listed under `not_in_nav` below. See README.md, "Hidden sections".
   hidden_url_prefixes:
-    - AutomatedPackaging/
-  # The sidebar of the hidden Automated Packaging section (overrides/main.html).
+    - AppEngine/
+  # The sidebar of the hidden AppEngine section (overrides/main.html).
   # On release, these entries move into `nav:` as they are.
   automated_packaging_nav:
-    - Overview: AutomatedPackaging/index.md
-    - First use: AutomatedPackaging/first-use.md
-    - Initial configuration: AutomatedPackaging/initial-configuration.md
-    - Requirements: AutomatedPackaging/requirements.md
-    - Install: AutomatedPackaging/install.md
-    - Prepare the host: AutomatedPackaging/prepare-host.md
-    - Stage media: AutomatedPackaging/stage-media.md
-    - Build a worker image: AutomatedPackaging/build-image.md
-    - Signing: AutomatedPackaging/signing.md
-    - Convert an installer: AutomatedPackaging/convert.md
-    - Jobs and packages: AutomatedPackaging/jobs.md
-    - Export packages: AutomatedPackaging/export.md
-    - Keep images current: AutomatedPackaging/maintain-images.md
-    - Prerequisites: AutomatedPackaging/prerequisites.md
-    - Recipes: AutomatedPackaging/recipes.md
-    - Scheduler: AutomatedPackaging/scheduler.md
-    - Internet for a worker: AutomatedPackaging/worker-internet.md
-    - AI agents (MCP): AutomatedPackaging/mcp.md
-    - Example prompts for agents: AutomatedPackaging/mcp-prompts.md
-    - Back up, restore and move: AutomatedPackaging/backup-restore.md
-    - Settings: AutomatedPackaging/settings.md
-    - Command line: AutomatedPackaging/command-line.md
-    - Troubleshooting: AutomatedPackaging/troubleshooting.md
-    - Release notes: AutomatedPackaging/release-notes/index.md
-    - Error codes: AutomatedPackaging/error-codes.md
+    - Overview: AppEngine/index.md
+    - First use: AppEngine/first-use.md
+    - Initial configuration: AppEngine/initial-configuration.md
+    - Requirements: AppEngine/requirements.md
+    - Install: AppEngine/install.md
+    - Prepare the host: AppEngine/prepare-host.md
+    - Stage media: AppEngine/stage-media.md
+    - Build a worker image: AppEngine/build-image.md
+    - Signing: AppEngine/signing.md
+    - Convert an installer: AppEngine/convert.md
+    - Jobs and packages: AppEngine/jobs.md
+    - Export packages: AppEngine/export.md
+    - Keep images current: AppEngine/maintain-images.md
+    - Prerequisites: AppEngine/prerequisites.md
+    - Recipes: AppEngine/recipes.md
+    - Scheduler: AppEngine/scheduler.md
+    - Internet for a worker: AppEngine/worker-internet.md
+    - AI agents (MCP): AppEngine/mcp.md
+    - Example prompts for agents: AppEngine/mcp-prompts.md
+    - Back up, restore and move: AppEngine/backup-restore.md
+    - Settings: AppEngine/settings.md
+    - Command line: AppEngine/command-line.md
+    - Troubleshooting: AppEngine/troubleshooting.md
+    - Release notes: AppEngine/release-notes/index.md
+    - Error codes: AppEngine/error-codes.md
     - For testers:
-    - Report findings with an AI: AutomatedPackaging/tester-kit.md
+    - Report findings with an AI: AppEngine/tester-kit.md
 
 # Pages that exist but are not in the navigation. Without this, the build
 # reports them; with it, they are built and reachable by URL only.
 not_in_nav: |
-  /AutomatedPackaging/
+  /AppEngine/
 
 copyright: Copyright &copy; AppVentiX
 

@@ -18,7 +18,7 @@ Each worker build installs the MSIX Packaging Tool, also when the built-in engin
 The two links go directly to `download.microsoft.com`. No sign-in is necessary. The version in the link text changes when Microsoft publishes a new release. Use the bundle and the licence of the same version.
 
 !!! warning "The licence file is necessary"
-    Microsoft's page offers the licence only "if you encounter issues". Automated Packaging always needs it. Without the licence, the tool installs and then does not run. Activation fails with `0x80072EE7`. This looks like a broken image, not like a missing file. A worker in this state fails with `AP-IM-009`.
+    Microsoft's page offers the licence only "if you encounter issues". AppEngine always needs it. Without the licence, the tool installs and then does not run. Activation fails with `0x80072EE7`. This looks like a broken image, not like a missing file. A worker in this state fails with `AP-IM-009`.
 
 The product finds the two files by their extension, not by their name:
 
@@ -48,7 +48,7 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.PrepareHost.exe --check
+    AppEngine.PrepareHost.exe --check
     ```
 
     Find the check `product.media` in the report. It gives the same text as the row **Media** in the window.
@@ -60,7 +60,7 @@ If you build an image while a file is missing, the build stops at step 1, **Chec
 The application rebuilds the Windows ISOs with `oscdimg`, from the ADK Deployment Tools.
 
 - Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Tools`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
-- `AutomatedPackaging.PrepareHost.exe --apply` installs them when their check fails.
+- `AppEngine.PrepareHost.exe --apply` installs them when their check fails.
 - On **Settings > Media**, **Download and install** on the row **Windows ADK Deployment Tools** does the same.
 - On a host with no internet, put `adksetup.exe` in `<workingDir>\Tools` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
 

@@ -19,7 +19,7 @@ You select a recipe on the **Build** screen, from the command line (`--recipe`),
 
 ```json
 {
-  "format": "automated-packaging-recipe",
+  "format": "appengine-recipe",
   "formatVersion": 1,
   "name": "7-zip",
   "version": 2,
@@ -39,7 +39,7 @@ You select a recipe on the **Build** screen, from the command line (`--recipe`),
 
 | Field | Required | What it is |
 |---|---|---|
-| `format` | Yes | Always `automated-packaging-recipe` |
+| `format` | Yes | Always `appengine-recipe` |
 | `formatVersion` | Yes | `1` for this format. Format 2 has its own section: [A recipe to share](#a-recipe-to-share-format-version-2) |
 | `name` | Yes | A letter or digit, then letters, digits, `.`, `-` and `_`. 64 characters at most |
 | `version` | Yes | A whole number from 1 to 999999. Give a changed recipe a higher version |
@@ -78,11 +78,11 @@ A dropped shortcut is not in the package, and does not make an application.
 
 ## A recipe to share: format version 2
 
-Format version 2 also holds how a job starts and how it builds. A file of this format has the extension `.aprecipe`. Give it to another host, or keep it for the next version of the installer. The product still reads format version 1.
+Format version 2 also holds how a job starts and how it builds. A file of this format has the extension `.apprecipe`. Give it to another host, or keep it for the next version of the installer. The product still reads format version 1.
 
 ```json
 {
-  "format": "automated-packaging-recipe",
+  "format": "appengine-recipe",
   "formatVersion": 2,
   "name": "7-zip",
   "version": 3,
@@ -123,7 +123,7 @@ A recipe never holds signing, host paths, a machine or the export. The host give
 
 === "GUI"
 
-    Select the installer on the **Build** screen. Then click **Open file…** under **Recipe**. The recipe fills the form. It does not start a job. You can also double-click an `.aprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
+    Select the installer on the **Build** screen. Then click **Open file…** under **Recipe**. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
 
     When the `match` of the recipe does not name the installer, a warning is under **Recipe**. When you click **Build**, the product asks if you want to build this installer with the recipe.
 
@@ -132,7 +132,7 @@ A recipe never holds signing, host paths, a machine or the export. The host give
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli convert D:\Installers\7z2601-x64.msi --recipe-file D:\Recipes\7-zip.aprecipe
+    AppEngine.Cli convert D:\Installers\7z2601-x64.msi --recipe-file D:\Recipes\7-zip.apprecipe
     ```
 
     The product adds the file to the recipes of this host, as `recipe add` does. An option on the command line wins over the file. An installer that the `match` does not name is refused with `AP-IM-038`; add `--ignore-match` to use the recipe one time. A transform that is not found once is refused with `AP-IM-039`. A file that gives internet hosts or fix-ups is refused until you add `--accept-recipe`; the refusal names each host and each fix-up.
@@ -148,7 +148,7 @@ An AI agent sets `recipe` on `convert` to a recipe of this host. A recipe of for
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli recipe export 20261124-101500-a1b2c3 --out D:\Recipes\7-zip.aprecipe
+    AppEngine.Cli recipe export 20261124-101500-a1b2c3 --out D:\Recipes\7-zip.apprecipe
     ```
 
 The file has the values of the job and the packaging rules of the recipe of the job. A transform is its file name, with its SHA-256 while the file is there. `match` has the installer type, and the signer and UpgradeCode while the installer is still there. Add a `fileName` or `productName` pattern when the next versions use the same form. The file holds the arguments and the MSI properties of the job: do not share it when they hold a key or a password. An AI agent gets the text of the file with the MCP tool `export_recipe`, for its own jobs only.
@@ -162,9 +162,9 @@ The file has the values of the job and the packaging rules of the recipe of the 
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli recipe validate D:\Recipes\7-zip.json
-    AutomatedPackaging.Cli recipe add D:\Recipes\7-zip.json
-    AutomatedPackaging.Cli recipe list
+    AppEngine.Cli recipe validate D:\Recipes\7-zip.json
+    AppEngine.Cli recipe add D:\Recipes\7-zip.json
+    AppEngine.Cli recipe list
     ```
 
     `recipe validate` changes nothing and does not need an elevated prompt. `recipe add` puts the file in the `recipes` folder of the data folder.
@@ -198,7 +198,7 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli recipe list
+    AppEngine.Cli recipe list
     ```
 
 ## The recipes of earlier jobs: Built before
@@ -226,7 +226,7 @@ When one variant fits as the same file or the same application, the line names t
 
 === "CLI"
 
-    `AutomatedPackaging.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the detail pane does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
+    `AppEngine.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the detail pane does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
 
 An AI agent uses the MCP tool `kept_recipes`. It takes an optional `id` and an optional `application`. It never shows a secret value. An AI agent sees a revision only when one of its builds is a job that the agent queued, and it sees only those builds.
 
@@ -243,8 +243,8 @@ An AI agent uses the MCP tool `kept_recipes`. It takes an optional `id` and an o
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli convert D:\Installers\7z2408-x64.msi --recipe 7-zip
-    AutomatedPackaging.Cli convert D:\Installers\7z2408-x64.msi --recipe 7-zip@2 --engine builtin
+    AppEngine.Cli convert D:\Installers\7z2408-x64.msi --recipe 7-zip
+    AppEngine.Cli convert D:\Installers\7z2408-x64.msi --recipe 7-zip@2 --engine builtin
     ```
 
     Without `@version`, the job uses the highest version. `convert --from-job <id>` uses the recipe of the earlier job. An AI agent sets the `recipe` parameter of `convert`.

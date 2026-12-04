@@ -2,7 +2,7 @@
 
 Starting with version 6.x, every AppventiX Management Console installation includes the AppGo Capture Tool. Use this tool to create and modify AppGo packages.
 
-You can create a new AppGo application with the [Automated Packaging](https://docs.appventix.com/AutomatedPackaging/) tool, or manually with the AppGo Capture Tool. This page describes the manual method.
+You can create a new AppGo application with the [AppEngine](https://docs.appventix.com/AppEngine/) tool, or manually with the AppGo Capture Tool. This page describes the manual method.
 
 You can find the AppGo Capture Tool in the following location:
 

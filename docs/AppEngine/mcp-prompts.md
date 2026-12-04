@@ -1,6 +1,6 @@
 # Example prompts
 
-These prompts are for an MCP client that is connected to Automated Packaging. To connect a client, see [AI agents (MCP)](mcp.md). Copy a prompt into the client, and change the text in angle brackets.
+These prompts are for an MCP client that is connected to AppEngine. To connect a client, see [AI agents (MCP)](mcp.md). Copy a prompt into the client, and change the text in angle brackets.
 
 The groups start with the prompts that change nothing. Each prompt gives the tools that the agent uses, what the prompt can change, and a good result.
 
@@ -18,7 +18,7 @@ These prompts use only tools that read. They do not change the host, the workers
 ### Is the host ready to build?
 
 ```{.text .wrap}
-Is Automated Packaging on this host ready to build? Check the product status and the licence. List the workers for each target: Windows10And11, Windows11Only and WindowsServer. List the certificates that agents can use, and the agent signing setting. Do not start or change anything. End with one line: ready or not ready, and why.
+Is AppEngine on this host ready to build? Check the product status and the licence. List the workers for each target: Windows10And11, Windows11Only and WindowsServer. List the certificates that agents can use, and the agent signing setting. Do not start or change anything. End with one line: ready or not ready, and why.
 ```
 
 - **Tools:** `product_status`, `list_machines` (one call for each target), `list_certificates`.

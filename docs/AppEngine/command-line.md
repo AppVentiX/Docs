@@ -1,19 +1,19 @@
 # Command line
 
-`AutomatedPackaging.Cli.exe` converts one installer for each call into a signed MSIX package. It does the same checks and the same job as the **Build** screen. It also builds, updates and removes workers, as the **Workers** screen does.
+`AppEngine.Cli.exe` converts one installer for each call into a signed MSIX package. It does the same checks and the same job as the **Build** screen. It also builds, updates and removes workers, as the **Workers** screen does.
 
-The program is in the installation folder, by default `C:\Program Files\Automated Packaging`. The installer does not add the folder to `PATH`. Use the full path, or run it from that folder.
+The program is in the installation folder, by default `C:\Program Files\AppventiX\AppEngine`. The installer does not add the folder to `PATH`. Use the full path, or run it from that folder.
 
 ```
-AutomatedPackaging.Cli <command> [arguments]
+AppEngine.Cli <command> [arguments]
 ```
 
-`AutomatedPackaging.Cli --help` shows a short form of this page.
+`AppEngine.Cli --help` shows a short form of this page.
 
 ## Before you run it
 
 - **Run it from an elevated prompt.** The program does not ask for elevation itself. If it is not elevated, it says so and exits with code 3.
-- **The service must run.** `convert` gives the job to the service **AppventiX Automated Packaging**, and follows it to its end. With the service stopped, `convert` exits with code 3.
+- **The service must run.** `convert` gives the job to the service **AppventiX AppEngine**, and follows it to its end. With the service stopped, `convert` exits with code 3.
 - **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window.
 - **Keep the working directory safe.** When the program starts, it examines the working directory as the service does. An account that is not an administrator must not own it or change it, and it must hold no link. If it is not safe, the program writes nothing in it, and its log goes to the data folder. Each command that uses the working directory then exits with code 3 and names each problem. `certificates`, `machines`, `exclusions`, `repair-rules`, `recipe` and `improvement` use only the data folder, and they still run. See [Troubleshooting](troubleshooting.md#running-a-job).
 - **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the export locations.
@@ -41,7 +41,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `recipe validate <file> [--json]` | Checks a recipe file and changes nothing. It does not need an elevated prompt. See [Recipes](recipes.md) |
 | `recipe add <file> [--json]` | Adds a recipe file to the recipes of this host. A name and version that the host has keep their content (`AP-IM-029`) |
 | `recipe list [--json]` | Lists the recipes of this host. `--recipe` takes these names |
-| `recipe export <job-id> --out <file> [--name <name>] [--version <n>] [--json]` | Writes the settings of a finished job as a recipe file of format version 2 (`.aprecipe`). The file has no signing, no host paths and no machine. It has the AppGo files limits that the job set. It does not write over a file. See [Recipes](recipes.md) |
+| `recipe export <job-id> --out <file> [--name <name>] [--version <n>] [--json]` | Writes the settings of a finished job as a recipe file of format version 2 (`.apprecipe`). The file has no signing, no host paths and no machine. It has the AppGo files limits that the job set. It does not write over a file. See [Recipes](recipes.md) |
 | `recipe kept [<application>] [--json]` | Lists the recipes that this host kept from jobs that succeeded. Each revision shows its number (after `#`), application, variant, revision, engine, settings and builds. A value whose name looks like a password, key, serial, licence, token or credential is hidden. With an application, lists only the applications whose name holds that text. Changes nothing. See [Recipes](recipes.md#the-recipes-of-earlier-jobs-built-before) |
 | `recipe kept --id <n> [--show]` | Prints the recipe file of one kept revision, by the number that `recipe kept` shows. The secret values are hidden, so the file does not build the job as it is. `--show` prints them as the host keeps them. Exit code 0, or 1 when there is no such revision |
 | `schedule list [--json]` | Lists the items of the Scheduler: the WinGet package, the version built last, how the last check ended and when the next check is. See [Scheduler](scheduler.md) |
@@ -93,7 +93,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--machine <name>` | The worker to use. A job for a busy worker waits for it. Without it, a free worker is selected |
 | `--engine <engine>` | The conversion engine: `mpt` for Microsoft's MSIX Packaging Tool, or `builtin` for the built-in engine (experimental). Without it, the job uses the default engine of **Settings > Jobs**. A `builtin` job needs a worker whose image records the built-in engine (`AP-IM-026`). A name that the product does not know is refused before a worker is touched (`AP-IM-025`) |
 | `--recipe <name[@version]>` | A recipe of this host for the job (see `recipe list`). Without `@version`, the highest version. Microsoft's MSIX Packaging Tool takes only its exclusions. The built-in engine applies all of it. A recipe that is not on this host is refused before a worker is touched (`AP-IM-029`). See [Recipes](recipes.md) |
-| `--recipe-file <file>` | A recipe file (`.aprecipe`) to start the job from. The file is added to the recipes of this host. Its values fill the job, and each option on the command line wins. An installer that its `match` does not name is refused (`AP-IM-038`). A transform that is not found once beside the installer or below it is refused (`AP-IM-039`). Not with `--recipe`. See [Recipes](recipes.md) |
+| `--recipe-file <file>` | A recipe file (`.apprecipe`) to start the job from. The file is added to the recipes of this host. Its values fill the job, and each option on the command line wins. An installer that its `match` does not name is refused (`AP-IM-038`). A transform that is not found once beside the installer or below it is refused (`AP-IM-039`). Not with `--recipe`. See [Recipes](recipes.md) |
 | `--ignore-match` | With `--recipe-file`: use the recipe also when its `match` does not name the installer. Each difference is a warning |
 | `--accept-recipe` | With `--recipe-file`: accept the internet hosts and the fix-ups of the file. Without it, a file that has them is refused, and the refusal names each one |
 | `--application <path>` | The program that the package starts, as a path that ends in `.exe`, for example `Contoso\Tool\tool.exe`. The job finds it in the package by the end of its path, and adds an application on it. An application that the capture already has on the program stays, and the job puts it first, so the start test starts that program. An MSI with no shortcut to a program needs this or `--no-application` (`AP-AN-015`). See [The program to start](convert.md#the-program-to-start) |
@@ -176,7 +176,7 @@ A batch file is JSON. Each item has the installer, and the `convert` options as 
 
 ```json
 {
-  "format": "automated-packaging-batch",
+  "format": "appengine-batch",
   "formatVersion": 1,
   "priority": "Normal",
   "items": [
@@ -196,9 +196,9 @@ A batch file is JSON. Each item has the installer, and the `convert` options as 
 - Ctrl+C during `batch` cancels each job of the batch that waits or runs.
 
 ```
-AutomatedPackaging.Cli batch D:\installers\batch.json
-AutomatedPackaging.Cli batch D:\installers\batch.json --no-wait --json
-AutomatedPackaging.Cli status <batch-id> --wait
+AppEngine.Cli batch D:\installers\batch.json
+AppEngine.Cli batch D:\installers\batch.json --no-wait --json
+AppEngine.Cli status <batch-id> --wait
 ```
 
 ## Exit codes
@@ -226,14 +226,14 @@ With `--json`, the standard output holds one object and nothing else:
   "exitCode": 0,
   "result": "Built",
   "jobId": "20260922-205809-c1c288",
-  "package": "D:\\AutomatedPackaging\\Packages\\7-Zip-26.03-x64-edition_26.3.0.0\\7-Zip-26.03-x64-edition_26.3.0.0.msix",
+  "package": "D:\\AppEngine\\Packages\\7-Zip-26.03-x64-edition_26.3.0.0\\7-Zip-26.03-x64-edition_26.3.0.0.msix",
   "exported": true,
   "exportPath": "\\\\server\\packages\\7-Zip_26.3.0.0_x64\\7-Zip_26.3.0.0_x64.msix",
   "failureCode": null,
-  "detail": "Built 7-Zip-26.03-x64-edition_26.3.0.0.msix in D:\\AutomatedPackaging\\Packages. ...",
+  "detail": "Built 7-Zip-26.03-x64-edition_26.3.0.0.msix in D:\\AppEngine\\Packages. ...",
   "warnings": [ "..." ],
   "problems": [],
-  "log": "D:\\AutomatedPackaging\\jobs\\20260922-205809-c1c288\\job.log",
+  "log": "D:\\AppEngine\\jobs\\20260922-205809-c1c288\\job.log",
   "installerExitCode": 0
 }
 ```
@@ -255,33 +255,33 @@ A worker or image command writes the same object, with three more fields: `worke
 ## Examples
 
 ```
-AutomatedPackaging.Cli certificates
+AppEngine.Cli certificates
 
-AutomatedPackaging.Cli machines
+AppEngine.Cli machines
 
-AutomatedPackaging.Cli inspect D:\installers\7z2408-x64.msi
+AppEngine.Cli inspect D:\installers\7z2408-x64.msi
 
-AutomatedPackaging.Cli check D:\installers\7z2408-x64.msi --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567
+AppEngine.Cli check D:\installers\7z2408-x64.msi --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567
 
-AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567 --target Windows10And11 --export
+AppEngine.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567 --target Windows10And11 --export
 
-AutomatedPackaging.Cli convert D:\installers\7z2408-x64.msi --machine PKGMGR-W1125H2 --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567
+AppEngine.Cli convert D:\installers\7z2408-x64.msi --machine PKGMGR-W1125H2 --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567
 
-AutomatedPackaging.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --arguments "/S" --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567 --json
+AppEngine.Cli convert D:\installers\setup.exe --name "Contoso Editor" --publisher Contoso --package-version 4.2 --arguments "/S" --certificate-thumbprint 0123456789ABCDEF0123456789ABCDEF01234567 --json
 
-AutomatedPackaging.Cli worker build PKGMGR-W1125H2 --medium Windows11-25H2 --kms-server kms.example.com
+AppEngine.Cli worker build PKGMGR-W1125H2 --medium Windows11-25H2 --kms-server kms.example.com
 
-AutomatedPackaging.Cli worker update PKGMGR-W1125H2
+AppEngine.Cli worker update PKGMGR-W1125H2
 
-AutomatedPackaging.Cli worker remove PKGMGR-W1125H2 --confirm
+AppEngine.Cli worker remove PKGMGR-W1125H2 --confirm
 
-AutomatedPackaging.Cli image forget img-0123456789ab
+AppEngine.Cli image forget img-0123456789ab
 
-AutomatedPackaging.Cli sign-for-release 20261103-120000-abcdef
+AppEngine.Cli sign-for-release 20261103-120000-abcdef
 
-AutomatedPackaging.Cli sign-for-release 20261103-120000-abcdef --confirm
+AppEngine.Cli sign-for-release 20261103-120000-abcdef --confirm
 
-AutomatedPackaging.Cli resign D:\Packages\Vendor.App_2.1.0.0_x64.msix --package-version 2.1.1.0
+AppEngine.Cli resign D:\Packages\Vendor.App_2.1.0.0_x64.msix --package-version 2.1.1.0
 ```
 
 ## What it does not do

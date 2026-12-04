@@ -31,7 +31,7 @@ A scheduled job counts toward the starter allowance, as every other job. When no
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli schedule add 7zip.7zip --installer-type msi --signing-profile <id> --accept-terms
+    AppEngine.Cli schedule add 7zip.7zip --installer-type msi --signing-profile <id> --accept-terms
     ```
 
     | Option | What it does |
@@ -73,7 +73,7 @@ Some vendors publish their application in WinGet as an MSIX or APPX package. The
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli schedule add Mozilla.Firefox.MSIX --installer-type msix --accept-terms
+    AppEngine.Cli schedule add Mozilla.Firefox.MSIX --installer-type msix --accept-terms
     ```
 
     With `--installer-type msix` or `appx`, you do not give `--signing-profile`.
@@ -125,7 +125,7 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli schedule change <item-id> [options]
+    AppEngine.Cli schedule change <item-id> [options]
     ```
 
     | Option | What it does |
@@ -189,10 +189,10 @@ The list updates in one minute or less after a job ends or after you remove an i
 === "CLI"
 
     ```powershell
-    AutomatedPackaging.Cli schedule list
-    AutomatedPackaging.Cli schedule accept <item-id> <version>
-    AutomatedPackaging.Cli schedule reject <item-id> <version>
-    AutomatedPackaging.Cli schedule check
+    AppEngine.Cli schedule list
+    AppEngine.Cli schedule accept <item-id> <version>
+    AppEngine.Cli schedule reject <item-id> <version>
+    AppEngine.Cli schedule check
     ```
 
 ## Internet for the host

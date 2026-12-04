@@ -1,27 +1,27 @@
 {#-
-  The pages of the hidden Automated Packaging section are not in `nav:`
+  The pages of the hidden AppEngine section are not in `nav:`
   (see `not_in_nav` and `extra.hidden_url_prefixes` in properdocs.yml), so
   Material has no sidebar for them. This gives them their own, from
   `extra.automated_packaging_nav`. Every other page gets Material's sidebar
   unchanged. On release the section moves into `nav:`; this file stays, because
   it also carries the version menu and the banner of a frozen version
-  (hooks.py, BL-540). A frozen copy, docs/AutomatedPackaging/<major.minor>/,
+  (hooks.py, BL-540). A frozen copy, docs/AppEngine/<major.minor>/,
   gets the same entries under its own folder, and only those whose page exists in it.
 -#}
 {% extends "base.html" %}
 
 {% block site_nav %}
   {% set ap_nav = config.extra.automated_packaging_nav %}
-  {% if ap_nav and page and page.url.startswith("AutomatedPackaging/") %}
+  {% if ap_nav and page and page.url.startswith("AppEngine/") %}
     <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner">
-          <nav class="md-nav md-nav--primary" aria-label="Automated Packaging" data-md-level="0">
+          <nav class="md-nav md-nav--primary" aria-label="AppEngine" data-md-level="0">
             <label class="md-nav__title" for="__drawer">
               <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
                 {% include "partials/logo.html" %}
               </a>
-              Automated Packaging
+              AppEngine
             </label>
             {% set menu = page.meta.ap_menu %}
             {% if menu and menu | length > 1 %}
@@ -38,7 +38,7 @@
             <ul class="md-nav__list" data-md-scrollfix>
               {% for entry in ap_nav %}
                 {% for title, path in entry.items() %}
-                  {% if frozen and (not path or path.startswith("AutomatedPackaging/tester-kit")) %}
+                  {% if frozen and (not path or path.startswith("AppEngine/tester-kit")) %}
                   {% elif not path %}
                   <li class="md-nav__item md-nav__item--section">
                     <span class="md-nav__link"><strong class="md-ellipsis">{{ title }}</strong></span>
@@ -46,7 +46,7 @@
                   {% else %}
                   {% set shown = path %}
                   {% if frozen %}
-                    {% set shown = "AutomatedPackaging/" ~ frozen ~ "/" ~ path[19:] %}
+                    {% set shown = "AppEngine/" ~ frozen ~ "/" ~ path[10:] %}
                   {% endif %}
                   {% if frozen and shown not in config.extra.ap_frozen_pages[frozen] %}
                   {% else %}
@@ -88,8 +88,8 @@
   {% if page and page.meta.ap_version %}
     <div class="admonition warning ap-frozen-banner">
       <p class="admonition-title">An earlier version</p>
-      <p>This page describes version {{ page.meta.ap_version }} of Automated Packaging.
-        <a href="{{ (page.meta.ap_latest_url or "AutomatedPackaging/") | url }}">Open the latest version.</a></p>
+      <p>This page describes version {{ page.meta.ap_version }} of AppEngine.
+        <a href="{{ (page.meta.ap_latest_url or "AppEngine/") | url }}">Open the latest version.</a></p>
     </div>
   {% endif %}
   {{ super() }}

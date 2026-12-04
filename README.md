@@ -76,7 +76,7 @@ Strict mode fails on broken links or pages missing from the navigation, which ca
 
 ## Hidden sections
 
-A hidden section is built and published, but reachable by URL only. It is for a limited group of readers, such as testers of a product before its release. Today there is one: **AppVentiX Automated Packaging**, at `/AutomatedPackaging/` (`docs/AutomatedPackaging/`).
+A hidden section is built and published, but reachable by URL only. It is for a limited group of readers, such as testers of a product before its release. Today there is one: **AppventiX AppEngine**, at `/AppEngine/` (`docs/AppEngine/`).
 
 What keeps a section hidden:
 
@@ -90,11 +90,11 @@ What keeps a section hidden:
 
 What it does **not** hide: anybody with the URL can open the pages, and anybody who can read this repository can read their source. The pages are not protected; they are only not advertised.
 
-The Automated Packaging pages are written from the product repository (its customer guides and its code). A change to operator-facing behaviour there updates these pages too.
+The AppEngine pages are written from the product repository (its customer guides and its code). A change to operator-facing behaviour there updates these pages too.
 
-`docs/AutomatedPackaging/tester-kit-instructions.md` and `docs/AutomatedPackaging/downloads/automated-packaging-tester-kit.zip` are generated from the product's `tester-kit/`: never edit them by hand. Commit the change there, then run `.\scripts\Update-AutomatedPackagingTesterKit.ps1`.
+`docs/AppEngine/tester-kit-instructions.md` and `docs/AppEngine/downloads/appengine-tester-kit.zip` are generated from the product's `tester-kit/`: never edit them by hand. Commit the change there, then run `.\scripts\Update-AutomatedPackagingTesterKit.ps1`.
 
-`docs/AutomatedPackaging/error-codes.md` is generated: never edit it by hand. The product generates its register, `docs/reference/error-codes.md`, from `ApCodes.cs`. Commit the change there, then copy it here:
+`docs/AppEngine/error-codes.md` is generated: never edit it by hand. The product generates its register, `docs/reference/error-codes.md`, from `ApCodes.cs`. Commit the change there, then copy it here:
 
 ```powershell
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1
@@ -102,9 +102,9 @@ The Automated Packaging pages are written from the product repository (its custo
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1 -ProductRepo 'C:\path\to\AutomatedPackaging'
 ``` Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` links the tabs of a page, but each page of the section opens on `GUI` (`overrides/partials/javascripts/content.html`).
 
-### Versions of Automated Packaging (BL-540)
+### Versions of AppEngine (BL-540)
 
-The pages in `docs/AutomatedPackaging/` are the **Latest** version. A frozen version is a folder `docs/AutomatedPackaging/<major.minor>/` with a copy of them, made at a release by the product's release steps:
+The pages in `docs/AppEngine/` are the **Latest** version. A frozen version is a folder `docs/AppEngine/<major.minor>/` with a copy of them, made at a release by the product's release steps:
 
 ```powershell
 .\scripts\New-AutomatedPackagingVersion.ps1 -Version 1.1.0
@@ -112,19 +112,19 @@ The pages in `docs/AutomatedPackaging/` are the **Latest** version. A frozen ver
 
 Nothing else lists the versions: `hooks.py` takes each folder whose name is `x.y` as a frozen version. Then:
 
-- `overrides/main.html` shows a **Version** menu in the sidebar of every Automated Packaging page (it shows once a copy exists), the banner "An earlier version" on a frozen page, and the sidebar of that version, with the entries whose page the copy has.
+- `overrides/main.html` shows a **Version** menu in the sidebar of every AppEngine page (it shows once a copy exists), the banner "An earlier version" on a frozen page, and the sidebar of that version, with the entries whose page the copy has.
 - A frozen page is left out of both search indexes, the sitemap and search engines (`noindex`). A search finds the latest version only.
 - The copy has no `release-notes/`, `downloads/` or tester kit pages. A frozen version is changed by hand, in its folder, and only to correct it.
 - `ap-releases.json`, which the product reads at `https://docs.appventix.com/ap-releases.json`, is `docs/ap-releases.json`, outside the folder that is copied. The build puts each file of `docs/` at the root of the site.
 
-The release notes are `docs/AutomatedPackaging/release-notes/<x-y-z>.md`, one file for each version, with `index.md` as the list. The product's `scripts/New-ReleaseNotesDraft.ps1` drafts a file and adds the line to the index; the form is in the product's `guides/releasing.md`.
+The release notes are `docs/AppEngine/release-notes/<x-y-z>.md`, one file for each version, with `index.md` as the list. The product's `scripts/New-ReleaseNotesDraft.ps1` drafts a file and adds the line to the index; the form is in the product's `guides/releasing.md`.
 
 ### Bring a hidden section into the site
 
-1. Add its pages to `nav:` in `properdocs.yml`. For Automated Packaging, the entries of `extra.automated_packaging_nav` can move there as they are.
+1. Add its pages to `nav:` in `properdocs.yml`. For AppEngine, the entries of `extra.automated_packaging_nav` can move there as they are.
 2. Remove its line under `not_in_nav`, and its prefix under `extra.hidden_url_prefixes`.
-3. For Automated Packaging, keep `extra.automated_packaging_nav` and `overrides/main.html`: they carry the version menu and the sidebar of the frozen versions. Replace `/AutomatedPackaging/` under `not_in_nav` with `/AutomatedPackaging/[0-9]*/`, so that the frozen copies stay out of `nav:`. `hooks.py` keeps the frozen pages out of search, the sitemap and search engines, hidden section or not.
-4. Remove the note "Preview. This section describes version 1.0…" from `docs/AutomatedPackaging/index.md`. Leave out the entries **For testers** and **Report findings with an AI** when you move the sidebar. Link the section from the home page.
+3. For AppEngine, keep `extra.automated_packaging_nav` and `overrides/main.html`: they carry the version menu and the sidebar of the frozen versions. Replace `/AppEngine/` under `not_in_nav` with `/AppEngine/[0-9]*/`, so that the frozen copies stay out of `nav:`. `hooks.py` keeps the frozen pages out of search, the sitemap and search engines, hidden section or not.
+4. Remove the note "Preview. This section describes version 1.0…" from `docs/AppEngine/index.md`. Leave out the entries **For testers** and **Report findings with an AI** when you move the sidebar. Link the section from the home page.
 5. Optional: add a section label for the Pagefind filter in `SECTION_BY_URL_PREFIX` in `hooks.py`.
 6. Run `python -m properdocs build --strict` and check that the pages are now in `sitemap.xml` and in search.
 
@@ -136,7 +136,7 @@ The release notes are `docs/AutomatedPackaging/release-notes/<x-y-z>.md`, one fi
 - Every page is hidden in the same way as a hidden section: the empty prefix under `extra.hidden_url_prefixes` matches all of them. Anybody with the URL can still open the pages.
 - Search in the preview uses the Pagefind index of the main site (`/pagefind/`), so it returns pages of the current release.
 
-On release: replace `docs/` with `docs-preview/` (keep `docs/CNAME` and `docs/AutomatedPackaging/`), make `properdocs.preview.yml` the new `properdocs.yml` (remove `docs_dir`, `site_dir`, the `/preview/` part of `site_url` and the empty hidden prefix, and put back the Automated Packaging settings), and remove the preview step from `.github/workflows/deploy.yml`.
+On release: replace `docs/` with `docs-preview/` (keep `docs/CNAME` and `docs/AppEngine/`), make `properdocs.preview.yml` the new `properdocs.yml` (remove `docs_dir`, `site_dir`, the `/preview/` part of `site_url` and the empty hidden prefix, and put back the AppEngine settings), and remove the preview step from `.github/workflows/deploy.yml`.
 
 ## Deployment
 

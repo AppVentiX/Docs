@@ -1,6 +1,6 @@
 # Prepare the host
 
-Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application. It checks the host and fixes what it can. It turns on Hyper-V, creates an internal virtual switch, and adds you to Hyper-V Administrators. It creates a certificate authority and the listener certificate. It adds firewall rules for the DNS responder, the agent listener and KMS activation, and for the host proxy while that is on ([Internet for a worker](worker-internet.md)). It also creates the data folders, closes them and the working directory to other accounts, and writes two configuration files. In the window, Apply also gets the media that you select on the **Media** page.
+Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It checks the host and fixes what it can. It turns on Hyper-V, creates an internal virtual switch, and adds you to Hyper-V Administrators. It creates a certificate authority and the listener certificate. It adds firewall rules for the DNS responder, the agent listener and KMS activation, and for the host proxy while that is on ([Internet for a worker](worker-internet.md)). It also creates the data folders, closes them and the working directory to other accounts, and writes two configuration files. In the window, Apply also gets the media that you select on the **Media** page.
 
 === "GUI"
 
@@ -11,7 +11,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     To start it yourself:
 
-    1. Start **Automated Packaging** from the Start menu.
+    1. Start **AppEngine** from the Start menu.
     2. Go to **Settings > This host**, and click **Prepare this host…**.
 
     If you close the wizard before **Apply the changes**, nothing changes. The application asks you nothing, and checks this host. Its next start opens the wizard again, until you apply.
@@ -40,7 +40,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
     | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what is still in the way. **Done** and **Did not take** count the media rows too. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**, without what the media rows do. Then it does the media rows, and **Stop** stops them |
-    | 9 | **Result** | The end of host preparation. One sentence tells if this host can build a worker and run a job. **WHAT IS READY** lists what is ready and names each step that remains. **Open Automated Packaging** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
+    | 9 | **Result** | The end of host preparation. One sentence tells if this host can build a worker and run a job. **WHAT IS READY** lists what is ready and names each step that remains. **Open AppEngine** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
 
     !!! warning "Leave the settings of pages 4 and 6 at their defaults"
         You can type in the fields, but the product uses only the defaults.
@@ -126,21 +126,21 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     | "This account is already in Hyper-V Administrators. It does not take effect until it signs out and back in…" | You applied again before the sign-out. This is not an error. Sign out of Windows and sign in again |
     | "This page did 2 of the media steps below and changed nothing else on this host…" | Apply found no change to make to this host, and did only the media rows. Read the media rows and **NEXT STEPS** |
     | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
-    | "This host is prepared. Close the Automated Packaging window and open it again…" | Click **Next**: the **Result** page tells what is ready and what remains. Do the items of **NEXT STEPS** in their order, on **Settings > Media**. A build is refused until they are done |
-    | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
+    | "This host is prepared. Close the AppEngine window and open it again…" | Click **Next**: the **Result** page tells what is ready and what remains. Do the items of **NEXT STEPS** in their order, on **Settings > Media**. A build is refused until they are done |
+    | "This host is ready. Close the AppEngine window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     The **Result** page removes `wizard-media-choices.json`. If the wizard cannot use the file after the restart, it opens on the Media page and tells why. Add the media again there, or later on **Settings > Media**.
 
     **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
 
-    Below the result, the Apply page says what host preparation did with the service **AppventiX Automated Packaging**:
+    Below the result, the Apply page says what host preparation did with the service **AppventiX AppEngine**:
 
     | The Apply page says | Do this |
     |---|---|
-    | "Host preparation restarted the AppventiX Automated Packaging service…" | Nothing. The service uses the new settings |
+    | "Host preparation restarted the AppventiX AppEngine service…" | Nothing. The service uses the new settings |
     | "…because a restart stops the jobs that run: …" | Let the jobs that it names end. Then restart the service in **Services** |
     | "…because the service did not say whether a job runs…" | When no job runs, restart the service in **Services** |
-    | "The AppventiX Automated Packaging service is stopped…" | Nothing. The service reads the new settings when it starts |
+    | "The AppventiX AppEngine service is stopped…" | Nothing. The service reads the new settings when it starts |
     | "Host preparation removed … earlier listener certificate(s) and the key of each one: …" | Nothing. After a new listener certificate, the earlier one and its key are of no use. Host preparation removes them when the service uses the new one |
     | "Host preparation did not remove … earlier listener certificate(s)…" | The service does not use the new listener certificate yet. Restart the service in **Services** when no job runs. Then run host preparation again and apply |
     | "Host preparation removed the key of the earlier listener certificate …, but the certificate stays in the store." | Another program wrote the store at the same time. The certificate has no key now and cannot be used. Open **Manage computer certificates**, then **Personal** > **Certificates**, and delete it |
@@ -154,12 +154,12 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     Run host preparation without a window, from an elevated prompt:
 
     ```
-    AutomatedPackaging.PrepareHost.exe --check  [--report <path>]
-    AutomatedPackaging.PrepareHost.exe --apply  [--report <path>]
+    AppEngine.PrepareHost.exe --check  [--report <path>]
+    AppEngine.PrepareHost.exe --apply  [--report <path>]
     ```
 
     - `--check` changes nothing. It lists what `--apply` would do.
-    - `--apply` fixes what it can. After a change, it restarts the service **AppventiX Automated Packaging** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
+    - `--apply` fixes what it can. After a change, it restarts the service **AppventiX AppEngine** when no job runs. Its last line says what it did with the service, as the GUI tab shows.
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
     Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open. `--check` and `--apply` have no Media page, and do not prepare media. `--apply` installs the ADK Deployment Tools when their check fails, as before. It records that download as agreed on the command line.
@@ -205,7 +205,7 @@ The service button in the status bar shows **OK** after host preparation, also b
 
 The product makes one local account in each worker, `pkgbuilder`, when it builds the worker. It is an administrator of that worker only. The product signs in to the worker with it, and runs the installer and the capture there. The account does not exist on this host or in your domain.
 
-The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppVentiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
+The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppventiX\AppEngine\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
 
 Normally, you do not need this account. `worker build --account` on the command line gives a worker a different account name.
 
@@ -224,7 +224,7 @@ On a host that has an authority, the page offers to keep it or to replace it. Ke
 
 ## Host service in Hyper-V Administrators
 
-This check gives a warning when `NT SERVICE\AutomatedPackaging` is not in Hyper-V Administrators. MCP clients cannot build a worker until it is. Apply adds only that account to only that group. The service uses the group after it starts again. Host preparation restarts it when no job runs.
+This check gives a warning when `NT SERVICE\AppEngineService` is not in Hyper-V Administrators. MCP clients cannot build a worker until it is. Apply adds only that account to only that group. The service uses the group after it starts again. Host preparation restarts it when no job runs.
 
 ## Folder access
 

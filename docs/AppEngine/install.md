@@ -1,6 +1,6 @@
 # Install
 
-The installer is `AutomatedPackaging-<version>.msi`. It installs the program to `%ProgramFiles%\Automated Packaging`, always.
+The installer is `AppEngine-<version>.msi`. It installs the program to `%ProgramFiles%\AppventiX\AppEngine`, always.
 
 ## Before you start: two runtimes
 
@@ -12,15 +12,15 @@ Install two runtimes from Microsoft first. Get them on Microsoft's page [Downloa
 
 The ASP.NET Core Runtime installer does not install the .NET Runtime, so you need both. The .NET 10 Desktop Runtime is not necessary.
 
-If a runtime is missing, the MSI stops before it installs anything. It says "Automated Packaging needs the .NET 10 Runtime (x64)…" or "Automated Packaging needs the ASP.NET Core 10 Runtime (x64)…". Install that runtime, then start the MSI again.
+If a runtime is missing, the MSI stops before it installs anything. It says "AppEngine needs the .NET 10 Runtime (x64)…" or "AppEngine needs the ASP.NET Core 10 Runtime (x64)…". Install that runtime, then start the MSI again.
 
 ## Run the installer
 
 === "GUI"
 
-    1. Start `AutomatedPackaging-<version>.msi`.
+    1. Start `AppEngine-<version>.msi`.
     2. Read the welcome page and accept the licence.
-    3. On the folder page, select the **working directory**. The default is `C:\AutomatedPackaging`.
+    3. On the folder page, select the **working directory**. The default is `C:\AppEngine`.
     4. On the **Improvement data** page, select **Off**, **Minimal** or **All**. Off is selected. See [Improvement data](settings.md#improvement-data).
     5. On the **AI agents** page, leave the box as it is, and click **Next**. This page shows only at the first installation on a host.
     6. On the **Ready to install** page, click **Install**.
@@ -28,29 +28,29 @@ If a runtime is missing, the MSI stops before it installs anything. It says "Aut
 
     **The last page.** At a first installation, the box **Prepare this host now** is ticked. At an upgrade, it is not ticked. A repair or a removal does not show it. If you untick the box, the application starts host preparation at its first start.
 
-    **The AI agents page.** Tick **Add my account to AppVentiX Packaging Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
+    **The AI agents page.** Tick **Add my account to AppventiX AppEngine Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
     !!! note
-        The folder page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." The program always goes to `%ProgramFiles%\Automated Packaging`.
+        The folder page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." The program always goes to `%ProgramFiles%\AppventiX\AppEngine`.
 
 === "CLI"
 
     Install with no user interface. Give the working directory with `WORKINGDIR`:
 
     ```
-    msiexec /i AutomatedPackaging-<version>.msi /qn WORKINGDIR=D:\AutomatedPackaging
+    msiexec /i AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine
     ```
 
-    Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AutomatedPackaging`.
+    Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AppEngine`.
 
-    An unattended installation shows no last page, and does not start host preparation. The application starts host preparation at its first start on this host. Or run `AutomatedPackaging.PrepareHost.exe --apply`: see [Prepare the host](prepare-host.md).
+    An unattended installation shows no last page, and does not start host preparation. The application starts host preparation at its first start on this host. Or run `AppEngine.PrepareHost.exe --apply`: see [Prepare the host](prepare-host.md).
 
     The installer asks which improvement data this host keeps: **Off**, **Minimal** or **All**. Off is selected. For an unattended installation, add `IMPROVEMENTDATA=Off`, `Minimal` or `All`.
 
-    `OPERATORS` adds accounts to **AppVentiX Packaging Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
+    `OPERATORS` adds accounts to **AppventiX AppEngine Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
 
     ```
-    msiexec /i AutomatedPackaging-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
+    msiexec /i AppEngine-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
     ```
 
     - Start it elevated or as SYSTEM (Intune, Configuration Manager). An approval during the installation is not sufficient: the value is then not used.
@@ -65,7 +65,7 @@ An upgrade does not stop for a folder that is already there. An installation on 
 
 A first installation on a host checks a folder that is already there. It stops if an account that is not an administrator owns the folder, can write it, or can replace it from a folder above. It also stops if the folder holds a link. The installer then names the folder and each problem, and installs nothing. If nothing in the folder is yours, delete it. If it holds files that you need, move them to a different folder, then delete it. Then run the installer again. You can also give the installer a different working directory.
 
-**The working directory must be a folder, not a drive.** A first installation with the root of a drive, for example `WORKINGDIR=D:\`, stops and installs nothing. Run the installer again and give a folder, for example `D:\AutomatedPackaging`. A host that already has the root of a drive as its working directory keeps it at an upgrade.
+**The working directory must be a folder, not a drive.** A first installation with the root of a drive, for example `WORKINGDIR=D:\`, stops and installs nothing. Run the installer again and give a folder, for example `D:\AppEngine`. A host that already has the root of a drive as its working directory keeps it at an upgrade.
 
 When the service starts, it examines the working directory again. The window and the command line do this too when they start. If the folder is not safe, none of them writes in it. See [Troubleshooting](troubleshooting.md#running-a-job).
 
@@ -73,23 +73,23 @@ When the service starts, it examines the working directory again. The window and
 
 | Check | Correct result |
 |---|---|
-| The Start menu | **Automated Packaging** is there |
-| **Services** (`services.msc`) | **AppventiX Automated Packaging** shows **Running**, with startup type **Automatic** |
-| The registry, `HKLM\Software\AppventiX\Automated Packaging` | The value `WorkingDirectory` holds the folder that you selected |
-| `net localgroup "AppVentiX Packaging Operators"` | The group exists. It has no members, unless you added them at the installation |
+| The Start menu | **AppEngine** is there |
+| **Services** (`services.msc`) | **AppventiX AppEngine** shows **Running**, with startup type **Automatic** |
+| The registry, `HKLM\Software\AppventiX\AppEngine` | The value `WorkingDirectory` holds the folder that you selected |
+| `net localgroup "AppventiX AppEngine Operators"` | The group exists. It has no members, unless you added them at the installation |
 
 If the service is not running, start it in **Services**. If it does not start, read `<workingDir>\Logs\service-<date>.log`.
 
 ## Select the working directory with care
 
-The working directory holds tens of gigabytes of media and all worker disks. **You cannot change it after the installation.** The installer writes it to the registry, `HKLM\Software\AppventiX\Automated Packaging`, value `WorkingDirectory`. The product reads that value. An upgrade keeps the value.
+The working directory holds tens of gigabytes of media and all worker disks. **You cannot change it after the installation.** The installer writes it to the registry, `HKLM\Software\AppventiX\AppEngine`, value `WorkingDirectory`. The product reads that value. An upgrade keeps the value.
 
 ## What the installer does
 
 - It installs the application, the command line, the host preparation wizard and the MCP relay.
-- It adds the Windows service **AppventiX Automated Packaging**. The service runs every job.
-- It creates the local group **AppVentiX Packaging Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
-- It creates the data folder `%ProgramData%\AppVentiX\Automated Packaging`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
+- It adds the Windows service **AppventiX AppEngine**. The service runs every job.
+- It creates the local group **AppventiX AppEngine Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
+- It creates the data folder `%ProgramData%\AppventiX\AppEngine`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
 
 If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file.
 
@@ -104,7 +104,7 @@ A first installation that fails removes its changes, but two empty folders can s
 the data folder and, when the installation made it, the working directory. Only administrators
 can change them. The next installation examines them and uses them. You can also delete them.
 
-Uninstalling removes `NT SERVICE\AutomatedPackaging` from `Administrators` and from `Hyper-V Administrators`. It also removes the inbound firewall rules that host preparation made. These are the rules named "Automated Packaging DNS sinkhole", "Automated Packaging worker channel", and "Automated Packaging KMS relay", with or without "(service)" or "(command line)". A rule with one of these names for a different program stays, and so do all other rules. The group `AppVentiX Packaging Operators` stays, with its members. An upgrade removes none of these. When a first installation fails, the installer also removes the service from `Administrators`.
+Uninstalling removes `NT SERVICE\AppEngineService` from `Administrators` and from `Hyper-V Administrators`. It also removes the inbound firewall rules that host preparation made. These are the rules named "AppEngine DNS sinkhole", "AppEngine worker channel", and "AppEngine KMS relay", with or without "(service)" or "(command line)". A rule with one of these names for a different program stays, and so do all other rules. The group `AppventiX AppEngine Operators` stays, with its members. An upgrade removes none of these. When a first installation fails, the installer also removes the service from `Administrators`.
 
 **An upgrade cannot change the working directory.** If the host has a working directory and the installation gives a different one, the installation stops and names both folders. A silent installation ends with that error. Remove `WORKINGDIR=` from the command line, or give the folder that the host has.
 
@@ -129,11 +129,11 @@ The application creates these folders under the working directory. It does this 
 
 Each folder that you fill has a `.what-goes-here.txt` note.
 
-The data folder `%ProgramData%\AppVentiX\Automated Packaging` holds:
+The data folder `%ProgramData%\AppventiX\AppEngine` holds:
 
 | File or folder | What it holds |
 |---|---|
-| `automatedpackaging.db` | Jobs, images, workers and package identities |
+| `appengine.db` | Jobs, images, workers and package identities |
 | `agent-channel.json` | The worker listener: address, port, certificate thumbprints, the worker list and the worker limits |
 | `host.json` | Host settings, for example the managed name prefix, housekeeping and export |
 | `secrets\` | Worker passwords, encrypted, one file for each worker |

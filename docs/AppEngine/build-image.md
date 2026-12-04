@@ -36,7 +36,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     Run from an elevated prompt, with the application window closed:
 
     ```
-    AutomatedPackaging.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
+    AppEngine.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
     ```
 
     | Option | What it does |
@@ -108,7 +108,7 @@ A build always ends with the worker turned off. The full log is `<workingDir>\Lo
 
 === "CLI"
 
-    `worker build` exits with code 0, and with `--json` the `result` is `Done`. Then run `AutomatedPackaging.Cli machines`. The new worker is in the list, with its image and target.
+    `worker build` exits with code 0, and with `--json` the `result` is `Done`. Then run `AppEngine.Cli machines`. The new worker is in the list, with its image and target.
 
     A failed build exits with code 2. The `AP-` code and the reason follow. See [Exit codes](command-line.md#exit-codes).
 
@@ -124,8 +124,8 @@ A build that fails or stops after step 3 **does not remove the machine that it m
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker remove PKGMGR-001
-    AutomatedPackaging.Cli worker remove PKGMGR-001 --confirm
+    AppEngine.Cli worker remove PKGMGR-001
+    AppEngine.Cli worker remove PKGMGR-001 --confirm
     ```
 
     Without `--confirm`, the command says what it found, and removes nothing.

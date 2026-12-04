@@ -21,7 +21,7 @@ The application and the service can stay open while you make a backup. Make a ba
 
     1. Open **Settings**, then **Configuration**.
     2. On the **Backup** card, click **Back up now…**.
-    3. Select the folder where the backup goes. The backup makes a new folder in it, named `AutomatedPackaging-backup-<date>-<time>`.
+    3. Select the folder where the backup goes. The backup makes a new folder in it, named `AppEngine-backup-<date>-<time>`.
 
     The card shows where the backup is, how many files it holds, and the size of the Prerequisites library in it.
 
@@ -30,7 +30,7 @@ The application and the service can stay open while you make a backup. Make a ba
     From an elevated prompt:
 
     ```
-    AutomatedPackaging.Cli backup E:\Backups\host-2026-11-21
+    AppEngine.Cli backup E:\Backups\host-2026-11-21
     ```
 
     The folder must not be there yet. With `--json`, the result is one object with `result` (`Made` or `Refused`), `folder`, `files`, `bytes`, `prerequisiteFiles`, `prerequisiteBytes`, `schemaVersion` and `said`.
@@ -41,7 +41,7 @@ The backup folder is closed: only Administrators, SYSTEM and Hyper-V Administrat
 
 A restore puts a backup in place on this host. It replaces the database, the configuration files that the backup has, the recipes and the Prerequisites library. It does not touch the passwords of the workers, the certificates or `agent-channel.json`, so on the same Windows each worker keeps working. The clock mark is never set back.
 
-What the restore replaces goes to a folder beside the data folder, named `Automated Packaging.before-restore-<date>-<time>`. Only administrators can open it. To undo a restore, copy its files back while the service is stopped.
+What the restore replaces goes to a folder beside the data folder, named `AppEngine.before-restore-<date>-<time>`. Only administrators can open it. To undo a restore, copy its files back while the service is stopped.
 
 === "GUI"
 
@@ -53,22 +53,22 @@ What the restore replaces goes to a folder beside the data folder, named `Automa
     4. Click **Check**. It reads the backup and this host, and tells what the restore would do. It changes nothing.
     5. Click **Restore**.
 
-    When the service runs and no job runs, **Restore** stops the service, restores the backup, and starts the service again. When a job runs, wait until it ends. To open the page without the application, start `AutomatedPackaging.PrepareHost.exe --restore`.
+    When the service runs and no job runs, **Restore** stops the service, restores the backup, and starts the service again. When a job runs, wait until it ends. To open the page without the application, start `AppEngine.PrepareHost.exe --restore`.
 
 === "CLI"
 
-    1. Stop the service: `Stop-Service AutomatedPackaging`.
+    1. Stop the service: `Stop-Service AppEngineService`.
     2. Close the application and every command line of the product.
     3. From an elevated prompt:
 
         ```
-        AutomatedPackaging.Cli restore E:\Backups\host-2026-11-21
-        AutomatedPackaging.Cli restore E:\Backups\host-2026-11-21 --confirm
+        AppEngine.Cli restore E:\Backups\host-2026-11-21
+        AppEngine.Cli restore E:\Backups\host-2026-11-21 --confirm
         ```
 
         The first command checks the backup and tells what the restore would do. The second restores it.
 
-    4. Start the service: `Start-Service AutomatedPackaging`.
+    4. Start the service: `Start-Service AppEngineService`.
 
     With `--json`, the result is one object. Its `result` is `Restored`, `NotConfirmed` or `Refused`. It also has `folder`, `problems`, `schemaVersion`, `setAside` and `said`. Each item of `workers` has `name`, `imageId` and `evidence`.
 
@@ -120,7 +120,7 @@ A move builds each worker again from media on the new host, with the settings fr
 === "CLI"
 
     ```
-    AutomatedPackaging.Cli worker build PKGMGR-W1125H2 --from-image img-1234567890ab
+    AppEngine.Cli worker build PKGMGR-W1125H2 --from-image img-1234567890ab
     ```
 
     The `machines` command and the **Workers** screen show the image IDs. The other options of `worker build` change the settings.

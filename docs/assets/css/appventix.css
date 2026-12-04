@@ -266,7 +266,7 @@ html {
   word-break: break-word;
 }
 
-/* The version menu of the Automated Packaging pages (overrides/main.html, BL-540). */
+/* The version menu of the AppEngine pages (overrides/main.html, BL-540). */
 .ap-version-menu {
   display: flex;
   align-items: center;

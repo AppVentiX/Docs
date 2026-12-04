@@ -6,7 +6,7 @@ The proxy is **off** until you turn it on. While it is off, a job with internet 
 
 ## How it works
 
-- The proxy runs in the service `AutomatedPackaging`. It listens on the address of the host on the internal switch, and only while a job uses it.
+- The proxy runs in the service `AppEngineService`. It listens on the address of the host on the internal switch, and only while a job uses it.
 - The job names the hosts. The proxy lets the worker of that job, and no other worker, reach those hosts. It refuses every other request.
 - The host finds the address of each name itself. It never connects to the host itself, to loopback or link-local addresses, or to the internal switch. It connects to an address on your network only for an entry that you mark `lan:`.
 - The proxy does not read the traffic. An HTTPS connection goes through as a tunnel. Nothing is kept.
@@ -21,14 +21,14 @@ The proxy is **off** until you turn it on. While it is off, a job with internet 
     2. On the **Worker internet** card, tick **Let jobs reach their internet hosts through this host**.
     3. Optional: change the **Port** (default 3128), the **Limit per job** (default 2048 MB and 30 minutes), or set an **Upstream proxy**.
     4. Click **Save worker internet**.
-    5. Run host preparation. The check **Host proxy reachable** adds the inbound firewall rule *Automated Packaging host proxy*. The rule lets only the service receive the port, on the internal address, from the internal subnet.
+    5. Run host preparation. The check **Host proxy reachable** adds the inbound firewall rule *AppEngine host proxy*. The rule lets only the service receive the port, on the internal address, from the internal subnet.
 
 === "CLI"
 
     The setting is on the Worker internet card of the application. After you turn it on, run host preparation from an elevated prompt:
 
     ```
-    AutomatedPackaging.PrepareHost.exe --apply
+    AppEngine.PrepareHost.exe --apply
     ```
 
     The check `product.proxy.allow` adds the firewall rule for the port.
@@ -57,7 +57,7 @@ The proxy refuses these entries: an address, a URL or a path, `*` alone, a wildc
     Give `--internet-host` one time for each entry:
 
     ```
-    AutomatedPackaging.Cli convert D:\Installers\setup.exe --internet-host download.example.com --internet-host "*.cdn.example.com"
+    AppEngine.Cli convert D:\Installers\setup.exe --internet-host download.example.com --internet-host "*.cdn.example.com"
     ```
 
 **A recipe** can hold the list in `internetHosts`. See [Recipes](recipes.md). A list in the job wins over the list in the recipe.
@@ -87,7 +87,7 @@ proxy: CONNECT www.7-zip.org:443 allowed to 89.167.91.206: 768 bytes up, 607658 
 proxy: The host proxy carried 6 request(s) and refused 4: 768 bytes up, 719179 bytes down.
 ```
 
-Windows sends requests of its own too. They show as refused lines and do not stop the job. One refused request for `proxy-settings-check.automatedpackaging.invalid` is the job's own: see below.
+Windows sends requests of its own too. They show as refused lines and do not stop the job. One refused request for `proxy-settings-check.appengine.invalid` is the job's own: see below.
 
 ## Limits
 
