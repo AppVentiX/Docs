@@ -205,7 +205,7 @@ The service button in the status bar shows **OK** after host preparation, also b
 
 The product makes one local account in each worker, `pkgbuilder`, when it builds the worker. It is an administrator of that worker only. The product signs in to the worker with it, and runs the installer and the capture there. The account does not exist on this host or in your domain.
 
-The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppventiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
+The build makes a random password for each worker. The product keeps it on this host, encrypted, in `%ProgramData%\AppVentiX\Automated Packaging\secrets`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can read that folder. If the password is lost, rebuild the worker.
 
 Normally, you do not need this account. `worker build --account` on the command line gives a worker a different account name.
 

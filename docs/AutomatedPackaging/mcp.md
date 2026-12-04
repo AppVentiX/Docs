@@ -178,7 +178,7 @@ The relay writes its message to the log of the client, not to the conversation. 
 
 | Message | What to do |
 |---|---|
-| The Automated Packaging host service does not answer. | In **Services**, make sure that **AppventiX Automated Packaging** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppventiX\Automated Packaging\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
+| The Automated Packaging host service does not answer. | In **Services**, make sure that **AppventiX Automated Packaging** runs. If it stops, read `<workingDir>\Logs\service-<date>.log`. When the working directory is not safe to use, the log is in `%ProgramData%\AppVentiX\Automated Packaging\logs`, and the service gives no worker tools. See "Running a job" in [Troubleshooting](troubleshooting.md#running-a-job) |
 | The host service closed the connection. | Four MCP clients can use the service at one time. Close a client that you do not use. `<workingDir>\Logs\service-<date>.log` gives the reason |
 | Windows refused the connection to the host service. | Add your account to **AppVentiX Packaging Operators**. Then sign out and sign in again |
 | Another program made the pipe, not the host service. | Stop. Another program uses the name of the channel of the service. Tell an administrator of the host |

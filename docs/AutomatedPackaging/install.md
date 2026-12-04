@@ -89,7 +89,7 @@ The working directory holds tens of gigabytes of media and all worker disks. **Y
 - It installs the application, the command line, the host preparation wizard and the MCP relay.
 - It adds the Windows service **AppventiX Automated Packaging**. The service runs every job.
 - It creates the local group **AppVentiX Packaging Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
-- It creates the data folder `%ProgramData%\AppventiX\Automated Packaging`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
+- It creates the data folder `%ProgramData%\AppVentiX\Automated Packaging`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
 
 If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file.
 
@@ -129,7 +129,7 @@ The application creates these folders under the working directory. It does this 
 
 Each folder that you fill has a `.what-goes-here.txt` note.
 
-The data folder `%ProgramData%\AppventiX\Automated Packaging` holds:
+The data folder `%ProgramData%\AppVentiX\Automated Packaging` holds:
 
 | File or folder | What it holds |
 |---|---|

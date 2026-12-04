@@ -60,7 +60,7 @@ Go to **Settings > Signing** and click **Generate a test certificate**.
 - The certificate goes into the computer store, with a key that cannot be exported. It is valid for two years.
 - It shows as **self-signed** on Settings and on the Build screen.
 
-When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppventiX\Automated Packaging\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
+When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppVentiX\Automated Packaging\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
 A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppventiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 

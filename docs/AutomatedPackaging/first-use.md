@@ -632,7 +632,7 @@ If the job fails, the **Jobs** screen says why and what to try. See [Running a j
 Use a different computer with Windows 11. An MSIX package installs for one user, and Windows keeps its files apart from other applications. Before that, the computer must trust the certificate. Only an administrator can say that, so step 3 and step 4 use two different windows.
 
 1. Copy the `.msix` file to it.
-2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppventiX\Automated Packaging\certificates`. Use PowerShell as administrator.
+2. Copy the `.cer` file of the test certificate to it. Its folder on the host is `C:\ProgramData\AppVentiX\Automated Packaging\certificates`. Use PowerShell as administrator.
 3. On the test machine, open PowerShell as administrator. Trust the certificate:
 
     ```powershell
