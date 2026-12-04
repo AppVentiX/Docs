@@ -300,7 +300,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 3, Media, asks about this. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, not in the way. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
-    **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. It is not a fault, and you do nothing about it now. A filter button does not hide it.
+    **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. When Apply does all of them, **NEXT STEPS** is not there. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 
     See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 

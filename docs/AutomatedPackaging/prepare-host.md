@@ -71,7 +71,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **Step 3, Media, asks about this. Or Settings > Media does it later.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
 
-    **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. It leaves out what Apply does with the media of page 3. For example, a complete release on page 3 removes the steps of the Windows media. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
+    **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. It leaves out what Apply does with the media of page 3. For example, a complete release on page 3 removes the steps of the Windows media. When no step is left, **NEXT STEPS** is not there. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
     **Hardware virtualisation** fails in a virtual machine without nested virtualization. The **Hyper-V role** is then not offered, and no restart is asked for. This check is only for Hyper-V on this host.
 
