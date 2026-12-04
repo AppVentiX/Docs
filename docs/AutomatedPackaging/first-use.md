@@ -250,7 +250,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     |---|---|---|
     | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line names the edition and the build | Nothing |
     | The release with **one ISO missing** | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
-    | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one |
+    | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO first |
     | **Not known yet**, with **reading** | The page reads the file now | Wait |
     | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or the product does not build its release | Do what the line says |
     | The release with **wrong** | Two Windows ISO files of one release | Remove one of them |
@@ -266,6 +266,8 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     ### Go on
 
     **Next** goes on when one release is complete, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for. Click **Next**.
+
+    After **Apply the changes** on page 8, this page takes no more changes. To add media after that, use **Settings > Media** in the application, or run host preparation again.
 
     ### Page 4: The hypervisor
 
@@ -298,7 +300,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 3, Media, asks about this. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, not in the way. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
-    **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It is not a fault, and you do nothing about it now. A filter button does not hide it.
+    **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 
     See [What happens to each line](prepare-host.md#what-happens-to-each-line). Click **Next**.
 
@@ -377,9 +379,11 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Apply is done
 
-    The table shows what the wizard did. If the page says "Some things are still in the way", read that list: each line says what you do.
+    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "Some things are still in the way", read that list: each line says what you do.
 
-    If the page asks you to sign out, do that after the wizard.
+    **NEXT STEPS** leaves out what the media rows did. A media row that did not work says what to do.
+
+    If the page asks you to sign out, do that after the wizard. If you apply again before the sign-out, the page says "This account is already in Hyper-V Administrators." This is not an error.
 
     Click **Next**.
 

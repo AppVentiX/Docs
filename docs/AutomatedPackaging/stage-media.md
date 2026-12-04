@@ -34,7 +34,7 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
     1. Go to **Settings > This host**, and click **Prepare this host…**.
     2. Go to page 5, **This host**. Find the row **Media**.
 
-    While no media and no tool are there, page 5 shows **NEXT STEPS** in place of the row.
+    While no media and no tool are there, page 5 shows **NEXT STEPS** in place of the row. **NEXT STEPS** leaves out what Apply does with the media of page 3.
 
     | The row **Media** says | Meaning |
     |---|---|
@@ -129,6 +129,7 @@ This is page 3 of host preparation. It only asks: nothing is copied on it. See [
 - The window shows the drives of the account that runs host preparation. If a network drive is not there, type the path of the share as the file name, for example `\\server\share`.
 - **Remove** takes a file off the list. The file stays on the disk.
 - **Apply the changes**, on page 8, copies the files into `_import\<release>` and prepares each complete release.
+- After **Apply the changes**, the page takes no more changes. To add media then, use **Settings > Media**, or run host preparation again.
 
 The page sorts the files into releases. A release or a group shows a badge:
 
@@ -136,7 +137,7 @@ The page sorts the files into releases. A release or a group shows a badge:
 |---|---|---|
 | **complete** | The Windows ISO and the Features on Demand ISO of the release are there | Nothing |
 | **one ISO missing** | One of the two is there | Add the other one, or add it later on **Settings > Media** |
-| **select a release** | A Features on Demand ISO does not tell its release. It is in the group **Features on Demand ISO without a release** | Select the release in **For release** |
+| **select a release** | A Features on Demand ISO does not tell its release. It is in the group **Features on Demand ISO without a release** | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one |
 | **reading** | The page reads the file now. It is in the group **Not known yet** | Wait. It can take a minute |
 | **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or the product cannot use its build. At a release: two Windows ISO files | Do what the line says. Remove the file that is wrong |
 
@@ -149,6 +150,8 @@ The page sorts the files into releases. A release or a group shows a badge:
 | The state **partway** | One of the two ISOs is prepared. The column of the other one says **missing** |
 | The state **ready** | Both ISOs are prepared |
 | "Scan and prepare needs the Windows ADK Deployment Tools. Get them in Software above." | On the row of the ADK, click **Download and install**. Then click **Look again** |
+| "Scan and prepare: there is nothing to prepare. Add ISO files first." | There is no release in the list. Click **Add ISO files…** |
+| "Scan and prepare: every release is ready. There is nothing to prepare." | Each release in the list is **ready**. **Scan and prepare…** is not available, and you do nothing |
 | **End of support** with a date | Microsoft stopped the updates of this release. The date is for the Enterprise and Education editions, and Windows 10 can have paid updates. For Windows Server, it is the end of the extended support. You can still build and use such a worker |
 
 The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it, with 2025-10-14.

@@ -34,12 +34,12 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     |---|---|---|
     | 1 | **What this will change** | Lists every change to the host that host preparation can make. Step 3, **Media**, asks what to get. Apply downloads it, copies the ISO files and prepares them, after the changes to this host |
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it. Apply puts the software and the ISO files of step 3 into these folders |
-    | 3 | **Media** | What the product gets: a tick for each download, files that you add, and the Windows ISO files of each release. Nothing is downloaded or copied on this page. **Next** waits for one complete release, or for **I add the media later**. See [The Media page](#the-media-page) |
+    | 3 | **Media** | What the product gets: a tick for each download, files that you add, and the Windows ISO files of each release. Nothing is downloaded or copied on this page. **Next** waits for one complete release, or for **I add the media later**. After **Apply the changes**, this page takes no more changes. See [The Media page](#the-media-page) |
     | 4 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
     | 5 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The page opens on **In the way** when something is in the way. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
-    | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what is still in the way. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**. Then it does the media rows, and **Stop** stops them |
+    | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what is still in the way. **Done** and **Did not take** count the media rows too. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**, without what the media rows do. Then it does the media rows, and **Stop** stops them |
     | 9 | **Result** | The end of host preparation. One sentence tells if this host can build a worker and run a job. **WHAT IS READY** lists what is ready and names each step that remains. **Open Automated Packaging** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
 
     !!! warning "Leave the settings of pages 4 and 6 at their defaults"
@@ -71,7 +71,7 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **Step 3, Media, asks about this. Or Settings > Media does it later.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
 
-    **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
+    **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. It leaves out what Apply does with the media of page 3. For example, a complete release on page 3 removes the steps of the Windows media. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
     **Hardware virtualisation** fails in a virtual machine without nested virtualization. The **Hyper-V role** is then not offered, and no restart is asked for. This check is only for Hyper-V on this host.
 
@@ -98,12 +98,14 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
     - **Add ISO files…** takes several files at once, of several releases. The page reads each file at once: it mounts the ISO and reads what it is. Its name does not count.
     - A moving bar shows on the release and at the bottom of the window while a file is read. **Next** waits until it is read.
     - The page sorts the files into releases, with a badge: **complete**, **one ISO missing**, **select a release**, **reading** or **wrong**.
-    - A Features on Demand ISO does not tell its release. It shows in the group **Features on Demand ISO without a release**: select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one.
+    - A Features on Demand ISO does not tell its release. It shows in the group **Features on Demand ISO without a release**: select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO before the Windows ISO.
     - A file that the product cannot use shows in the group **Cannot be used**, and the line says why. Two Windows ISO files of one release make that release **wrong**.
     - **Remove** takes a file off the list. The file stays on the disk.
     - Tick **I add the media later** to go on without ISO files. The **Result** page names the step, and **Settings > Media** shows it with a mark.
 
     **Next** goes on when one release is complete, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for.
+
+    After **Apply the changes**, **Back** to this page shows "Apply has run, so this page takes no more changes. To add media now, open Settings > Media in the application. Or run host preparation again." The buttons and ticks are then off. Apply plans its media rows once, when it starts.
 
     **What Apply does with the media.** After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works.
 
@@ -113,12 +115,16 @@ Host preparation is `AutomatedPackaging.PrepareHost.exe`, beside the application
 
     **Stop** stops the row that runs. What is complete stays. A row that did not run says **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
 
+    **Done** counts each media row that did work: a download, a copy or a preparation. **Did not take** counts each media row that did not work. A row that says **Already on this host.** counts as neither. **NEXT STEPS** leaves out what the media rows did. A row that did not work keeps its step, and the row says what to do.
+
     ### After Apply
 
     | The Apply page says | Do this |
     |---|---|
     | "This machine has to restart before they take effect…" | Click **Restart now**. It waits while the media runs, or click **Stop** first. The wizard keeps your media choices in `wizard-media-choices.json` in the data folder. It opens again at your next sign-in, on the Apply page, and says "The changes from before the restart are in place. Apply goes on with the media that you chose." Click **Apply the changes** again: what is done already is not done again. Set again any value that you changed on the other pages |
     | "Sign out and sign in again before you run a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
+    | "This account is already in Hyper-V Administrators. It does not take effect until it signs out and back in…" | You applied again before the sign-out. This is not an error. Sign out of Windows and sign in again |
+    | "This page did 2 of the media steps below and changed nothing else on this host…" | Apply found no change to make to this host, and did only the media rows. Read the media rows and **NEXT STEPS** |
     | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
     | "This host is prepared. Close the Automated Packaging window and open it again…" | Click **Next**: the **Result** page tells what is ready and what remains. Do the items of **NEXT STEPS** in their order, on **Settings > Media**. A build is refused until they are done |
     | "This host is ready. Close the Automated Packaging window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
