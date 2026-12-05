@@ -174,7 +174,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The bar at the top shows the nine pages. The top right corner shows, for example, "Step 1 of 9". A tick marks each page behind you. **This host** has its own mark:
 
-    - A blue circular arrow: **Apply the changes** puts right what is in the way.
+    - A blue circular arrow: **Apply the changes** puts right what needs action.
     - An orange warning mark: something needs you.
     - After **Apply the changes**, a tick when nothing is left, or a red cross when a change failed. A blue circular arrow shows that the restart or the sign-in settles the rest.
 
@@ -207,7 +207,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Tick the software
 
-    Each row is a program that the product does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A program that is on this host already shows its state and has no tick. The ticks start off.
+    Each row is a program that the product does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**, until you tick its download or add its files. The line at the bottom of the window names each program that is left. A program that is on this host already shows its state and has no tick. The ticks start off.
 
     | Row | Required | What you do |
     |---|---|---|
@@ -249,7 +249,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | The page shows | Meaning | Do this |
     |---|---|---|
     | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line names the edition and the build | Nothing |
-    | The release with **one ISO missing** | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
+    | The release with a red **Action needed** and a line that names the missing ISO | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
     | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO first |
     | **Not known yet**, with **reading** | The page reads the file now | Wait |
     | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or the product does not build its release | Do what the line says |
@@ -292,13 +292,13 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The product now checks this computer: Windows, Hyper-V, memory, disk space, folders, certificates and firewall. Each line is one check. The buttons above the list filter it:
 
-    - **In the way:** this stops the product. Something must change.
+    - **Needs action:** this stops the product. Something must change.
     - **Worth knowing:** the product can work, but look at it.
     - **Fine:** nothing to do.
 
-    The page opens on **In the way** when something is in the way, and on **All** when nothing is.
+    The page opens on **Needs action** when something needs action, and on **All** when nothing does.
 
-    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 3, Media, asks about this. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, not in the way. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 3, Media, asks about this. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, and needs no action. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
     **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. When Apply does all of them, **NEXT STEPS** is not there. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 

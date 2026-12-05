@@ -80,7 +80,8 @@ Enter the **Password**. The **Test** step saves the credentials for this share, 
 Where the credentials are used:
 
 - The product uses them for an export, **Export again**, **Retry signing**, **Sign for release**, **Check location** and **Free up space**. It uses them only for the share that they were saved for.
-- The connection is the export's own. Other jobs and other parts of the service cannot use it.
+- Windows connects to the share with them for the time of the export, and keeps that sign-in for some minutes after it. In that time, all programs in the same Windows session reach that server with this account: the service's own account, or your elevated programs. Other shares of that server count too.
+- Windows allows one account for each server in a session. When this host is already connected to that server with another account, the export stops and says so (error 1219). Wait some minutes, or close the other connection, then try again.
 - Each job uses them, whoever started it: the window, the command line, the Scheduler or an AI agent. No command and no AI agent can read them or change them.
 - The product refuses them on a DFS path, because Windows would send them to the server that the DFS link names. Enter the path of the share on its own server, `\\server\share`.
 - Windows ignores such credentials for a share of this host itself. For that share, the computer account counts. Use the local path instead.

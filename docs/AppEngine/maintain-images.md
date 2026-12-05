@@ -125,6 +125,8 @@ Click **Update** on the card of the worker, then **Rebuild from media…** in th
 
 Removing deletes the machine and its disks, and forgets the worker. If no other worker is built from the image, the image record goes too. You cannot undo a removal.
 
+Removing also deletes the files that Hyper-V wrote in the worker's folder, for example a `Memory.dmp` after a guest error. Then it deletes the folder. When the folder holds a file that Hyper-V did not write, the product does not delete that file. The folder stays, and the result and the log name the folder and the files. Examine the files, then delete the folder. **Incomplete machines** does the same.
+
 === "GUI"
 
     1. On the **Workers** screen, click **Remove…** on the card of the worker.

@@ -556,9 +556,6 @@ the folder has it too.
 
 - **Checks.** AppEngine compares the `.appgo` file with the one that the job built. It does not open the
   file. If the check does not pass, the job is **Built, not exported**.
-- **An earlier export** from version 0.2.85 to 0.2.89 has the files from the `.appgo` file. It stays as it is. A new
-  export to that folder adds the `.appgo` file. Remove the earlier files yourself. **Free up space** keeps the `.appgo`
-  file of such a job in the output folder.
 - The job and **Free up space** name the `.appgo` file as the exported package. In the JSON answer of `convert`,
   `exportPath` is that file.
 

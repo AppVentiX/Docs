@@ -22,7 +22,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     | Mark at **This host** | Meaning |
     |---|---|
-    | Blue circular arrow | **Apply the changes** puts right what is in the way |
+    | Blue circular arrow | **Apply the changes** puts right what needs action |
     | Orange warning mark | Something needs you |
     | Tick, after **Apply the changes** | Nothing is left |
     | Red cross, after **Apply the changes** | A change failed |
@@ -36,10 +36,10 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it. Apply puts the software and the ISO files of step 3 into these folders |
     | 3 | **Media** | What the product gets: a tick for each download, files that you add, and the Windows ISO files of each release. Nothing is downloaded or copied on this page. **Next** waits for one complete release, or for **I add the media later**. After **Apply the changes**, this page takes no more changes. See [The Media page](#the-media-page) |
     | 4 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
-    | 5 | **This host** | All checks, in two tables. Filter on **In the way**, **Worth knowing** or **Fine**. The page opens on **In the way** when something is in the way. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
+    | 5 | **This host** | All checks, in two tables. Filter on **Needs action**, **Worth knowing** or **Fine**. The page opens on **Needs action** when something needs action. The last column says what happens to each item. **Re-read this host** reads the host again. **Listener port** fails when another program listens on the port of the listener, `8443` by default |
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
-    | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what is still in the way. **Done** and **Did not take** count the media rows too. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**, without what the media rows do. Then it does the media rows, and **Stop** stops them |
+    | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what still needs action. **Done** and **Did not take** count the media rows too. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**, without what the media rows do. Then it does the media rows, and **Stop** stops them |
     | 9 | **Result** | The end of host preparation. One sentence tells if this host can build a worker and run a job. **WHAT IS READY** lists what is ready and names each step that remains. **Open AppEngine** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
 
     !!! warning "Leave the settings of pages 4 and 6 at their defaults"
@@ -64,10 +64,10 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | "Nothing to do." | The check passes |
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
     | "The restart settles this. Then apply the changes again." | Nothing now. Apply, restart, and apply again |
-    | "Step 3, Media, asks about this. Or Settings > Media does it later." | A next step, not in the way. The item has a blue information mark. Apply does it with the media that you give on page 3. Or you do it later on **Settings > Media** |
+    | "Step 3, Media, asks about this. Or Settings > Media does it later." | A next step, not an action now. The item has a blue information mark. Apply does it with the media that you give on page 3. Or you do it later on **Settings > Media** |
     | "Needs you: the wizard cannot do this." | Repair it yourself. Read the item: it says how. Then click **Re-read this host** |
 
-    At the first run, many items are in the way. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
+    At the first run, many items need action. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **The restart settles this. Then apply the changes again.** They do not need you.
 
     On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **Step 3, Media, asks about this. Or Settings > Media does it later.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
 
@@ -81,7 +81,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/wizard-media-page.png)
 
-    **Software.** One row for each program that the product does not include. Each row shows **Required** or **Optional**, what Apply does with it, where it comes from, and a **Licence terms** link. A program that is on this host already shows its state and has no tick. The ticks start off.
+    **Software.** One row for each program that the product does not include. Each row shows **Required** or **Optional**, what Apply does with it, where it comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**. It stays red until you tick its download or add its files. The line at the bottom of the window names each program that is left. **Next** does not wait for the programs, but a worker build or a job needs them. A program that is on this host already shows its state and has no tick. The ticks start off.
 
     | Row | Required | On the page |
     |---|---|---|
@@ -93,11 +93,11 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
-    **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release.
+    **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release. The heading shows a red **Action needed** until one release is complete or you tick **I add the media later**. Then it shows a green **Required**. **Next** waits for the same.
 
     - **Add ISO files…** takes several files at once, of several releases. The page reads each file at once: it mounts the ISO and reads what it is. Its name does not count.
     - A moving bar shows on the release and at the bottom of the window while a file is read. **Next** waits until it is read.
-    - The page sorts the files into releases, with a badge: **complete**, **one ISO missing**, **select a release**, **reading** or **wrong**.
+    - The page sorts the files into releases, with a badge: **complete**, a red **Action needed** with the name of the missing ISO, **select a release**, **reading** or **wrong**.
     - A Features on Demand ISO does not tell its release. It shows in the group **Features on Demand ISO without a release**: select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO before the Windows ISO.
     - A file that the product cannot use shows in the group **Cannot be used**, and the line says why. Two Windows ISO files of one release make that release **wrong**.
     - **Remove** takes a file off the list. The file stays on the disk.
@@ -125,13 +125,13 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | "Sign out and sign in again before you run a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
     | "This account is already in Hyper-V Administrators. It does not take effect until it signs out and back in…" | You applied again before the sign-out. This is not an error. Sign out of Windows and sign in again |
     | "This page did 2 of the media steps below and changed nothing else on this host…" | Apply found no change to make to this host, and did only the media rows. Read the media rows and **NEXT STEPS** |
-    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL IN THE WAY**. Repair each item, then apply again |
+    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL NEEDS ACTION**. Repair each item, then apply again |
     | "This host is prepared. Close the AppEngine window and open it again…" | Click **Next**: the **Result** page tells what is ready and what remains. Do the items of **NEXT STEPS** in their order, on **Settings > Media**. A build is refused until they are done |
     | "This host is ready. Close the AppEngine window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 
     The **Result** page removes `wizard-media-choices.json`. If the wizard cannot use the file after the restart, it opens on the Media page and tells why. Add the media again there, or later on **Settings > Media**.
 
-    **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They are not in the way.
+    **SETTLED BY THE RESTART**, or **SETTLED BY THE SIGN-IN**, lists the checks that wait only for it. **Waits** counts them. They need no action.
 
     Below the result, the Apply page says what host preparation did with the service **AppventiX AppEngine**:
 

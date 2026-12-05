@@ -80,7 +80,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `explain <code> [--json]` | Explains an error code, for example `AP-PK-005`: its title, the cause and what to do. It needs an elevated prompt, because the product reads the edition from the data folder. Trial, Basic and Pro |
 | `support-bundle [--job <job-id>]... [--json]` | Writes one redacted file for AppventiX support, as **Settings > Diagnostics** does. Name 10 jobs at most; without `--job`, it holds the newest failed job. It shows where the file is. The product does not send it. A Diagnostics command |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |
-| `version` | Shows the version, for example `v1.0.0`. A version for tests also says `(Internal build)`. Also `--version` |
+| `version` | Shows the version, for example `v1.0.0`. Also `--version` |
 
 ## Options for convert and check
 
