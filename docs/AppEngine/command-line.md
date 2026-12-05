@@ -22,7 +22,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 
 ## Commands
 
-**The edition decides which commands run.** The Free edition has the Diagnostics commands: `status`, `jobs`, `log`, `explain` and `support-bundle`, and `help`, `version`, `recipe validate` and `restore`. Trial, Basic and Pro have every command. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
+**The edition decides which commands run.** The Free edition has the Diagnostics commands, which collect for support: `status`, `jobs` and `support-bundle`. It also has `help`, `version`, `recipe validate` and `restore`, which no edition limits. Trial, Basic and Pro have every command, also `log`, `explain` and `backup`. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
 
 | Command | What it does |
 |---|---|
@@ -76,8 +76,8 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `export show [--json]` | Shows each export location of the list on **Settings > Export**: its name, its address and whether it is a default. It also shows whether credentials of its share are saved. For Azure Blob it shows when the certificate of its connection ends. It shows no user name and no password. `--json` gives `locations`, `exportByDefault` and `removeExportedPackages`. See [Export packages](export.md) |
 | `export check [--json]` | Has the service do at each export location what an export does, as **Check location** on **Settings > Export** does. The exit code is 0 when the service can write to each location. No command adds a location or sets credentials: use the window |
 | `jobs [--limit <n>] [--json]` | Lists the newest jobs on this host: ID, state, when it was created, application and version, and the failure code. `--limit` is from 1 to 100; the default is 20. A Diagnostics command. Changes nothing |
-| `log <job-id> [--json]` | Shows the last 8000 characters of the log of a job. A Diagnostics command. Changes nothing |
-| `explain <code> [--json]` | Explains an error code, for example `AP-PK-005`: its title, the cause and what to do. Needs no elevation. A Diagnostics command |
+| `log <job-id> [--json]` | Shows the last 8000 characters of the log of a job. Trial, Basic and Pro. Changes nothing |
+| `explain <code> [--json]` | Explains an error code, for example `AP-PK-005`: its title, the cause and what to do. It needs an elevated prompt, because the product reads the edition from the data folder. Trial, Basic and Pro |
 | `support-bundle [--job <job-id>]... [--json]` | Writes one redacted file for AppventiX support, as **Settings > Diagnostics** does. Name 10 jobs at most; without `--job`, it holds the newest failed job. It shows where the file is. The product does not send it. A Diagnostics command |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |
 | `version` | Shows the version, for example `v1.0.0`. A version for tests also says `(Internal build)`. Also `--version` |

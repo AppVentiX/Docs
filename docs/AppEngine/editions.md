@@ -37,12 +37,12 @@ Application packs add applications to Basic or Pro, and they stack. A worker add
 
 ## Diagnostics
 
-Every edition has the Diagnostics tools, so that support can ask for a log or a support file:
+Every edition has the Diagnostics tools. They collect for support, so that support can ask for a support file:
 
-- On the [command line](command-line.md): `status`, `jobs`, `log`, `explain` and `support-bundle`. Also `help`, `version`, `recipe validate` and `restore`.
-- On [MCP](mcp.md): `service_status`, `product_status`, `list_jobs`, `job_status`, `job_log`, `explain_code` and `collect_support_bundle`.
+- On the [command line](command-line.md): `status`, `jobs` and `support-bundle`. No edition limits `help`, `version`, `recipe validate` and `restore`.
+- On [MCP](mcp.md): `service_status`, `product_status`, `list_jobs`, `job_status` and `collect_support_bundle`.
 
-Free has the Diagnostics commands of the command line only. Basic has all commands. Free and Basic have the Diagnostics tools of MCP only. An AI agent sees all the tools in every edition. A tool that the edition does not include is refused when the agent calls it, and the message names the editions that include it.
+Free has the Diagnostics commands of the command line only. Basic has all commands, also `log`, `explain` and `backup`. Free and Basic have the Diagnostics tools of MCP only. `job_log` and `explain_code` are in Trial and Pro. An AI agent sees all the tools in every edition. A tool that the edition does not include is refused when the agent calls it, and the message names the editions that include it.
 
 ## At the limit
 

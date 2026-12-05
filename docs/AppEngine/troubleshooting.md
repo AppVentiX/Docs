@@ -188,11 +188,11 @@ This is the short list. [Error codes](error-codes.md) has every code, with its c
 | `AP-SG-014` | An AI agent's job signed with a test certificate. The product does not export it. Use **Sign for release…** on the **Jobs** screen |
 | `AP-VF-004` | The certificate is not trusted on the target. The package is correct |
 
-On MCP, the tool `explain_code` gives the cause and remedy of each code.
+On MCP, the tool `explain_code` gives the cause and remedy of each code. It is in Trial and Pro.
 
 ## The support information
 
-**Settings > Diagnostics > Collect support information** writes one redacted zip file. See [Settings](settings.md#diagnostics). Read it, then send it with a problem report. Add the `Collected files` folder of the job when the problem is in a job.
+**Settings > Diagnostics > Collect support information** writes one redacted zip file. See [Settings](settings.md#diagnostics). Read it, then send it with a problem report. It has the log of the installer and of the packaging tool of each job that you tick. Other files that a job collected for you do not go in: add them yourself when necessary.
 
 The product writes one file at a time. The folder keeps the newest five files and removes older ones. A log larger than 8 MB goes in with its last 8 MB only, and the file says so.
 

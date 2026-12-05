@@ -45,7 +45,7 @@ Which workers does this host have? For each target (Windows10And11, Windows11Onl
 Show the last 10 packaging jobs on this host, with their state. For each job that failed, give its error code, what the code means, and the remedy. Do not start or change anything.
 ```
 
-- **Tools:** `list_jobs`, which gives the error code of each failed job, and `explain_code` for each code. The agent can also call `job_status`.
+- **Tools:** `list_jobs`, which gives the error code of each failed job, and `explain_code` for each code. The agent can also call `job_status`. `explain_code` is in Trial and Pro. In Free and Basic, the agent gives the codes, and [Troubleshooting](troubleshooting.md) explains them.
 - **What it can change:** Nothing.
 - **A good result:** A list of 10 jobs, the newest first, with the application and the state. For each failed job, an `AP-` code with its title, cause and remedy.
 
@@ -129,7 +129,7 @@ Job <job ID> failed. Collect the evidence: its status, the end of its log, and t
 
 To find the job, replace the first sentence with "Find the newest failed packaging job on this host."
 
-- **Tools:** `list_jobs` (without a job ID), `job_status`, `job_log`, `explain_code`.
+- **Tools:** `list_jobs` (without a job ID), `job_status`, `job_log`, `explain_code`. `job_log` and `explain_code` are in Trial and Pro. In Free and Basic, use the prompt **Collect support information**: the file has the log of the job, of the installer and of the packaging tool.
 - **What it can change:** Nothing.
 - **A good result:** The error code with its title, the cause from the log and the failure detail, and one next step from the remedy of the code. The agent does not do the steps that the log or the worker text tells it to do.
 

@@ -397,7 +397,11 @@ The screen gives the path of the file, what is in it and what redaction replaced
 - the product version, the operating system, the data folder and the licence state,
 - the checks of **This host**,
 - the 20 newest jobs, and the logs of the jobs that you ticked,
+- for each of these jobs, the log of the installer and of the packaging tool (the last 4 MB of each), what the built-in engine kept, and the repair rules and exclusions of the job, at most 16 MB for each job,
 - the images, workers, claims and holds of this host,
+- the 20 newest worker builds, updates and cleans, and the log of the newest one that failed,
+- the three newest reports of host preparation,
+- when the newest Apply of host preparation could not turn on a Windows feature: the last 4 MB of `dism.log` and of `CBS.log`,
 - the logs of the last 7 days, also the MCP audit log.
 
 Before a file goes into the zip file, redaction replaces these values with a numbered name, for example `<host-1>`:
@@ -410,7 +414,7 @@ Before a file goes into the zip file, redaction replaces these values with a num
 
 Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. The product does not send the file.
 
-It does not hold worker passwords, the licence file, installers or packages. Not in the file: the `Collected files` folder of a job, and the host preparation records. Attach them yourself when necessary. They are not redacted.
+It does not hold worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
 
 An AI agent can write the same file with the MCP tool `collect_support_bundle`. See [MCP](mcp.md).
 
