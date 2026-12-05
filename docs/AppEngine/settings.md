@@ -11,7 +11,7 @@ The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a
 | **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
 | **Media** | The software that the product does not ship, and the Windows releases: see [Media](#media) |
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
-| **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-packaging-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
+| **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-appengine-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
 | **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
 | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
