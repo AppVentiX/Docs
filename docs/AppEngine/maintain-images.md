@@ -87,6 +87,7 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 **Pause** puts a worker in maintenance mode. The job planner gives it no new job until you resume it. Pause changes nothing on the machine, and you can undo it.
 
 - A job that runs on the worker continues to its end. The chip shows **Busy** until then, and **Paused** after.
+- In Free, and for 30 days after a paid licence ends, one worker is out of maintenance. **Resume** on a second worker is refused (`AP-LC-016`), and the **Workers** screen says why. See [Editions](editions.md#workers-at-the-same-time).
 - **Update**, **Revert**, **Retire**, **Rebuild from media…** and **Remove…** stay available.
 - A job for the target goes to another free worker. When no other worker is free, the job waits in the queue. It starts when you resume the worker.
 - The worker stays paused when the product or the host starts again, and after an update or a revert. A rebuild or a removal ends the pause.
