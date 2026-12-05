@@ -17,7 +17,7 @@ AppventiX AppEngine has four editions: **Free**, **Trial**, **Basic** and **Pro*
 | **Command line** | Diagnostics | All commands | All commands | All commands |
 | **MCP** | Diagnostics | MCP Automation (all tools) | Diagnostics | MCP Automation (all tools) |
 | **Export targets** | All | All | All | All |
-| **Licence term** | No licence | 30 days, no grace period | Subscription or perpetual with maintenance | Subscription or perpetual with maintenance |
+| **Licence term** | No licence | 30 days, no grace period | Subscription, with an end date | Subscription, with an end date |
 | **Installation ID** | Not used | The licence names it | The licence names it | The licence names it |
 
 Application packs add applications to Basic or Pro, and they stack. A worker add-on adds one worker. An add-on is a new licence file for the same installation ID and end date.
@@ -83,7 +83,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 - A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days it uses one worker, does one operation at a time, and builds new versions of its applications only: a job for a new application does not start (`AP-LC-010`).
 - A trial has no grace period. The day after its end date, the product works as the Free edition.
 - After the grace period, the product works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. Choose the three [active applications](#active-applications-in-free).
-- A licence for another installation (`AP-LC-008`), one that names no installation (`AP-LC-009`, except a trial), one for an edition that this version does not know (`AP-LC-015`) and a trial of more than 60 days, or one signed with the trial key that is not a trial licence (`AP-LC-017`), are not installed. If such a file is in the data folder, the product works as the Free edition.
+- A licence for another installation (`AP-LC-008`), one that names no installation (`AP-LC-009`, except a trial), one for an edition that this version does not know (`AP-LC-015`), a trial of more than 60 days or one signed with the trial key that is not a trial licence (`AP-LC-017`), and one with no end date (`AP-LC-018`) are not installed. If such a file is in the data folder, the product works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.
 
 See [Licence](index.md#licence) for the installation ID and how to install a licence.
