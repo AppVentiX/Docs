@@ -84,7 +84,7 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 The product has four editions: **Free**, **Trial**, **Basic** and **Pro**. With no licence installed, the product is the Free edition: two applications, one job at a time and one worker image. See [Editions](editions.md) for what each edition allows, how applications count, and what happens at a limit and at expiry.
 
-**A licence is for one installation.** At its first start, the product makes an **installation ID**. Send this ID when you order a licence: the licence names it, and works on this installation only. A licence for another ID is refused with `AP-LC-008`, and one that names no ID with `AP-LC-009`. A restore from a backup brings back the ID of the backup, with its licence.
+**A licence is for one installation.** At its first start, the product makes an **installation ID**. Send this ID when you order a licence: the licence names it, and works on this installation only. A licence for another ID is refused with `AP-LC-008`, and one that names no ID with `AP-LC-009`. Only a trial may name no ID: it then works on any installation, for the 7 to 60 days that it runs. A restore from a backup brings back the ID of the backup, with its licence.
 
 === "GUI"
 

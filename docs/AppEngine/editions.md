@@ -62,7 +62,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 - A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period).
 - A trial has no grace period. The day after its end date, the product works as the Free edition.
 - After the grace period, the product works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. The two applications that had their first package earliest keep their places.
-- A licence for another installation (`AP-LC-008`), one that names no installation (`AP-LC-009`), one for an edition that this version does not know (`AP-LC-015`) and one signed with the trial key that is not a trial licence (`AP-LC-017`) are not installed. If such a file is in the data folder, the product works as the Free edition.
+- A licence for another installation (`AP-LC-008`), one that names no installation (`AP-LC-009`, except a trial), one for an edition that this version does not know (`AP-LC-015`) and a trial of more than 60 days, or one signed with the trial key that is not a trial licence (`AP-LC-017`), are not installed. If such a file is in the data folder, the product works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.
 
 See [Licence](index.md#licence) for the installation ID and how to install a licence.

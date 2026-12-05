@@ -86,7 +86,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
     - **Workers**: the jobs that run now, against the limit. For example `2 of 4 running (Pro 3 + 1)`.
     - **Worker images**, in Free only: for example `1 of 1`.
     - The **installation ID**, with **Copy**. Send it when you order a licence.
-    - **Install licence…** installs a licence file. A file for another installation (`AP-LC-008`), with no installation (`AP-LC-009`), for an edition that this version does not know (`AP-LC-015`), or signed with the trial key and not a trial licence (`AP-LC-017`) is not installed. The licence that you had stays.
+    - **Install licence…** installs a licence file. A file for another installation (`AP-LC-008`), with no installation (`AP-LC-009`, except a trial), for an edition that this version does not know (`AP-LC-015`), or a trial of more than 60 days or signed with the trial key and not a trial licence (`AP-LC-017`) is not installed. The licence that you had stays.
 
 === "CLI"
 
