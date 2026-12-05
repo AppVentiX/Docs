@@ -143,7 +143,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
     The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 
-    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: maintenance lapsed", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
+    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
 
 === "CLI"
 

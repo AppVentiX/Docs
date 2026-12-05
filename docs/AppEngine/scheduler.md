@@ -4,7 +4,7 @@ The Scheduler watches applications in the WinGet community catalogue. When a new
 
 An item of the Scheduler is one WinGet package, with the installer to use, and the whole form of the **Build** screen. A direct build and a scheduled item are the same build. A build goes to the queue at once. An item goes later, and again for each new version. Each job builds the form as it was saved. A new version keeps the name and the package identity. Its version is the version of the installer, always above the version built before.
 
-A scheduled job counts toward the applications of the edition, as every other job, and so does a vendor MSIX or APPX that the Scheduler tests and exports. The Free edition has two scheduled items. See [Editions](editions.md).
+A scheduled job counts toward the applications of the edition, as every other job, and so does a vendor MSIX or APPX that the Scheduler tests and exports. The Free edition has three scheduled items. In Free, an item for a new application holds a place until its first successful package. See [Editions](editions.md).
 
 ## Find a package and build it once
 
