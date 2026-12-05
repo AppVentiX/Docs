@@ -17,8 +17,8 @@ AppventiX AppEngine has four editions: **Free**, **Trial**, **Basic** and **Pro*
 | **Command line** | Diagnostics | All commands | All commands | All commands |
 | **MCP** | Diagnostics | MCP Automation (all tools) | Diagnostics | MCP Automation (all tools) |
 | **Export targets** | All | All | All | All |
-| **Licence term** | No licence | 30 days, no grace period | Subscription, with an end date | Subscription, with an end date |
-| **Installation ID** | Not used | The licence names it | The licence names it | The licence names it |
+| **Licence term** | No licence | 7, 14, 30 or 60 days, no grace period | Subscription, with an end date | Subscription, with an end date |
+| **Installation ID** | Not used | The licence names it, or none: then any installation | The licence names it | The licence names it |
 
 Application packs add applications to Basic or Pro, and they stack. A worker add-on adds one worker. An add-on is a new licence file for the same installation ID and end date.
 
