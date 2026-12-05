@@ -13,6 +13,8 @@ A backup keeps the job history and the settings of a host. Use it to restore the
 
 A backup holds no secrets. Nothing in it can sign a package or log on to a worker. The job history names your applications and publishers, so keep the backup where only administrators can read it.
 
+Every edition, Free included, can make a backup and restore it. A restore keeps the applications that the edition counts on this installation: when the backup has the same installation ID, the applications counted here since the backup stay counted. A restore never gives a place back. See [Editions](editions.md).
+
 ## Make a backup
 
 The application and the service can stay open while you make a backup. Make a backup by hand: the product does not make one on a schedule.
