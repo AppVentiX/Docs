@@ -103,7 +103,7 @@ Before it signs, the product shows the certificate and its thumbprint, the publi
     Exit code 0 when the package is signed, 1 when it is refused or not confirmed.
 
     When it refuses, the reason is in `problems` and `detail` is `null`. The text output shows the reason
-    one time, under "Standing in the way:". `resign` does the same.
+    one time, under "Needs action:". `resign` does the same.
 
 Only one Sign for release runs for a job at a time, in the application or on the command line. A second one stops and signs nothing.
 

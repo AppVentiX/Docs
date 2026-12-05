@@ -21,7 +21,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     When you open the Workers screen, it reads the staged media for the **Build a worker** window again. Meanwhile the window shows **Reading the staged media…**, and **Build image** waits.
 
-    Click **Build image**, at the bottom of the window. If something is in the way, the window shows each problem at the left of the button before anything starts.
+    Click **Build image**, at the bottom of the window. If something needs action, the window shows each problem at the left of the button before anything starts.
 
     A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it says "Build image waits for the step above." With no worker yet, the **Workers** screen names the same step. When nothing remains, it offers **Build a worker…**.
 

@@ -212,7 +212,7 @@ AppEngine.Cli status <batch-id> --wait
 | Code | Meaning |
 |---|---|
 | 0 or 1 | For `status` with no ID: 0 when the service is OK and no line failed, 1 when it is not. A warning alone gives 0 |
-| 0 | Built. For `check`: nothing is in the way. For `inspect`: the installer was read. For a worker or image command: done |
+| 0 | Built. For `check`: nothing needs action. For `inspect`: the installer was read. For a worker or image command: done |
 | 1 | Refused before anything started. The reasons follow, one on each line. For `inspect`: the installer could not be read. Also `worker remove` without `--confirm` |
 | 2 | The job or the command ran and failed. The `AP-` code and the detail follow |
 | 3 | Cannot run here: not elevated, the service does not run, or the host cannot run jobs yet. A worker or image command also stops here while the window or another command line is open. Each command that uses the working directory also stops here when the working directory is not safe to use |
@@ -246,7 +246,7 @@ With `--json`, the standard output holds one object and nothing else:
 
 | Field | Meaning |
 |---|---|
-| `result` | `Built`, `NotExported`, `ExportIncomplete`, `Ready` (a `check` with nothing in the way), `Refused`, `Failed`, `Cancelled` or `CannotRunHere` |
+| `result` | `Built`, `NotExported`, `ExportIncomplete`, `Ready` (a `check` with nothing that needs action), `Refused`, `Failed`, `Cancelled` or `CannotRunHere` |
 | `exported` | `null` when the job did not export, `true` when the package reached the Content Store, `false` when it did not |
 | `exportPath` | The file in the Content Store, when `exported` is `true`. For an AppGo package, it is the `.appgo` file |
 | `package` | The package in the output folder. `null` when the package was removed from the output folder after the export |

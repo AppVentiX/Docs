@@ -125,7 +125,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | "Sign out and sign in again before you run a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
     | "This account is already in Hyper-V Administrators. It does not take effect until it signs out and back in…" | You applied again before the sign-out. This is not an error. Sign out of Windows and sign in again |
     | "This page did 2 of the media steps below and changed nothing else on this host…" | Apply found no change to make to this host, and did only the media rows. Read the media rows and **NEXT STEPS** |
-    | "Some things are still in the way, and each one below says what to do about it." | Read **STILL NEEDS ACTION**. Repair each item, then apply again |
+    | "Some things still need action, and each one below says what to do about it." | Read **STILL NEEDS ACTION**. Repair each item, then apply again |
     | "This host is prepared. Close the AppEngine window and open it again…" | Click **Next**: the **Result** page tells what is ready and what remains. Do the items of **NEXT STEPS** in their order, on **Settings > Media**. A build is refused until they are done |
     | "This host is ready. Close the AppEngine window and open it again…" | Close the application and start it again. It reads `agent-channel.json` and `media.json` only when it starts |
 

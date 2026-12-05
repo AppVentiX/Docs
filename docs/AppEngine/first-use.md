@@ -379,7 +379,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Apply is done
 
-    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "Some things are still in the way", read that list: each line says what you do.
+    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "Some things still need action", read that list: each line says what you do.
 
     **NEXT STEPS** leaves out what the media rows did. A media row that did not work says what to do.
 
