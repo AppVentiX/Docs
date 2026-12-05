@@ -1,6 +1,6 @@
 # Install
 
-The installer is `AppEngine-<version>.msi`. It installs the program to `%ProgramFiles%\AppventiX\AppEngine`, always.
+The installer is `AppventiX-AppEngine-<version>.msi`. It installs the program to `%ProgramFiles%\AppventiX\AppEngine`, always.
 
 ## Before you start: two runtimes
 
@@ -18,7 +18,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
 
 === "GUI"
 
-    1. Start `AppEngine-<version>.msi`.
+    1. Start `AppventiX-AppEngine-<version>.msi`.
     2. Read the welcome page and accept the licence.
     3. On the folder page, select the **working directory**. The default is `C:\AppEngine`.
     4. On the **Improvement data** page, select **Off**, **Minimal** or **All**. Off is selected. See [Improvement data](settings.md#improvement-data).
@@ -38,7 +38,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     Install with no user interface. Give the working directory with `WORKINGDIR`:
 
     ```
-    msiexec /i AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine
     ```
 
     Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AppEngine`.
@@ -50,7 +50,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     `OPERATORS` adds accounts to **AppventiX AppEngine Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
 
     ```
-    msiexec /i AppEngine-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
     ```
 
     - Start it elevated or as SYSTEM (Intune, Configuration Manager). An approval during the installation is not sufficient: the value is then not used.

@@ -557,7 +557,7 @@ A value that is not one of these reads as Off. Set the value with Group Policy P
 **A silent install.** The property `IMPROVEMENTDATA` sets the level without the question:
 
 ```
-msiexec /i AppEngine-<version>.msi /qn IMPROVEMENTDATA=Minimal
+msiexec /i AppventiX-AppEngine-<version>.msi /qn IMPROVEMENTDATA=Minimal
 ```
 
 The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEngine`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.

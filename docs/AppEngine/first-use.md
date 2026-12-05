@@ -38,7 +38,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
 === "GUI"
 
-    First install the two .NET runtimes. Then start `AppEngine-<version>.msi`. The installer has seven pages at a first installation.
+    First install the two .NET runtimes. Then start `AppventiX-AppEngine-<version>.msi`. The installer has seven pages at a first installation.
 
     ### Welcome
 
@@ -106,7 +106,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
     In an elevated prompt:
 
     ```
-    msiexec /i AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine IMPROVEMENTDATA=Off
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine IMPROVEMENTDATA=Off
     ```
 
     An unattended installation shows no Completed page, and does not start host preparation. The application starts host preparation at its first start.
