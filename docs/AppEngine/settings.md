@@ -100,7 +100,7 @@ The application can tell you when AppventiX publishes a newer version of the pro
 
 When the check is on, the application sends one request when it starts. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the product version. The application sends nothing else.
 
-The answer is the file `ap-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
+The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
 - **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.

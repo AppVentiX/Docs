@@ -117,7 +117,7 @@ Nothing else lists the versions: `hooks.py` takes each folder whose name is `x.y
 - `overrides/main.html` shows a **Version** menu in the sidebar of every AppEngine page (it shows once a copy exists), the banner "An earlier version" on a frozen page, and the sidebar of that version, with the entries whose page the copy has.
 - A frozen page is left out of both search indexes, the sitemap and search engines (`noindex`). A search finds the latest version only.
 - The copy has no `release-notes/`, `downloads/` or tester kit pages. A frozen version is changed by hand, in its folder, and only to correct it.
-- `ap-releases.json`, which the product reads at `https://docs.appventix.com/ap-releases.json`, is `docs/ap-releases.json`, outside the folder that is copied. The build puts each file of `docs/` at the root of the site.
+- `ae-releases.json`, which the product reads at `https://docs.appventix.com/ae-releases.json`, is `docs/ae-releases.json`, outside the folder that is copied. The build puts each file of `docs/` at the root of the site.
 
 The release notes are `docs/AppEngine/release-notes/<x-y-z>.md`, one file for each version, with `index.md` as the list. The product's `scripts/New-ReleaseNotesDraft.ps1` drafts a file and adds the line to the index; the form is in the product's `guides/releasing.md`.
 
