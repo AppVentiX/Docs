@@ -204,6 +204,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     This page asks what the product must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
+    <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707) -->
 
     ### Tick the software
 

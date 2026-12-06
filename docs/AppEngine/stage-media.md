@@ -101,6 +101,7 @@ Apply in host preparation does this too, for each complete release of its **Medi
 4. Click **Scan and prepare…**.
 
 ![Settings, Media: the releases are ready](images/media-releases.png)
+<!-- PICTURE media-releases.png: take again. "Every release is ready. Scan and prepare has nothing to do." with a green check (product CH-1705) -->
 
 The scan reads each ISO in the drop folder of that release:
 
