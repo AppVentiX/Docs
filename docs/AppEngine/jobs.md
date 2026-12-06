@@ -18,6 +18,7 @@
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
     - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. The product sends nothing. If the job left the list, or the file cannot be written, the message says why.
     - The detail of a failed job shows the failure under the step bar: the code, a headline, what to try and **Copy diagnostic**. The step bar shows the step that failed, with the number of each step in its segment.
+    - The **Engine** column and the detail show the engine of the job. An AppGo job shows **AppGo Capture Tool**: that tool makes the package, not a conversion engine. A test shows **None**.
 
 === "CLI"
 
