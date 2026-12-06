@@ -10,7 +10,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
 
     1. Go to **Settings > Export**.
     2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
-    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name.
+    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` for Azure, or `<container>-<folder> on <account>` with a folder.
     4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
     5. Optional: under **After an export**, tick **Remove a package and its notes from the output folder after the export**, and click **Save export**. The product removes a package only when each location of the job has the whole package. This does not remove an App Attach folder.
 
@@ -100,21 +100,23 @@ Use an account that has write access to this one share and nothing more. It must
 
 AppventiX Management Console and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. The product keeps no secret. Do not use the App Registration of the AppventiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
 
-On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and click **Next**.
+On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and click **Next**. The first step has a link to this section.
 
-1. **Sign in**: click **Sign in**, and sign in with your own account in the browser. If your tenant blocks the sign-in, or you do not have the rights, select **No sign-in, I type the details**. Then you type each step.
-2. **Directory**: select the directory, click **Read the list**, and select the subscription. Or type the **Directory (tenant) ID**.
-3. **Storage account**: select one from the list. Or, under **Make new**, enter a name, a resource group and a region, and click **Make new**. A new account is private: no anonymous read, HTTPS and TLS 1.2 only.
-4. **Container**: select one, or enter a name and click **Make new**. Enter a folder in the container if you use one.
-5. **App Registration**: select one of the directory, or click **Make new**. **Make new** also makes a certificate on this computer and gives the App Registration its public part. It makes no client secret.
-6. **Certificate**: **Make a certificate**, or select one. For an App Registration that you selected, click **Upload to the App Registration**, or **Save the public part (.cer)** and upload it in the Azure portal.
-7. **Role**: click **Check**. It checks that the App Registration has **Storage Blob Data Contributor** on the container, and gives it when it is missing. You need Owner, or User Access Administrator, there.
+1. **Sign in**: click **Sign in**, and sign in with your own account in the browser. The wizard then goes on to **Directory** by itself. If your tenant blocks the sign-in, or you do not have the rights, select **No sign-in, I type the details**. Then you type each step.
+2. **Directory**: the step reads the subscriptions of the directory when it opens, and again when you select another directory. One subscription is selected; select another if you need it. Or type the **Directory (tenant) ID**.
+3. **Storage account**: **Existing storage account** is the default, and the step reads the list when it opens. Select one. Or select **New storage account**, and enter a name, a resource group and a region. Read what **Make new** makes, and click **Make new**. A new account is private: no anonymous read, HTTPS and TLS 1.2 only.
+4. **Container**: the step reads the containers when it opens. Select one, or enter a name, read what **Make new** makes, and click **Make new**. Enter a folder in the container if you use one.
+5. **App Registration**: select one of the directory, or click **Make new**. Before the click, the step says what **Make new** makes. It makes the App Registration and its service principal in the directory. It makes a certificate with the same name in `LocalMachine\My` on this computer. The App Registration gets the public part of the certificate. It gets no client secret and no API permission.
+6. **Certificate**: after **Make new** on step 5, the certificate made with it is selected, and the step says so. Click **Next**. Otherwise, **Make a certificate**, or select one. For an App Registration that you selected, read what **Upload to the App Registration** adds, and click it. Or click **Save the public part (.cer)** and upload it in the Azure portal. The list leaves out the channel authorities of the workers: a certificate that signs the workers' channel does not sign in to Azure.
+7. **Role**: the step reads whether the App Registration has **Storage Blob Data Contributor** on the container when it opens. **Check** reads it again and changes nothing. When the role is missing, **Give the role** shows, with what it gives. Click it.
 8. **Test**: click **Test**. It writes, replaces, reads, lists and removes a file of its own. Azure can need some minutes to know a new role, so the test tries again until three tests in a row pass.
 9. **Summary**: give the location a name, tick **Default** if you want, and click **Save**. The summary lists what the wizard made in Azure.
 
-<!-- PICTURE export-wizard-azure-account.png: the wizard on the Storage account step, signed in, with the list and Make new -->
+<!-- PICTURE export-wizard-azure-account.png: the wizard on the Storage account step, signed in, New storage account selected, with what Make new makes (BL-603: take again) -->
 
 <!-- PICTURE export-wizard-azure-summary.png: the Summary step with the name, Default and what the wizard made -->
+
+A moving bar shows at the bottom of the window while Azure works or the test runs.
 
 Your own sign-in stays in the memory of the window, and goes when you close it. A certificate that the wizard made and did not save goes when you click **Cancel**.
 
@@ -126,6 +128,21 @@ Your own sign-in stays in the memory of the window, and goes when you close it. 
 - `-Remove` removes only a certificate and an App Registration that the script made.
 
 Each Azure Blob location has its own connection, for its storage account and its container only. **Check location** does the test again later, as the service.
+
+### Rights for each step
+
+A step that changes Azure names the right it needs, before you click. For steps 3, 4 and 7 the wizard asks Azure for the rights of your account at that place, and warns when one is missing. It does not stop the click: a deny assignment and the condition of a role assignment are not in that answer. When Azure refuses (HTTP 403), the message names the right, and the way without it.
+
+| Step | Change | The right you need |
+|---|---|---|
+| 3 Storage account | **Make new** | Contributor or Storage Account Contributor on the resource group. A new resource group: Contributor on the subscription |
+| 4 Container | **Make new** | Contributor or Storage Account Contributor on the storage account |
+| 5 App Registration | **Make new** | The directory lets users register applications, or Application Developer or Application Administrator |
+| 6 Certificate | **Upload to the App Registration** | Owner of the App Registration, or Application Administrator or Cloud Application Administrator |
+| 7 Role | **Give the role** | Owner, User Access Administrator or Role Based Access Control Administrator on the container or above it |
+| 2, 3, 4 | The lists | Reader on the subscription or on the storage account |
+
+Without a right, ask an administrator. Steps 5 to 7 are also in the script (above). An administrator makes a storage account or a container in the Azure portal; then you select **No sign-in** and type its name.
 
 ### What an export to Azure Blob does
 
