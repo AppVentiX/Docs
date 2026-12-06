@@ -261,10 +261,12 @@ When the AppventiX Management Console is installed on this host, a job uses the 
 
     <working directory>\Distro\Tools\AppGo\AppGo Capture Tool.exe
 
-The row **AppGo Capture Tool** puts it there:
+On **Settings > Media** and on the **Media** page of host preparation, the row **AppGo Capture Tool** says which file jobs use. When jobs use the console's file, it says **Ready** and names that file. When a job cannot use the console's file and the tools folder has no copy, the row tells why.
+
+The row **AppGo Capture Tool** puts a copy in the tools folder:
 
 - On **Settings > Media**, **Copy from console** copies the AppGo Capture Tool of the AppventiX Management Console on
-  this host. After an update of the console, the button shows again if the console has a different build.
+  this host. The button shows while the tools folder has no copy of the console's build, also after an update of the console.
 - On **Settings > Media**, or on the **Media** page of host preparation, **Add file…** takes the file that AppventiX gave
   you. Host preparation copies it when you apply.
 
