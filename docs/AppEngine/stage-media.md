@@ -59,10 +59,10 @@ If you build an image while a file is missing, the build stops at step 1, **Chec
 
 The application rebuilds the Windows ISOs with `oscdimg`, from the ADK Deployment Tools.
 
-- Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Tools`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
+- Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Distro\Tools\Host`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
 - `AppEngine.PrepareHost.exe --apply` installs them when their check fails.
 - On **Settings > Media**, **Download and install** on the row **Windows ADK Deployment Tools** does the same.
-- On a host with no internet, put `adksetup.exe` in `<workingDir>\Tools` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
+- On a host with no internet, put `adksetup.exe` in `<workingDir>\Distro\Tools\Host` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
 
 To install the Deployment Tools manually:
 

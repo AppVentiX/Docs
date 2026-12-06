@@ -69,7 +69,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
     While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
 
     ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
-    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707) -->
+    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). The folders of the tools of the host are under Distro\Tools\Host (product CH-1724) -->
 
 === "CLI"
 

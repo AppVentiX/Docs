@@ -15,7 +15,7 @@ The host unpacks, packs and signs with `makeappx.exe`, `signtool.exe` and `makec
 1. Go to **Settings > Media**, card **Software**.
 2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**.
 
-The product gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Tools`. Nothing goes to the network until you click the button. The row then says "Ready. Each file is signed by Microsoft." with a green check.
+The product gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Distro\Tools\Host`. Nothing goes to the network until you click the button. The row then says "Ready. Each file is signed by Microsoft." with a green check.
 
 On a host with no internet, install the Windows SDK. The product then uses the tools under `Windows Kits\10\bin`, and says so.
 
