@@ -10,7 +10,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
 
     1. Go to **Settings > Export**.
     2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
-    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and `/` between two of them. Two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` (`<container>/<folder> on <account>`) for Azure.
+    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` for Azure, or `<container>-<folder> on <account>` with a folder.
     4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
     5. Optional: under **After an export**, tick **Remove a package and its notes from the output folder after the export**, and click **Save export**. The product removes a package only when each location of the job has the whole package. This does not remove an App Attach folder.
 
