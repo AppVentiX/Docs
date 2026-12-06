@@ -97,18 +97,31 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 
 ## Product updates
 
-The application can tell you when AppventiX publishes a newer version of the product. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The command line does not check for product updates.
+The product can tell you when AppventiX publishes a newer version. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The installer asks it first: see [Install](install.md).
 
-When the check is on, the application sends one request when it starts. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the product version. The application sends nothing else.
+When the check is on, the host service sends one request when it starts, and then one every 24 hours. After a request that gets no answer, it tries again in one hour. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the product version. The product sends nothing else.
 
-The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The application uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
+The request goes through the upstream proxy of **Settings > Worker internet**, when one is set. Without one, it uses the proxy settings of Windows for the account of the host service, not your own settings.
+
+The application window does not send a request. It shows what the last check of the host service found.
+
+=== "GUI"
+
+    The card **Update check** shows what the last check found. **Settings > Status** shows it too, with the time of the check, on the line **Product updates**.
+
+=== "CLI"
+
+    `status` shows what the last check of the host service found, with the time of the check, on the line **Product updates**. The MCP tool `service_status` shows the same line. The command line does not send a request, and it does not change the setting.
+
+The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The product uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
 - **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.
-- **Not now** hides the notification until the next start.
-- **On a host with no internet**, the check gets no answer, and nothing shows. It tries again at the next start.
+- **Not now** hides the notification of that version until the application starts again.
+- **On a host with no internet**, the check gets no answer, and nothing shows. It tries again in one hour.
+- **After an upgrade**, the card says that the host service has not checked yet, until the host service of the new version checks.
 
-The check is off, and the application sends no request, when you untick **Check for product updates**. It is also off in a build without an address for the update information: only a release of the product sets the address. Then the box is not available, and the card says why.
+The check is off, and the host service sends no request, when you untick **Check for product updates**. The host service reads the setting before each request, so the change applies at once. When you tick it again, the host service asks in less than one minute. It is also off in a build without an address for the update information: only a release of the product sets the address. Then the box is not available, and the card says why.
 
 **Also show pre-releases** is off by default. A pre-release is a version that AppventiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification names the highest version, and says when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
 

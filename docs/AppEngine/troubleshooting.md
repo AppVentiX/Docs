@@ -199,13 +199,14 @@ The product writes one file at a time. The folder keeps the newest five files an
 
 ## Product updates
 
-The card **Update check** on **Settings > Product updates** tells what the check at start found. See [Product updates](settings.md#product-updates).
+The card **Update check** on **Settings > Product updates** tells what the last check of the host service found. **Settings > Status**, `status` and `service_status` show the same line. See [Product updates](settings.md#product-updates).
 
 | The card says | What to do |
 |---|---|
-| "The application could not get the update information." | Make sure that the host can open HTTPS addresses on the internet. The check tries again at the next start |
+| "The host service has not checked yet." | Nothing is wrong after an installation or an upgrade. If it stays, make sure that the host service runs (**Settings > Status**) |
+| "The host service could not get the update information." | Make sure that the host can open HTTPS addresses on the internet. The host service asks as its own account: if this host needs a proxy, set the upstream proxy on **Settings > Worker internet**. The check tries again in one hour |
 | "It is of a newer kind than this version can read." | Nothing is wrong. Look on the AppventiX site for a newer version |
 | "This version, …, is a pre-release." | Nothing is wrong. The card says "the newest" when the version becomes the release |
 | "This version, …, is not published." | The host has a version above the newest release. AppventiX can have withdrawn a pre-release. Ask AppventiX support |
 | "AppventiX publishes no version now." | Nothing is wrong. AppventiX withdrew the only version that was published |
-| "The application did not use the update information." | Send the line to AppventiX support. The file was not signed by AppventiX, was older than a file that the host used before, or had an incorrect field |
+| "The host service did not use the update information." | Send the line to AppventiX support. The file was not signed by AppventiX, was older than a file that the host used before, or had an incorrect field |

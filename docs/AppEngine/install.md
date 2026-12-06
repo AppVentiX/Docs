@@ -22,11 +22,14 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     2. Read the welcome page and accept the licence.
     3. On the folder page, select the **working directory**. The default is `C:\AppEngine`.
     4. On the **Improvement data** page, select **Off**, **Minimal** or **All**. Off is selected. See [Improvement data](settings.md#improvement-data).
-    5. On the **AI agents** page, leave the box as it is, and click **Next**. This page shows only at the first installation on a host.
-    6. On the **Ready to install** page, click **Install**.
-    7. On the last page, leave **Prepare this host now** ticked, and click **Finish**. Host preparation starts. Windows asks for an administrator first. See [Prepare the host](prepare-host.md).
+    5. On the **Product updates** page, leave **Check for updates** ticked, or untick it. See [Product updates](settings.md#product-updates).
+    6. On the **AI agents** page, leave the box as it is, and click **Next**. This page shows only at the first installation on a host.
+    7. On the **Ready to install** page, click **Install**.
+    8. On the last page, leave **Prepare this host now** ticked, and click **Finish**. Host preparation starts. Windows asks for an administrator first. See [Prepare the host](prepare-host.md).
 
     **The last page.** At a first installation, the box **Prepare this host now** is ticked. At an upgrade, it is not ticked. A repair or a removal does not show it. If you untick the box, the application starts host preparation at its first start.
+
+    **The Product updates page.** With **Check for updates** ticked, the host service asks AppventiX if a newer version is published. It asks when it starts, and then every 24 hours. Untick the box, and the product sends no request. At an upgrade, the box shows the choice of this host. You can change it later on **Settings > Product updates**.
 
     **The AI agents page.** Tick **Add my account to AppventiX AppEngine Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
@@ -46,6 +49,14 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     An unattended installation shows no last page, and does not start host preparation. The application starts host preparation at its first start on this host. Or run `AppEngine.PrepareHost.exe --apply`: see [Prepare the host](prepare-host.md).
 
     The installer asks which improvement data this host keeps: **Off**, **Minimal** or **All**. Off is selected. For an unattended installation, add `IMPROVEMENTDATA=Off`, `Minimal` or `All`.
+
+    `CHECKFORUPDATES=0` turns the product update check off, and `CHECKFORUPDATES=1` turns it on:
+
+    ```
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn CHECKFORUPDATES=0
+    ```
+
+    Without `CHECKFORUPDATES`, an installation turns the check on, and an upgrade keeps the choice of this host. The installer ignores a value that is not `0` or `1`. It writes the answer to `HKLM\Software\AppventiX\AppEngine`, value `CheckForUpdates`. The product uses it until you change the setting on **Settings > Product updates**. See [Product updates](settings.md#product-updates).
 
     `OPERATORS` adds accounts to **AppventiX AppEngine Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
 
