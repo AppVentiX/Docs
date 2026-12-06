@@ -90,7 +90,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it, and Apply downloads `adksetup.exe` from Microsoft and installs the Deployment Tools. Without the tick, Apply leaves the ADK alone and does not list it as a change |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it, and Apply gets the pinned release and the Visual C++ runtime into `<workingDir>\Tools\psf` |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | **Add file…**: select the file that AppventiX gave you. Apply copies it only when it passes the check in [The AppGo Capture Tool](#the-appgo-capture-tool). If not, Apply says why and copies nothing |
-    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it, and Apply gets `Microsoft.ArtifactSigning.Client` 1.0.128 from NuGet into `<workingDir>\Tools\ArtifactSigning`, with the same checks as **Get the client tools** on **Settings > Signing**. Without the tick, the product gets them when you first test an Azure profile |
+    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it, and Apply gets `Microsoft.ArtifactSigning.Client` 1.0.128 from NuGet into `<workingDir>\Tools\ArtifactSigning`. It checks them as **Get the client tools** on **Settings > Signing** does. Without the tick, the product gets them when you first test an Azure profile |
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
