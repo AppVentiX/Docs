@@ -30,6 +30,32 @@ You can see what the product reads from an installer before you start a job.
 
     `check` takes the same options as `convert`. It does not ask for a free worker. With `--machine`, it checks that worker, but not if it is busy.
 
+## An MSIX or APPX package
+
+The product does not convert an `.msix` or `.appx` file. On the Build screen, it tests the package as it is, as the Scheduler tests a vendor package from WinGet. Nothing is built or signed.
+
+=== "GUI"
+
+    Select the file with **Select file…**, or select an `msix` or `appx` installer with **From WinGet…**. A box under the file names the package, its version and architecture, its Publisher and its signer. The fields of a conversion are not shown.
+
+    - **Output** is MSIX only. **AppGo** and **App Attach** are not available. The product does not make them from a package.
+    - **Install mode** is Silent only. **Interactive** is not available. The reason is under each choice.
+    - **Build** starts one test job for the target in **Must run on**. The job installs the package on a clean worker, starts it and removes it, as **Test a package** does (see [Test a package](jobs.md#test-a-package)). When the package cannot run on the target, or no worker image can test it there, **Build** is not available and the screen says why. Select another target.
+
+    A package from WinGet gets the checks of the Scheduler first. Its signer must be its Publisher (`AP-PK-026`), and this host must trust the signer (`AP-PK-027`). A revoked certificate refuses it (`AP-PK-029`). The runtimes that the catalogue names must be in the Prerequisites library (`AP-PK-028`). When the test passes and the export is on, the package goes to the export folder with `SourceInfo.txt`. A file that you select gets the checks of **Test a package** and exports nothing.
+
+    A bundle (`.msixbundle` or `.appxbundle`) is not tested yet. Select the `.msix` or `.appx` file for one architecture.
+
+=== "CLI"
+
+    `convert` and `check` refuse a package, and name the commands that test one. Use `test` (see [Test a package](jobs.md#test-a-package)):
+
+    ```
+    AppEngine.Cli test D:\packages\contoso.msix --target windows11
+    ```
+
+    An AI agent uses `test_package`.
+
 ## Set up the job
 
 === "GUI"
