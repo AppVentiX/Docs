@@ -33,7 +33,7 @@ The job log tags each line `host`, `agent` or `pipeline`. The last lines give th
 
 The bell at the right of the top bar collects what the application has to tell you. A red bubble on the bell shows the number of new notifications. When a new one comes, the bell moves and a short message shows under it for a few seconds. The bell does not move when **Animation effects** is off in Windows (**Settings > Accessibility > Visual effects**).
 
-Click the bell to open the list. The list shows the newest 50 notifications, the newest first. When you open the list, all its notifications are read, and the bubble goes. Press **Esc** or click outside the list to close it.
+Click the bell to open the list. The list shows the newest 50 notifications, the newest first. When you open the list, all its notifications are read, and the bubble goes. Click **Clear** to remove the job events and messages from the list. A notice that still holds, such as no worker or a newer version, stays in the list, as read. **Clear** is off when the list has no event. Press **Esc** or click outside the list to close it.
 
 The bell collects these notifications:
 
