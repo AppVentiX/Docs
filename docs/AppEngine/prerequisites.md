@@ -39,6 +39,8 @@ In the window, a right-click on a row of the library opens a menu with the actio
 
 Select a row that says **Not downloaded**, then click **Download**. The product keeps the file only when Windows accepts it as signed by Microsoft. Where the vendor publishes a hash, the hash must also match.
 
+While the file downloads, its row shows a bar and the percentage in the **STATE** column. The detail pane shows the bytes received and the size. If the vendor does not give the size, the bar moves and the pane shows the bytes only. When the file is complete, the message above the detail pane stays while the product checks the file.
+
 | Item | Source |
 |---|---|
 | Visual C++ v14 Redistributable (x64, x86) | Microsoft's permanent links |
