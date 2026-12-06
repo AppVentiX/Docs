@@ -58,7 +58,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It holds all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. The product needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
 
-    The label above the box says: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
+    The label above the box is in bold and says: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
 
     1. Enter a folder on a disk with much free space, for example `D:\AppEngine`. Do not use only a drive, such as `D:\`.
     2. Click **Next**.
