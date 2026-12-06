@@ -27,7 +27,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | Command | What it does |
 |---|---|
 | `status [--json]` | Shows the status of the product, as **Settings > Status** shows it. Works when the service is stopped. With a job or batch ID, shows that job or batch |
-| `convert <installer> [options]` | Converts an MSI or EXE into a signed MSIX package on a worker. Shows the job log, then the result |
+| `convert <installer> [options]` | Converts an MSI or EXE into a signed MSIX package on a worker. Shows the job log, then the result. It refuses an `.msix` or `.appx` package: use `test` |
 | `batch <file> [--no-wait] [--json]` | Adds the installers of a batch file to the queue, all of them or none. Then it waits for each job and shows the result of the batch. See [The queue and batches](#the-queue-and-batches) |
 | `status <job-id\|batch-id> [--wait] [--json]` | Shows a job or a batch: waiting, running, or how it ended. With `--wait`, it waits for the end and gives the exit code of `convert` or `batch` |
 | `check <installer> [options]` | Lists what stops a conversion, as the Build screen lists it. Starts nothing. It asks what the job asks before it starts. Can somebody who is not an administrator change the signing tools, the packages or the jobs folder (`AP-SG-010`)? Is there an image and a worker for the target? Must the image be updated (`AP-IM-023`)? For an interactive job, does the image have **Finish packaging** (`AP-IM-024`)? Does the image record the engine (`AP-IM-026`)? Does its agent have each feature that the job uses (`AP-IM-030`)? With `--machine`, it asks about the image of that worker. It does not ask for a free worker |
