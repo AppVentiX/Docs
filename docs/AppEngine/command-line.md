@@ -104,7 +104,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--accept-recipe` | With `--recipe-file`: accept the internet hosts and the fix-ups of the file. Without it, a file that has them is refused, and the refusal names each one |
 | `--application <path>` | The program that the package starts, as a path that ends in `.exe`, for example `Contoso\Tool\tool.exe`. The job finds it in the package by the end of its path, and adds an application on it. An application that the capture already has on the program stays, and the job puts it first, so the start test starts that program. An MSI with no shortcut to a program needs this or `--no-application` (`AP-AN-015`). See [The program to start](convert.md#the-program-to-start) |
 | `--no-application` | Builds the package with no application. Nothing in it can start. Only a service or a shell extension in it still works. The job installs and removes the package instead of the start test, and warns |
-| `--certificate-thumbprint <thumbprint>` | The signing certificate. Necessary when the host has more than one. `--certificate` also works |
+| `--certificate-thumbprint <thumbprint>` | The signing certificate. Necessary when the host has more than one |
 | `--signing-profile <id>` | An Azure Artifact Signing profile that passed **Test**. Not together with `--certificate-thumbprint` |
 | `--arguments <text>` | The silent arguments. Necessary for an EXE, for example `"/S"` |
 | `--interactive` | You use the installer in a window onto the worker, and click **Finish packaging** on its desktop. See [Interactive installs](convert.md#interactive-installs) |
