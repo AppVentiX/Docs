@@ -216,7 +216,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it if your jobs need it. It comes from GitHub, signed by TMurgent Technologies LLP |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media** |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row tells why |
     | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 
     Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
@@ -342,7 +342,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### The media rows
 
-    After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works.
+    After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works. The media does not wait for a restart: it runs before you restart.
 
     1. Apply downloads each program that you ticked, and copies the files that you added. A program that is there already says **Already on this host.**
     2. It copies the ISO files of each release into `_import\<release>` in the working directory.
@@ -373,7 +373,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     Sign in to Windows. Host preparation opens by itself on page 8. It says "The changes from before the restart are in place. Apply goes on with the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
 
     1. The other pages start from their defaults. If you changed an item there, set it again.
-    2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again.
+    2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again. A release that was copied and prepared before the restart says **Already on this host** at once.
 
     If the wizard cannot use your media choices, it opens on page 3, **Media**, and tells why. Add the media again there, or later on **Settings > Media**. A file that is not there any more after the restart is named, and its release waits for **Settings > Media**.
 
