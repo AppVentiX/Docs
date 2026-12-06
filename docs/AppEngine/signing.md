@@ -108,7 +108,7 @@ An Azure Artifact Signing profile signs with a certificate that stays in Azure. 
 
 **Remove** asks first. It deletes the client secret of the profile from this host, and you cannot undo it.
 
-**Get the client tools** gets the Artifact Signing client tools from NuGet. **Test** also gets them when they are missing.
+**Get the client tools** gets the Artifact Signing client tools from NuGet. **Test** also gets them when they are missing. **Download** on their row of **Settings > Media** does the same, and host preparation gets them when you tick them on its **Media** page.
 
 The service principal needs the *Artifact Signing Certificate Profile Signer* role on the certificate profile. The product keeps the client secret encrypted in the data folder, in `secrets\azure-signing`. Only Administrators and SYSTEM can open that folder, as for the credentials of a share ([Export packages](export.md#credentials-of-the-share)).
 

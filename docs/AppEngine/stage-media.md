@@ -151,7 +151,7 @@ The page sorts the files into releases. A release or a group shows a badge:
 | The state **ready** | Both ISOs are prepared |
 | "Scan and prepare needs the Windows ADK Deployment Tools. Get them in Software above." | On the row of the ADK, click **Download and install**. Then click **Look again** |
 | "Scan and prepare: there is nothing to prepare. Add ISO files first." | There is no release in the list. Click **Add ISO files…** |
-| "Scan and prepare: every release is ready. There is nothing to prepare." | Each release in the list is **ready**. **Scan and prepare…** is not available, and you do nothing |
+| "Every release is ready. Scan and prepare has nothing to do.", with a green check | Each release in the list is **ready**. **Scan and prepare…** is not available, and you do nothing |
 | **End of support** with a date | Microsoft stopped the updates of this release. The date is for the Enterprise and Education editions, and Windows 10 can have paid updates. For Windows Server, it is the end of the extended support. You can still build and use such a worker |
 
 The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it, with 2025-10-14.

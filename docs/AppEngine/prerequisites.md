@@ -52,7 +52,7 @@ Select a row that says **Not downloaded**, then click **Download**. The product 
 
 An item that Microsoft no longer supports shows **End of life** beside its name, before and after the download. The product uses the end date that Microsoft gives for each .NET version: 6.0 on 2024-11-12, 7.0 on 2024-05-14, 8.0 and 9.0 on 2026-11-10, and 10.0 on 2028-11-14. A Visual C++ runtime before v14 has the end date of its Visual Studio: 2013 on 2024-04-09, 2012 on 2023-01-10, 2010 on 2020-07-14, 2008 on 2018-04-10 and 2005 on 2016-04-12.
 
-The list does not show the items to download that are end of life. To see them, select **Show end-of-life items** above the list. Beside the box, the screen tells you how many items it does not show. The box is clear when the application starts. An item in the library always shows, with its label.
+The list does not show the items to download that are end of life. To see them, select **Show end-of-life items** above the list. Beside the box, the screen tells you how many items it does not show. While the box is clear, its label and the count are bold. The box is clear when the application starts. An item in the library always shows, with its label.
 
 You can still download and use an end-of-life item. Use it only for an application that needs that version.
 

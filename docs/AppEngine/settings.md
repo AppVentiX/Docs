@@ -62,7 +62,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
     - Each click shows its result under its row, with its time. **LAST ACTION** keeps the last three results.
     - While one download runs, its row shows a moving bar and **Cancel**. The other buttons wait.
     - The product records each download that you click: your account, the time, the item and its version. The support information contains this record.
-    - The row of the Azure client tools only shows them. **Open Signing** opens **Settings > Signing**, which gets and checks them.
+    - **Download** on the row of the Azure Artifact Signing client tools gets them from NuGet, as **Get the client tools** on **Settings > Signing** does. It keeps them only when each file is the file of the pinned version and is signed by Microsoft. **Open Signing** opens **Settings > Signing**, where the Azure profiles are.
 
     The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons says why one of them waits.
 

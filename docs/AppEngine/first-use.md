@@ -216,6 +216,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it if your jobs need it. It comes from GitHub, signed by TMurgent Technologies LLP |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | Click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media** |
+    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 
     Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
 
@@ -265,7 +266,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Go on
 
-    **Next** goes on when one release is complete, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for. Click **Next**.
+    **Next** goes on when one release is complete, or when **I add the media later** is ticked. When you run host preparation again, a release that is ready on this host counts too: the page shows it with a check. The bottom bar says what Apply does, or what **Next** waits for. Click **Next**.
 
     After **Apply the changes** on page 8, this page takes no more changes. To add media after that, use **Settings > Media** in the application, or run host preparation again.
 
