@@ -176,7 +176,7 @@ An exclusion is a path that a capture leaves out of a package. **Settings > Excl
 
 | Layer | Where it comes from | What you can do |
 |---|---|---|
-| **Built-in rules** | The product. `FL-001` to `FL-022` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Click **Turn off** to stop a rule on this host. `FL-001` and `FL-002` stay on |
+| **Built-in rules** | The product. `FL-001` to `FL-022` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Each rule has a switch. Click the switch to turn the rule off on this host, and again to turn it on. `FL-001` and `FL-002` stay on, and their switch cannot change |
 | **Rules of this host** | You | Add, change and remove rules. Export them to a file, and import them on a different host |
 | **Image** | The calibration of the image, when it was built or updated | Read them. An **Update** of the image calibrates them again |
 | **Job** | The **Additional exclusions** of the job, in its **Advanced** settings | Change them for each job |
@@ -242,7 +242,9 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 
 === "GUI"
 
-    Click **Turn off** beside the rule, and then click **OK**. Click **Turn on** to use the rule again.
+    Click the switch beside the rule to turn it off, and then click **OK**. If you click **Cancel**, the switch stays on. Click the switch again to use the rule again.
+
+    <!-- Picture to take again: Settings > Exclusions with the switches (BL-610). -->
 
 === "CLI"
 
@@ -320,7 +322,7 @@ To keep the rows that a built-in rule removes, turn off the rule. The next job k
 
 === "GUI"
 
-    Click **Turn off** beside the rule, and then click **OK**. Click **Turn on** to use the rule again.
+    Click the switch beside the rule to turn it off, and then click **OK**. If you click **Cancel**, the switch stays on. Click the switch again to use the rule again. A rule of your own has no switch: click **Remove**.
 
 === "CLI"
 
