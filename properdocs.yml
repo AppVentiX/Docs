@@ -102,6 +102,8 @@ extra:
     - Troubleshooting: AppEngine/troubleshooting.md
     - Release notes: AppEngine/release-notes/index.md
     - Error codes: AppEngine/error-codes.md
+    - For testers:
+    - Report findings with an AI: AppEngine/tester-kit.md
 
 # Pages that exist but are not in the navigation. Without this, the build
 # reports them; with it, they are built and reachable by URL only.

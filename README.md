@@ -92,7 +92,7 @@ What it does **not** hide: anybody with the URL can open the pages, and anybody 
 
 The AppEngine pages are written from the product repository (its customer guides and its code). A change to operator-facing behaviour there updates these pages too.
 
-The tester pages (`tester-kit.md`, `tester-kit-instructions.md` and the download) are for people who test a version before its release. They stand apart from the customer pages: no sidebar entry, no link from a customer page, and the tester invitation gives their address. Do not add a link to them from a customer page.
+The tester pages (`tester-kit.md`, `tester-kit-instructions.md` and the download) are for people who test a version before its release. Until release day they have a sidebar entry, **For testers > Report findings with an AI** (product CH-1702). On release day (product BL-502 part 3) the product owner decides whether it stays. No customer page links to them: do not add such a link.
 
 `docs/AppEngine/tester-kit-instructions.md` and `docs/AppEngine/downloads/appengine-tester-kit.zip` are generated from the product's `tester-kit/`: never edit them by hand. Commit the change there, then run `.\scripts\Update-AutomatedPackagingTesterKit.ps1`.
 
@@ -126,7 +126,7 @@ The release notes are `docs/AppEngine/release-notes/<x-y-z>.md`, one file for ea
 1. Add its pages to `nav:` in `properdocs.yml`. For AppEngine, the entries of `extra.automated_packaging_nav` can move there as they are.
 2. Remove its line under `not_in_nav`, and its prefix under `extra.hidden_url_prefixes`.
 3. For AppEngine, keep `extra.automated_packaging_nav` and `overrides/main.html`: they carry the version menu and the sidebar of the frozen versions. Replace `/AppEngine/` under `not_in_nav` with `/AppEngine/[0-9]*/`, so that the frozen copies stay out of `nav:`. `hooks.py` keeps the frozen pages out of search, the sitemap and search engines, hidden section or not.
-4. Remove the note "Preview. This section describes version 1.0…" from `docs/AppEngine/index.md`. The sidebar has no entry for the tester pages: leave it so. Link the section from the home page.
+4. Remove the note "Preview. This section describes version 1.0…" from `docs/AppEngine/index.md`. The product owner decides on release day whether the entries **For testers** and **Report findings with an AI** stay in the sidebar (product CH-1702). Link the section from the home page.
 5. Optional: add a section label for the Pagefind filter in `SECTION_BY_URL_PREFIX` in `hooks.py`.
 6. Run `python -m properdocs build --strict` and check that the pages are now in `sitemap.xml` and in search.
 
