@@ -119,8 +119,8 @@ The application creates these folders under the working directory. It does this 
     OS\<release>\ISO   prepared installation media (the product fills this)
     OS\<release>\FOD   prepared capture driver media (the product fills this)
     Tools\             the MSIX Packaging Tool bundle and its licence (you fill this)
+    Tools\Host\        the tools of this host; adksetup.exe goes here too
     Prerequisites\     the files of the prerequisites library
-  Tools\               the packaging tools of the host; adksetup.exe goes here too
   Workers\<name>\      one folder for each worker, with its disks
   jobs\<job id>\       one folder for each job
   Packages\            finished packages, each in a folder of its own
@@ -128,6 +128,8 @@ The application creates these folders under the working directory. It does this 
 ```
 
 Each folder that you fill has a `.what-goes-here.txt` note.
+
+**Earlier versions kept the tools of the host in `<workingDir>\Tools`.** After an upgrade, the service moves them to `Distro\Tools\Host` when it starts, and its log names each item. It moves nothing while another account can change the folders: then the check **Working directory access** fails, and its fix closes them. A file that is not one of the tools stays in `<workingDir>\Tools`. While that folder is there, host preparation shows the check **Tools folder of this host**. Its fix moves the tools, and names each item that stays.
 
 The data folder `%ProgramData%\AppventiX\AppEngine` holds:
 

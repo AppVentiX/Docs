@@ -193,7 +193,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The release decides where your packages can run. **Windows 11 25H2**, **24H2** or **22H2** is for packages for Windows 11. **Windows 10 22H2** is for packages that must run on Windows 10 and 11. **Server 2025** is for packages for Windows Server.
 
-    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Tools` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
+    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Distro\Tools\Host` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
 
     You do not copy files now. Apply puts the software and the ISO files of page 3 into these folders. Click **Next**.
 
@@ -204,7 +204,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     This page asks what the product must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
-    <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707) -->
+    <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707). The folders of the tools of the host are under Distro\Tools\Host (product CH-1724) -->
 
     ### Tick the software
 
@@ -461,6 +461,7 @@ If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got the
 **How you know that it worked:** the row has a green mark and says "Ready. Each file is signed by Microsoft." The result of the download is under the row, with its time.
 
 ![Settings, Media: each program ready](images/media-ready.png)
+<!-- PICTURE media-ready.png: take again. The folders of the tools of the host are under Distro\Tools\Host, not Tools (product CH-1724) -->
 
 ### Make a test certificate
 
