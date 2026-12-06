@@ -118,8 +118,13 @@ The application creates these folders under the working directory. It does this 
   Distro\
     OS\<release>\ISO   prepared installation media (the product fills this)
     OS\<release>\FOD   prepared capture driver media (the product fills this)
-    Tools\             the MSIX Packaging Tool bundle and its licence (you fill this)
-    Tools\Host\        the tools of this host; adksetup.exe goes here too
+    Tools\             one folder for each tool, and only its note at the top:
+      MsixPackagingTool\  the MSIX Packaging Tool bundle and its licence (you fill this)
+      WindowsSdk\         makeappx, signtool, makecat (the product fills this)
+      PSF\                the Package Support Framework (the product fills this)
+      AppGo\              AppGo Capture Tool.exe (you add it)
+      ArtifactSigning\    the Azure Artifact Signing client tools (the product fills this)
+      ADK\                adksetup.exe, when you put it here by hand
     Prerequisites\     the files of the prerequisites library
   Workers\<name>\      one folder for each worker, with its disks
   jobs\<job id>\       one folder for each job
@@ -127,9 +132,11 @@ The application creates these folders under the working directory. It does this 
   Logs\                logs of the application, the service and the preparations
 ```
 
-Each folder that you fill has a `.what-goes-here.txt` note.
+Each folder that you fill has a `.what-goes-here.txt` note. Each folder under `Distro\Tools` has one too.
 
-**Earlier versions kept the tools of the host in `<workingDir>\Tools`.** After an upgrade, the service moves them to `Distro\Tools\Host` when it starts, and its log names each item. It moves nothing while another account can change the folders: then the check **Working directory access** fails, and its fix closes them. A file that is not one of the tools stays in `<workingDir>\Tools`. While that folder is there, host preparation shows the check **Tools folder of this host**. Its fix moves the tools, and names each item that stays.
+**Put only the files of a tool in the folder of that tool.** Another file stops the tool in that folder: a job that needs the tool fails, and its row on **Settings > Media** names the file. The reason: a program loads a DLL from its own folder first, and `adksetup.exe` runs as an administrator.
+
+**Earlier versions kept the tools in other places**: up to 0.3.1 in `<workingDir>\Tools`, in 0.3.2 in `Distro\Tools\Host`. This version does not move them. On such a host the tools are missing: get them again on **Settings > Media**, or put each file in the folder of its tool. Then delete the old folders.
 
 The data folder `%ProgramData%\AppventiX\AppEngine` holds:
 

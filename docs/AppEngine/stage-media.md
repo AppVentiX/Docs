@@ -6,14 +6,14 @@ A worker is built from media that you supply. The files go in folders of the wor
 
 Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file.
 
-**On a host with internet,** tick **MSIX Packaging Tool** on the **Media** page of host preparation. Or click **Download** on its row on **Settings > Media**. The product gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
+**On a host with internet,** tick **MSIX Packaging Tool** on the **Media** page of host preparation. Or click **Download** on its row on **Settings > Media**. The product gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools\MsixPackagingTool`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
 
 **On a host with no internet,** download the two files on a computer with internet access:
 
 1. Open Microsoft's page [Using the MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment).
 2. Under **Get the MSIX Packaging Tool**, click **Download 1.2024.405.0 MSIX Packaging Tool**. You get the bundle, for example `MSIXPackagingtoolv1.2024.405.0.msixbundle`.
 3. Below it, click **Offline copy of the license**. You get the licence, for example `MSIXPackagingtoolv1.2024.405.0.License.xml`.
-4. Put both files in `<workingDir>\Distro\Tools`. One copy serves all releases. **Add files…** on the **Media** page of host preparation, or on **Settings > Media**, copies them there for you.
+4. Put both files in `<workingDir>\Distro\Tools\MsixPackagingTool`. One copy serves all releases. **Add files…** on the **Media** page of host preparation, or on **Settings > Media**, copies them there for you.
 
 The two links go directly to `download.microsoft.com`. No sign-in is necessary. The version in the link text changes when Microsoft publishes a new release. Use the bundle and the licence of the same version.
 
@@ -25,7 +25,7 @@ The product finds the two files by their extension, not by their name:
 - the first `.msix`, `.msixbundle` or `.appxbundle` file in the folder,
 - the first `.xml` file in the folder.
 
-So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no other `.xml` file. Use lowercase extensions: the product does not find `.MSIX` or `.MSIXBUNDLE`.
+So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagingTool`, and no other file: **Settings > Media** names another file there as wrong. Use lowercase extensions: the product does not find `.MSIX` or `.MSIXBUNDLE`.
 
 ### Check that the product found the tool
 
@@ -39,7 +39,7 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools`, and no ot
     | The row **Media** says | Meaning |
     |---|---|
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |
-    | "No packaging tool package. The product ships no Microsoft binaries." | The bundle or the licence is missing. The text does not say which. Look in `<workingDir>\Distro\Tools` for both files |
+    | "No packaging tool package. The product ships no Microsoft binaries." | The bundle or the licence is missing. The text does not say which. Look in `<workingDir>\Distro\Tools\MsixPackagingTool` for both files |
 
     The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** says when the package or the licence file is missing.
 
@@ -59,10 +59,10 @@ If you build an image while a file is missing, the build stops at step 1, **Chec
 
 The application rebuilds the Windows ISOs with `oscdimg`, from the ADK Deployment Tools.
 
-- Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Distro\Tools\Host`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
+- Tick **Windows ADK Deployment Tools** on the **Media** page of host preparation. **Apply the changes** then downloads `adksetup.exe` into `<workingDir>\Distro\Tools\ADK`, and installs only the Deployment Tools. Without the tick, Apply leaves the ADK alone.
 - `AppEngine.PrepareHost.exe --apply` installs them when their check fails.
 - On **Settings > Media**, **Download and install** on the row **Windows ADK Deployment Tools** does the same.
-- On a host with no internet, put `adksetup.exe` in `<workingDir>\Distro\Tools\Host` first. `adksetup.exe` still downloads its payload from Microsoft during the installation.
+- On a host with no internet, put `adksetup.exe` in `<workingDir>\Distro\Tools\ADK` first, and no other file. `adksetup.exe` still downloads its payload from Microsoft during the installation.
 
 To install the Deployment Tools manually:
 

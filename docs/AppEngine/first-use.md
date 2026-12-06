@@ -189,11 +189,11 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     The page shows the folder that you selected in the installer. You cannot change it here. Below it are the folders for the media that you supply:
 
     - **`_import`** has one folder for each Windows release that the product supports. A release has its own folder because each worker is built from the two ISOs of one release. Apply copies the ISO files of page 3 into the folder of their release.
-    - **`Distro\Tools`** is for the MSIX Packaging Tool and its licence file. One copy is sufficient for all releases.
+    - **`Distro\Tools\MsixPackagingTool`** is for the MSIX Packaging Tool and its licence file. One copy is sufficient for all releases.
 
     The release decides where your packages can run. **Windows 11 25H2**, **24H2** or **22H2** is for packages for Windows 11. **Windows 10 22H2** is for packages that must run on Windows 10 and 11. **Server 2025** is for packages for Windows Server.
 
-    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Distro\Tools\Host` gets the packaging tools of this host. [What lives where](install.md#what-lives-where) lists them all.
+    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Distro\Tools` gets one folder for each tool of this host: `WindowsSdk`, `PSF`, `AppGo`, `ArtifactSigning` and `ADK`. [What lives where](install.md#what-lives-where) lists them all.
 
     You do not copy files now. Apply puts the software and the ISO files of page 3 into these folders. Click **Next**.
 
@@ -204,7 +204,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     This page asks what the product must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
-    <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707). The folders of the tools of the host are under Distro\Tools\Host (product CH-1724) -->
+    <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707). Each tool has its own folder under Distro\Tools: MsixPackagingTool, WindowsSdk, PSF, AppGo, ArtifactSigning, ADK (product CH-1727) -->
 
     ### Tick the software
 
@@ -461,7 +461,7 @@ If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got the
 **How you know that it worked:** the row has a green mark and says "Ready. Each file is signed by Microsoft." The result of the download is under the row, with its time.
 
 ![Settings, Media: each program ready](images/media-ready.png)
-<!-- PICTURE media-ready.png: take again. The folders of the tools of the host are under Distro\Tools\Host, not Tools (product CH-1724) -->
+<!-- PICTURE media-ready.png: take again. Each tool has its own folder under Distro\Tools, and each row of Software has Open folder (product CH-1727) -->
 
 ### Make a test certificate
 
@@ -494,7 +494,7 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
 1. Use an account that is an administrator of this host. Click **Continue** when Windows asks for permission to a folder.
 2. Copy the two Windows ISOs to `_import\Windows11-25H2` in the working directory.
-3. Copy the two files of the MSIX Packaging Tool to `Distro\Tools` in the working directory.
+3. Copy the two files of the MSIX Packaging Tool to `Distro\Tools\MsixPackagingTool` in the working directory.
 
 **Copy** the files, do not move them. A moved file can keep its old permissions, and the tabs can become grey again. If that happens, click **Prepare this host…** and apply.
 

@@ -56,7 +56,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 
 === "GUI"
 
-    The card **Software** has a row for each program: the MSIX Packaging Tool, the Windows SDK tools (MakeAppx, SignTool, MakeCat), the Windows ADK Deployment Tools, the Package Support Framework (PSF), the AppGo Capture Tool, and the Azure Artifact Signing client tools. Each row says if this host has the program, where it comes from, and its folder.
+    The card **Software** has a row for each program: the MSIX Packaging Tool, the Windows SDK tools (MakeAppx, SignTool, MakeCat), the Windows ADK Deployment Tools, the Package Support Framework (PSF), the AppGo Capture Tool, and the Azure Artifact Signing client tools. Each row says if this host has the program, where it comes from, and its folder. Each program has its own folder under `<workingDir>\Distro\Tools`, and **Open folder** on its row opens it. The row of the ADK names the folder where the ADK is installed; before that, the folder for `adksetup.exe`.
 
     - **Download**, **Download again**, **Download and install** (the ADK) and **Check for a newer release** (PSF) go to the network only when you click them.
     - Each click shows its result under its row, with its time. **LAST ACTION** keeps the last three results.
@@ -69,7 +69,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
     While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
 
     ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
-    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). The folders of the tools of the host are under Distro\Tools\Host (product CH-1724) -->
+    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). Each row names its own folder under Distro\Tools and has Open folder (product CH-1727) -->
 
 === "CLI"
 

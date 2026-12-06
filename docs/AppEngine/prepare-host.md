@@ -80,18 +80,18 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     Page 3 comes after **Working directory**. It only asks: nothing is downloaded or copied on it. **Apply the changes** on page 8 does the work, after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**. [First use](first-use.md#page-3-media) has each click.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/wizard-media-page.png)
-<!-- PICTURE wizard-media-page.png: take again if it shows a folder of the tools of the host: they are under Distro\Tools\Host now (product CH-1724) -->
+<!-- PICTURE wizard-media-page.png: take again if it shows a folder of the tools: each tool has its own folder under Distro\Tools now (product CH-1727) -->
 
     **Software.** One row for each program that the product does not include. Each row shows **Required** or **Optional**, what Apply does with it, where it comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**. It stays red until you tick its download or add its files. The line at the bottom of the window names each program that is left. **Next** does not wait for the programs, but a worker build or a job needs them. A program that is on this host already shows its state and has no tick. The ticks start off.
 
     | Row | Required | On the page |
     |---|---|---|
-    | **MSIX Packaging Tool** | Yes | Tick it, and Apply downloads version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. On a host with no internet, click **Add files…** and select the two files that you downloaded on another computer. Apply copies them. **Remove** takes them off the page |
-    | **Windows SDK tools** (`makeappx`, `signtool`, `makecat`) | Yes | Tick it, and Apply gets the pinned package from NuGet into `<workingDir>\Distro\Tools\Host`. It keeps only files signed by Microsoft. An installed Windows SDK is found too |
+    | **MSIX Packaging Tool** | Yes | Tick it, and Apply downloads version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools\MsixPackagingTool`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. On a host with no internet, click **Add files…** and select the two files that you downloaded on another computer. Apply copies them. **Remove** takes them off the page |
+    | **Windows SDK tools** (`makeappx`, `signtool`, `makecat`) | Yes | Tick it, and Apply gets the pinned package from NuGet into `<workingDir>\Distro\Tools\WindowsSdk`. It keeps only files signed by Microsoft. An installed Windows SDK is found too |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it, and Apply downloads `adksetup.exe` from Microsoft and installs the Deployment Tools. Without the tick, Apply leaves the ADK alone and does not list it as a change |
-    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it, and Apply gets the pinned release and the Visual C++ runtime into `<workingDir>\Distro\Tools\Host\psf` |
+    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it, and Apply gets the pinned release and the Visual C++ runtime into `<workingDir>\Distro\Tools\PSF` |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | **Add file…**: select the file that AppventiX gave you. Apply copies it only when it passes the check in [The AppGo Capture Tool](#the-appgo-capture-tool). If not, Apply says why and copies nothing |
-    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it, and Apply gets `Microsoft.ArtifactSigning.Client` 1.0.128 from NuGet into `<workingDir>\Distro\Tools\Host\ArtifactSigning`. It checks them as **Get the client tools** on **Settings > Signing** does. Without the tick, the product gets them when you first test an Azure profile |
+    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it, and Apply gets `Microsoft.ArtifactSigning.Client` 1.0.128 from NuGet into `<workingDir>\Distro\Tools\ArtifactSigning`. It checks them as **Get the client tools** on **Settings > Signing** does. Without the tick, the product gets them when you first test an Azure profile |
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
@@ -232,7 +232,7 @@ This check gives a warning when `NT SERVICE\AppEngineService` is not in Hyper-V 
 
 ## Folder access
 
-The application runs elevated. It runs the signing tools in `<workingDir>\Distro\Tools\Host`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **This host** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
+The application runs elevated. It runs the signing tools in `<workingDir>\Distro\Tools\WindowsSdk`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **This host** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
 
 **Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result names each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it, and add it again with **Add ISO files…** on **Settings > Media**.
 
@@ -259,7 +259,7 @@ An AppGo job needs the AppGo Capture Tool of AppventiX. The product does not ins
 
 When the AppventiX Management Console is installed on this host, a job uses the console's own file where it is. Thus an update of the console also updates the tool. The product finds the console through its entry in **Installed apps**. A job uses the console's file only when it passes the check below and only administrators can change it. If not, the job uses the copy in the tools folder, and the job log and the status say why:
 
-    <working directory>\Distro\Tools\Host\appgo\AppGo Capture Tool.exe
+    <working directory>\Distro\Tools\AppGo\AppGo Capture Tool.exe
 
 The row **AppGo Capture Tool** puts it there:
 
@@ -269,8 +269,8 @@ The row **AppGo Capture Tool** puts it there:
   you. Host preparation copies it when you apply.
 
 Each copies the file only when it is signed by AppventiX B.V., or is a build that the product knows. If not, it
-says why and copies nothing. You can also copy the file yourself. Only an administrator can write in the `Distro\Tools\Host`
-folder.
+says why and copies nothing. You can also copy the file yourself. Only an administrator can write in the `Distro\Tools\AppGo`
+folder. Put no other file there: another file stops the tool.
 
 Each job checks the file in the same way before it uses it. If no file passes the check, the job stops before a worker
 starts (`AP-PK-031`). The message gives the reason for each file. The job log names the file that the job used, with its
