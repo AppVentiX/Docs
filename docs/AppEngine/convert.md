@@ -343,7 +343,7 @@ The image must have the shortcut **Finish packaging** on the desktop of the work
 
     The command line opens the window onto the worker when the job waits, also with `--json`. `--arguments` and `--first-launch` are refused with `--interactive`.
 
-The window shows the desktop of the worker. You do not sign in. Then, in the worker:
+The window shows the desktop of the worker. You do not sign in. The folder with the installer is `C:\Installer`. It has the installer, the files beside it and the transforms. The shortcut **Installer** on the desktop opens it again. Then, in the worker:
 
 1. Run the installer, and use it as you would on a computer.
 2. Start the application one time, so the package also has what it writes when it starts first.
@@ -356,6 +356,7 @@ Everything that you do from the time that the folder opens until you click **Fin
 | A restart, with the packaging tool | The MSIX Packaging Tool cannot continue a capture after a restart. If the installer asks for one, select the option to restart later. Its `RunOnce` work runs in the capture. A restart of Windows fails the job with `AP-IN-009` |
 | A restart, with the built-in engine | Use the built-in engine for an installer that must restart: see [A restart in an interactive install](#a-restart-in-an-interactive-install) |
 | When the window opens | The window opens when the worker is ready. The job log says that the worker prepares the capture. The capture first records the worker as it is. This takes some minutes. Then the window and the folder with the installer open. Do not install before this: the package would not contain it |
+| The folder `C:\Installer` | The job makes the folder and the shortcut **Installer**. The package does not contain them. If `C:\Installer` is on the worker already with files in it, the job stops with `AP-IN-015` before it sends the installer. Revert the worker or build it again. A silent job keeps the installer in its own job folder |
 | A lost worker | A job that loses the worker is not tried again. A silent job is tried one more time after a connection loss. An interactive job is not, because the revert removes what you installed. Start the job again |
 | Time | The job waits 120 minutes for **Finish packaging**, unless you set another time for the packaging tool in **Advanced** (`--timeout-minutes`). The time includes the restarts. Then it stops with `AP-IN-017` |
 | Cancel | **Cancel job** works while the job waits. It asks first. The worker goes back to its baseline |
