@@ -90,10 +90,13 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it, and Apply downloads `adksetup.exe` from Microsoft and installs the Deployment Tools. Without the tick, Apply leaves the ADK alone and does not list it as a change |
     | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it, and Apply gets the pinned release and the Visual C++ runtime into `<workingDir>\Tools\psf` |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | **Add file…**: select the file that AppventiX gave you. Apply copies it only when it passes the check in [The AppGo Capture Tool](#the-appgo-capture-tool). If not, Apply says why and copies nothing |
+    | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it, and Apply gets `Microsoft.ArtifactSigning.Client` 1.0.128 from NuGet into `<workingDir>\Tools\ArtifactSigning`. It checks them as **Get the client tools** on **Settings > Signing** does. Without the tick, the product gets them when you first test an Azure profile |
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
     **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release. The heading shows a red **Action needed** until one release is complete or you tick **I add the media later**. Then it shows a green **Required**. **Next** waits for the same.
+
+    A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade: both of its folders under `<workingDir>\Distro\OS\<release>` hold an ISO file. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.
 
     - **Add ISO files…** takes several files at once, of several releases. The page reads each file at once: it mounts the ISO and reads what it is. Its name does not count.
     - A moving bar shows on the release and at the bottom of the window while a file is read. **Next** waits until it is read.
@@ -103,7 +106,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     - **Remove** takes a file off the list. The file stays on the disk.
     - Tick **I add the media later** to go on without ISO files. The **Result** page names the step, and **Settings > Media** shows it with a mark.
 
-    **Next** goes on when one release is complete, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for.
+    **Next** goes on when one release is complete, when one release is ready on this host, or when **I add the media later** is ticked. The bottom bar says what Apply does, or what **Next** waits for.
 
     After **Apply the changes**, **Back** to this page shows "Apply has run, so this page takes no more changes. To add media now, open Settings > Media in the application. Or run host preparation again." The buttons and ticks are then off. Apply plans its media rows once, when it starts.
 
