@@ -21,7 +21,7 @@ There are two ways. Use the first one if your AI tool can read and write files.
         ```
 
     The AI writes one file for each day and build into the `findings` folder, for example
-    `2026-11-03-v0.2.32.md`.
+    `2026-12-06-v0.3.1.md`.
 
 === "Chat AI"
 
@@ -34,7 +34,7 @@ There are two ways. Use the first one if your AI tool can read and write files.
         ```
 
     2. At the end of the session, the AI gives you the file of the day as one Markdown block,
-       with its name above it. Save it with that name, for example `2026-11-03-v0.2.32.md`, in a
+       with its name above it. Save it with that name, for example `2026-12-06-v0.3.1.md`, in a
        folder called `findings`.
 
     If your AI cannot open web pages, open
@@ -55,8 +55,18 @@ Finding: on the Workers screen, Update stopped after 20 minutes with AP-HV-006.
 The AI asks for what is still missing, one question at a time. It shows you each finding before
 it writes it.
 
-If the AI is connected to the product through MCP, it can read the job log and the error code to
-add evidence. It uses only tools that read. See [AI agents (MCP)](mcp.md).
+Before the AI writes a finding, it does a first check:
+
+1. It looks up the error code, and the remedy on [Troubleshooting](troubleshooting.md). It tells you
+   the remedy. You decide if you try it, and you do it yourself. The AI writes down what happened.
+2. It checks the obvious: **Settings > Status**, the job on the **Jobs** screen, and the job log.
+3. It asks for the evidence that the team needs: the job ID, and for a serious problem the support
+   file (**Settings > Diagnostics**, **Collect support information**). Send each support file with
+   your findings.
+
+If the AI is connected to the product through MCP, it reads these itself. It uses only tools that
+read, and writes a support file only after you say yes. Each edition has the status and job tools.
+Trial and Pro also have the job log and the error codes. See [AI agents (MCP)](mcp.md).
 
 When you are finished, type:
 
@@ -68,7 +78,7 @@ I am finished for today. Close the session.
 
 You test a check build. These points are only for check builds, so the other pages do not have them:
 
-- The title bar shows the version, for example 0.2.84. The other pages describe version 1.0.
+- The title bar shows the version, for example 0.3.1. The other pages describe version 1.0.
 - A check build is for testing, not for production. Do not share these pages outside the test group.
 - A check build is signed for checking. Windows SmartScreen can show "unknown publisher" when you start the MSI. This is normal.
 - **Settings > Product updates**: the box is not available. The card says "This build has no address for the update information." This is normal.
