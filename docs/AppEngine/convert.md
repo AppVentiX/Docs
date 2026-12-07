@@ -141,7 +141,7 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
 
     `inspect` gives the source of each value: the ProductVersion, FileVersion or CompanyName of the EXE, or its signature.
 
-    The options of the **Advanced** window are in the next section. [Command line](command-line.md) has all options.
+    [Advanced settings](#advanced-settings) lists the options for the values of the **Advanced** window. [Command line](command-line.md) has all options.
 
 ## The output: MSIX, AppGo or App Attach
 
@@ -258,32 +258,86 @@ The job finds the program in the package by the end of its path. So the program 
 
 These settings apply to one job.
 
+| Setting | What it does |
+|---|---|
+| Priority | How soon a free worker takes the job. See [Start the job](#start-the-job) |
+| Engine | The conversion engine of the job. See [Set up the job](#set-up-the-job) |
+| Network mode | What the worker reaches while the job runs. Only host-only is available |
+| First-start capture | After the installer, the capture starts the application one time. Then the package also contains what the application writes at the first start |
+| First-start settle time | How long the application runs at that first start before the job closes it. Used only with First-start capture |
+| Valid installer exit codes | The exit codes that mean success. 3010 and 1641 are refused here: the job handles a restart request itself |
+| Additional exclusions | Files, folders or registry keys that the capture leaves out, in addition to the other exclusions. A rule is as on [Settings > Exclusions](settings.md#exclusions): a full path, `%USERPROFILE%\...`, `HKLM\...`, `HKCU\...` or `SERVICE\name` |
+| Internet hosts | The hosts that the worker reaches through the host proxy while it installs. See [Internet access for a worker](worker-internet.md) |
+| Minimum free disk space | The free space that the worker needs before the capture |
+| Packaging tool timeout | How long the packaging tool can take |
+| Restarts | How many times the worker can restart during a capture with the built-in engine. The installer, you or a shutdown can cause a restart. One restart more stops the job with `AP-IN-020` |
+| Wait after a restart | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. If the worker is off, start it in this time. A restart that installs updates can take longer |
+| AppGo files | The limits on the files beside an `.appgo` file. See [Where a finished package is](#where-a-finished-package-is) |
+| Data of the user | For AppGo only. See [User settings and user files](#user-settings-and-user-files-appgo) |
+| Package identity | The Name of the package. To Windows, a different Name is a different application |
+| Export the package | Copies the package to export locations of the list. See [Export packages](export.md) |
+| Give up on the export after | How many minutes the export may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) |
+| Package Support Framework | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF |
+
 === "GUI"
 
-    Click **Advanced…**, under **More** in column 2. **Priority** and **Engine** are at the top: see [Start the job](#start-the-job) and **Engine** above. Each other value shows where it comes from: "product default", or "overridden for this job". **OK** keeps the changes. **Cancel** keeps none. **Reset to defaults** clears them, and sets **Normal** and the default engine.
+    On the **Build** screen, click **Advanced…**, under **More** in column 2. The **Advanced** window opens, with these cards from top to bottom.
+
+    | Card and field | What you set | Default |
+    |---|---|---|
+    | **PRIORITY AND ENGINE**: **Priority** | **Low**, **Normal** or **High** | **Normal** |
+    | **PRIORITY AND ENGINE**: **Engine** | **Packaging tool** or **Built-in (experimental)** | [Settings > Jobs](settings.md#jobs) |
+    | **CAPTURE**: **Network mode** | Read only | **Host only** |
+    | **CAPTURE**: **First-start capture** | Tick **Start the application one time after the installer** | Not ticked |
+    | **CAPTURE**: **First-start settle time** | 1 to 600 seconds | 20 |
+    | **CAPTURE**: **Valid installer exit codes** | Numbers with commas or spaces between them. At least one | `0` |
+    | **CAPTURE**: **Additional exclusions** | One rule on each line | None |
+    | **INTERNET**: **Internet hosts** | One host on each line | None, host only |
+    | **LIMITS**: **Minimum free disk space** | 1 to 1024 GB | 10 |
+    | **LIMITS**: **Packaging tool timeout** | 5 to 480 minutes | 40. For an interactive install, 120 |
+    | **LIMITS**: **Restarts** | 1 to 10 | 3 |
+    | **LIMITS**: **Wait after a restart** | 5 to 30 minutes | 5 |
+    | **APPGO FILES**: **All files together** | 1 to 1024 GB | [Settings > Jobs](settings.md#jobs), else 4 |
+    | **APPGO FILES**: **Most files** | 1 to 10000 files | [Settings > Jobs](settings.md#jobs), else 100 |
+    | **APPGO FILES**: **Data of the user** | Tick **User settings: …** or **User files: …** | [Settings > Jobs](settings.md#jobs), else not ticked |
+    | **PACKAGE**: **Package identity** | 3 to 50 characters: letters, digits, `.` and `-`. It does not start or end with `.`, and is not a device name such as `CON` | Empty: made from the application name |
+    | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
+    | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
+    | **PACKAGE**: **Package Support Framework** | Tick **Put the Package Support Framework in front of the programs** | Not ticked |
+
+    - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **Package Support Framework** is not available, and a line says why.
+    - **Export the package** is not available while the list of export locations is empty. **Give up on the export after** is not available when the job does not export.
+    - A mark at each value below the first card says where it comes from, for example **PRODUCT DEFAULT**, **FROM SETTINGS** or **OVERRIDDEN FOR THIS JOB**.
+    - A **Package identity** that differs from the last build of the application gives a warning in column 1 of the Build screen. **Build** stays available. Users with the old package do not get the new package as an update.
+    - **OK** keeps the changes for this job. It is not available while a value is wrong. **Cancel** (Esc) keeps none. **Reset to defaults** clears your changes, and sets **Normal** and the default engine.
 
 === "CLI"
 
-    Give the options below to `convert` or `check`.
+    Give these options to `convert` or `check`.
 
-| Setting | Option | What it does | Allowed values |
-|---|---|---|---|
-| First-start capture | `--first-launch` | After the installer, the capture starts the application one time. Then the package also contains what the application writes at the first start | On or off (default off) |
-| First-start settle time | `--settle-seconds <n>` | How long the application runs at that first start before the job closes it | 1 to 600 seconds (default 20) |
-| Valid installer exit codes | `--exit-codes <list>` | Exit codes that mean success. 3010 and 1641 are refused here | Default `0` |
-| Additional exclusions | `--exclude <path>` | Files, folders or registry keys that the capture leaves out, in addition to the other exclusions | A rule as on [Settings > Exclusions](settings.md#exclusions): a full path, `%USERPROFILE%\...`, `HKLM\...`, `HKCU\...` or `SERVICE\name` |
-| Minimum free disk space | `--min-free-disk-gb <n>` | Free space that the worker needs before the capture | 1 to 1024 GB (default 10) |
-| Packaging tool timeout | `--timeout-minutes <n>` | How long the packaging tool can take | 5 to 480 minutes (default 40) |
-| Package identity | `--package-name <name>` | The Name of the package. To Windows, a different Name is a different application | 3 to 50 characters: letters, digits, `.` and `-` |
-| Export the package | `--export`, `--no-export`, `--export-to <name>` | Copies the package to export locations of the list. See [Export packages](export.md) | Default: the defaults of the list |
-| Give up on the export after | `--export-idle-minutes <n>` | How many minutes the export of this job may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) | 1 to 1440 minutes. Default: **Settings > Export** (30) |
-| Package Support Framework | `--psf`, `--no-psf` | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF. The window shows the choice as off, with a line that says so | On or off (default off) |
-| Restarts | `--restarts <n>` | How many times the worker can restart during a capture with the built-in engine. The installer, you or a shutdown can cause a restart. One restart more stops the job with `AP-IN-020` | 1 to 10 (default 3) |
-| Wait after a restart (minutes) | `--restart-wait-minutes <n>` | How long a capture with the built-in engine waits for the worker after a restart or a shutdown. If the worker is off, start it in this time. A restart that installs updates can take longer | 5 to 30 minutes (default 5) |
+    | Setting | Option | Allowed values | Default |
+    |---|---|---|---|
+    | Priority | `--priority <priority>` | `low`, `normal`, `high` | `normal` |
+    | Engine | `--engine <engine>` | `mpt` (the packaging tool), `builtin` | **Settings > Jobs** |
+    | First-start capture | `--first-launch` | The option turns it on | Off |
+    | First-start settle time | `--settle-seconds <n>` | 1 to 600 | 20 |
+    | Valid installer exit codes | `--exit-codes <list>` | Numbers with commas or spaces between them | `0` |
+    | Additional exclusions | `--exclude <path>` (repeatable) | One rule each | None |
+    | Internet hosts | `--internet-host <name>` (repeatable) | One host each | None |
+    | Minimum free disk space | `--min-free-disk-gb <n>` | 1 to 1024 | 10 |
+    | Packaging tool timeout | `--timeout-minutes <n>` | 5 to 480 | 40, with `--interactive` 120 |
+    | Restarts | `--restarts <n>` | 1 to 10 | 3 |
+    | Wait after a restart | `--restart-wait-minutes <n>` | 5 to 30 | 5 |
+    | AppGo files | `--appgo-files-gb <n>`, `--appgo-files-most <n>` | 1 to 1024, and 1 to 10000 | **Settings > Jobs**, else 4 and 100 |
+    | Data of the user | `--appgo-user-settings`, `--appgo-user-files`, and the `--no-` forms | On or off | **Settings > Jobs**, else off |
+    | Package identity | `--package-name <name>` | 3 to 50 characters: letters, digits, `.` and `-` | Made from the application name |
+    | Export the package | `--export`, `--no-export`, `--export-to <name>` | Names of the list of export locations | The default locations |
+    | Give up on the export after | `--export-idle-minutes <n>` | 1 to 1440 | **Settings > Export**, else 30 |
+    | Package Support Framework | `--psf`, `--no-psf` | On or off | Off |
 
-Network mode shows in the **Advanced** window, and only host-only is available.
+    Network mode has no option.
 
-On the command line, a `--package-name` that is different from the last Name of this application is refused. Add `--change-identity` to build it. Users with the old package do not get the new package as an update.
+    A `--package-name` that differs from the last Name of this application is refused. Add `--change-identity` to build it. Users with the old package do not get the new package as an update.
 
 ## Start the job
 
@@ -538,9 +592,9 @@ where they come from.
 === "GUI"
 
     1. On the **Build** screen, set **Output** to **AppGo**.
-    2. Click **Advanced...**. The window has an **AppGo files** card.
+    2. Click **Advanced…**. The window has an **APPGO FILES** card.
     3. Set **All files together** (1 to 1024 GB) and **Most files** (1 to 10000). Each value shows where it comes
-       from: **From Settings**, **Product default** or **Overridden for this job**.
+       from: **FROM SETTINGS**, **PRODUCT DEFAULT** or **OVERRIDDEN FOR THIS JOB**.
     4. Click **OK**. The values are for this job only.
 
 === "CLI"
@@ -618,7 +672,7 @@ then Settings.
     2. Tick **User settings: a zip for the Management Console, beside the .appgo file**, **User files: put them in the package**, or both.
     3. Click **Save AppGo settings**. The next job uses the choice.
 
-    For one job, click **Advanced…** on the **Build** screen, and tick them in the **AppGo files** card.
+    For one job, click **Advanced…** on the **Build** screen, and tick them in the **APPGO FILES** card.
 
 === "CLI"
 
