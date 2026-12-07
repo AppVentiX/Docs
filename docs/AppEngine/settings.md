@@ -89,7 +89,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
     - **Operations**, in Free and in those 30 days: one at a time on all workers.
     - The **installation ID**, with **Copy**. Send it when you order a licence.
     - **ACTIVE APPLICATIONS**, in Free: the applications with a package, and which of them get new versions. See [Active applications in Free](editions.md#active-applications-in-free).
-    - **Install licence…** installs a licence file. A file for another installation (`AP-LC-008`), with no installation (`AP-LC-009`, except a trial), for an edition that this version does not know (`AP-LC-015`), or a trial of more than 60 days or signed with the trial key and not a trial licence (`AP-LC-017`), or with no end date (`AP-LC-018`) is not installed. The licence that you had stays.
+    - **Install licence…** installs a licence file. A file for another installation (`AP-LC-008`), with no installation (`AP-LC-009`, except a trial), for an edition that this version does not know (`AP-LC-015`), a trial of more than 90 days or of more than 100 applications or 3 workers, or signed with the trial key and not a trial licence (`AP-LC-017`), or with no end date (`AP-LC-018`) is not installed. The licence that you had stays.
 
 === "CLI"
 
