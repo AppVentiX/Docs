@@ -1,0 +1,59 @@
+{
+  "about": "Text that the product owner decided for a page. scripts/check_kept_text.py checks every rule in CI and in the pre-commit hook. Add a rule with the finding that asks for it. Remove or weaken a rule only on the product owner's word.",
+  "rules": [
+    {
+      "id": "editions-hypervisor-local",
+      "finding": "20261207-v0.3.3-08",
+      "page": "docs/AppEngine/editions.md",
+      "present": "| **Hypervisors** | Local Hyper-V | Local Hyper-V | Local Hyper-V |",
+      "why": "The workers run on Hyper-V on the host only; Hyper-V on another computer is not supported yet."
+    },
+    {
+      "id": "editions-hypervisor-note",
+      "finding": "20261207-v0.3.3-08",
+      "page": "docs/AppEngine/editions.md",
+      "present": "Hyper-V on another computer is not supported yet.",
+      "why": "The note under the table says what Local Hyper-V means."
+    },
+    {
+      "id": "editions-installation-id-required",
+      "finding": "20261207-v0.3.3-07",
+      "page": "docs/AppEngine/editions.md",
+      "present": "| **Installation ID** | Not used | Required | Required |",
+      "why": "Basic and Pro say \"Required\" for the installation ID."
+    },
+    {
+      "id": "editions-no-trial-column",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/editions.md",
+      "absent": "\\|\\s*\\**Trial\\**\\s*\\|",
+      "regex": true,
+      "breaks_with": "| | Free | Basic | Trial | Pro |",
+      "why": "The Trial is internal: the table has no Trial column."
+    },
+    {
+      "id": "editions-trial-on-request",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/editions.md",
+      "present": "A trial is available on request.",
+      "why": "A note says that a trial is available on request."
+    },
+    {
+      "id": "index-three-editions",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/index.md",
+      "present": "The product has three editions: **Free**, **Basic** and **Pro**.",
+      "why": "The overview names the three editions, without the Trial."
+    },
+    {
+      "id": "convert-advanced-gui-no-cli-options",
+      "finding": "20261207-v0.3.3-05",
+      "page": "docs/AppEngine/convert.md",
+      "within": { "from": ["## Advanced settings", "=== \"GUI\""], "to": "=== \"CLI\"" },
+      "absent": "(?<!-)--[a-z]",
+      "regex": true,
+      "breaks_with": "    | **Priority** | `--priority` | Normal |",
+      "why": "The GUI tab of Advanced settings shows the window's cards and fields, not command-line options."
+    }
+  ]
+}
