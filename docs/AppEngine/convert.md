@@ -375,7 +375,11 @@ The window shows the desktop of the worker. You do not sign in. The folder with 
 2. Start the application one time, so the package also has what it writes when it starts first.
 3. On the desktop, double-click **Finish packaging**. It asks one time. Click **Finish packaging**, or **Not yet** to go on.
 
-Everything that you do from the time that the folder opens until you click **Finish packaging** goes into the package. The job then makes, signs and smoke-tests the package as for a silent install.
+Everything that you do from the time that the folder opens until you click **Finish packaging** goes into the package.
+
+After **Finish packaging**, a window covers the desktop of the worker: "Packaging in progress". Do not use the worker then: a change that you make can go into the package. When the job starts to make the package, the window onto the worker closes. The application or the command line that opened it closes it; a window that you opened in another way stays open. The job then makes, signs and smoke-tests the package as for a silent install.
+
+The shortcut **Finish packaging** has the icon of AppEngine, and the worker has a blue wallpaper with the icon. An image that you prepared or updated before version 0.3.4 has neither: click **Update** for the worker.
 
 | Limit | What to do |
 |---|---|
