@@ -189,7 +189,7 @@ An exclusion is a path that a capture leaves out of a package. **Settings > Excl
 
 | Layer | Where it comes from | What you can do |
 |---|---|---|
-| **Built-in rules** | The product. `FL-001` to `FL-024` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Each rule has a switch. Click the switch to turn the rule off on this host, and again to turn it on. `FL-001` and `FL-002` stay on, and their switch cannot change |
+| **Built-in rules** | The product. `FL-001` to `FL-035` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Each rule has a switch. Click the switch to turn the rule off on this host, and again to turn it on. `FL-001` and `FL-002` stay on, and their switch cannot change |
 | **Rules of this host** | You | Add, change and remove rules. Export them to a file, and import them on a different host |
 | **Image** | The calibration of the image, when it was built or updated | Read them. An **Update** of the image calibrates them again |
 | **Job** | The **Additional exclusions** of the job, in its **Advanced** settings | Change them for each job |
@@ -282,12 +282,15 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 | `FL-017` to `FL-021` | In `HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate`: the state of the Edge browser, the `CurrentState` keys of the updater and of the WebView2 Runtime, `UsageStats` and `PersistedPings` |
 | `FL-022` | `C:\Windows\SystemTemp`, the temporary folder of programs that run as SYSTEM |
 | `FL-023`, `FL-024` | `C:\Windows\Temp\DiagOutputDir\Whesvc` and `C:\Windows\Temp\Whesvc`, the traces of a Windows service |
+| `FL-025` to `FL-035` | What Explorer writes for the desktop of the worker. The views of folders: `Shell\Bags` and `Shell\BagMRU`, also in `Local Settings` of the user's classes. In `HKCU\Software\Microsoft\Windows\CurrentVersion`: `Explorer\CabinetState`, `RunMRU`, `TypedPaths`, `BannerStore`, `SessionInfo`, `Discardable\PostSetup\ShellNew` and `Shell Extensions\Cached` |
 
 `FL-017` to `FL-021` remove what the Edge updater of the worker writes during a capture. The registration of a WebView2 Runtime stays in the package. An application reads that registration to find the runtime.
 
 `FL-022` removes the temporary files that programs write when they run as SYSTEM. The Edge updater writes two files there when an installer updates it. It also tells Windows to delete these files at the next restart. Because the package does not hold the folder, the job does not stop for these deletes. The `C:\Windows\Temp` folder has no rule of its own: a package keeps the files that an installer puts there.
 
 `FL-023` and `FL-024` remove the traces of the Windows service Whesvc. Windows writes them when a program starts slowly or reacts slowly to input, for example during an installer in an interactive job. The built-in engine removes them with `BI-110` to `BI-112`. Other files in `C:\Windows\Temp` stay in the package.
+
+`FL-025` to `FL-035` remove what Explorer writes for the desktop of the worker. Explorer writes the place of the icons on the desktop in each job. When you use the desktop in an interactive job, it also writes the history of the Run box and the folder options, for example. The built-in engine removes the same keys with `BI-017`, `BI-028`, `BI-088`, `BI-113` and `BI-114`. An application registers its shell extensions in `HKLM` or in the classes, and these stay in the package.
 
 ### Export and import
 
