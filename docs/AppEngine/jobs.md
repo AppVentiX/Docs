@@ -8,6 +8,7 @@
 
     ![The detail of a built job: the step bar with all six steps done, and the facts of the job](images/jobs-facts.png)
 
+    - After **Done** in the log, step 6 stays in progress while the job puts its worker back to the baseline. The detail then reads **6 of 6 · Reverting the worker**. The job is done when its state changes to **Built**.
     - **Open the worker's window** shows while an interactive job waits for you. The window opens by itself one time. See [Interactive installs](convert.md#interactive-installs).
     - **Cancel job** (Ctrl+K), on the toolbar of the Jobs screen, stops a running job. It asks first. The service puts the worker back to its baseline first. The job then shows Cancelled. On a job that waits in the queue, **Cancel job** takes it out of the queue. No worker is used.
     - A job that waits for a worker shows **Queued**. Its detail gives its priority, its batch and why it waits. **Raise** and **Lower** under that line change its priority.
@@ -312,6 +313,8 @@ The job does not try again on a worker that it held. When Hyper-V has no machine
 ## Housekeeping
 
 The application removes the files that jobs leave. It does this when it starts, and once a day while it is open. Set the days on **Settings > Folders**, under **Housekeeping**, then click **Save housekeeping**. Each value is 1 to 365 days.
+
+A job that built removes its `captured\`, `work\` and `out\` folders after the job has ended. The job log says when they are removed.
 
 | Setting | Default | What is removed after the days |
 |---|---|---|
