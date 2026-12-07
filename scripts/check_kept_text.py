@@ -105,8 +105,18 @@ def broken(rule: dict, text: str) -> str:
     return text[:at] + "\n" + rule["breaks_with"] + "\n" + text[at:]
 
 
-def report(rule: dict, problem: str) -> str:
-    return (f"FAIL {rule['page']}: rule '{rule['id']}' (finding {rule['finding']}): {problem}\n"
+def pages(rule: dict, root: Path) -> list[str] | str:
+    """The pages of a rule: one page, or every page that a pattern such as docs/AppEngine/*.md matches, less 'except'."""
+    if not any(char in rule["page"] for char in "*?["):
+        return [rule["page"]]
+    left_out = set(rule.get("except", []))
+    found = sorted(path.relative_to(root).as_posix() for path in root.glob(rule["page"]) if path.is_file())
+    found = [page for page in found if page not in left_out]
+    return found or f"no page matches {rule['page']!r}"
+
+
+def report(rule: dict, problem: str, page: str | None = None) -> str:
+    return (f"FAIL {page or rule['page']}: rule '{rule['id']}' (finding {rule['finding']}): {problem}\n"
             f"     Why: {rule['why']}")
 
 
@@ -121,28 +131,39 @@ def main() -> int:
     failures = []
 
     for rule in rules:
-        page = args.root / rule["page"]
-        if not page.is_file():
-            failures.append(report(rule, f"the page {page} does not exist"))
+        names = pages(rule, args.root)
+        if isinstance(names, str):
+            failures.append(report(rule, names))
             continue
-        text = page.read_text(encoding="utf-8")
+        held = True
 
-        if args.self_test:
-            # The rule must hold on the real page and fail on a copy that breaks it.
+        for name in names:
+            page = args.root / name
+            if not page.is_file():
+                failures.append(report(rule, f"the page {page} does not exist", name))
+                held = False
+                continue
+            text = page.read_text(encoding="utf-8")
+
+            if args.self_test:
+                # The rule must hold on the real page and fail on a copy that breaks it.
+                if (problem := check(rule, text)) is not None:
+                    failures.append(report(rule, "it does not hold on the real page: " + problem, name))
+                    held = False
+                elif check(rule, broken(rule, text)) is None:
+                    failures.append(report(rule, "a copy that breaks it still passes: the rule checks nothing", name))
+                    held = False
+                continue
+
             if (problem := check(rule, text)) is not None:
-                failures.append(report(rule, "it does not hold on the real page: " + problem))
-            elif check(rule, broken(rule, text)) is None:
-                failures.append(report(rule, "a copy that breaks it still passes: the rule checks nothing"))
-            else:
-                print(f"ok   {rule['id']}: holds on the page, fails on a copy that breaks it")
-            continue
+                failures.append(report(rule, problem, name))
 
-        if (problem := check(rule, text)) is not None:
-            failures.append(report(rule, problem))
+        if args.self_test and held:
+            print(f"ok   {rule['id']}: holds on {len(names)} page(s), fails on a copy that breaks it")
 
     if failures:
         print("\n".join(failures), file=sys.stderr)
-        print(f"kept-text: {len(failures)} of {len(rules)} rules failed. A rule is the product owner's decision: "
+        print(f"kept-text: {len(failures)} failures in {len(rules)} rules. A rule is the product owner's decision: "
               "change the page back, or ask him before you change the rule.", file=sys.stderr)
         return 1
 
