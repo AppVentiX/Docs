@@ -117,7 +117,7 @@ A move builds each worker again from media on the new host, with the settings fr
 
 === "GUI"
 
-    On the **Workers** screen, click **Build again** on each card. **Build a worker** opens with the name, the Windows release, the edition, the account, the address, the Windows activation and the prerequisites of the old worker. Click **Build**.
+    On the **Workers** screen, click **Build again** on each card. **Build a worker** opens with the name, the Windows release, the edition, the account, the address, the Windows activation and the prerequisites of the old worker. Click **Build image**.
 
 === "CLI"
 
