@@ -112,22 +112,56 @@
       "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
     },
     {
-      "id": "editions-trial-has-pro",
-      "finding": "20261207-v0.3.3-06",
-      "page": "docs/AppEngine/editions.md",
-      "present": "A trial has what Pro has\\b.*Its licence gives the number of applications and workers\\.",
-      "regex": true,
-      "why": "The trial note says what a trial has, so the feature lists can name Pro only. Its licence's numbers decide, also above Pro (CH-1776 C)."
-    },
-    {
       "id": "convert-advanced-gui-no-cli-options",
       "finding": "20261207-v0.3.3-05",
       "page": "docs/AppEngine/convert.md",
-      "within": { "from": ["## Advanced settings", "=== \"GUI\""], "to": "=== \"CLI\"" },
+      "within": {
+        "from": [
+          "## Advanced settings",
+          "=== \"GUI\""
+        ],
+        "to": "=== \"CLI\""
+      },
       "absent": "(?<!-)--[a-z]",
       "regex": true,
       "breaks_with": "    | **Priority** | `--priority` | Normal |",
       "why": "The GUI tab of Advanced settings shows the window's cards and fields, not command-line options."
+    },
+    {
+      "id": "appengine-no-trial-details",
+      "finding": "20261207-v0.3.3-11",
+      "page": "docs/AppEngine/*.md",
+      "except": [
+        "docs/AppEngine/error-codes.md",
+        "docs/AppEngine/tester-kit-instructions.md"
+      ],
+      "absent": "(?i)\\btrial\\b[^.\n]*(\\bdays?\\b|\\bkey\\b|\\d)",
+      "regex": true,
+      "breaks_with": "A trial runs for 7 to 90 days, signed with the trial key.",
+      "why": "No details of the trial in the docs: only that a trial is available (product owner: \"no details for trial needs to be mentioned in the docs. Just that there is a trial option\")."
+    },
+    {
+      "id": "settings-edition-free-basic-pro",
+      "finding": "20261207-v0.3.3-11",
+      "page": "docs/AppEngine/settings.md",
+      "present": "The **edition**: Free, Basic or Pro.",
+      "why": "No details of the trial in the docs: only that a trial is available (product owner: \"no details for trial needs to be mentioned in the docs. Just that there is a trial option\")."
+    },
+    {
+      "id": "settings-no-trial-key-refusal",
+      "finding": "20261207-v0.3.3-11",
+      "page": "docs/AppEngine/settings.md",
+      "absent": "AP-LC-017",
+      "breaks_with": "or a licence signed with the trial key (`AP-LC-017`)",
+      "why": "No details of the trial in the docs: only that a trial is available (product owner: \"no details for trial needs to be mentioned in the docs. Just that there is a trial option\")."
+    },
+    {
+      "id": "editions-trial-note-only",
+      "finding": "20261207-v0.3.3-11",
+      "page": "docs/AppEngine/editions.md",
+      "present": "(?m)^    A trial is available on request\\.$",
+      "regex": true,
+      "why": "No details of the trial in the docs: only that a trial is available (product owner: \"no details for trial needs to be mentioned in the docs. Just that there is a trial option\")."
     }
   ]
 }
