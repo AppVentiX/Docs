@@ -46,6 +46,13 @@
       "why": "The overview names the three editions, without the Trial."
     },
     {
+      "id": "requirements-domain-controller-not-recommended",
+      "finding": "20261207-v0.3.3-09",
+      "page": "docs/AppEngine/requirements.md",
+      "present": "- **A domain controller** is not tested as a packaging host, and it is not recommended.",
+      "why": "A domain controller is not tested as a packaging host, and it is not recommended."
+    },
+    {
       "id": "convert-advanced-gui-no-cli-options",
       "finding": "20261207-v0.3.3-05",
       "page": "docs/AppEngine/convert.md",

@@ -23,7 +23,7 @@ VMware PowerCLI and VMware Workstation on the same host give a warning, not a re
 - **Windows Server 2025** is the Server version for a packaging host.
 - **Windows Server 2022 and earlier** cause a warning. They are not tested. Microsoft supports a Windows 11 worker from Windows Server 2019, and a Windows Server 2025 worker from Windows Server 2022.
 - **Server Core** is refused, and host preparation does not turn on Hyper-V there. It has no desktop and no Hyper-V Manager. The application and a manual installation need them.
-- **A domain controller** is not tested as a packaging host.
+- **A domain controller** is not tested as a packaging host, and it is not recommended.
 - **The role without its module.** If you installed the role without the management tools, host preparation installs the module when you apply the changes. By hand, run `Install-WindowsFeature -Name RSAT-Hyper-V-Tools -IncludeAllSubFeature`.
 
 ## How the parts fit together
