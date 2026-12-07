@@ -34,7 +34,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `inspect <installer> [--certificate-thumbprint <thumbprint> \| --signing-profile <id>] [--json]` | Shows what the Build screen shows about an installer, and what `convert` uses with no options. It names the source of the name, publisher and version. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the ProductName, CompanyName and ProductVersion of its version resource. It can also give the FileVersion of the EXE, or the name in its signature. The source says which |
 | `certificates [--json]` | Lists the certificates and the Azure Artifact Signing profiles that this host can sign with |
 | `machines [--json]` | Lists the workers: name, image, Windows release, target, state and activation. The last column says `End of support` with a date when Microsoft stopped the updates of that Windows release (`endOfSupport` in JSON) |
-| `worker build <name> [options]` | Builds a worker and its image, as **Build a worker** does |
+| `worker build [<name>] [options]` | Builds a worker and its image, as **Build a worker** does. Without a name, the command suggests one and shows it |
 | `worker update <name> [options]` | Updates a worker, as **Update** does |
 | `worker remove <name> [--confirm]` | Removes a worker and its disks, or a machine from **Incomplete machines** |
 | `worker pause <name>` | Puts a worker in maintenance mode, as **Pause** does: the job planner gives it no new job. See [Pause a worker](maintain-images.md#pause-a-worker) |

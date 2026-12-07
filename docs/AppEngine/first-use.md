@@ -551,7 +551,7 @@ You build a worker one time. Later you only update it: see [Keep images current]
 
     1. **Windows release:** keep `Windows11-25H2`.
     2. **Edition:** keep the default.
-    3. **Machine name:** type `001` after `PKGMGR-`.
+    3. **Machine name:** the window suggests a name. For this guide, replace the part after `PKGMGR-` with `001`.
     4. **Address:** leave it empty. The product selects a free address.
     5. **Windows activation:** click **KMS server** and type the name of your server. Without a KMS server, click **Not activated** and tick the confirmation.
     6. **Prerequisites:** leave **None**.

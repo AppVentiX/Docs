@@ -14,7 +14,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     |---|---|
     | **Windows release** | A staged release. If the list is empty, no release is staged. The window names the folder |
     | **Edition** | Shows only when the ISO has more than one edition. The default is the default of the media |
-    | **Machine name** | Starts with the managed prefix, `PKGMGR-`. Add a name after it, for example `PKGMGR-001` |
+    | **Machine name** | Starts with the managed prefix, `PKGMGR-`. The field has a suggested name that no worker or virtual machine on this host has, for example `PKGMGR-7K3Q`. You can change it. Use 15 characters at most |
     | **Address (optional)** | The address of the worker on the internal switch. Leave it empty to get the lowest free address. The box then shows **Automatic: 172.31.7.n** |
     | **Prerequisites** | **Select…** selects the prerequisites to install on the image. See [Prerequisites](prerequisites.md) |
     | **Windows activation** | **KMS server**, or **Not activated**. See [Windows activation](#windows-activation) |
@@ -38,6 +38,8 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     ```
     AppEngine.Cli worker build PKGMGR-001 --medium Windows11-25H2 --kms-server kms.example.com
     ```
+
+    The name is optional. Without it, the command takes the managed prefix and four random characters, and shows the name that it chose. With `--json`, the `worker` field gives it.
 
     | Option | What it does |
     |---|---|
