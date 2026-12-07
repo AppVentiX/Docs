@@ -255,6 +255,19 @@ The product refuses a file that is not an `.msix` or `.appx` package (`AP-PK-022
 
 On the **Jobs** screen, a test reads **Test:** before its name. Its steps 3, 4 and 5 are **Skipped**, and its engine is **None**.
 
+## Double click on a row
+
+A double click on a row does the main action of the list. Enter on the selected row does the same.
+
+| List | Action |
+|---|---|
+| Scheduler | Edit |
+| Prerequisites, an item of the library | Edit… |
+| From WinGet…, the installer list | Use selected |
+| Built before | Fill from it |
+
+Other lists have no double-click action. On **Jobs**, a click already shows the job. The command line has no lists.
+
 ## The right-click menu of a list
 
 Right-click a row of the **Scheduler**, **Jobs**, **Workers** or **Prerequisites** list, or of the releases of **Settings > Media**. A menu opens with the actions of the buttons for that row. Each item does the same as its button, and asks the same questions. An item is not available when its button is not available. The tooltip of the item then tells why, where the button has a tooltip.
