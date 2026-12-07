@@ -115,8 +115,9 @@
       "id": "editions-trial-has-pro",
       "finding": "20261207-v0.3.3-06",
       "page": "docs/AppEngine/editions.md",
-      "present": "A trial has what Pro has",
-      "why": "The trial note says what a trial has, so the feature lists can name Pro only."
+      "present": "A trial has what Pro has\\b.*Its licence gives the number of applications and workers\\.",
+      "regex": true,
+      "why": "The trial note says what a trial has, so the feature lists can name Pro only. Its licence's numbers decide, also above Pro (CH-1776 C)."
     },
     {
       "id": "convert-advanced-gui-no-cli-options",
