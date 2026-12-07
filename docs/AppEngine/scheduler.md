@@ -24,7 +24,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
 
     After **From WinGet…**, fill in the form as for a build. The item keeps all of it. This includes the certificate, the recipe, the arguments and the MSI properties. It also includes the transforms, the files beside the installer and **Advanced…**. Then click **Schedule…** next to **Build**. The window shows the package, the installer, the recipe and the certificate of the **Build** screen, and the target of the jobs. Read the warnings. Check **Name**: the application name of the jobs. You can change it. Set the interval. To add a time of day, select the hour and the minute in the time box (24-hour clock, local time, minutes in steps of 5) and click **Add**. You can add up to two times. Click the **x** of a time to remove it. Read **Signer**: the signer of the installer that you downloaded, **Not signed**, or a signature that does not verify. The note under it says which later versions wait for a person. Then select **I accept the licence and terms of the vendor**, which also accepts the signer. Click **Save**.
 
-    Check **Output**. It starts as the **Output** of the **Build** screen: **MSIX**, **AppGo** or **App Attach**. For AppGo and App Attach, choose the **Disk format**: **VHDX** or **CIM**. The window refuses what the **Build** screen refuses: AppGo, and App Attach with CIM, are for Windows 11 only (the window shows it under **Target**). An item for an `msix` or `appx` installer type makes MSIX only. An AppGo item needs no certificate.
+    Check **Output**. It starts as the **Output** of the **Build** screen: **MSIX**, **AppGo** or **App Attach**. For AppGo and App Attach, choose the **Disk format**: **VHDX** or **CIM**. The window refuses what the **Build** screen refuses: AppGo, and App Attach with CIM, are for Windows 11 only (the window shows it under **Target**). An item for an `msix` or `appx` installer type has no **Output**: see [A ready-made MSIX or APPX package](#a-ready-made-msix-or-appx-package). An AppGo item needs no certificate.
 
     The item keeps a copy of the files beside the installer and of the transforms, when the form takes them. The same limits apply as for a build. The copies stay in the data folder of this host until you remove the item. A recipe fills the form one time, on the **Build** screen. A job does not fill it again.
 
@@ -69,6 +69,10 @@ To use another character than `_`, open **Settings** > **Configuration**, card *
 ## A ready-made MSIX or APPX package
 
 Some vendors publish their application in WinGet as an MSIX or APPX package. The Scheduler does not convert such a package and does not sign it again. It tests the package of the vendor as it is, on a clean worker for each target.
+
+=== "GUI"
+
+    On the **Build** tab, take the package with **From WinGet…**, then click **Schedule…**. No certificate is needed. Set the name, the interval and the times of day, accept the terms, and click **Save**. The window offers no **Output**. A package in a ZIP file cannot be scheduled.
 
 === "CLI"
 
