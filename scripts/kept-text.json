@@ -67,6 +67,58 @@
       "why": "The client has its own section, with the same weight as Windows Server."
     },
     {
+      "id": "command-line-editions-free-basic-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/command-line.md",
+      "absent": "\\bTrial(, Basic)? and Pro\\b",
+      "regex": true,
+      "breaks_with": "Trial, Basic and Pro have every command.",
+      "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
+    },
+    {
+      "id": "mcp-editions-free-basic-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/mcp.md",
+      "absent": "\\bTrial(, Basic)? and Pro\\b",
+      "regex": true,
+      "breaks_with": "Trial, Basic and Pro have every command.",
+      "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
+    },
+    {
+      "id": "mcp-prompts-editions-free-basic-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/mcp-prompts.md",
+      "absent": "\\bTrial(, Basic)? and Pro\\b",
+      "regex": true,
+      "breaks_with": "Trial, Basic and Pro have every command.",
+      "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
+    },
+    {
+      "id": "troubleshooting-editions-free-basic-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/troubleshooting.md",
+      "absent": "\\bTrial(, Basic)? and Pro\\b",
+      "regex": true,
+      "breaks_with": "Trial, Basic and Pro have every command.",
+      "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
+    },
+    {
+      "id": "tester-kit-editions-free-basic-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/tester-kit.md",
+      "absent": "\\bTrial(, Basic)? and Pro\\b",
+      "regex": true,
+      "breaks_with": "Trial, Basic and Pro have every command.",
+      "why": "A feature list names Free, Basic and Pro only; the Trial is internal (product owner: \"Do it your way\")."
+    },
+    {
+      "id": "editions-trial-has-pro",
+      "finding": "20261207-v0.3.3-06",
+      "page": "docs/AppEngine/editions.md",
+      "present": "A trial has what Pro has",
+      "why": "The trial note says what a trial has, so the feature lists can name Pro only."
+    },
+    {
       "id": "convert-advanced-gui-no-cli-options",
       "finding": "20261207-v0.3.3-05",
       "page": "docs/AppEngine/convert.md",

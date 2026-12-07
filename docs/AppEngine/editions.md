@@ -25,7 +25,7 @@ Local Hyper-V: the workers run on Hyper-V on the host, the computer that runs Ap
 Application packs add applications to Basic or Pro, and they stack. A worker add-on adds one worker. An add-on is a new licence file for the same installation ID and end date.
 
 !!! note
-    A trial is available on request.
+    A trial is available on request. A trial has what Pro has, for up to 90 days. Its licence gives the number of applications and workers, at most those of Pro.
 
 ## Applications
 

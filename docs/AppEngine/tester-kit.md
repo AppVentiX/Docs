@@ -66,7 +66,7 @@ Before the AI writes a finding, it does a first check:
 
 If the AI is connected to the product through MCP, it reads these itself. It uses only tools that
 read, and writes a support file only after you say yes. Each edition has the status and job tools.
-Trial and Pro also have the job log and the error codes. See [AI agents (MCP)](mcp.md).
+Pro also has the job log and the error codes. See [AI agents (MCP)](mcp.md).
 
 When you are finished, type:
 
