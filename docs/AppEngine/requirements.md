@@ -34,6 +34,40 @@ VMware PowerCLI and VMware Workstation on the same host give a warning, not a re
 - **A domain controller** is not tested as a packaging host, and it is not recommended.
 - **The role without its module.** If you installed the role without the management tools, host preparation installs the module when you apply the changes. By hand, run `Install-WindowsFeature -Name RSAT-Hyper-V-Tools -IncludeAllSubFeature`.
 
+### Antivirus on the host
+
+Antivirus software on the host can stop a worker from starting, or remove it from the Hyper-V list. Microsoft gives the antivirus exclusions for a Hyper-V host in [Recommended antivirus exclusions for Hyper-V hosts](https://learn.microsoft.com/troubleshoot/windows-server/virtualization/antivirus-exclusions-for-hyper-v-hosts). This section applies that page to the folders of AppEngine.
+
+**Add the exclusions yourself.** Microsoft Defender adds Hyper-V exclusions automatically on Windows Server 2016 and later only. They cover the default Hyper-V folders, not the worker folder of AppEngine. A Windows client host gets none ([Microsoft Defender Antivirus exclusions on Windows Server](https://learn.microsoft.com/defender-endpoint/microsoft-defender-antivirus-exclusions-windows-server)).
+
+**Exclude these.** The examples use the default working directory `C:\AppEngine`.
+
+| Exclude | Type | Why |
+|---|---|---|
+| `C:\AppEngine\Workers` | Folder | Each worker has a folder here, with its configuration files, its disks and its checkpoints. The answer-file ISO of each worker is here too |
+| `C:\AppEngine\Distro\OS` | Folder | The Windows ISO and the Features on Demand ISO of each release. A worker build attaches them to the worker |
+| `vmms.exe`, `vmwp.exe`, `vmsp.exe` and `vmcompute.exe` in `%SystemRoot%\System32` | Process | The Hyper-V processes that open the files of a worker. Microsoft lists them as possible process exclusions |
+
+With Microsoft Defender, in an elevated PowerShell:
+
+```powershell
+Add-MpPreference -ExclusionPath 'C:\AppEngine\Workers', 'C:\AppEngine\Distro\OS'
+Add-MpPreference -ExclusionProcess "$env:SystemRoot\System32\vmms.exe", "$env:SystemRoot\System32\vmwp.exe", "$env:SystemRoot\System32\vmsp.exe", "$env:SystemRoot\System32\vmcompute.exe"
+Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
+```
+
+**Do not add the file types as extension exclusions.** Microsoft lists file types, for example `.vhdx`, `.avhdx`, `.vmcx` and `.iso`. Its page applies them to the folders that contain these files. But Defender applies `-ExclusionExtension` to all of the host. It then also skips an App Attach image (`.vhdx`) in `Packages\`, and an installer in `jobs\` with one of these extensions. The folder exclusion of `Workers` covers the files of the workers.
+
+**Other antivirus software** needs the same folders and processes. Ask the vendor how to add them.
+
+**Do not exclude these:**
+
+- **`jobs\` and `Packages\`.** They hold files that come out of a worker after an installer ran in it. AppEngine runs as an administrator and reads these files, so keep the scan on them.
+- **The working directory as a whole.** It contains `jobs\` and `Packages\`.
+- **The data folder**, `%ProgramData%\AppventiX\AppEngine`. It holds the worker passwords in `secrets\`, and no file of a worker.
+
+**A worker needs nothing.** AppEngine turns off Microsoft Defender in each worker when it builds the worker. Defender changes the worker during a capture, and the package would then contain these changes. If Tamper Protection keeps Defender on, the build stops.
+
 ## How the parts fit together
 
 On a physical computer, Hyper-V runs the workers next to the Windows with the product. The internal switch connects the workers to the host service.
