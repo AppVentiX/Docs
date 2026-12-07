@@ -433,6 +433,8 @@ Before a file goes into the zip file, redaction replaces these values with a num
 - folder names outside the data folder, the working directory, Windows, Program Files and ProgramData (file names stay),
 - registry values, and the values of MSI properties and installer switches (their names stay).
 
+A version number of four parts has the same form as an IP address. It stays where the text or the name of the field says that it is a version, for example the version of a job.
+
 Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. The product does not send the file.
 
 It does not hold worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
