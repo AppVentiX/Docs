@@ -9,7 +9,7 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | **Workers at the same time** | 1 | 1 | 3, and worker add-ons |
 | **Workers out of maintenance** | 1, one operation at a time | No limit | No limit |
 | **Worker images** | No limit | No limit | No limit |
-| **Hypervisors** | Hyper-V | Hyper-V | Hyper-V |
+| **Hypervisors** | Local Hyper-V | Local Hyper-V | Local Hyper-V |
 | **Output formats** | MSIX, App Attach, AppGo | All | All |
 | **Testing and signing** | Yes | Yes | Yes |
 | **Scheduler** | 3 scheduled items | Yes | Yes |
@@ -19,6 +19,8 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | **Export targets** | All | All | All |
 | **Licence term** | No licence | Subscription, with an end date | Subscription, with an end date |
 | **Installation ID** | Not used | Required | Required |
+
+Local Hyper-V: the workers run on Hyper-V on the host, the computer that runs AppEngine. Hyper-V on another computer is not supported yet.
 
 Application packs add applications to Basic or Pro, and they stack. A worker add-on adds one worker. An add-on is a new licence file for the same installation ID and end date.
 
