@@ -140,6 +140,10 @@ The release notes are `docs/AppEngine/release-notes/<x-y-z>.md`, one file for ea
 
 On release: replace `docs/` with `docs-preview/` (keep `docs/CNAME` and `docs/AppEngine/`), make `properdocs.preview.yml` the new `properdocs.yml` (remove `docs_dir`, `site_dir`, the `/preview/` part of `site_url` and the empty hidden prefix, and put back the AppEngine settings), and remove the preview step from `.github/workflows/deploy.yml`.
 
+## Kept text
+
+To keep a decision of the product owner about a page, add a rule with the finding that asks for it to `scripts/kept-text.json`; CI and the hook in `.githooks` (`git config core.hooksPath .githooks`) run `python scripts/check_kept_text.py`, and a rule is removed or weakened only on the product owner's word.
+
 ## Deployment
 
 Pushing to the `main` branch automatically triggers a GitHub Actions workflow that builds and deploys the site to GitHub Pages at [docs.appventix.com](https://docs.appventix.com).
