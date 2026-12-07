@@ -307,7 +307,7 @@ These settings apply to one job.
 
     - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **Package Support Framework** is not available, and a line says why.
     - **Export the package** is not available while the list of export locations is empty. **Give up on the export after** is not available when the job does not export.
-    - A mark at each value below the first card says where it comes from, for example **PRODUCT DEFAULT**, **FROM SETTINGS** or **OVERRIDDEN FOR THIS JOB**.
+    - Below the first card, a mark at each value names its source, for example **PRODUCT DEFAULT**, **FROM SETTINGS** or **OVERRIDDEN FOR THIS JOB**.
     - A **Package identity** that differs from the last build of the application gives a warning in column 1 of the Build screen. **Build** stays available. Users with the old package do not get the new package as an update.
     - **OK** keeps the changes for this job. It is not available while a value is wrong. **Cancel** (Esc) keeps none. **Reset to defaults** clears your changes, and sets **Normal** and the default engine.
 
