@@ -102,10 +102,10 @@ The working directory holds tens of gigabytes of media and all worker disks. **Y
 - It creates the local group **AppventiX AppEngine Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
 - It creates the data folder `%ProgramData%\AppventiX\AppEngine`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
 
-If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file.
+If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file. The installer also judges the folder `secrets` in it, where the passwords of the workers are. It stops when `secrets` is a link, or when an account that is not an administrator owns it or a file in it. A file in it that is open to other accounts also stops it.
 
 - If nothing in the folder is yours, delete the folder.
-- If it holds data of this product, run host preparation and apply **Data folder access**. Delete each file that it names. Then start the installer again.
+- If it holds data of this product, run host preparation and apply **Data folder access** and **Password folder**. Delete each file that it names. Then start the installer again.
 
 ## Uninstall
 

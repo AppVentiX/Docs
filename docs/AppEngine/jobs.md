@@ -286,6 +286,16 @@ Nothing is reverted without your decision, because the worker is the evidence.
 
 When the service stops, it cancels its jobs and puts their workers back. A job that has not ended after three minutes shows Abandoned at the next start of the service.
 
+## When the revert at the end of a job fails
+
+Each job reverts its worker at the end. When that revert fails, the worker still has what the installer did. An **Update** would seal that into the baseline. So the product holds the worker, and the job warns: "… could not be reverted: … It is held, so no job or update gets it. To release it, revert it on the Workers screen."
+
+- Click **Revert** for the worker on the **Workers** screen. The command line has no revert.
+- After the next start of the application, the panel of the **Jobs** screen also shows the worker, with **Revert worker**.
+- If the revert fails again, use **Rebuild from media…**.
+
+The job does not try again on a worker that it held. When Hyper-V has no machine of that name any more, the product does not hold it.
+
 ## Housekeeping
 
 The application removes the files that jobs leave. It does this when it starts, and once a day while it is open. Set the days on **Settings > Folders**, under **Housekeeping**, then click **Save housekeeping**. Each value is 1 to 365 days.

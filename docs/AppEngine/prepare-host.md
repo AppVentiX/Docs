@@ -242,7 +242,9 @@ When the working directory does not exist, the product creates it closed: only `
 
 **Data folder access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators` only. Standard users can then not read the data folder.
 
-**Password folder** checks `secrets\export` in the data folder. It holds the credentials of a share for the export. Only `Administrators` and `SYSTEM` can open it. `Hyper-V Administrators` cannot. The secret of an Azure signing profile, in `secrets\azure-signing`, is closed in the same way.
+**Password folder** checks `secrets` in the data folder. It holds the passwords of the workers. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can open it. The check also reads the owner of `secrets` and each file in it. It fails when `secrets` is a link. It also fails when an account that is not an administrator owns `secrets` or a file in it. A file that is open to other accounts also fails. **Apply the changes** removes a link at `secrets`, but not the folder that the link goes to. Then it makes `Administrators` the owner of `secrets` and closes it again. The files in it lose the entries of other accounts and inherit again, but keep their owner. Remove each file that belongs to another account. Then click **Rebuild from media…** for that worker on the **Workers** screen. If you made the file yourself, run `icacls "<file>" /setowner *S-1-5-32-544` instead. The installer also stops when `secrets` fails this check.
+
+`secrets\export` holds the credentials of a share for the export. Only `Administrators` and `SYSTEM` can open it. `Hyper-V Administrators` cannot. The secret of an Azure signing profile, in `secrets\azure-signing`, is closed in the same way.
 
 Host preparation stops and changes nothing if the folder tree holds a link: a junction, a symbolic link or a hard link. Remove the link, or move its target into the tree. Host preparation does not change the folders above the working directory. If another account can change one of them, the check says so. Correct that folder yourself.
 

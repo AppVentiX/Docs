@@ -94,6 +94,8 @@ Windows sends requests of its own too. They show as refused lines and do not sto
 - The volume and the time on the **Worker internet** card apply to each job. When a job reaches one, the proxy closes its connections and refuses its later requests. The job continues. An installer that needed more fails in its own way.
 - At most 64 connections of one job at the same time.
 - A request head larger than 32 KB, or one that does not arrive in 15 seconds, is refused.
+- A plain HTTP request has one `Content-Length` or none. The proxy refuses a chunked body, two lengths, a length that is not a number, and a `GET` or `HEAD` with a body.
+- The proxy also refuses a header name with a character that HTTP does not permit in a name. It refuses a name such as `Content_Length` too, because some servers read it as `Content-Length`. The proxy answers such a request with `400 Bad Request`.
 
 ## What the worker gets, and what the package does not
 
