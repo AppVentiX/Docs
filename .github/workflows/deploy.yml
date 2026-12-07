@@ -41,6 +41,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Check kept text
+        # The product owner's decisions about a page (scripts/kept-text.json): a rule that does not
+        # hold fails the build with the page, the rule and the finding. --self-test first proves
+        # that each rule fails on a copy that breaks it, so a rule that checks nothing fails too.
+        run: |
+          python scripts/check_kept_text.py --self-test
+          python scripts/check_kept_text.py
+
       - name: Build MkDocs
         # --strict fails the build on broken links or pages missing from the nav,
         # so command-reference drift is caught here rather than shipping silently.

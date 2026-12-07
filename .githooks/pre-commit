@@ -1,0 +1,10 @@
+#!/bin/sh
+# The product owner's decisions about a page (scripts/kept-text.json). Turn this hook on in a clone with:
+#   git config core.hooksPath .githooks
+for py in python python3; do
+    if "$py" -c "" >/dev/null 2>&1; then
+        exec "$py" scripts/check_kept_text.py
+    fi
+done
+echo "kept-text: no Python found, so the pages were not checked." >&2
+exit 1
