@@ -4,9 +4,11 @@ Host preparation checks the host for all of the items below. It also tells you w
 
 ## The host
 
+The host can be a Windows client or Windows Server. Both are supported.
+
 | Requirement | Detail |
 |---|---|
-| Windows edition | Windows client with Hyper-V (Pro, Enterprise, Education or Business), or Windows Server 2025 with Desktop Experience. Home and Server Core are refused. See [Windows Server](#windows-server) |
+| Windows edition | Windows client with Hyper-V (Pro, Enterprise, Education or Business), or Windows Server 2025 with Desktop Experience. Home and Server Core are refused. See [Windows client](#windows-client) and [Windows Server](#windows-server) |
 | Hardware virtualization | VT-x or AMD-V, on in the firmware. No software can turn it on for you. On a virtual machine: nested virtualization, turned on on the computer that runs it |
 | Hyper-V role | `Microsoft-Hyper-V-All` on Windows client, the role `Hyper-V` and the Hyper-V PowerShell module (`RSAT-Hyper-V-Tools`) on Windows Server. Host preparation can turn the role on. The host then restarts. After the restart, host preparation adds the module |
 | Memory | 16 GB minimum, 32 GB recommended. A worker uses 8 GB of static memory |
@@ -17,6 +19,12 @@ Host preparation checks the host for all of the items below. It also tells you w
 | ADK Deployment Tools | Necessary to prepare Windows media (`oscdimg`). Host preparation can download and install them |
 
 VMware PowerCLI and VMware Workstation on the same host give a warning, not a refusal.
+
+### Windows client
+
+- **Windows 11 or Windows 10** in the edition Pro, Enterprise, Education or Business can be a packaging host. These editions include Hyper-V. Host preparation does not check the version of a client.
+- **Home** is refused. It does not include Hyper-V. Change the edition, or use a different host.
+- **The Hyper-V role** on a client is the Windows feature `Microsoft-Hyper-V-All`. Host preparation can turn it on. The host then restarts.
 
 ### Windows Server
 

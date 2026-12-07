@@ -53,6 +53,20 @@
       "why": "A domain controller is not tested as a packaging host, and it is not recommended."
     },
     {
+      "id": "requirements-client-and-server-supported",
+      "finding": "20261207-v0.3.3-10",
+      "page": "docs/AppEngine/requirements.md",
+      "present": "The host can be a Windows client or Windows Server. Both are supported.",
+      "why": "The page must not read as if only Windows Server is supported for the application."
+    },
+    {
+      "id": "requirements-windows-client-section",
+      "finding": "20261207-v0.3.3-10",
+      "page": "docs/AppEngine/requirements.md",
+      "present": "### Windows client",
+      "why": "The client has its own section, with the same weight as Windows Server."
+    },
+    {
       "id": "convert-advanced-gui-no-cli-options",
       "finding": "20261207-v0.3.3-05",
       "page": "docs/AppEngine/convert.md",
