@@ -123,7 +123,7 @@ A recipe never holds signing, host paths, a machine or the export. The host give
 
 === "GUI"
 
-    Select the installer on the **Build** screen. Then click **Open file…** under **Recipe**. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
+    Select the installer on the **Build** screen. Then click **Open recipe file**, the folder button beside the **Recipe** list. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
 
     When the `match` of the recipe does not name the installer, a warning is under **Recipe**. When you click **Build**, the product asks if you want to build this installer with the recipe.
 
@@ -143,7 +143,7 @@ An AI agent sets `recipe` on `convert` to a recipe of this host. A recipe of for
 
 === "GUI"
 
-    On the **Jobs** screen, select a job that built a package. Then click **More** > **Save as recipe…**. On the **Build** screen, **Save as file…** under **Recipe** saves the form.
+    On the **Jobs** screen, select a job that built a package. Then click **More…** > **Save as recipe…**. On the **Build** screen, **Save as recipe file**, the disk button beside the **Recipe** list, saves the form. It is available when the form can build a job.
 
 === "CLI"
 

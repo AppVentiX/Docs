@@ -38,7 +38,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
 === "GUI"
 
-    First install the two .NET runtimes. Then start `AppventiX-AppEngine-<version>.msi`. The installer has seven pages at a first installation.
+    First install the two .NET runtimes. Then start `AppventiX-AppEngine-<version>.msi`. The installer has eight pages at a first installation.
 
     ### Welcome
 
@@ -72,6 +72,12 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
     Keep **Off** if you are not sure. You can change it later, on **Settings > Improvement data**. [Improvement data](settings.md#improvement-data) lists each item that a level keeps. Click **Next**.
 
     ![The installer: the Improvement data page](images/fu-msi-improvement.png)
+
+    ### Product updates
+
+    With **Check for updates** ticked, the host service asks AppventiX if a newer version is published. It asks when it starts, and then every 24 hours. It does not download or install anything. Leave the box ticked, or untick it, and click **Next**. You can change it later, on [Settings > Product updates](settings.md#product-updates).
+
+    <!-- PICTURE fu-msi-updates.png: the Product updates page of the installer, with Check for updates ticked -->
 
     ### AI agents
 
