@@ -287,7 +287,7 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 
 `FL-022` removes the temporary files that programs write when they run as SYSTEM. The Edge updater writes two files there when an installer updates it. It also tells Windows to delete these files at the next restart. Because the package does not hold the folder, the job does not stop for these deletes. The `C:\Windows\Temp` folder has no rule of its own: a package keeps the files that an installer puts there.
 
-`FL-023` and `FL-024` remove the traces of the Windows service Whesvc. Windows writes them when a program starts slowly or reacts slowly to input, for example during an installer in an interactive job. The built-in engine removes them with `BI-110` and `BI-111`. Other files in `C:\Windows\Temp` stay in the package.
+`FL-023` and `FL-024` remove the traces of the Windows service Whesvc. Windows writes them when a program starts slowly or reacts slowly to input, for example during an installer in an interactive job. The built-in engine removes them with `BI-110` to `BI-112`. Other files in `C:\Windows\Temp` stay in the package.
 
 ### Export and import
 
