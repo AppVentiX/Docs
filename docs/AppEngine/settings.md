@@ -83,7 +83,7 @@ After the download of PSF, the product asks GitHub at start if the fork has publ
 
     - The **state** of the licence, and who it is for and until when. A licence that ends, or that the product cannot use, shows its code. The product then works as the Free edition.
     - The **edition**: Free, Trial, Basic or Pro.
-    - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and the bell has a notification (`AP-LC-013`).
+    - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and the bell has a notification (`AP-LC-013`). Click the count to open the counted applications: the name, the publisher, and the days of the first and last package. In Free, these are the applications with a place now.
     - **Workers**: the jobs that run now, against the limit. For example `2 of 4 running (Pro 3 + 1)`.
     - **Workers built**, in Free and in the 30 days after a paid licence ends: for example `1 of 1`.
     - **Operations**, in Free and in those 30 days: one at a time on all workers.
