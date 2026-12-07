@@ -44,6 +44,8 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
 
     A package from WinGet gets the checks of the Scheduler first. Its signer must be its Publisher (`AP-PK-026`), and this host must trust the signer (`AP-PK-027`). A revoked certificate refuses it (`AP-PK-029`). The runtimes that the catalogue names must be in the Prerequisites library (`AP-PK-028`). When the test passes and the export is on, the package goes to the export folder with `SourceInfo.txt`. A file that you select gets the checks of **Test a package** and exports nothing.
 
+    **Schedule…** adds a WinGet package to the Scheduler: see [A ready-made MSIX or APPX package](scheduler.md#a-ready-made-msix-or-appx-package).
+
     A bundle (`.msixbundle` or `.appxbundle`) is not tested yet. Select the `.msix` or `.appx` file for one architecture.
 
 === "CLI"

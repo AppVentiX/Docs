@@ -72,7 +72,7 @@ Some vendors publish their application in WinGet as an MSIX or APPX package. The
 
 === "GUI"
 
-    On the **Build** tab, take the package with **From WinGet…**, then click **Schedule…**. No certificate is needed. Set the name, the interval and the times of day, accept the terms, and click **Save**. The window offers no **Output**. A package in a ZIP file cannot be scheduled.
+    On the **Build** tab, take the package with **From WinGet…**, then click **Schedule…**. It is available when the read of the package is complete. No certificate is needed. Set the name, the interval and the times of day, accept the terms, and click **Save**. The window offers no **Output**.
 
 === "CLI"
 
