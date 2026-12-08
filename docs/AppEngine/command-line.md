@@ -37,8 +37,8 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `worker build [<name>] [options]` | Builds a worker and its image, as **Build a worker** does. Without a name, the command suggests one and shows it |
 | `worker update <name> [options]` | Updates a worker, as **Update** does |
 | `worker remove <name> [--confirm]` | Removes a worker and its disks, or a machine from **Incomplete machines** |
-| `worker pause <name>` | Puts a worker in maintenance mode, as **Pause** does: the job planner gives it no new job. See [Pause a worker](maintain-images.md#pause-a-worker) |
-| `worker resume <name>` | Ends the maintenance mode of a worker, as **Resume** does |
+| `worker maintenance start <name>` | Puts a worker in maintenance mode, as **Start maintenance** does: the job planner gives it no new job. See [Maintenance mode of a worker](maintain-images.md#maintenance-mode-of-a-worker) |
+| `worker maintenance stop <name>` | Ends the maintenance mode of a worker, as **End maintenance** does |
 | `image forget <image-id>` | Forgets an image record that no worker uses |
 | `recipe validate <file> [--json]` | Checks a recipe file and changes nothing. It does not need an elevated prompt. See [Recipes](recipes.md) |
 | `recipe add <file> [--json]` | Adds a recipe file to the recipes of this host. A name and version that the host has keep their content (`AP-IM-029`) |

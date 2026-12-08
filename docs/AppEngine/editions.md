@@ -57,7 +57,7 @@ Free builds new versions of its three **active applications** only. When more th
 - The limit is on the **jobs that run at the same time**: conversions and tests. Maintenance of a worker (Update, Clean) does not count.
 - At the limit, a job waits in the queue until a job ends. The Jobs screen shows why it waits.
 - In Basic and Pro you can build more worker machines. More machines do not run more jobs at the same time than the edition allows.
-- **Free uses one worker.** You cannot build a second worker while one exists (`AP-LC-016`). When the host has more workers, for example after a licence ended, the product pauses all of them. Resume the worker that you want to use. A second worker does not resume: the **Workers** screen says why, and a note on that screen tells about the one worker.
+- **Free uses one worker.** You cannot build a second worker while one exists (`AP-LC-016`). When the host has more workers, for example after a licence ended, the product puts all of them in maintenance mode. End maintenance on the worker that you want to use. A second worker does not leave maintenance mode: the **Workers** screen says why, and a note on that screen tells about the one worker.
 - **Free does one operation at a time on all workers**: a job, an Update, a revert or a removal. A job or an Update waits while other work runs on another worker, and says which work. A revert or a removal does not start then.
 
 ## Diagnostics
@@ -78,7 +78,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 | Two jobs for two new applications and one place left | The first job takes the place. The second waits until the first ends, and the **Jobs** screen names the first job. If the first fails, the second takes the place |
 | A job for an application that is not active, in Free | It does not start (`AP-LC-010`). Make the application active on **Settings > Licence** |
 | All the workers of the edition run a job | The next job waits in the queue |
-| A second worker in Free | Refused (`AP-LC-016`). **Resume** on a second worker is refused while another one is out of maintenance |
+| A second worker in Free | Refused (`AP-LC-016`). **End maintenance** on a second worker is refused while another one is not in maintenance mode |
 | A batch of conversions in Free | Refused (`AP-LC-011`). A test on several targets is not a batch |
 | A fourth scheduled item in Free, or an item for a new application while the three places are in use | Refused (`AP-LC-014`) |
 | A command or an MCP tool that the edition does not include | Refused (`AP-LC-011`) |
