@@ -187,7 +187,7 @@ This is the short list. [Error codes](error-codes.md) has every code, with its c
 | `AP-LC-010` | The edition allows no more applications. Build a new version of a counted application, or ask for a larger edition or an application pack. See [Editions](editions.md) |
 | `AP-LC-011` | The edition does not include the command, the MCP tool or the batch. The message names the editions that have it |
 | `AP-LC-014` | The Free edition has three scheduled items, and an item for a new application needs a free place. Remove an item that you do not use |
-| `AP-LC-016` | Free, and a licence in its 30 days after its end, use one worker. Pause the other worker, or remove a worker that you do not use |
+| `AP-LC-016` | Free, and a licence in its 30 days after its end, use one worker. Start maintenance on the other worker, or remove a worker that you do not use |
 | `AP-PK-005` | The package has nothing to start. The installer made no Start menu shortcut. Give the program to start, or select **No application**. When the capture has programs, click **Select the program…** on the Jobs screen |
 | `AP-PK-019` | The capture of the earlier job is gone or changed. Build the application again from its installer |
 | `AP-SG-008` | The package could not be signed. Use **Retry signing** |

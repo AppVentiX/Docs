@@ -1,12 +1,12 @@
 # Keep images current
 
-Each image has a card on the **Workers** screen. **Update**, **Revert**, **Pause** (or **Resume**), **Retire** and **Remove…** are buttons on the card. **Update** opens the Update window, with the facts of the image and the options of the update. **Rebuild from media…** is in the Update window. For an image with no machine, **Forget** is in the Update window in place of **Update**.
+Each image has a card on the **Workers** screen. **Update**, **Revert**, **Start maintenance** (or **End maintenance**), **Retire** and **Remove…** are buttons on the card. **Update** opens the Update window, with the facts of the image and the options of the update. **Rebuild from media…** is in the Update window. For an image with no machine, **Forget** is in the Update window in place of **Update**.
 
 | Action | Window | Command line |
 |---|---|---|
 | Update | **Update** | `worker update` |
 | Revert | **Revert** | Not available |
-| Pause and resume | **Pause**, **Resume** | `worker pause`, `worker resume` |
+| Maintenance mode | **Start maintenance**, **End maintenance** | `worker maintenance start`, `worker maintenance stop` |
 | Retire | **Retire** | Not available |
 | Rebuild from media | **Rebuild from media…** | Not available |
 | Remove the machine | **Remove…** | `worker remove` |
@@ -18,7 +18,7 @@ The command line acts on workers by name. Run it from an elevated prompt, with t
 AppEngine.Cli machines
 ```
 
-In the window, a right-click on a worker opens a menu with **Build again**, **Update**, **Revert**, **Pause**, **Retire** and **Remove…**. See [The right-click menu of a list](jobs.md#the-right-click-menu-of-a-list).
+In the window, a right-click on a worker opens a menu with **Build again**, **Update**, **Revert**, **Start maintenance**, **Retire** and **Remove…**. See [The right-click menu of a list](jobs.md#the-right-click-menu-of-a-list).
 
 ## Update
 
@@ -82,30 +82,30 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 
 **Revert** reverts the worker to its `baseline` checkpoint, and releases a hold on it. If Hyper-V has no machine of that name, it says so. Then use **Remove…** to forget the worker.
 
-## Pause a worker
+## Maintenance mode of a worker
 
-**Pause** puts a worker in maintenance mode. The job planner gives it no new job until you resume it. Pause changes nothing on the machine, and you can undo it.
+**Start maintenance** puts a worker in maintenance mode. The job planner gives it no new job until you end the maintenance. Maintenance mode changes nothing on the machine, and you can undo it.
 
-- A job that runs on the worker continues to its end. The chip shows **Busy** until then, and **Paused** after.
-- In Free, and for 30 days after a paid licence ends, one worker is out of maintenance. **Resume** on a second worker is refused (`AP-LC-016`), and the **Workers** screen says why. See [Editions](editions.md#workers-at-the-same-time).
+- A job that runs on the worker continues to its end. The chip shows **Busy** until then, and **Maintenance** after.
+- In Free, and for 30 days after a paid licence ends, one worker is out of maintenance mode. **End maintenance** on a second worker is refused (`AP-LC-016`), and the **Workers** screen says why. See [Editions](editions.md#workers-at-the-same-time).
 - **Update**, **Revert**, **Retire**, **Rebuild from media…** and **Remove…** stay available.
-- A job for the target goes to another free worker. When no other worker is free, the job waits in the queue. It starts when you resume the worker.
-- The worker stays paused when the product or the host starts again, and after an update or a revert. A rebuild or a removal ends the pause.
-- An AI agent sees a paused worker in `list_machines`. No MCP tool can pause or resume a worker.
+- A job for the target goes to another free worker. When no other worker is free, the job waits in the queue. It starts when you end the maintenance.
+- The worker stays in maintenance mode when the product or the host starts again, and after an update or a revert. A rebuild or a removal ends it.
+- An AI agent sees a worker in maintenance mode in `list_machines`. No MCP tool can start or end it.
 
 === "GUI"
 
-    1. On the **Workers** screen, click **Pause** on the card of the worker. The chip shows **Paused**, and a line on the card tells that the worker gets no new job.
-    2. To give the worker jobs again, click **Resume** on the card.
+    1. On the **Workers** screen, click **Start maintenance** on the card of the worker. The chip shows **Maintenance**, and a line on the card tells that the worker gets no new job.
+    2. To give the worker jobs again, click **End maintenance** on the card.
 
 === "CLI"
 
     ```
-    AppEngine.Cli worker pause PKGMGR-001
-    AppEngine.Cli worker resume PKGMGR-001
+    AppEngine.Cli worker maintenance start PKGMGR-001
+    AppEngine.Cli worker maintenance stop PKGMGR-001
     ```
 
-    `machines` shows a paused worker as `paused`. A pause of a retired worker is refused.
+    `machines` shows such a worker as `maintenance`. `worker maintenance start` on a retired worker is refused.
 
 ## Retire
 
