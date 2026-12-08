@@ -172,6 +172,21 @@
   white-space: nowrap;
 }
 
+/* Release notes index: every table spans the full width and the columns line up */
+.md-typeset .release-index .md-typeset__table {
+  display: block;
+}
+
+.md-typeset .release-index table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.md-typeset .release-index th:first-child {
+  width: 7em;
+}
+
 /* Release notes index: the whole row opens the release, not only the version link */
 .md-typeset .release-index tbody tr {
   position: relative;
@@ -185,7 +200,7 @@
 
 /* An arrow at the end of each row shows that the row opens the release */
 .md-typeset .release-index tbody td:last-child {
-  padding-right: 2em;
+  padding-right: 3.5em;
 }
 
 .md-typeset .release-index tbody td:last-child::after {
