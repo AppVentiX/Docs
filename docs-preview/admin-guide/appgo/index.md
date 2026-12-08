@@ -15,7 +15,7 @@ To enable support for AppGo packages:
 5. Select the **Enable AppGo management** check box.
 
 !!! note
-   [See more about Agent Settings here and specific configuration](../agent-settings/index.md)
+    [See more about Agent Settings here and specific configuration](../agent-settings/index.md)
 
 Make sure to **Enable AppGo management**
 
@@ -32,7 +32,7 @@ Next you need to select your machine type
 Next you will need to select your profile type
 
 !!! note
-   Depending on what you have chosen before the window can be slightly different.
+    Depending on what you have chosen before the window can be slightly different.
 
 * Choose for **profile containers** if you have a solution like FSLogix or Citrix Profile containers in your deployment
 * Choose **Local profiles** when you have a local profile solution or any other non-containerized profile.

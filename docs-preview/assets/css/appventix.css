@@ -194,12 +194,13 @@
   right: 0.7em;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 1.4em;
-  color: var(--md-default-fg-color--lighter);
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--avx-orange);
 }
 
 .md-typeset .release-index tbody tr:hover td:last-child::after {
-  color: var(--md-accent-fg-color);
+  color: var(--avx-orange-dark);
 }
 
 /* Use more of wide screens (Material default is 61rem) */
