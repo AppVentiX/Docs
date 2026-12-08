@@ -36,16 +36,38 @@ To update the content cache without opening the console, run the Management Cons
 When creating a publishing task, you can configure various options to suit your needs. Most options are straightforward:
 
 - **User vs. global publish task:** Select **User publish task** to publish to specific user groups, or **Global publish task** to publish the package for every user who logs on to the computers the task applies to. Global tasks are available for MSIX and AppGo packages. Use the **Add Everyone** button in the user group list to add Everyone, so the task applies to every user.
+
+![User vs Global](manage-content-1.png)
+
 - **Computer AD groups (global tasks):** Select **Only for computers that are a member of these AD groups** to limit a global task to computers that are a member (direct or nested) of at least one of the selected Active Directory groups. The machine group selection still applies: the computer must be in a selected machine group and in one of the AD groups. AD groups can only be selected on a machine that is joined to an Active Directory domain.
+
+![Group](manage-content-5.png)
+
 - **On demand (self-service):** Select **On demand (self-service)** in the **Publishing Task** ribbon tab to offer the package in the self-service window instead of publishing it automatically. The members of the user groups of the task find it there under 'Available to install'. Once a user installs it from the self-service window, the choice is kept in the user profile, so it follows the user to other machines. See [Self-Service](../self-service/index.md).
+
+![On demand](manage-content.png)
+
 - **When the user has another version of this application:** This option of an MSIX or AppGo task sets how a different installed version is handled. **Upgrade only, when the application is closed (default)** makes a newer version active after the user closes the application (at once when it is not open), and a higher version that is already present is kept: the task never replaces it with its own lower version. **Upgrade or downgrade at once, closes the application** always makes the version of this task the active version, at once, and closes the application when it is open. This also replaces a higher version with the lower version of this task, so you can use it to go back to an earlier version (rollback).
+
+![When the user has another version of this application](manage-content-2.png)
+
 - **Unpublish tasks are unnecessary:** Deployment is fully automated. Removing a publishing task will automatically unpublish the package for the user or machine.
 - **Missing package actions:** Define actions for cases where the package is missing during task execution. Options include dynamically adding the package or skipping the task altogether.
 - **Machine group filter:** Restrict task execution to specific machine groups. By default, tasks apply to all machine groups.
+
+![Machine Gorup](manage-content-3.png)
+
 - **Execution priority:** Control the order in which tasks are executed. Lower values indicate higher priority, useful if certain packages need to be published before others.
+
+![Execution priority](manage-content-4.png)
+
 - **Always publish:** The agent checks for already-published packages and skips redundant tasks. The "Always publish this package even when already published" option overrides this behavior. Use this setting only if necessary, such as when dealing with profile solution issues.
+
+![Always publish](manage-content-7.png)
+
 - **Global publishing for specific user groups:** Some App-V packages (like Adobe Acrobat DC) must be published globally and do not support per-user publishing. The "Publish this package globally for this user group" setting allows the agent to globally publish packages based on user groups when required.
 
+![Global publishing for specific user groups](manage-content-6.png)
 ---
 
 ## Desktop and Seamless Application Scenario
