@@ -162,6 +162,20 @@
       "present": "(?m)^    A trial is available on request\\.$",
       "regex": true,
       "why": "No details of the trial in the docs: only that a trial is available (product owner: \"no details for trial needs to be mentioned in the docs. Just that there is a trial option\")."
+    },
+    {
+      "id": "appengine-menu-heading",
+      "finding": "20261208-v0.3.8-02",
+      "page": "overrides/main.html",
+      "present": "{% set ap_title = \"AppventiX AppEngine\" %}",
+      "why": "The heading of the AppEngine menu reads \"AppventiX AppEngine\", in the style of the other sections."
+    },
+    {
+      "id": "appengine-menu-group-feedback",
+      "finding": "20261208-v0.3.8-02",
+      "page": "properdocs.yml",
+      "present": "    - Feedback & Troubleshooting:",
+      "why": "The group with Troubleshooting and the tester kit is named \"Feedback & Troubleshooting\" (product owner's word). It replaces \"For testers\"."
     }
   ]
 }

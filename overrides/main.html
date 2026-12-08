@@ -12,16 +12,17 @@
 
 {% block site_nav %}
   {% set ap_nav = config.extra.automated_packaging_nav %}
+  {% set ap_title = "AppventiX AppEngine" %}
   {% if ap_nav and page and page.url.startswith("AppEngine/") %}
     <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner">
-          <nav class="md-nav md-nav--primary" aria-label="AppEngine" data-md-level="0">
+          <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="AppEngine" data-md-level="0">
             <label class="md-nav__title" for="__drawer">
               <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
                 {% include "partials/logo.html" %}
               </a>
-              AppEngine
+              {{ ap_title }}
             </label>
             {% set menu = page.meta.ap_menu %}
             {% if menu and menu | length > 1 %}
@@ -35,36 +36,87 @@
             </div>
             {% endif %}
             {% set frozen = page.meta.ap_version %}
-            <ul class="md-nav__list" data-md-scrollfix>
-              {% for entry in ap_nav %}
-                {% for title, path in entry.items() %}
-                  {% if frozen and (not path or path.startswith("AppEngine/tester-kit")) %}
-                  {% elif not path %}
-                  <li class="md-nav__item md-nav__item--section">
-                    <span class="md-nav__link"><strong class="md-ellipsis">{{ title }}</strong></span>
-                  </li>
-                  {% else %}
-                  {% set shown = path %}
-                  {% if frozen %}
-                    {% set shown = "AppEngine/" ~ frozen ~ "/" ~ path[10:] %}
-                  {% endif %}
-                  {% if frozen and shown not in config.extra.ap_frozen_pages[frozen] %}
-                  {% else %}
-                  {% if shown.endswith("/index.md") %}
-                    {% set target = shown[:-8] %}
-                  {% else %}
-                    {% set target = shown[:-3] ~ "/" %}
-                  {% endif %}
-                  {% set active = page.url == target %}
-                  <li class="md-nav__item{% if active %} md-nav__item--active{% endif %}">
-                    <a href="{{ target | url }}" class="md-nav__link{% if active %} md-nav__link--active{% endif %}"{% if active %} aria-current="page"{% endif %}>
-                      <span class="md-ellipsis">{{ title }}</span>
-                    </a>
-                  </li>
-                  {% endif %}
-                  {% endif %}
+            {#- The section is built as Material builds one with a section index: the heading, then the
+                groups, which are the entries of `automated_packaging_nav` whose value is a list. A group
+                that has no page left in a frozen version is left out. -#}
+            {% set groups = [] %}
+            {% for entry in ap_nav %}
+              {% for title, items in entry.items() %}
+                {% set rows = [] %}
+                {% for item in items %}
+                  {% for name, path in item.items() %}
+                    {% if frozen and path.startswith("AppEngine/tester-kit") %}
+                    {% else %}
+                    {% set shown = path %}
+                    {% if frozen %}
+                      {% set shown = "AppEngine/" ~ frozen ~ "/" ~ path[10:] %}
+                    {% endif %}
+                    {% if frozen and shown not in config.extra.ap_frozen_pages[frozen] %}
+                    {% else %}
+                      {% if shown.endswith("/index.md") %}
+                        {% set target = shown[:-8] %}
+                      {% else %}
+                        {% set target = shown[:-3] ~ "/" %}
+                      {% endif %}
+                      {% set _ = rows.append((name, target)) %}
+                    {% endif %}
+                    {% endif %}
+                  {% endfor %}
                 {% endfor %}
+                {% if rows %}
+                  {% set _ = groups.append((title, rows)) %}
+                {% endif %}
               {% endfor %}
+            {% endfor %}
+            {% set home = ("AppEngine/" ~ frozen ~ "/") if frozen else "AppEngine/" %}
+            <ul class="md-nav__list" data-md-scrollfix>
+              <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+                <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_ap" checked>
+                <div class="md-nav__link md-nav__container">
+                  <a href="{{ home | url }}" class="md-nav__link">
+                    <span class="md-ellipsis">{{ ap_title }}</span>
+                  </a>
+                  <label class="md-nav__link" for="__nav_ap" id="__nav_ap_label" tabindex="">
+                    <span class="md-nav__icon md-icon"></span>
+                  </label>
+                </div>
+                <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_ap_label" aria-expanded="true">
+                  <label class="md-nav__title" for="__nav_ap">
+                    <span class="md-nav__icon md-icon"></span>
+                    {{ ap_title }}
+                  </label>
+                  <ul class="md-nav__list" data-md-scrollfix>
+                    {% for title, rows in groups %}
+                    {% set has_active = [] %}
+                    {% for name, target in rows %}{% if page.url == target %}{% set _ = has_active.append(1) %}{% endif %}{% endfor %}
+                    {% set gid = "__nav_ap_" ~ loop.index %}
+                    <li class="md-nav__item md-nav__item--section md-nav__item--nested{% if has_active %} md-nav__item--active{% endif %}">
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="{{ gid }}"{% if has_active %} checked{% endif %}>
+                      <label class="md-nav__link" for="{{ gid }}" id="{{ gid }}_label" tabindex="">
+                        <span class="md-ellipsis">{{ title }}</span>
+                        <span class="md-nav__icon md-icon"></span>
+                      </label>
+                      <nav class="md-nav" data-md-level="2" aria-labelledby="{{ gid }}_label" aria-expanded="{{ 'true' if has_active else 'false' }}">
+                        <label class="md-nav__title" for="{{ gid }}">
+                          <span class="md-nav__icon md-icon"></span>
+                          {{ title }}
+                        </label>
+                        <ul class="md-nav__list" data-md-scrollfix>
+                          {% for name, target in rows %}
+                          {% set active = page.url == target %}
+                          <li class="md-nav__item{% if active %} md-nav__item--active{% endif %}">
+                            <a href="{{ target | url }}" class="md-nav__link{% if active %} md-nav__link--active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+                              <span class="md-ellipsis">{{ name }}</span>
+                            </a>
+                          </li>
+                          {% endfor %}
+                        </ul>
+                      </nav>
+                    </li>
+                    {% endfor %}
+                  </ul>
+                </nav>
+              </li>
             </ul>
           </nav>
         </div>

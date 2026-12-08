@@ -74,36 +74,41 @@ extra:
   hidden_url_prefixes:
     - AppEngine/
   # The sidebar of the hidden AppEngine section (overrides/main.html).
-  # On release, these entries move into `nav:` as they are.
+  # On release, these groups move into `nav:` as they are.
   automated_packaging_nav:
-    - Overview: AppEngine/index.md
-    - Editions: AppEngine/editions.md
-    - First use: AppEngine/first-use.md
-    - Initial configuration: AppEngine/initial-configuration.md
-    - Requirements: AppEngine/requirements.md
-    - Install: AppEngine/install.md
-    - Prepare the host: AppEngine/prepare-host.md
-    - Stage media: AppEngine/stage-media.md
-    - Build a worker image: AppEngine/build-image.md
-    - Signing: AppEngine/signing.md
-    - Convert an installer: AppEngine/convert.md
-    - Jobs and packages: AppEngine/jobs.md
-    - Export packages: AppEngine/export.md
-    - Keep images current: AppEngine/maintain-images.md
-    - Prerequisites: AppEngine/prerequisites.md
-    - Recipes: AppEngine/recipes.md
-    - Scheduler: AppEngine/scheduler.md
-    - Internet for a worker: AppEngine/worker-internet.md
-    - AI agents (MCP): AppEngine/mcp.md
-    - Example prompts for agents: AppEngine/mcp-prompts.md
-    - Back up, restore and move: AppEngine/backup-restore.md
-    - Settings: AppEngine/settings.md
-    - Command line: AppEngine/command-line.md
-    - Troubleshooting: AppEngine/troubleshooting.md
-    - Release notes: AppEngine/release-notes/index.md
-    - Error codes: AppEngine/error-codes.md
-    - For testers:
-    - Report findings with an AI: AppEngine/tester-kit.md
+    - Get started:
+        - Overview: AppEngine/index.md
+        - Editions: AppEngine/editions.md
+        - First use: AppEngine/first-use.md
+        - Initial configuration: AppEngine/initial-configuration.md
+        - Requirements: AppEngine/requirements.md
+        - Install: AppEngine/install.md
+        - Prepare the host: AppEngine/prepare-host.md
+        - Stage media: AppEngine/stage-media.md
+    - Workers:
+        - Build a worker image: AppEngine/build-image.md
+        - Keep images current: AppEngine/maintain-images.md
+        - Internet for a worker: AppEngine/worker-internet.md
+    - Packages:
+        - Signing: AppEngine/signing.md
+        - Convert an installer: AppEngine/convert.md
+        - Jobs and packages: AppEngine/jobs.md
+        - Export packages: AppEngine/export.md
+        - Prerequisites: AppEngine/prerequisites.md
+        - Recipes: AppEngine/recipes.md
+        - Scheduler: AppEngine/scheduler.md
+    - Automation:
+        - AI agents (MCP): AppEngine/mcp.md
+        - Example prompts for agents: AppEngine/mcp-prompts.md
+        - Command line: AppEngine/command-line.md
+    - Reference:
+        - Settings: AppEngine/settings.md
+        - Back up, restore and move: AppEngine/backup-restore.md
+        - Release notes: AppEngine/release-notes/index.md
+        - Error codes: AppEngine/error-codes.md
+    - Feedback & Troubleshooting:
+        - Troubleshooting: AppEngine/troubleshooting.md
+        - Report findings with an AI: AppEngine/tester-kit.md
 
 # Pages that exist but are not in the navigation. Without this, the build
 # reports them; with it, they are built and reachable by URL only.
