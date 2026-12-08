@@ -10,7 +10,7 @@ You can find the AppGo Capture Tool in the following location:
 
 Copy the tool to a clean packaging machine and run it as an administrator.
 
-![Run as administrator](create-appgo-application.png)
+![Run as administrator](appgo-create-application.png)
 
 ## Prepare your machine
 
@@ -18,19 +18,19 @@ Before you start a capture, stop the background services on the packaging machin
 
 Click **Stop background services**.
 
-![Stop background services](create-appgo-application-1.png)
+![Stop background services](appgo-create-application-1.png)
 
 If the tool reports that Windows is waiting for a restart, restart the machine first.
 
-![Restart the machine](create-appgo-application-2.png)
+![Restart the machine](appgo-create-application-2.png)
 
 After the restart, start the tool again. Some services may be running or enabled again. If so, click **Stop background services**.
 
-![Stop background services after the restart](create-appgo-application-3.png)
+![Stop background services after the restart](appgo-create-application-3.png)
 
 When the tool shows **This machine is ready for a capture**, you can continue.
 
-![Ready to continue](create-appgo-application-4.png)
+![Ready to continue](appgo-create-application-4.png)
 
 Choose one of these three options:
 
@@ -42,7 +42,7 @@ Choose one of these three options:
 
 Select **New package from an installer** and click **Next**.
 
-![Start new package from an installer](create-appgo-application-5.png)
+![Start new package from an installer](appgo-create-application-5.png)
 
 Configure the following settings:
 
@@ -54,47 +54,47 @@ Configure the following settings:
 
 Click **Start capture** when ready.
 
-![Set values](create-appgo-application-6.png)
+![Set values](appgo-create-application-6.png)
 
 If you entered arguments for a silent installation, the application is installed silently. Otherwise, complete the installation yourself.
 
 Some installers continue in the background. When the installation is completely finished, click **Installation finished**.
 
-![Installation finished](create-appgo-application-7.png)
+![Installation finished](appgo-create-application-7.png)
 
 On the **Review the package** screen, you can change the **Name**, **Version**, and **Application ID**.
 
 Check the shortcuts, folders, files, registry items, and services on the tabs. Clear the check box of any item that you don't want in the package.
 
-![Review the package](create-appgo-application-8.png)
+![Review the package](appgo-create-application-8.png)
 
 If user settings are detected, the tool shows a notification. Click **More information** to view the details.
 
-![User settings](create-appgo-application-9.png)
+![User settings](appgo-create-application-9.png)
 
 User settings are not included in the package and are usually not needed, because the application creates them when a user first starts it. If users should start with preconfigured settings, click **Export...** and use the exported data to create an AppventiX user setting. Click **Close** when finished.
 
-![Export user settings](create-appgo-application-10.png)
+![Export user settings](appgo-create-application-10.png)
 
 Click **Create package**.
 
-![Create package](create-appgo-application-11.png)
+![Create package](appgo-create-application-11.png)
 
 When the package is ready, the tool shows the package folder and the files that were created.
 
-![The package is ready](create-appgo-application-14.png)
+![The package is ready](appgo-create-application-14.png)
 
 Click **Open the package folder** to open the folder that contains the package in File Explorer.
 
-![Created application](create-appgo-application-13.png)
+![Created application](appgo-create-application-13.png)
 
 Click **Open the capture report** to view details about the capture.
 
-![Open the capture report](create-appgo-application-15.png)
+![Open the capture report](appgo-create-application-15.png)
 
 Click **Close** when finished.
 
-![Close](create-appgo-application-12.png)
+![Close](appgo-create-application-12.png)
 
 ## New package from WinGet
 
@@ -102,45 +102,45 @@ Use this option to select an application from WinGet and convert it to an AppGo 
 
 Select **New package from winget** and click **Next**.
 
-![New package from WinGet](create-appgo-application-16.png)
+![New package from WinGet](appgo-create-application-16.png)
 
 Enter all or part of the application name in the **Application from winget** field and click **Search**.
 
-![Search WinGet application](create-appgo-application-17.png)
+![Search WinGet application](appgo-create-application-17.png)
 
 Select the application you want to convert. Change the **Package name**, **Output folder**, and **Image format** if needed.
 
 Click **Start capture** when ready.
 
-![Select application](create-appgo-application-18.png)
+![Select application](appgo-create-application-18.png)
 
 On the **Review the package** screen, you can change the **Name**, **Version**, and **Application ID**.
 
 Check the shortcuts, folders, files, registry items, and services on the tabs. Clear the check box of any item that you don't want in the package.
 
-![Review the package](create-appgo-application-19.png)
+![Review the package](appgo-create-application-19.png)
 
 If user settings are detected, the tool shows a notification. Click **More information** to view the details.
 
-![User settings](create-appgo-application-9.png)
+![User settings](appgo-create-application-9.png)
 
 If needed, click **Export...** to export the user settings. Click **Close** when finished.
 
-![Export user settings](create-appgo-application-20.png)
+![Export user settings](appgo-create-application-20.png)
 
 Click **Create package**.
 
-![Create package](create-appgo-application-21.png)
+![Create package](appgo-create-application-21.png)
 
 Click **Open the package folder** to open the folder that contains the package in File Explorer.
 
-![Open the package folder](create-appgo-application-23.png)
+![Open the package folder](appgo-create-application-23.png)
 
 Click **Open the capture report** to view details about the capture.
 
 Click **Close** when finished.
 
-![Close](create-appgo-application-22.png)
+![Close](appgo-create-application-22.png)
 
 ## Update an existing package
 
@@ -148,7 +148,7 @@ Use this option to create a new version of an existing AppGo package. The tool p
 
 Select **Update an existing package** and click **Next**.
 
-![Update an existing package](create-appgo-application-24.png)
+![Update an existing package](appgo-create-application-24.png)
 
 Configure the following settings:
 
@@ -161,33 +161,33 @@ You can't change the **Package name** and **Image format** when you update a pac
 
 Click **Start capture** when ready.
 
-![Start capture](create-appgo-application-25.png)
+![Start capture](appgo-create-application-25.png)
 
 If you entered arguments for a silent installation, the update is installed silently. Otherwise, complete the installation yourself.
 
 When the installation is completely finished, click **Installation finished**.
 
-![Installation finished](create-appgo-application-26.png)
+![Installation finished](appgo-create-application-26.png)
 
 If user settings are detected, the tool shows a notification. Click **More information** to view the details.
 
-![More information](create-appgo-application-27.png)
+![More information](appgo-create-application-27.png)
 
 Review the package and change the **Version** if needed. The **Name** and **Application ID** can't be changed. When finished, click **Create package**.
 
-![Create package](create-appgo-application-28.png)
+![Create package](appgo-create-application-28.png)
 
 Click **Open the package folder** to open the folder that contains the package in File Explorer.
 
-![Open the package folder](create-appgo-application-30.png)
+![Open the package folder](appgo-create-application-30.png)
 
 Click **Open the capture report** to view details about the capture.
 
-![Open the capture report](create-appgo-application-29.png)
+![Open the capture report](appgo-create-application-29.png)
 
 Click **Close** when finished.
 
-![Close](create-appgo-application-31.png)
+![Close](appgo-create-application-31.png)
 
 ## Next steps
 

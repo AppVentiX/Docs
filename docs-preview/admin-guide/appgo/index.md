@@ -14,7 +14,30 @@ To enable support for AppGo packages:
 4. Click **Configure Agent for selected Machine Group**.
 5. Select the **Enable AppGo management** check box.
 
-![Enable AppGo](appgo.png)
+!!! note
+   [See more about Agent Settings here and specific configuration](../agent-settings/index.md)
+
+Make sure to **Enable AppGo management**
+
+![Enable Settings](appgo-1.png)
+
+Next you need to select your machine type
+
+* Laptops and fat clients (physical machines)
+* Persistent virtual machines
+* Non-persistent virtual machines
+
+![Select your machine type](appgo-2.png)
+
+Next you will need to select your profile type
+
+!!! note
+   Depending on what you have chosen before the window can be slightly different.
+
+* Choose for **profile containers** if you have a solution like FSLogix or Citrix Profile containers in your deployment
+* Choose **Local profiles** when you have a local profile solution or any other non-containerized profile.
+
+![Select profile type](appgo-3.png)
 
 ## How AppGo works
 
@@ -58,7 +81,7 @@ Whatever the settings, an application is detached when it has no publishing task
 
 ## Create a package
 
-You create an AppGo package with the AppGo Capture Tool on a separate, clean packaging machine. The wizard is described step by step in [Create an AppGo application](../create-appgo-application/index.md).
+You create an AppGo package with the AppGo Capture Tool on a separate, clean packaging machine. The wizard is described step by step in [Create an AppGo application](../appgo-create-application/index.md).
 
 ## Convert an App-V or MSIX package
 

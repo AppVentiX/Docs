@@ -183,6 +183,25 @@
   inset: 0;
 }
 
+/* An arrow at the end of each row shows that the row opens the release */
+.md-typeset .release-index tbody td:last-child {
+  padding-right: 2em;
+}
+
+.md-typeset .release-index tbody td:last-child::after {
+  content: "›";
+  position: absolute;
+  right: 0.7em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4em;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .release-index tbody tr:hover td:last-child::after {
+  color: var(--md-accent-fg-color);
+}
+
 /* Use more of wide screens (Material default is 61rem) */
 .md-grid {
   max-width: 70rem;

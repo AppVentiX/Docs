@@ -2,15 +2,13 @@
 
 This section lists new features, improvements, and fixes for each AppVentiX release.
 
-The current release notes are maintained here. Earlier release notes are reproduced from the [AppVentiX release history](https://appventix.com/appventix-release-history/).
-
 <div class="release-index" markdown>
 
 ## AppventiX 6.0
 
 | Version | Highlights |
 |---------|------------|
-| [6.0.10](appventix-6-0-10.md) | AppGo and Local Installed Apps, self-service portal with on-demand applications, App-V to MSIX converter and App-V package editor, Import Wizard, App Protect, Central View renamed to AppventiX Management Console |
+| [6.0.11](appventix-6-0-11.md) | AppGo and Local Installed Apps, self-service portal with on-demand applications, App-V to MSIX converter and App-V package editor, Import Wizard, Workspace Control improvements (enable and disable user settings, Assignments tab, Registry Run Once, smarter shortcuts, new filters), App Protect, Central View renamed to AppventiX Management Console |
 
 ## AppVentiX 5.4
 

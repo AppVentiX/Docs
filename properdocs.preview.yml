@@ -178,7 +178,7 @@ nav:
       - MSIX and MSIX App Attach: admin-guide/msix/index.md
       - MSIX Certificate Management: admin-guide/msix-certificates/index.md
       - AppGo: admin-guide/appgo/index.md
-      - Create an AppGo Application: admin-guide/create-appgo-application/index.md
+      - Create an AppGo Application: admin-guide/appgo-create-application/index.md
       - Local Installed Apps: admin-guide/local-installed-apps/index.md
       - Self-service Portal: admin-guide/self-service/index.md
       - Import from a Store or Catalog: admin-guide/import-wizard/index.md
@@ -243,7 +243,7 @@ nav:
   - Release Notes:
     - release-notes/index.md
     - AppventiX 6.0:
-      - "6.0.10": release-notes/appventix-6-0-10.md
+      - "6.0.11": release-notes/appventix-6-0-11.md
     - AppVentiX 5.4:
       - "5.4.32": release-notes/appventix-5-4-32.md
     - AppVentiX 5.3:

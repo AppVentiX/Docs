@@ -76,6 +76,8 @@ Here you enable the features for the machine group. You can enable App-V and MSI
 | Installation timeout (minutes) | How long an installation may take (default 60 minutes). An installer that has not finished by then is ended and the attempt counts as failed. An installer that waits for input in the background never finishes, so the timeout makes sure the agent continues. An installation task can have its own timeout. |
 | Maximum installation attempts | How often the agent tries an installation that fails (default 3). After that the application is not tried again on that machine until the installation task is changed in the Management Console, so a broken installer is not started at every machine start and refresh. |
 
+![General Settings - Local Apps](agent-settings-17.png)
+
 **General Settings - App Protect**
 
 App Protect covers both Windows App Control and AppLocker. Enable the technology the machine group uses:
