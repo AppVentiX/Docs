@@ -2,8 +2,8 @@
 # Built after the main site (see .github/workflows/deploy.yml) into
 # site/preview. Every page is hidden: noindex, no sitemap entry, no search
 # index. On release, docs-preview/ replaces docs/ and this file replaces
-# properdocs.yml (drop docs_dir, site_dir, the /preview/ site_url and the
-# empty hidden prefix).
+# properdocs.yml (drop docs_dir, site_dir, the /preview/ site_url, the
+# empty hidden prefix, ap_docs_dir and watch).
 site_name: AppventiX Documentation (Preview)
 site_description: Technical documentation for AppventiX - Modern Workspace Control for Microsoft environments
 site_url: https://docs.appventix.com/preview/
@@ -79,6 +79,18 @@ extra:
   # overrides/sitemap.xml treat the whole preview as hidden.
   hidden_url_prefixes:
     - ""
+  # The AppEngine section is not copied into docs-preview/: hooks.py reads its
+  # pages from docs/AppEngine/ and its sidebar from properdocs.yml.
+  ap_docs_dir: docs
+
+# Only the AppEngine tab is in `nav:`; its pages get the AppEngine sidebar
+# (overrides/main.html), as on the main site.
+not_in_nav: |
+  /AppEngine/
+
+# Reload `properdocs serve` when an AppEngine page changes.
+watch:
+  - docs/AppEngine
 
 copyright: Copyright &copy; AppventiX
 
@@ -240,6 +252,7 @@ nav:
     # command page (scripts/gen_nav.py -> literate-nav). Do not hand-edit; run
     # scripts/Build-CommandReference.ps1 to regenerate the pages.
     - Command Reference: powershell-module/commands/
+  - AppEngine: AppEngine/index.md
   - Release Notes:
     - release-notes/index.md
     - AppventiX 6.0:

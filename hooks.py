@@ -60,8 +60,37 @@ def _version_key(version):
     return tuple(int(part) for part in version.split("."))
 
 
+# A site whose docs_dir has no AppEngine pages of its own (the preview,
+# properdocs.preview.yml) sets `extra.ap_docs_dir` to the folder that has them.
+# The pages are then read from there, not copied, and the AppEngine sidebar
+# comes from `extra.automated_packaging_nav` in properdocs.yml, so the section
+# stays managed in one place.
+
+
+def ap_source_dir(config):
+    source = config["extra"].get("ap_docs_dir")
+    if not source:
+        return config["docs_dir"]
+    return os.path.join(os.path.dirname(config["config_file_path"]), source)
+
+
+def _main_site_ap_nav(config):
+    import yaml
+
+    class _Loader(yaml.SafeLoader):
+        pass
+
+    # properdocs.yml has !!python/name tags; they are not needed here.
+    _Loader.add_multi_constructor("", lambda loader, suffix, node: None)
+    path = os.path.join(os.path.dirname(config["config_file_path"]), "properdocs.yml")
+    with open(path, encoding="utf-8") as f:
+        return yaml.load(f, Loader=_Loader)["extra"]["automated_packaging_nav"]
+
+
 def on_config(config):
-    folder = os.path.join(config["docs_dir"], AP_ROOT)
+    if config["extra"].get("ap_docs_dir") and not config["extra"].get("automated_packaging_nav"):
+        config["extra"]["automated_packaging_nav"] = _main_site_ap_nav(config)
+    folder = os.path.join(ap_source_dir(config), AP_ROOT)
     found = []
     if os.path.isdir(folder):
         found = [
@@ -82,6 +111,19 @@ def on_config(config):
         for version in found
     }
     return config
+
+
+def on_files(files, config):
+    if not config["extra"].get("ap_docs_dir"):
+        return files
+    from properdocs.structure.files import File
+
+    source = ap_source_dir(config)
+    for root, _, names in os.walk(os.path.join(source, AP_ROOT)):
+        for name in names:
+            path = os.path.relpath(os.path.join(root, name), source).replace(os.sep, "/")
+            files.append(File(path, source, config["site_dir"], config["use_directory_urls"]))
+    return files
 
 
 def frozen_version(page):

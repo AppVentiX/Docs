@@ -24,6 +24,8 @@ Local Installed Apps is off by default. You enable it per machine group in the a
 2. On the **General settings** tab, open the **Local Apps** tab.
 3. Select **Enable local installed application management**.
 
+![Enable settings](local-installed-apps.png)
+
 The other **Local Apps** settings are in the [agent settings](../agent-settings/index.md). The most important ones:
 
 | Setting | Description |
@@ -46,9 +48,13 @@ There are two ways to get an installer onto a content store.
 
 Use **Import from File** to import an MSI or EXE installer from your computer into a folder of its own on a content store. The same button imports .appv, .msix and .appgo files.
 
+![Import from File](local-installed-apps-1.png)
+
 ### Import from Catalog
 
 Use **Import from Store** in the ribbon to import installers from the application catalogs (MSI and EXE for Local Installed Apps). See [Import wizard](../import-wizard/index.md) for the wizard itself. The catalog import is only available when Local Installed Apps is enabled for at least one machine group.
+
+![Import from Store](local-installed-apps-2.png)
 
 On the **Search the catalogs** tab:
 
