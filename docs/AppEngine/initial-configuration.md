@@ -38,7 +38,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
 ## 2. Licence
 
-Without a licence, the product is the **Free edition**: three active applications, three scheduled items, one worker and one operation at a time. This is sufficient to try the product. See [Editions](editions.md).
+Without a licence, the product is the **Free edition**: three active applications, no Scheduler, one worker and one operation at a time. This is sufficient to try the product. See [Editions](editions.md).
 
 With a licence file:
 
