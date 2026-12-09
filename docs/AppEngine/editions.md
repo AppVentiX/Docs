@@ -86,7 +86,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 
 - A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days it uses one worker, does one operation at a time, and builds new versions of its applications only: a job for a new application does not start (`AP-LC-010`).
 - After the grace period, the product works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. Choose the three [active applications](#active-applications-in-free).
-- When the edition becomes Free, the service switches every scheduled item off. The items stay off when a licence comes back: switch on the items that you need. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free).
+- When you remove the licence, or when the grace period ends, the service switches every scheduled item off. The items stay off when a licence comes back: switch on the items that you need. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free).
 - These licences are not installed: one for another installation (`AP-LC-008`) and one that names no installation (`AP-LC-009`). The same applies to an edition that this version does not know (`AP-LC-015`), and to a licence with no end date (`AP-LC-018`). If such a file is in the data folder, the product works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.
 

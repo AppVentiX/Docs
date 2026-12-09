@@ -201,7 +201,7 @@ The list updates in one minute or less after a job ends or after you remove an i
 
 ## The Scheduler in Free
 
-The Free edition has no Scheduler (`AP-LC-019`). A paid licence keeps the Scheduler for 30 days after its end date. When the edition becomes Free, the service switches every item off. For example, this occurs when you remove the licence, or 30 days after a paid licence ends. In Free, the job of an item does not start. The items stay off when a licence comes back: switch on the items that you need.
+The Free edition has no Scheduler (`AP-LC-019`). A paid licence keeps the Scheduler for 30 days after its end date. When you remove the licence, or 30 days after a paid licence ends, the service switches every item off. In Free, the job of an item does not start. The items stay off when a licence comes back: switch on the items that you need.
 
 === "GUI"
 
