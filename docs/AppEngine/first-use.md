@@ -221,7 +221,8 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **MSIX Packaging Tool** | Yes | Tick it. Apply downloads version 1.2024.405.0 and its licence file from Microsoft. Each worker gets this tool, also when your jobs use the built-in engine |
     | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
-    | **Package Support Framework (PSF)** | No: only for jobs that add PSF fixups | Tick it if your jobs need it. It comes from GitHub, signed by TMurgent Technologies LLP |
+    | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. Each MSIX job puts this PSF in its package by default. It comes from NuGet, and the product checks the SHA-256 of each file |
+    | **Tim Mangan's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Microsoft's. It comes from GitHub, signed by TMurgent Technologies LLP |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row tells why |
     | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 
@@ -402,7 +403,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     - "This host can build a worker and run a job." The button is **Open AppEngine**. The bottom bar says "Host preparation is done."
     - "This host cannot build a worker yet. Do the steps below first." The page names each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done. Some steps remain."
 
-    **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the Windows releases, and the optional programs PSF and AppGo Capture Tool. An optional program that is not there does not stop the host.
+    **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the two PSFs, the Windows releases, and the optional programs AppGo Capture Tool and Azure Artifact Signing client tools. An optional program that is not there does not stop the host.
 
     ![Host preparation, page 9: Result, this host can build a worker and run a job](images/fu-prep-result.png)
 
