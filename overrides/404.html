@@ -1,0 +1,32 @@
+{#-
+  GitHub Pages matches paths case-sensitively, so /appengine/ is a 404 while
+  /AppEngine/ works. This puts each URL segment in the casing the site uses
+  (config.extra.case_segments, set in hooks.py) and redirects when that
+  changes the path. A path that is still not found after that stays here.
+-#}
+{% extends "main.html" %}
+{% block content %}
+  <script>
+    (function () {
+      var segments = {{ (config.extra.case_segments or {}) | tojson }};
+      var path = location.pathname;
+      var fixed = path.split("/").map(function (part) {
+        return segments[part.toLowerCase()] || part;
+      }).join("/");
+      if (fixed !== path) {
+        location.replace(fixed + location.search + location.hash);
+      }
+    })();
+  </script>
+  <h1>Page not found</h1>
+  <p>The page you are looking for does not exist or has moved. Check the address, use the search at the top of this page, or start from one of these sections.</p>
+  <ul>
+    <li><a href="{{ 'quickstart/' | url }}">Quickstart</a>: install AppVentiX in about 10 minutes.</li>
+    <li><a href="{{ 'admin-guide/' | url }}">Admin Guide</a>: install, configure and manage AppVentiX components.</li>
+    <li><a href="{{ 'howto/' | url }}">HowTo Guides</a>: step-by-step guides for common tasks.</li>
+    <li><a href="{{ 'powershell-module/' | url }}">PowerShell Module</a>: command reference and automation.</li>
+    <li><a href="{{ 'release-notes/' | url }}">Release Notes</a></li>
+  </ul>
+  <p><a href="{{ nav.homepage.url | url }}" class="md-button md-button--primary">Go to the documentation home</a></p>
+  <p>Still stuck? Contact <a href="https://support.appventix.com/">AppVentiX Support</a>.</p>
+{% endblock %}

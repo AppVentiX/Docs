@@ -114,6 +114,15 @@ def on_config(config):
 
 
 def on_files(files, config):
+    # URL segments with capitals (such as AppEngine), keyed by their lowercase
+    # form. GitHub Pages matches paths case-sensitively, so overrides/404.html
+    # uses this to send /appengine/ on to /AppEngine/.
+    config["extra"]["case_segments"] = {
+        segment.lower(): segment
+        for file in files.documentation_pages()
+        for segment in file.url.split("/")
+        if segment != segment.lower()
+    }
     if not config["extra"].get("ap_docs_dir"):
         return files
     from properdocs.structure.files import File
