@@ -279,7 +279,7 @@ These settings apply to one job.
 | Package identity | The Name of the package. To Windows, a different Name is a different application |
 | Export the package | Copies the package to export locations of the list. See [Export packages](export.md) |
 | Give up on the export after | How many minutes the export may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) |
-| Package Support Framework | Puts PSF in front of the programs of the package. See [Package Support Framework](settings.md#package-support-framework). Without PSF on this host, the job stops with `AP-PK-011` after the capture. An AppGo job does not use PSF |
+| Package Support Framework | Puts PSF in front of the programs of the package. On by default for an MSIX job. **Settings > Jobs** selects which PSF. See [Package Support Framework](settings.md#package-support-framework). Without that PSF on this host, the job is not started (`AP-PK-011`). An AppGo job does not use PSF |
 
 === "GUI"
 
@@ -305,7 +305,7 @@ These settings apply to one job.
     | **PACKAGE**: **Package identity** | 3 to 50 characters: letters, digits, `.` and `-`. It does not start or end with `.`, and is not a device name such as `CON` | Empty: made from the application name |
     | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
     | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
-    | **PACKAGE**: **Package Support Framework** | Tick **Put the Package Support Framework in front of the programs** | Not ticked |
+    | **PACKAGE**: **Package Support Framework** | Tick or clear **Put the Package Support Framework in front of the programs** | Ticked, unless the recipe turns it off |
 
     - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **Package Support Framework** is not available, and a line says why.
     - **Export the package** is not available while the list of export locations is empty. **Give up on the export after** is not available when the job does not export.
@@ -335,7 +335,7 @@ These settings apply to one job.
     | Package identity | `--package-name <name>` | 3 to 50 characters: letters, digits, `.` and `-` | Made from the application name |
     | Export the package | `--export`, `--no-export`, `--export-to <name>` | Names of the list of export locations | The default locations |
     | Give up on the export after | `--export-idle-minutes <n>` | 1 to 1440 | **Settings > Export**, else 30 |
-    | Package Support Framework | `--psf`, `--no-psf` | On or off | Off |
+    | Package Support Framework | `--psf`, `--no-psf` | On or off | On, unless the recipe turns it off |
 
     Network mode has no option.
 

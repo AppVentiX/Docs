@@ -4,7 +4,7 @@ The Scheduler watches applications in the WinGet community catalogue. When a new
 
 An item of the Scheduler is one WinGet package, with the installer to use, and the whole form of the **Build** screen. A direct build and a scheduled item are the same build. A build goes to the queue at once. An item goes later, and again for each new version. Each job builds the form as it was saved. A new version keeps the name and the package identity. Its version is the version of the installer, always above the version built before.
 
-A scheduled job counts toward the applications of the edition, as every other job, and so does a vendor MSIX or APPX that the Scheduler tests and exports. The Free edition has three scheduled items. In Free, an item for a new application holds a place until its first successful package. See [Editions](editions.md).
+A scheduled job counts toward the applications of the edition, as every other job, and so does a vendor MSIX or APPX that the Scheduler tests and exports. The Scheduler is in Basic and Pro. The Free edition has no Scheduler: see [The Scheduler in Free](#the-scheduler-in-free) and [Editions](editions.md).
 
 ## Find a package and build it once
 
@@ -198,6 +198,18 @@ The list updates in one minute or less after a job ends or after you remove an i
     AppEngine.Cli schedule reject <item-id> <version>
     AppEngine.Cli schedule check
     ```
+
+## The Scheduler in Free
+
+The Free edition has no Scheduler (`AP-LC-019`). A paid licence keeps the Scheduler for 30 days after its end date. When you remove the licence, or 30 days after a paid licence ends, the service switches every item off. In Free, the job of an item does not start. The items stay off when a licence comes back: switch on the items that you need.
+
+=== "GUI"
+
+    The **Scheduler** screen shows the items, and a line says why the Scheduler is off. **Check all**, **Check now**, **Edit**, **Build again**, **Accept** and **Enabled** are not available. On the **Build** screen, **Schedule…** is not available, and its tip says why. You can remove an item, and you can reject a held version.
+
+=== "CLI"
+
+    The Free edition has no `schedule` command (`AP-LC-011`). Remove an item on the **Scheduler** screen of the application window.
 
 ## Internet for the host
 

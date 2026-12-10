@@ -132,7 +132,9 @@ The application creates these folders under the working directory. It does this 
     Tools\             one folder for each tool, and only its note at the top:
       MsixPackagingTool\  the MSIX Packaging Tool bundle and its licence (you fill this)
       WindowsSdk\         makeappx, signtool, makecat (the product fills this)
-      PSF\                the Package Support Framework (the product fills this)
+      PSF\                the Package Support Framework (the product fills this):
+        Microsoft\        Microsoft's PSF
+        TimMangan\        Tim Mangan's PSF and the Visual C++ runtime
       AppGo\              AppGo Capture Tool.exe (you add it)
       ArtifactSigning\    the Azure Artifact Signing client tools (the product fills this)
       ADK\                adksetup.exe, when you put it here by hand

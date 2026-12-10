@@ -12,7 +12,7 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | **Hypervisors** | Local Hyper-V | Local Hyper-V | Local Hyper-V |
 | **Output formats** | MSIX, App Attach, AppGo | All | All |
 | **Testing and signing** | Yes | Yes | Yes |
-| **Scheduler** | 3 scheduled items | Yes | Yes |
+| **Scheduler** | No | Yes | Yes |
 | **Batches of conversions** | No | Yes | Yes |
 | **Command line** | Diagnostics | All commands | All commands |
 | **MCP** | Diagnostics | Diagnostics | MCP Automation (all tools) |
@@ -34,7 +34,6 @@ Application packs add applications to Basic or Pro, and they stack. A worker add
 - These count: a conversion, a Scheduler build, and a vendor MSIX or APPX that the Scheduler tests and exports.
 - These do not count: [Test a package](jobs.md#test-a-package), and a re-sign of a package.
 - In Basic and Pro, an application leaves the count 12 months after its last successful package. In Free, an application that is not active keeps its packages, recipes and history, but gets no new versions. See [Active applications in Free](#active-applications-in-free).
-- In Free, a scheduled item for a new application holds a place until its first successful package.
 
 ## Active applications in Free
 
@@ -46,7 +45,7 @@ Free builds new versions of its three **active applications** only. When more th
     2. Tick one to three applications.
     3. Click **Make active**, read the question, and click **OK**.
 
-    The card also names the scheduled items that hold a place. You can change the active applications once in 30 days. The card shows the date of the next change. With three applications or fewer, all of them are active, and the ticks are not available.
+    You can change the active applications once in 30 days. The card shows the date of the next change. With three applications or fewer, all of them are active, and the ticks are not available.
 
 === "CLI"
 
@@ -80,13 +79,14 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 | All the workers of the edition run a job | The next job waits in the queue |
 | A second worker in Free | Refused (`AP-LC-016`). **End maintenance** on a second worker is refused while another one is not in maintenance mode |
 | A batch of conversions in Free | Refused (`AP-LC-011`). A test on several targets is not a batch |
-| A fourth scheduled item in Free, or an item for a new application while the three places are in use | Refused (`AP-LC-014`) |
+| A scheduled item in Free | Free has no Scheduler (`AP-LC-019`). An item is not added, switched on or checked, and the job of an item does not start. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free) |
 | A command or an MCP tool that the edition does not include | Refused (`AP-LC-011`) |
 
 ## At expiry
 
 - A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days it uses one worker, does one operation at a time, and builds new versions of its applications only: a job for a new application does not start (`AP-LC-010`).
 - After the grace period, the product works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. Choose the three [active applications](#active-applications-in-free).
+- When you remove the licence, or when the grace period ends, the service switches every scheduled item off. The items stay off when a licence comes back: switch on the items that you need. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free).
 - These licences are not installed: one for another installation (`AP-LC-008`) and one that names no installation (`AP-LC-009`). The same applies to an edition that this version does not know (`AP-LC-015`), and to a licence with no end date (`AP-LC-018`). If such a file is in the data folder, the product works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.
 
