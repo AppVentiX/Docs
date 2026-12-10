@@ -137,7 +137,7 @@ First, the program fills in what the installer tells, as the Build screen does. 
 | `--no-export` | Does not export, whatever the default on Settings is |
 | `--export-to <name>` | Exports to this location of the list, by its name, in place of the defaults. Repeat it, or separate names with commas, for more locations. A name that is not in the list is refused |
 | `--export-idle-minutes <n>` | For a job that exports: how many minutes its export may move no data before the job gives up on it. 1 to 1440. The default is on **Settings > Export** (30 minutes). See [How long an export may take](export.md#how-long-an-export-may-take) |
-| `--psf` | Puts the Package Support Framework in front of the programs of the package, as **Package Support Framework** in Advanced. This is the default for an MSIX job. It also wins over `"psf": false` in the recipe. **Settings > Jobs** selects which PSF. Without that PSF on this host, the job is not started (`AP-PK-011`) |
+| `--psf` | Puts the Package Support Framework in front of the programs of the package, as **Package Support Framework** in Advanced. This is the default for an MSIX job. It also wins over `"psf": false` in the recipe. **Settings > Jobs** selects which PSF: Tim Mangan's PSF by default. With Microsoft's PSF, a package gets the launcher only, with no file redirection. Without that PSF on this host, the job is not started (`AP-PK-011`) |
 | `--no-psf` | Does not use the Package Support Framework, also when the job of `--from-job` or the recipe used it. Not with `--psf` |
 | `--internal` | The application is your own. Its name stays out of the improvement data |
 | `--json` | Writes the result as one JSON object, and nothing else |

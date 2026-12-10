@@ -221,8 +221,8 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **MSIX Packaging Tool** | Yes | Tick it. Apply downloads version 1.2024.405.0 and its licence file from Microsoft. Each worker gets this tool, also when your jobs use the built-in engine |
     | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
-    | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. Each MSIX job puts this PSF in its package by default. It comes from NuGet, and the product checks the SHA-256 of each file |
-    | **Tim Mangan's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Microsoft's. It comes from GitHub, signed by TMurgent Technologies LLP |
+    | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Tim Mangan's. Then a package gets the launcher only, with no file redirection. It comes from NuGet, and the product checks the SHA-256 of each file |
+    | **Tim Mangan's Package Support Framework (PSF)** | Yes | Tick it. Each MSIX job puts this PSF in its package by default. It comes from GitHub, signed by TMurgent Technologies LLP |
     | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row tells why |
     | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 

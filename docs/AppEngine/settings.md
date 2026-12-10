@@ -29,19 +29,19 @@ The application checks the host when it starts, when host preparation closes, an
 
 ### Package Support Framework
 
-Some applications write into their own installation folder. A package does not allow this. The Package Support Framework (PSF) puts a launcher in front of the programs of the application. It redirects such a write to a copy for each user.
+Some applications write into their own installation folder. A package does not allow this. The Package Support Framework (PSF) puts a launcher in front of the programs of the application. With Tim Mangan's PSF, it also redirects such a write to a copy for each user.
 
 Each MSIX job puts PSF in its package, unless the job or its recipe turns it off. An AppGo job does not use PSF.
 
 The product knows two PSFs, and ships neither of them:
 
-- **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. This is the default. The package gets `FileRedirectionFixup`: a write anywhere in the folder of the package goes to the copy of the user.
-- **Tim Mangan's PSF**, pinned at `v2026.07.01` from GitHub. The package gets `MFRFixup` and the Visual C++ runtime that it loads. A write into the folder of the application goes to the copy of the user.
+- **Tim Mangan's PSF**, pinned at `v2026.07.01` from GitHub. This is the default. The package gets `MFRFixup` and the Visual C++ runtime that it loads. A write into the folder of the application goes to the copy of the user.
+- **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. The package gets the launcher only, with no file redirection. A write into the folder of the package then fails, as without PSF.
 
 Both are required media. A job needs the PSF that **Settings > Jobs** selects.
 
 1. On **Settings > Media**, on the row of each PSF, click **Download**. Host preparation ticks both on its Media step.
-2. On **Settings > Jobs**, select the PSF for jobs, if you want Tim Mangan's PSF. See [Jobs](#jobs).
+2. On **Settings > Jobs**, select the PSF for jobs, if you want Microsoft's PSF. See [Jobs](#jobs).
 3. To make a package without PSF, clear **Package Support Framework** in the **Advanced** settings of the job. On the command line, give `--no-psf` to `convert`. In a recipe, set `"psf": false`.
 
 The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The product keeps the files of Tim Mangan's PSF only when each file is signed by TMurgent Technologies LLP, and each runtime file by Microsoft. Before each job with PSF, it checks the files of the selected PSF again. A job without them is not started, with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
@@ -602,7 +602,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEng
 
 **The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. An item of the Scheduler with no engine uses it too. Until you save one, it is **Built-in engine (experimental)**. An upgrade keeps a default that you saved. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
-**The Package Support Framework (PSF)** is the PSF that each MSIX job puts in its package: **Microsoft's PSF 1.0.240212.1** or **Tim Mangan's PSF**. Until you save one, it is Microsoft's PSF. Select it under **PSF for jobs** and click **Save PSF**. The command line, MCP and the Scheduler use the same choice. Both PSFs are required media on [Settings > Media](#media). See [Package Support Framework](#package-support-framework).
+**The Package Support Framework (PSF)** is the PSF that each MSIX job puts in its package: **Tim Mangan's PSF** or **Microsoft's PSF 1.0.240212.1**. Until you save one, it is Tim Mangan's PSF. With Microsoft's PSF, a package gets the launcher only, with no file redirection. Select it under **PSF for jobs** and click **Save PSF**. The command line, MCP and the Scheduler use the same choice. Both PSFs are required media on [Settings > Media](#media). See [Package Support Framework](#package-support-framework).
 
 **AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also holds two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
 
