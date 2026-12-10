@@ -38,17 +38,19 @@ The product knows two PSFs, and ships neither of them:
 - **Tim Mangan's PSF**, pinned at `v2026.07.01` from GitHub. This is the default. The package gets `MFRFixup` and the Visual C++ runtime that it loads. A write into the folder of the application goes to the copy of the user.
 - **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. The package gets the launcher only, with no file redirection. A write into the folder of the package then fails, as without PSF.
 
-Both are required media. A job needs the PSF that **Settings > Jobs** selects.
+Both are required media. A job needs its PSF. That is the PSF that **Settings > Jobs** selects, unless the job or its recipe selects the other one.
 
 1. On **Settings > Media**, on the row of each PSF, click **Download**. Host preparation ticks both on its Media step.
-2. On **Settings > Jobs**, select the PSF for jobs, if you want Microsoft's PSF. See [Jobs](#jobs).
+2. On **Settings > Jobs**, select the PSF for jobs, if you want Microsoft's PSF. See [Jobs](#jobs). To select the other PSF for one job, use **PSF for this job** in **Advanced**, `--psf-kind` on the command line, or `psfKind` in a recipe. See [Advanced settings](convert.md#advanced-settings).
 3. To make a package without PSF, clear **Package Support Framework** in the **Advanced** settings of the job. On the command line, give `--no-psf` to `convert`. In a recipe, set `"psf": false`.
 
-The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The product keeps the files of Tim Mangan's PSF only when each file is signed by TMurgent Technologies LLP, and each runtime file by Microsoft. Before each job with PSF, it checks the files of the selected PSF again. A job without them is not started, with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
+The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The product keeps the files of Tim Mangan's PSF only when each file is signed by TMurgent Technologies LLP, and each runtime file by Microsoft. Before each job with PSF, it checks the files of the PSF of the job again. Without them, this is a fault of the host, not of the job. The job waits in the queue, with `AP-PK-011`, and keeps its place. The **Jobs** screen says "Waiting:", the PSF and the code. When you download the PSF, the queue checks again every 30 seconds, and the job starts. The Scheduler waits too. See [A job waits for the host](convert.md#a-job-waits-for-the-host). If the files change after the job started, the job fails with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
 
 Each PSF has its own folder: `<workingDir>\Distro\Tools\PSF\Microsoft` and `<workingDir>\Distro\Tools\PSF\TimMangan`. Put nothing else in `Distro\Tools\PSF`. Before version 1.0 the files of Tim Mangan's PSF were at the top of that folder. The rows of both PSFs on **Settings > Media** name such files. Move them into the folder `TimMangan`, or delete them and click **Download** on both rows.
 
-The smoke test checks the fixup. It reads the modules of the started application. The job log names the fixup that it found. When the fixup did not load, the job shows a warning. When the modules could not be read, the job log says so.
+A package gets the PSF files of the bitness that each program runs with. A .NET program that is built for any CPU runs as a 64-bit process on an x64 package, also when its file says 32-bit. It gets the 64-bit PSF. Every other program gets the PSF of its own file.
+
+The smoke test checks the fixup. It reads the modules of the started application. The job log names the fixup that it found. When the fixup did not load, the job shows a warning, and **Retry without PSF** on the **Jobs** screen builds the job again with PSF off. See [Retry without PSF](jobs.md#retry-without-psf). The record of the job says which PSF the product put in, and in how many programs. When the modules could not be read, the job log says so.
 
 After the download of Tim Mangan's PSF, the product asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so the product does not ask for Microsoft's PSF. If it has, the product downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the eight files, and it keeps nothing. The product remembers the result for that release.
 
@@ -75,6 +77,22 @@ After the download of Tim Mangan's PSF, the product asks GitHub at start if the 
     The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons says why one of them waits.
 
     While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
+
+    **A host with no internet.** Four rows have **Copy link** and **Add file…**: the Windows SDK tools, both PSFs and the Azure Artifact Signing client tools. Tim Mangan's PSF has **Copy links** and **Add files…**. **Add file…** shows while the program is not on this host.
+
+    1. Click **Copy link** on the row. A menu has a line for each address.
+    2. Click the line of a file to copy its address. Or click **Copy all, with file names and SHA-256**.
+    3. On a computer with internet, download each file. Then copy the files to this host.
+    4. Click **Add file…** on the row, and select the files.
+
+    The product does the checks of a download on the files, with no network, and puts them in the same folder. When it refuses a file, the row says why, and the folder does not change. Nothing is recorded as a download. Host preparation does the same on its Media step.
+
+    | Row | Files to download |
+    |---|---|
+    | Windows SDK tools | `microsoft.windows.sdk.buildtools.10.0.28000.2705.nupkg` from NuGet. Each tool must be signed by Microsoft |
+    | Microsoft's PSF | `microsoft.packagesupportframework.1.0.240212.1.nupkg` from NuGet. The text of **Copy all** gives the SHA-256 that the product checks |
+    | Tim Mangan's PSF | `ZipRelease.zip-v2026-7-1.zip` of release v2026.07.01 from GitHub, and `Microsoft.VCLibs.x64.14.00.Desktop.appx` and `Microsoft.VCLibs.x86.14.00.Desktop.appx` from Microsoft. The two packages give the Visual C++ runtime. When the folder has the runtime already, the release file is enough |
+    | Azure Artifact Signing client tools | `microsoft.artifactsigning.client.1.0.128.nupkg` from NuGet |
 
     ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
     <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). Each row names its own folder under Distro\Tools and has Open folder (product CH-1727) -->
@@ -141,7 +159,7 @@ The check is off, and the host service sends no request, when you untick **Check
 
 **Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
 
-The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. The groups follow under **Everything else**.
+The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry says "This host is not ready to build" and names that PSF. The **Media** entry starts with "Not ready" and names each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
 
 ![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
@@ -419,7 +437,7 @@ A backup is not the configuration bundle. The bundle carries settings between ho
 
 **Collect support information** writes one zip file for AppventiX support to `<dataFolder>\diagnostics\`.
 
-1. Tick the jobs whose logs go in, at most 10. The newest failed job is ticked when you open the section.
+1. Tick the jobs whose logs go in, at most 10. The newest failed job that has a log is ticked when you open the section. A job that was refused before it started has no log, and housekeeping removes old logs. The manifest then says "refused or removed, no log".
 2. Click **Collect support information**.
 
 To collect the support information of one job, right-click the job on the **Jobs** screen and click **Collect support information**. See [Jobs and packages](jobs.md).
@@ -428,8 +446,11 @@ The screen gives the path of the file, what is in it and what redaction replaced
 
 - the product version, the operating system, the data folder and the licence state,
 - the checks of **This host**,
-- the 20 newest jobs, and the logs of the jobs that you ticked,
+- the 20 newest jobs, and the logs of the jobs that you ticked. When the error code of a job wraps another code, `causeCode` gives that code,
+- the chosen settings of this host (`settings.json`): the PSF, the default engine, and the names and kinds of the export locations. Also the worker internet switch, its limits and whether an upstream proxy is set, the MCP switches, the retention days and the improvement data level. It has no address, sign-in, certificate, folder or password,
+- the state of each tool of **Settings > Media** (`media.json`): both PSFs, the packaging tool, the SDK tools, the ADK, AppGo and the Azure client tools. It has the text of the page and the source,
 - for each of these jobs, the log of the installer and of the packaging tool (the last 4 MB of each), what the built-in engine kept, and the repair rules and exclusions of the job, at most 16 MB for each job,
+- for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what the product got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
 - the images, workers, claims and holds of this host,
 - the 20 newest worker builds, updates and cleans, and the log of the newest one that failed,
 - the three newest reports of host preparation,
@@ -442,11 +463,12 @@ Before a file goes into the zip file, redaction replaces these values with a num
 - certificates, certificate subjects, thumbprints, GUIDs such as tenant IDs,
 - e-mail addresses, domain names, IP addresses, server and share names,
 - folder names outside the data folder, the working directory, Windows, Program Files and ProgramData (file names stay),
-- registry values, and the values of MSI properties and installer switches (their names stay).
+- registry values, and the values of MSI properties and installer switches (their names stay). This includes the property lines of a verbose `msiexec` log, for example `Property(S): NAME = value`, so a ProductVersion there shows as `<value>`,
+- Windows account and domain SIDs (`S-1-5-21-...`), as `<sid-1>`. Well-known SIDs such as `S-1-5-18` stay.
 
 A version number of four parts has the same form as an IP address. It stays where the text or the name of the field says that it is a version, for example the version of a job.
 
-Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. The product does not send the file.
+Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. The product does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have guest evidence.
 
 It does not hold worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
 
@@ -602,7 +624,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEng
 
 **The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. An item of the Scheduler with no engine uses it too. Until you save one, it is **Built-in engine (experimental)**. An upgrade keeps a default that you saved. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
-**The Package Support Framework (PSF)** is the PSF that each MSIX job puts in its package: **Tim Mangan's PSF** or **Microsoft's PSF 1.0.240212.1**. Until you save one, it is Tim Mangan's PSF. With Microsoft's PSF, a package gets the launcher only, with no file redirection. Select it under **PSF for jobs** and click **Save PSF**. The command line, MCP and the Scheduler use the same choice. Both PSFs are required media on [Settings > Media](#media). See [Package Support Framework](#package-support-framework).
+**The Package Support Framework (PSF)** is the PSF that each MSIX job puts in its package: **Tim Mangan's PSF** or **Microsoft's PSF 1.0.240212.1**. Until you save one, it is Tim Mangan's PSF. With Microsoft's PSF, a package gets the launcher only, with no file redirection. Select it under **PSF for jobs** and click **Save PSF**. The command line, MCP and the Scheduler use the same choice, unless a job selects another PSF: see [Advanced settings](convert.md#advanced-settings). Both PSFs are required media on [Settings > Media](#media). See [Package Support Framework](#package-support-framework).
 
 **AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also holds two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
 

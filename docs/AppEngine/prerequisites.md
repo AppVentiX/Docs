@@ -10,7 +10,7 @@ Some applications need a runtime before they start: the Visual C++ runtime, WebV
 A WinUI 3 application uses the Windows App SDK. Its vendor builds it in one of two ways:
 
 - **Self-contained.** The application has the runtime, `Microsoft.WindowsAppRuntime.dll`, beside its bootstrapper, `Microsoft.WindowsAppRuntime.Bootstrap.dll`. The product packages it, and the package needs no Windows App SDK on the target.
-- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. The product stops the job with `AP-PK-021` before it signs the package. The message names the bootstrapper.
+- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. The product stops the job with `AP-PK-021` before it signs the package, when a program of the package meets the bootstrapper. That is the case when the bootstrapper is in the folder of a program that the package starts, or when a program imports it. The message names the bootstrapper. When the bootstrapper is only in another folder, for example the folder of an optional component, the job continues. A warning names the folder, and says that the component there may not work, as in the native installation. The product does not follow the imports of a DLL beside the program.
 
 For a framework-dependent application, get a self-contained build from the vendor. Or use the MSIX package of the vendor, if the vendor has one.
 

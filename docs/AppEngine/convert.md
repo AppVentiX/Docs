@@ -97,7 +97,7 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     | **Engine** | A line shows the conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#jobs). The built-in engine is experimental. It is the default until you save another one. An upgrade keeps a default that you saved. **Built-in (experimental)** is the product's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
     | **Recipe** | **None** by default, or a recipe of this host. The line under the list shows its SHA-256. When the library is empty but this host has recipes of earlier jobs, the box says that they are under **Built before**. A new version of an application shows the recipe of the earlier job; **None** removes it. See [Recipes](recipes.md) |
     | **Built before** | A line above the form, when a job on this host built the same file, the same application or an application with the same name. **Fill from it** puts the settings of that job into the form; **Choose...** selects another kept recipe. The certificate and the output stay. See [Built before](recipes.md#the-recipes-of-earlier-jobs-built-before) |
-    | **Program to start** | In column 3. One of three. **Automatic**, the default: the job makes an application from each shortcut that the installer makes. **This program**: the job adds an application on the program that you select in the list or type, for example `Contoso\Tool\tool.exe`, and the start test starts it. **No application**: the package gets no application. See [The program to start](#the-program-to-start) |
+    | **Program to start** | In column 3. One of three. **Automatic**, the default: the job makes an application from each shortcut that the installer makes. The start test starts the application with the name of the product, or else the application of the desktop shortcut: see [Which program the start test starts](#which-program-the-start-test-starts). **This program**: the job adds an application on the program that you select in the list or type, for example `Contoso\Tool\tool.exe`, and the start test starts it. **No application**: the package gets no application. See [The program to start](#the-program-to-start) |
     | **No application** | The package gets no application, so nothing in it can start. Only a service or a shell extension in it still works. The job installs the package on the worker and removes it again, instead of the start test, and warns |
     | **Prerequisites** | In column 3. Tick the prerequisites for this job only. They are in a drop-down; its face shows how many you selected. Open it with Enter, Space or Alt+Down, tick with Space, close it with Esc. **Library…** opens the **Prerequisites** tab |
     | **Internal** | In column 3, under **Prerequisites**. "Internal application: keep its name out of the improvement data". Off by default. Tick it for your own application. The improvement data then has no name and no version for its jobs, and records that the application is internal. Nothing else changes. The blue question mark after the choice gives the same help: point to it, or press Tab to it. See [Settings](settings.md#improvement-data) |
@@ -230,7 +230,7 @@ removed, with a warning.
 
 A package starts a program through an application in its manifest. The product makes an application from each shortcut that the installer makes. An installer with no shortcut gives a package with no application, and the job fails with `AP-PK-005`.
 
-For an MSI, the product reads the shortcuts before the job, with the ticked transforms. A shortcut to a document or a folder does not count. When the MSI installs a program and no shortcut starts one, the job is refused with `AP-AN-015` before a worker starts. Then select the program, or select **No application**. An MSI that installs a service is not refused: the package carries the service. When a custom action of the MSI runs one of its own programs, `AP-AN-015` is only a note, and the job goes on: that program can make the shortcut. If the package then has no application, the job fails with `AP-PK-005`, and the detail names the programs.
+For an MSI, the product reads the shortcuts before the job, with the ticked transforms. A shortcut to a document or a folder does not count. When the MSI installs a program and no shortcut starts one, the job is refused with `AP-AN-015` before a worker starts. The message names the programs that the MSI installs: the first ten, then "and N more". Each path is a path that `--application` takes. Then select the program, or select **No application**. An MSI that installs a service is not refused: the package carries the service. When a custom action of the MSI runs one of its own programs, `AP-AN-015` is only a note, and the job goes on: that program can make the shortcut. If the package then has no application, the job fails with `AP-PK-005`, and the detail names the programs.
 
 For an EXE installer, the product cannot read the shortcuts first. Give the program only when you know that the installer makes no shortcut.
 
@@ -256,6 +256,19 @@ The job finds the program in the package by the end of its path. So the program 
 
     `inspect` shows **Shortcuts** and **Programs** for an MSI. `--application` and `--no-application` cannot go together.
 
+### Which program the start test starts
+
+The start test starts one application. The job selects it one time, with these rules in this order. The first rule that finds an application wins:
+
+1. The program that the job names: **Program to start** on the **Build** screen, `--application` on the command line, or the `application` field of a recipe. The job shows an application that the capture hid, so the start test can start it.
+2. An application with a shortcut that has the name of the product. The product name is the name of the job: the ProductName of the MSI, or the name that you give. The job compares words. It ignores upper and lower case, version numbers, words such as `64-bit` or `x64`, and punctuation. For PuTTY 0.85, the shortcut `PuTTY` has the product name `PuTTY release 0.85 (64-bit)`, and `PuTTYgen` does not. When more than one shortcut matches, the one with the most words wins.
+3. The application of the desktop shortcut.
+4. The first other application. The application with the fewest folders in the path of its program comes first. At the same depth, the order of the paths decides. Helpers come last: an uninstaller, a help file, a readme or a web link.
+
+Rules 2 to 4 use only applications that Start shows and that are not the program of a service. The job puts the selected application first in the package.
+
+The job log has one line before the start test: "The start test starts …". It names the application, its program, the rule that selected it, and how to select another. When the application does not start (`AP-VF-002`, `AP-VF-003`), the job fails, and the failure names the application too. The start test does not try another application: that would pass a package whose main application does not start. To start a different program, give it in **Program to start**, with `--application`, or in the recipe, and build again.
+
 ## Advanced settings
 
 These settings apply to one job.
@@ -279,7 +292,8 @@ These settings apply to one job.
 | Package identity | The Name of the package. To Windows, a different Name is a different application |
 | Export the package | Copies the package to export locations of the list. See [Export packages](export.md) |
 | Give up on the export after | How many minutes the export may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) |
-| Package Support Framework | Puts PSF in front of the programs of the package. On by default for an MSIX job. **Settings > Jobs** selects which PSF. See [Package Support Framework](settings.md#package-support-framework). Without that PSF on this host, the job is not started (`AP-PK-011`). An AppGo job does not use PSF |
+| Package Support Framework | Puts PSF in front of the programs of the package. On by default for an MSIX job. See [Package Support Framework](settings.md#package-support-framework). Without the PSF of the job on this host, the job waits in the queue until it is there (`AP-PK-011`). An AppGo job does not use PSF |
+| PSF for this job | Which PSF the job puts in its package: Tim Mangan's PSF, with the launcher and file redirection, or Microsoft's PSF, with the launcher only. Without a choice, the job uses the `psfKind` of its recipe, else the PSF that **Settings > Jobs** selects. A job of **New version** keeps the PSF of the earlier job |
 
 === "GUI"
 
@@ -306,6 +320,7 @@ These settings apply to one job.
     | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
     | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
     | **PACKAGE**: **Package Support Framework** | Tick or clear **Put the Package Support Framework in front of the programs** | Ticked, unless the recipe turns it off |
+    | **PACKAGE**: **PSF for this job** | **Tim Mangan's PSF** or **Microsoft's PSF**. It is under **Package Support Framework**. It is not available when PSF is off, and for an AppGo job | The PSF that [Settings > Jobs](settings.md#jobs) selects, or the `psfKind` of the recipe |
 
     - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **Package Support Framework** is not available, and a line says why.
     - **Export the package** is not available while the list of export locations is empty. **Give up on the export after** is not available when the job does not export.
@@ -336,8 +351,11 @@ These settings apply to one job.
     | Export the package | `--export`, `--no-export`, `--export-to <name>` | Names of the list of export locations | The default locations |
     | Give up on the export after | `--export-idle-minutes <n>` | 1 to 1440 | **Settings > Export**, else 30 |
     | Package Support Framework | `--psf`, `--no-psf` | On or off | On, unless the recipe turns it off |
+    | PSF for this job | `--psf-kind <psf>` | `timmangan` or `microsoft` | The `psfKind` of the recipe, else **Settings > Jobs** |
 
     Network mode has no option.
+
+    `--psf-kind` wins over the `psfKind` of the recipe. It does not turn PSF on, and it is refused with `--no-psf`. `check`, `batch` and `schedule add` take it too. A job of `--from-job` keeps the PSF of the earlier job.
 
     A `--package-name` that differs from the last Name of this application is refused. Add `--change-identity` to build it. Users with the old package do not get the new package as an update.
 
@@ -357,6 +375,8 @@ These settings apply to one job.
 
     When the queue refuses the job, the form stays, and the line under the bar says why.
 
+    When this host has a fault that **Settings** fixes, such as a missing PSF, a note above **Build** says "The job waits in the queue:", with the PSF and `AP-PK-011`. **Build** stays available. The job keeps its place in the queue, and starts when you fix the fault: see [A job waits for the host](#a-job-waits-for-the-host).
+
     To stop a job, select it on **Jobs** and click **Cancel job**. For the state of the job, see [After Build: the bell](jobs.md#notifications-the-bell).
 
 === "CLI"
@@ -375,11 +395,22 @@ These settings apply to one job.
 
     The job goes into the queue of the service, and starts when a worker is free. `--priority low|normal|high` sets how soon a free worker takes it. The command shows the job log while it runs, then the result. The exit code tells a script the result: 0 is built, 1 is refused, 2 is failed. See [Exit codes](command-line.md#exit-codes).
 
-    With `--no-wait`, the command gives the job ID when the job is in the queue, and does not wait. `status <job-id>` shows the job later, and `status <job-id> --wait` waits for its end.
+    With `--no-wait`, the command gives the job ID when the job is in the queue, and does not wait. `status <job-id>` shows the job later, and `status <job-id> --wait` waits for its end. A job that waits for a fault of this host stays in the queue: see [A job waits for the host](#a-job-waits-for-the-host).
 
     The first Ctrl+C cancels the job, and the service puts the worker back. A second Ctrl+C ends the program at once.
 
 The **Jobs** screen shows each job and its log, from the window, the command line and MCP.
+
+### A job waits for the host
+
+A fault of the host itself holds a job in the queue. A fault of the job is refused at once. Today one host fault holds a job: the PSF of the job is not on this host, or its files cannot be used (`AP-PK-011`). The PSF of the job is the one of **PSF for this job** or `--psf-kind`, else the one of the recipe, else the one that **Settings > Jobs** selects. No other missing tool holds a job. `AP-SG-010` is still a refusal.
+
+- The **Build** screen, `check`, `convert`, `batch` (once for each item) and MCP say before the job goes into the queue that it will wait: "The job waits in the queue:" and the fault.
+- The job shows **Queued** and "Waiting:" and the fault. It keeps its place. The queue checks again every 30 seconds.
+- Download the PSF on **Settings > Media**. With no internet, use **Copy link** and **Add file…** on its row: see [Media](settings.md#media). The job then starts.
+- Cancel the job while it waits, or give `--no-psf` to a new job. In `convert`, Ctrl+C cancels the waiting job.
+- The [Scheduler](scheduler.md#when-this-host-has-a-fault) checks no item meanwhile.
+- When the files change after the job started, the job fails with `AP-PK-011`. Nothing was put into the package.
 
 ## The installer and its files
 
@@ -403,7 +434,17 @@ Leave the installer and its folder unchanged while the job runs. The job checks 
 
 A job tries again once, by itself, only after a lost connection, an agent that stopped, or a worker that stopped.
 
-The smoke test starts the first application that the package shows in Start and that is not the program of a service. When the job names the program to start, that application is first. The smoke test passes when a program of the package starts and still runs a minute later. When every application of the package is a service, the smoke test starts the service instead.
+The smoke test starts one application. The job selects it before the test, with the rules in [Which program the start test starts](#which-program-the-start-test-starts). The smoke test passes when a program of the package starts and still runs a minute later. When every application of the package is a service, the smoke test starts the service instead.
+
+The worker starts the application through the activation interface of Windows. When Windows has not registered the application yet, the start test tries at most three times, five seconds apart. One start gets 90 seconds. When it does not return in that time, `AP-VF-002` says so. When Windows refuses to start the application, the message gives the error code. When the start test fails, the product also collects what the worker showed, before it puts the worker back to its baseline. See [The support information](troubleshooting.md#the-support-information).
+
+### An installer that brings its own MSIX package
+
+Some installers register an MSIX package of their own in the worker, for example VS Code. The built-in engine cannot put one package in another, and it leaves it out. The job names the package (`AP-PK-014`). Then the job reads that package:
+
+- **A full MSIX package of the same product.** The identity name or the display name is the same as the name of your package, in upper or lower case. The vendor already supplies the product as MSIX. The job stops with `AP-PK-041`. Use the MSIX package of the vendor, or build from an installer that has no MSIX package.
+- **A sparse package with the same identity name as your package.** A sparse package gives an identity only. Windows would see two packages with one name. The job gives your package the name `<name>.Packaged`, or `<name>.Packaged2` when that name is taken, and a warning says so. The name is cut to 50 characters. Only the identity in the manifest changes. The file name, the job and the update line of the application keep the name of the job.
+- **A framework, a resource package, or a package that the job cannot read.** The job keeps the note of `AP-PK-014`.
 
 ## Interactive installs
 

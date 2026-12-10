@@ -228,6 +228,8 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
 
+    On a host with no internet, the rows of the Windows SDK tools, both PSFs and the Azure client tools have **Copy link** and **Add file…**. Copy the address, download the file on another computer, and add it here. See [Prepare the host](prepare-host.md).
+
     **On a host with no internet,** download the two files of the MSIX Packaging Tool on another computer: [Stage media](stage-media.md#1-the-packaging-tool) says where. Then click **Add files…** on its row, and select the package and the licence file. Hold Ctrl and click the second one. Apply copies them. **Remove** takes them off the page.
 
     ### The Windows ISO files

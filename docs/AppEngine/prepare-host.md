@@ -96,6 +96,8 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     Each tick is your agreement to that download. The product records who agreed to each download, and when, in `download-agreements.json` in the data folder.
 
+    **A host with no internet.** The rows of the Windows SDK tools, both PSFs and the Azure Artifact Signing client tools have **Copy link** and **Add file…**. Tim Mangan's PSF has **Copy links** and **Add files…**. Click **Copy link**. In the menu, click the line of a file to copy its address, or click **Copy all, with file names and SHA-256**. Download the files on another computer, and copy them to this host. Click **Add file…** and select them. Apply does the checks of a download on the files, with no network. **Remove** takes them off the page. The same buttons are on **Settings > Media**: see [Media](settings.md#media) for the files of each row.
+
     **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release. The heading shows a red **Action needed** until one release is complete or you tick **I add the media later**. Then it shows a green **Required**. **Next** waits for the same.
 
     A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade: both of its folders under `<workingDir>\Distro\OS\<release>` hold an ISO file. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.

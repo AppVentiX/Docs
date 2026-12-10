@@ -15,6 +15,7 @@
 
         ![The detail of a waiting job: Queued, why it waits with Priority High, and Raise and Lower under that line](images/jobs-waiting.png)
 
+    - A job can also wait for a fault of this host that **Settings** fixes. Today that is the PSF of the job: it is not on this host, or its files cannot be used (`AP-PK-011`). The job stays **Queued** and keeps its place. Its detail says "Waiting:", the PSF and the code. Download the PSF on **Settings > Media**. The queue checks again every 30 seconds, and the job then starts. You can cancel the job while it waits. A fault of the job itself, such as an argument that is not valid, is still refused when the job is added.
     - **Open package folder** opens File Explorer with the package of a job that built. It is also in the right-click menu. It is off when the package is no longer in the output folder. See [Where a finished package is](convert.md#where-a-finished-package-is).
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
     - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. While the file is written, a strip under the toolbar says so, and the item is not available. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. The product sends nothing. If the job left the list, or the file cannot be written, the message says why.
@@ -179,6 +180,30 @@ The product refuses the new version when:
 !!! warning "A different Publisher makes a different application"
     A note tells you when this host does not have the certificate of the earlier job. A package with a different publisher does not update the earlier package.
 
+## Retry without PSF
+
+Each MSIX job puts the Package Support Framework (PSF) in its package. The start test then looks for the PSF fixup in the application that it started. When it finds none, the package is built, and the job shows a warning: "The started application did not load PSF. A package without PSF may work better." The warning stays on the job after it ends. The job record keeps this one fact. The other warnings of a job are not kept.
+
+**Retry without PSF** starts a new job from that job, with PSF off. The new job has the same installer, name, version, arguments, recipe and worker as the old job. The old job does not change. The product reads the installer again from the place where the job read it, and compares its SHA-256 with the one that the job recorded. It never uses another file.
+
+=== "GUI"
+
+    Select the job on the **Jobs** screen, and click **Retry without PSF** on the toolbar, or in the right-click menu of the job. The button shows only for a job that has the warning. A line on the Jobs screen names the new job: "Job … started from job …, with PSF off."
+
+    If the installer is not where the job read it, or is another file now, the line says so and names the file. Then select the installer again on the **Build** screen, and clear **Package Support Framework** in **Advanced**.
+
+=== "CLI"
+
+    From an elevated prompt:
+
+    ```
+    AppEngine.Cli retry-without-psf <job-id> [--json]
+    ```
+
+    The job goes into the queue, and the command gives the ID of the new job at once. It does not wait. Follow it with `status <new-id> --wait`. `status <job-id>` and `jobs` show the warning for the old job.
+
+The product refuses a job that did not build a package, a test, an image job, a job with no recorded settings, and a job that already ran with PSF off. A job that ran with PSF off never has the warning, so the retry is not offered again for the new job.
+
 ## Re-sign a package
 
 You can sign an `.msix` or `.appx` file that the product did not build. For example, a package from a vendor, or a package that an earlier tool made. The Publisher of the package becomes the subject of the certificate.
@@ -282,7 +307,7 @@ To open the menu with the keyboard, select the row. Then press the Menu key or S
 | List | Items |
 |---|---|
 | Scheduler | Check now, Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
-| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
+| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Retry without PSF, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
 | Workers | Build again, Update, Revert, Start maintenance or End maintenance, Retire, Copy name, Remove… |
 | Settings > Media, Windows releases | Scan and prepare…, Open drop folder, Copy name |
 | Prerequisites | Update to…, Download, Edit…, New version…, Copy name, Copy ID, Copy SHA-256, Remove… |

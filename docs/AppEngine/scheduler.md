@@ -2,7 +2,7 @@
 
 The Scheduler watches applications in the WinGet community catalogue. When a new version is in the catalogue, the service downloads the installer, checks it, and adds a job to the queue. You do not start these jobs.
 
-An item of the Scheduler is one WinGet package, with the installer to use, and the whole form of the **Build** screen. A direct build and a scheduled item are the same build. A build goes to the queue at once. An item goes later, and again for each new version. Each job builds the form as it was saved. A new version keeps the name and the package identity. Its version is the version of the installer, always above the version built before.
+An item of the Scheduler is one WinGet package, with the installer to use, and the whole form of the **Build** screen. A direct build and a scheduled item are the same build. A build goes to the queue at once. An item goes later, and again for each new version. Each job builds the form as it was saved. A new version keeps the name and the package identity. Its version is the version of the installer, always above the version built before. A catalogue version that does not fit a package version gets a counter: see [A version that does not fit](#a-version-that-does-not-fit).
 
 A scheduled job counts toward the applications of the edition, as every other job, and so does a vendor MSIX or APPX that the Scheduler tests and exports. The Scheduler is in Basic and Pro. The Free edition has no Scheduler: see [The Scheduler in Free](#the-scheduler-in-free) and [Editions](editions.md).
 
@@ -39,7 +39,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
     | `--signing-profile <id>` | The certificate each job signs with, from `certificates`. Needed, except for an `msix` or `appx` item and an AppGo item |
     | `--accept-terms` | You accept the licence and terms of the vendor for the software that the Scheduler downloads and installs. You also accept the signer of the first version, or that it is not signed. A later version waits for a person when its signer changes or its signature does not verify. Needed: without it, the command refuses and says to add it |
     | `--recipe <name[@version]>` | A recipe of this host. A format 2 recipe fills the form one time, when the item is added. The other options win over it |
-    | `--architecture <a>` | `x64` (the default), `x86`, `arm64` or `neutral` |
+    | `--architecture <a>` | `x64`, `x86`, `arm64` or `neutral`. Without it, the item takes `x64`, or `x86` when the newest version has no `x64` installer, and `schedule add` says so. The item then keeps `x86`, so later versions build `x86` too. An architecture that you name is never changed |
     | `--scope <s>` | `machine` or `user` |
     | `--installer-type <t>` | For example `msi` or `exe`. `msi` also takes an installer that the catalogue calls `wix` |
     | `--locale <l>` | For example `en-US` |
@@ -48,15 +48,27 @@ A scheduled job counts toward the applications of the edition, as every other jo
     | `--output <format>`, `--disk-format <format>` | The output (MSIX, AppGo or App Attach) and its disk format. An AppGo item needs no `--signing-profile` |
     | `--name <text>` | The application name. Without it and without a recipe, the name comes from the package ID |
 
-    `schedule add` also takes every option of `convert`, except `--from-job`, `--from-capture`, `--priority` and `--no-wait`. Examples are `--arguments`, `--msi-property`, `--transform`, `--include-folder`, `--target`, `--prerequisite` and `--appgo-files-gb`. The service downloads the newest installer, and `schedule add` fills the form from it with the options, as `convert` does. When the file gives no version or publisher, the version or publisher of the catalogue is used. A form that `convert` refuses is refused, and nothing is added.
+    `schedule add` also takes every option of `convert`, except `--from-job`, `--from-capture`, `--priority` and `--no-wait`. Examples are `--arguments`, `--msi-property`, `--transform`, `--include-folder`, `--target`, `--prerequisite` and `--appgo-files-gb`. The service downloads the newest installer, and `schedule add` fills the form from it with the options, as `convert` does. When the file gives no version or publisher, the version or publisher of the catalogue is used. The form also takes the silent switches of the catalogue for the installer, as **From WinGet…** does, and the default of the type when the catalogue names none. An argument that you give stays. A form that `convert` refuses is refused, and nothing is added.
 
 ### What the Scheduler checks when you add an item
 
 The window, the command line and MCP use the same checks and give the same messages. The service asks the catalogue for the newest version. It refuses the item in these cases:
 
-- No installer matches the item, or the installer has no SHA-256 in the catalogue.
+- No installer matches the item. The message then names the architectures and installer types that the version has, so you can give the right `--architecture` and `--installer-type`. An installer that the catalogue lists without a SHA-256 is refused too.
 - The installer is an `exe`, and the catalogue names no silent switches for it. A `nullsoft`, `inno` or `burn` installer with none uses the default of its type.
 - The catalogue does not answer. Nothing is added. Try again later.
+
+### A version that does not fit
+
+Some catalogue versions do not fit a package version: a part above 65535, more than four parts, or text such as `2.1.0-beta`. A version that fits is used as it is. For another, the package version is the first three numbers of the catalogue version and a counter of the item as the fourth part. The text is removed, and a fifth part is dropped.
+
+- The first build of `4.0.2.263060742` is `4.0.2.1`. The next new build with the same first three numbers is `4.0.2.2`.
+- Version `4.0.3` starts at `4.0.3.1`.
+- The number is always above the version built before, so a package update installs over the earlier package.
+- The job log gives the catalogue version, the package version and why.
+- A catalogue version with no number in its first parts is refused, with the reason.
+
+The Scheduler keeps the counter in the state of the item. The counter version replaces the version of the installer file only when the catalogue version does not fit.
 
 ### Arguments and name of the jobs
 
@@ -104,6 +116,12 @@ A later pass of the same version, and the test on another target, put the same f
 ## The result of a check
 
 After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. **Check now** checks the item at the next pass.
+
+## When this host has a fault
+
+While this host has a fault that **Settings** fixes, the Scheduler checks no item and adds no job. Today that fault is a missing PSF: the PSF that Settings selects is not on this host or cannot be used (`AP-PK-011`). The line of each item that is due says "Waiting:", the PSF and the code, and "Download it on Settings > Media. Then the Scheduler checks its items again." The item keeps its next check.
+
+When you fix the fault, the next pass of the Scheduler checks the items again, within one minute. A job of an item that is already in the queue waits there, as other jobs do. See [A job waits for the host](convert.md#a-job-waits-for-the-host).
 
 ## Change a scheduled item
 
