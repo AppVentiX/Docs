@@ -23,16 +23,16 @@ AppventiX 6.0.12 delivers every application the way it works best. Alongside App
 - **[No interrupted users](../admin-guide/local-installed-apps/index.md#when-the-application-is-in-use)**: When the application is in use, the user chooses to close it or to postpone the installation.
 - **[Report and inventory](../admin-guide/local-installed-apps/index.md#reports-and-inventory)**: The new installed applications report, the machine inventory and the Agent GUI show what AppventiX installed where.
 
-![App Delivery with App-V, MSIX, AppGo and Local Installed Apps - AppventiX 6.0.11](images/6-0/release-6-0-10-01.png)
+![App Delivery with App-V, MSIX, AppGo and Local Installed Apps - AppventiX 6.0.12](images/6-0/release-6-0-10-01.png)
 
 ### Self-service portal and on-demand applications
 
 - **[Self-service portal](../admin-guide/self-service/index.md)**: A new portal with application tiles, favorites, dark mode and your own logo, in English, Dutch, German and French.
 - **[On-demand applications](../admin-guide/self-service/index.md#make-an-application-available-on-demand)**: Mark a publishing task (App-V, MSIX, AppGo) or an installation task as on demand. The application is listed under "Available to install" and is only published after the user picks it. The choice roams with the user.
 
-![Self-service portal - AppventiX 6.0.11](images/6-0/release-6-0-10-02.png)
+![Self-service portal - AppventiX 6.0.12](images/6-0/release-6-0-10-02.png)
 
-![Workspace Analyzer with on-demand applications - AppventiX 6.0.11](images/6-0/release-6-0-10-03.png)
+![Workspace Analyzer with on-demand applications - AppventiX 6.0.12](images/6-0/release-6-0-10-03.png)
 
 ### Publishing
 
@@ -51,7 +51,7 @@ AppventiX 6.0.12 delivers every application the way it works best. Alongside App
 - **[Content Stores dropdown](../admin-guide/manage-content/index.md#content-stores)**: Replaces the content store grid, with a saved view per console. Hiding a store no longer affects the content cache of the agents.
 - **[Content cache from the command line](../admin-guide/manage-content/index.md#content-stores)**: -updatecontentcache updates the shared content cache without opening the console.
 
-![Import from a store or catalog - AppventiX 6.0.11](images/6-0/release-6-0-10-04.png)
+![Import from a store or catalog - AppventiX 6.0.12](images/6-0/release-6-0-10-04.png)
 
 ### Workspace Control
 
@@ -64,7 +64,7 @@ AppventiX 6.0.12 delivers every application the way it works best. Alongside App
 - **[Inline scripts](../admin-guide/user-settings-detailed/index.md#external-tasks)**: Inline PowerShell and CMD scripts run through the AppventiX Script Host and keep working when PowerShell is blocked for users by AppLocker.
 - **[Import user settings](../admin-guide/user-settings-import-export/index.md#import-user-settings)**: Keep the Ids or create new ones, import into a folder and take the assignments along.
 
-![Workspace Control - AppventiX 6.0.11](images/6-0/release-6-0-10-05.png)
+![Workspace Control - AppventiX 6.0.12](images/6-0/release-6-0-10-05.png)
 
 ### App Protect
 
@@ -73,7 +73,7 @@ AppventiX 6.0.12 delivers every application the way it works best. Alongside App
 - **[Scripts and installers](../admin-guide/app-control/index.md#reviewing-events-in-the-management-console)**: The log shows the scripts and installers that script enforcement stopped, and the AppLocker events for packaged apps.
 - **[AppLocker rules](../admin-guide/app-control/index.md#applocker-rules)**: UNC paths, an any-user wildcard and folder rule collections. Events on a mapped network drive are reported with their UNC path.
 
-![App Protect - AppventiX 6.0.11](images/6-0/release-6-0-10-06.png)
+![App Protect - AppventiX 6.0.12](images/6-0/release-6-0-10-06.png)
 
 ### Agent and performance
 
