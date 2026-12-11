@@ -42,6 +42,7 @@ You can offer three kinds of applications on demand: App-V, MSIX and AppGo appli
 
 1. Open the publishing task of the package. For AppGo, see [AppGo](../appgo/index.md).
 2. On the **Publishing Task** ribbon tab, select the check box **On demand (self-service)**. It is cleared by default.
+   ![On Demand](self-service.png)
 3. Save the task.
 
 The tooltip of the option explains the result: the package is offered in the self-service window instead of being published automatically. The members of the user groups of the task find it there under **Available to install**. Once a user installs it from the self-service window, the choice is kept in the user profile, so it follows the user to other machines.
