@@ -14,7 +14,7 @@ AppEngine.Cli <command> [arguments]
 
 - **Run it from an elevated prompt.** The program does not ask for elevation itself. If it is not elevated, it says so and exits with code 3.
 - **The service must run.** `convert` gives the job to the service **AppventiX AppEngine**, and follows it to its end. With the service stopped, `convert` exits with code 3.
-- **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window.
+- **Close the window for worker and image commands.** One program at a time changes workers. These commands exit with code 3 while the window is open. `check`, `inspect`, `certificates` and `machines` can run beside the window. So can `worker maintenance start` and `stop`: they change no machine.
 - **Keep the working directory safe.** When the program starts, it examines the working directory as the service does. An account that is not an administrator must not own it or change it, and it must hold no link. If it is not safe, the program writes nothing in it, and its log goes to the data folder. Each command that uses the working directory then exits with code 3 and names each problem. `certificates`, `machines`, `exclusions`, `repair-rules`, `recipe` and `improvement` use only the data folder, and they still run. See [Troubleshooting](troubleshooting.md#running-a-job).
 - **Prepare the host first.** The command line uses the settings of the host: workers, images, certificates and the export locations.
 
