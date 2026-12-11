@@ -177,6 +177,7 @@ This is the short list. [Error codes](error-codes.md) has every code, with its c
 | `AP-NW-009` | The worker has no address of its own. Update its image on the **Workers** screen |
 | `AP-IM-031` | An internet host of the job or its recipe is not valid. Write a host name, `*.domain` or `lan:name` |
 | `AP-PK-020` | The package holds the proxy settings of the worker. Exclude the key that the installer wrote |
+| `AP-PK-007` | The package has an entry that an exclusion should have removed. The message gives the number of entries, and names up to five. Before it packs, the built-in engine removes the state of Windows Installer (`C:\Config.Msi`, `C:\Windows\Installer` and the temporary folders), and writes a line about it in the job log. Other entries still stop the job. Add an exclusion for them |
 | `AP-PK-021` | The application is a framework-dependent Windows App SDK build, and a program of the package meets the bootstrapper: it is in the folder of a program that the package starts, or a program imports it. In a package, the bootstrapper stops the application before it starts. When the bootstrapper is only in a folder that no program of the package meets, the job continues with a warning that names the folder. Get a self-contained build from the vendor, or use the MSIX package of the vendor. See [The Windows App SDK](prerequisites.md#the-windows-app-sdk) |
 | `AP-AG-005` | The agent stopped in the worker. Retried once |
 | `AP-IM-009` | The licence of the packaging tool is not in the image |

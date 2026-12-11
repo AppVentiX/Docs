@@ -186,6 +186,8 @@ Each MSIX job puts the Package Support Framework (PSF) in its package. The start
 
 **Retry without PSF** starts a new job from that job, with PSF off. The new job has the same installer, name, version, arguments, recipe and worker as the old job. The old job does not change. The product reads the installer again from the place where the job read it, and compares its SHA-256 with the one that the job recorded. It never uses another file.
 
+A job from the Scheduler is different: the queue removes its copy of the installer when the job ends. Then the retry downloads the installer again from the WinGet catalogue, and compares its SHA-256 with the one of the job. The new job is a one-off. It does not belong to the Scheduler item.
+
 === "GUI"
 
     Select the job on the **Jobs** screen, and click **Retry without PSF** on the toolbar, or in the right-click menu of the job. The button shows only for a job that has the warning. A line on the Jobs screen names the new job: "Job … started from job …, with PSF off."
@@ -203,6 +205,13 @@ Each MSIX job puts the Package Support Framework (PSF) in its package. The start
     The job goes into the queue, and the command gives the ID of the new job at once. It does not wait. Follow it with `status <new-id> --wait`. `status <job-id>` and `jobs` show the warning for the old job.
 
 The product refuses a job that did not build a package, a test, an image job, a job with no recorded settings, and a job that already ran with PSF off. A job that ran with PSF off never has the warning, so the retry is not offered again for the new job.
+
+For a job from the Scheduler, the product also refuses in these cases. The message says which one:
+
+- The catalogue now gives another file. Another SHA-256 means another file: an address that changes, or a newer version. Select the installer again on the **Build** screen.
+- The download fails, or the host service is not reachable.
+- The Scheduler item is not there now.
+- The job had files beside its installer. Those files are gone. Build the version again from the Scheduler, or on the **Build** screen.
 
 ## Re-sign a package
 
