@@ -22,7 +22,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 
 ## Commands
 
-**The edition decides which commands run.** The Free edition has the Diagnostics commands, which collect for support: `status`, `jobs` and `support-bundle`. It also has `help`, `version`, `recipe validate`, `backup` and `restore`, which no edition limits. Basic and Pro have every command, also `log` and `explain`. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
+**The edition decides which commands run.** The Free edition has the Diagnostics commands, which collect for support: `status`, `jobs`, `support-bundle` and `report-problem`. It also has `help`, `version`, `recipe validate`, `backup` and `restore`, which no edition limits. Basic and Pro have every command, also `log` and `explain`. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
 
 | Command | What it does |
 |---|---|
@@ -80,6 +80,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `log <job-id> [--json]` | Shows the last 8000 characters of the log of a job. Basic and Pro. Changes nothing |
 | `explain <code> [--json]` | Explains an error code, for example `AP-PK-005`: its title, the cause and what to do. It needs an elevated prompt, because the product reads the edition from the data folder. Basic and Pro |
 | `support-bundle [--job <job-id>]... [--json]` | Writes one redacted file for AppventiX support, as **Settings > Diagnostics** does. Name 10 jobs at most; without `--job`, it holds the newest failed job. It shows where the file is. The product does not send it. A Diagnostics command |
+| `report-problem <job-id> [--json]` | Shows a draft of a public GitHub issue for a failed job, with the link that opens the form on GitHub. The values are redacted as in the support information. It opens nothing and sends nothing: open the link and submit the form yourself. See [Report a problem](troubleshooting.md#report-a-problem). A Diagnostics command |
 | `help` | Shows the usage. Also `--help`, `-h` and `-?` |
 | `version` | Shows the version, for example `v1.0.0`. Also `--version` |
 
