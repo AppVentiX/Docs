@@ -219,7 +219,7 @@ When a job fails and you think AppEngine is wrong, report it as a public issue o
 
     1. On the **Jobs** screen, select the failed job.
     2. Click **Report a problem** in the toolbar, or right-click the job and click **Report a problem**. The action is only there for a failed job.
-    3. Read the draft. It has the application name and version, the installer type, the AppEngine version, the conversion engine, the PSF choice, the `AP-` code, the job ID, the failure text, the Windows versions of the host and the worker, and the recipe of the job.
+    3. Read the draft. It has the application name and version, the installer type, the AppEngine version, the conversion engine and the PSF choice. It also has the `AP-` code, the job ID, the failure text, the Windows versions of the host and the worker, and the recipe.
     4. Click **Open in GitHub**. Your browser opens the form "An application does not package or start", with the draft in it. **Close** opens nothing.
     5. Add what you expected, and where the installer comes from if the form asks. Tick the box about private files, then submit the form.
 
@@ -227,7 +227,7 @@ When a job fails and you think AppEngine is wrong, report it as a public issue o
 
     `AppEngine.Cli.exe report-problem <job-id>` prints the draft and the link to the form. It opens nothing and sends nothing. Open the link in a browser, check the form and submit it. With `--json`, the fields, the link and whether text was cut are in JSON. A job that did not fail is refused with exit code 1.
 
-Every value goes through the same redaction as the support information. A long failure text is cut so that the link stays at about 8 KB, and a long recipe is left out: paste it in the form yourself. An AI agent gets the same draft with the MCP tool `draft_issue`, and must show it to you. Every edition can report a problem.
+Every value goes through the same redaction as the support information. A long failure text is cut so that the link stays at about 8 KB. A long recipe is left out: paste it in the form yourself. An AI agent gets the same draft with the MCP tool `draft_issue`, and must show it to you. Every edition can report a problem.
 
 The issue is public. Send a support bundle, a licence file or an installer only by e-mail to **support@appventix.com**, with the issue number.
 ## Product updates
