@@ -230,6 +230,9 @@ When a job fails and you think AppEngine is wrong, report it as a public issue o
 Every value goes through the same redaction as the support information. A long failure text is cut so that the link stays at about 8 KB. A long recipe is left out: paste it in the form yourself. An AI agent gets the same draft with the MCP tool `draft_issue`, and must show it to you. Every edition can report a problem.
 
 The issue is public. Send a support bundle, a licence file or an installer only by e-mail to **support@appventix.com**, with the issue number.
+
+A job that failed with an `AP-LC` code (a licence problem) gets no draft. Licence details stay private: e-mail **support@appventix.com** instead.
+
 ## Product updates
 
 The card **Update check** on **Settings > Product updates** tells what the last check of the host service found. **Settings > Status**, `status` and `service_status` show the same line. See [Product updates](settings.md#product-updates).
