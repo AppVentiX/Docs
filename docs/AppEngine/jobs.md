@@ -214,6 +214,33 @@ For a job from the Scheduler, the product also refuses in these cases. The messa
 - The Scheduler item is not there now.
 - The job had files beside its installer. Those files are gone. Build the version again from the Scheduler, or on the **Build** screen.
 
+## A picture of the worker's screen
+
+The agent in the worker takes a picture of the worker's screen. It shows the dialog that an installer waits on. The job folder keeps it as `screen-1.png`, `screen-2.png` and so on, 20 at most.
+
+- **When a job fails**, before the worker is reverted, while the agent still answers.
+- **When the installer reaches its time limit** (`AP-IN-019`), just before the agent stops it. This is for the built-in engine. The packaging tool stops the installer itself (`AP-IN-010`), so a job on it gets the picture after the failure only.
+- **When the job ends because of its own time limit** (`AP-IN-008`), before the agent is told to stop.
+- **On request**, while the job runs.
+
+A picture never changes how a job ends. It takes at most 15 seconds. The job log says where each picture is, or why there is none. The host checks what the worker sends: at most 3 MB, a PNG, and at most 3840 x 2160 pixels. A worker whose agent is older than 0.3.12 gives no picture: click **Update** for it on the **Workers** screen.
+
+=== "GUI"
+
+    Select the running job on the **Jobs** screen, and click **Picture of the worker's screen**. **Show screen picture** opens File Explorer with the newest picture of the job selected.
+
+=== "CLI"
+
+    From an elevated prompt:
+
+    ```
+    AppEngine.Cli screen <job-id> [--json]
+    ```
+
+    The command shows the path of the file, or why there is no picture.
+
+An AI agent uses the MCP tool `job_screen`. Its answer names the file, not the picture: you open it. The picture shows the desktop of the packaging account. A locked desktop, or the secure desktop of a consent prompt, gives a black picture or none.
+
 ## Re-sign a package
 
 You can sign an `.msix` or `.appx` file that the product did not build. For example, a package from a vendor, or a package that an earlier tool made. The Publisher of the package becomes the subject of the certificate.

@@ -135,7 +135,7 @@ A build that fails or stops keeps its machine. Click **Incomplete machines…** 
 | "No worker for this image is free." | A job runs on the worker, or the worker is held | Wait. For a hold: **Revert worker…** on **Jobs**, or **Revert** on **Workers** |
 | The job fails after three minutes and captured nothing | The agent never connected. Usually the firewall | Run host preparation |
 | `AP-IN-017` | Nobody clicked **Finish packaging** before the time of the interactive job ended | Start the job again, or set a longer time in **Advanced** |
-| `AP-IN-008` or `AP-IN-010` | The installer waits on a dialog. The silent arguments are not correct | Check the arguments. Read the conversion log in `Collected files` |
+| `AP-IN-008` or `AP-IN-010` | The installer waits on a dialog. The silent arguments are not correct | Look at the picture of the worker's screen in the job folder: see [A picture of the worker's screen](jobs.md#a-picture-of-the-workers-screen). Check the arguments. Read the conversion log in `Collected files` |
 | `AP-IN-012` | The installer exit code is not in the accepted list | Check the silent arguments. The detail explains common Windows Installer codes |
 | `AP-IN-009` | Something restarted the worker during the capture | Use a switch that stops the restart. For an MSI, keep `REBOOT=ReallySuppress`. For an installer that must restart, use an interactive job on the built-in engine |
 | `AP-IN-013` | The installer left work that only a restart can do | Find what the installer replaces at the next start. For files, the built-in engine restarts the worker in a silent install, and continues. In an interactive install, click **Restart first** |
@@ -209,7 +209,7 @@ On MCP, the tool `explain_code` gives the cause and remedy of each code. It is i
 
 The product writes one file at a time. The folder keeps the newest five files and removes older ones. A log larger than 8 MB goes in with its last 8 MB only, and the file says so.
 
-When the start test of a job fails, the file also has what the worker showed: its logs, events, processes and open windows, in `guest-evidence` for that job. The manifest names the jobs that have it. It also has `settings.json` and `media.json`, the chosen settings and the state of each tool. Section [Diagnostics](settings.md#diagnostics) gives the list and what redaction replaces.
+The file has the newest three pictures of the worker's screen of each job. A picture is not redacted: look at it before you send the file. When the start test of a job fails, the file also has what the worker showed: its logs, events, processes and open windows, in `guest-evidence` for that job. The manifest names the jobs that have it. It also has `settings.json` and `media.json`, the chosen settings and the state of each tool. Section [Diagnostics](settings.md#diagnostics) gives the list and what redaction replaces.
 
 ## Report a problem
 
