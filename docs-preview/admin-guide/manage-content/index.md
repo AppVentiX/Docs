@@ -29,6 +29,9 @@ To update the content cache without opening the console, run the Management Cons
 
 ## Creating a Publishing Task
 
+!!! note "MSIX packages that need the Windows App SDK runtime"
+    Some MSIX packages, such as the Notepad app, need the Windows App SDK runtime. On machines with profile containers (FSLogix), install the runtime in the image before you publish these packages. See [Install the Windows App SDK runtime for MSIX applications](../../howto/Install-the-Windows-App-SDK-runtime.md).
+
 ![Publishing task creation - MSIX and App-V](manage-content-03.png)
 
 ![Publishing task options](manage-content-04.png)

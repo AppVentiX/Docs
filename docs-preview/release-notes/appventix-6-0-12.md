@@ -1,6 +1,6 @@
 # AppventiX 6.0.12 release notes
 
-AppventiX 6.0.11 delivers every application the way it works best. Alongside App-V and MSIX, two new delivery methods are introduced: AppGo for classic applications that are attached instead of installed, and Local Installed Apps for MSI and EXE installers. Users get a new self-service portal with on-demand applications, while administrators benefit from built-in package converters, an App-V package editor and simplified package imports. Enhanced Workspace Control features make managing the user workspace even easier, all from the new AppventiX Management Console.
+AppventiX 6.0.12 delivers every application the way it works best. Alongside App-V and MSIX, two new delivery methods are introduced: AppGo for classic applications that are attached instead of installed, and Local Installed Apps for MSI and EXE installers. Users get a new self-service portal with on-demand applications, while administrators benefit from built-in package converters, an App-V package editor and simplified package imports. Enhanced Workspace Control features make managing the user workspace even easier, all from the new AppventiX Management Console.
 
 ## New features and improvements
 

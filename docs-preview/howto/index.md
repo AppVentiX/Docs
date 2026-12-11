@@ -22,5 +22,11 @@ Step-by-step guides for common AppventiX tasks and scenarios.
 | [Manage External Tasks](Manage-external-tasks-with-PowerShell.md) | Run applications and script files for the user, and add, change or remove tasks in existing settings |
 | [Remove User Settings](Remove-user-settings-with-PowerShell.md) | Remove User Settings, or only their user group assignments or folders |
 
+## MSIX Applications
+
+| Guide | Description |
+|-------|-------------|
+| [Install the Windows App SDK Runtime](Install-the-Windows-App-SDK-runtime.md) | Install the Windows App SDK runtime in the image of machines with profile containers, for MSIX applications that need it, such as the Notepad app |
+
 !!! note
     More content will be added soon

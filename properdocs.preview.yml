@@ -246,6 +246,8 @@ nav:
       - Organize User Settings in Folders: howto/Organize-user-settings-in-folders.md
       - Manage External Tasks: howto/Manage-external-tasks-with-PowerShell.md
       - Remove User Settings: howto/Remove-user-settings-with-PowerShell.md
+    - MSIX Applications:
+      - Install the Windows App SDK Runtime: howto/Install-the-Windows-App-SDK-runtime.md
   - PowerShell Module:
     - powershell-module/index.md
     # Command reference nav is generated from the 'category' front matter of each
@@ -256,7 +258,7 @@ nav:
   - Release Notes:
     - release-notes/index.md
     - AppventiX 6.0:
-      - "6.0.11": release-notes/appventix-6-0-11.md
+      - "6.0.12": release-notes/appventix-6-0-12.md
     - AppVentiX 5.4:
       - "5.4.32": release-notes/appventix-5-4-32.md
     - AppVentiX 5.3:
