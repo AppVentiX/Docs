@@ -19,6 +19,7 @@
     - **Open package folder** opens File Explorer with the package of a job that built. It is also in the right-click menu. It is off when the package is no longer in the output folder. See [Where a finished package is](convert.md#where-a-finished-package-is).
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
     - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. While the file is written, a strip under the toolbar says so, and the item is not available. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. The product sends nothing. If the job left the list, or the file cannot be written, the message says why.
+    - **Report a problem**, on the toolbar and in the right-click menu of a failed job, shows a draft of a public GitHub issue for that job. **Open in GitHub** opens the form with the draft in your browser; you submit it there. The product posts nothing. See [Report a problem](troubleshooting.md#report-a-problem).
     - The detail of a failed job shows the failure under the step bar: the code, a headline, what to try and **Copy diagnostic**. Where a step tells you to read the detail, the failure shows the detail too. A job that the queue refused when it was to start (`AP-IM-035`) shows the code of its cause in the **State** column, for example `AP-LC-010`. When the cause has no code, the column shows **Refused**. With a code, the failure starts with the cause: its code, its title and what to try. The refusal and `AP-IM-035` follow. The step bar shows the step that failed, with the number of each step in its segment.
     - The **Engine** column and the detail show the engine of the job. An AppGo job shows **AppGo Capture Tool**: that tool makes the package, not a conversion engine. A test shows **None**.
 
@@ -316,7 +317,7 @@ To open the menu with the keyboard, select the row. Then press the Menu key or S
 | List | Items |
 |---|---|
 | Scheduler | Check now, Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
-| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Retry without PSF, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
+| Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Retry without PSF, Report a problem, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
 | Workers | Build again, Update, Revert, Start maintenance or End maintenance, Retire, Copy name, Remove… |
 | Settings > Media, Windows releases | Scan and prepare…, Open drop folder, Copy name |
 | Prerequisites | Update to…, Download, Edit…, New version…, Copy name, Copy ID, Copy SHA-256, Remove… |

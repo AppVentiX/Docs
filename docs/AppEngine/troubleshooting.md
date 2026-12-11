@@ -211,6 +211,25 @@ The product writes one file at a time. The folder keeps the newest five files an
 
 When the start test of a job fails, the file also has what the worker showed: its logs, events, processes and open windows, in `guest-evidence` for that job. The manifest names the jobs that have it. It also has `settings.json` and `media.json`, the chosen settings and the state of each tool. Section [Diagnostics](settings.md#diagnostics) gives the list and what redaction replaces.
 
+## Report a problem
+
+When a job fails and you think AppEngine is wrong, report it as a public issue on GitHub. The product drafts the issue for you from the failed job. It never posts the issue and never attaches a file.
+
+=== "GUI"
+
+    1. On the **Jobs** screen, select the failed job.
+    2. Click **Report a problem** in the toolbar, or right-click the job and click **Report a problem**. The action is only there for a failed job.
+    3. Read the draft. It has the application name and version, the installer type, the AppEngine version, the conversion engine, the PSF choice, the `AP-` code, the job ID, the failure text, the Windows versions of the host and the worker, and the recipe of the job.
+    4. Click **Open in GitHub**. Your browser opens the form "An application does not package or start", with the draft in it. **Close** opens nothing.
+    5. Add what you expected, and where the installer comes from if the form asks. Tick the box about private files, then submit the form.
+
+=== "CLI"
+
+    `AppEngine.Cli.exe report-problem <job-id>` prints the draft and the link to the form. It opens nothing and sends nothing. Open the link in a browser, check the form and submit it. With `--json`, the fields, the link and whether text was cut are in JSON. A job that did not fail is refused with exit code 1.
+
+Every value goes through the same redaction as the support information. A long failure text is cut so that the link stays at about 8 KB, and a long recipe is left out: paste it in the form yourself. An AI agent gets the same draft with the MCP tool `draft_issue`, and must show it to you. Every edition can report a problem.
+
+The issue is public. Send a support bundle, a licence file or an installer only by e-mail to **support@appventix.com**, with the issue number.
 ## Product updates
 
 The card **Update check** on **Settings > Product updates** tells what the last check of the host service found. **Settings > Status**, `status` and `service_status` show the same line. See [Product updates](settings.md#product-updates).
