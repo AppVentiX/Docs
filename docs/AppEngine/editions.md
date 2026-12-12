@@ -29,7 +29,7 @@ Application packs add applications to Basic or Pro, and they stack. A worker add
 
 ## Applications
 
-- **An application** is its installer. An MSI counts by its upgrade code. An EXE counts by its signer and its product name. An installer without these counts by the package name and the publisher. Case is not a difference. All its versions are one application, also under another package name.
+- **An application** is its installer. An MSI counts by its upgrade code. An EXE counts by its signer and its product name. A signed MSI also counts by its signer and its product name, so the MSI and the EXE of one product are one application. Brackets, a version number and the processor (x64, x86) in the product name are not a difference. An installer without these counts by the package name and the publisher. Case is not a difference. All its versions are one application, also under another package name.
 - An application takes its place at its **first successful package**. A failed job takes no place.
 - These count: a conversion, a Scheduler build, and a vendor MSIX or APPX that the Scheduler tests and exports.
 - These do not count: [Test a package](jobs.md#test-a-package), and a re-sign of a package.
