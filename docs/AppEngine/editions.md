@@ -63,7 +63,7 @@ Free builds new versions of its three **active applications** only. When more th
 
 Every edition has the Diagnostics tools. They collect for support, so that support can ask for a support file:
 
-- On the [command line](command-line.md): `status`, `jobs`, `support-bundle` and `report-problem`. No edition limits `help`, `version`, `recipe validate`, `backup` and `restore`.
+- On the [command line](command-line.md): `status`, `jobs`, `support-bundle` and `report-problem`. Every edition also has `cancel`, as the window can cancel a job in every edition. No edition limits `help`, `version`, `recipe validate`, `backup` and `restore`.
 - On [MCP](mcp.md): `service_status`, `product_status`, `list_jobs`, `job_status`, `collect_support_bundle` and `draft_issue`.
 
 Free has the Diagnostics commands of the command line only. Basic has all commands, also `log` and `explain`. Every edition can make a backup and restore it. A restore keeps the applications that this installation counted: it never gives a place back. Free and Basic have the Diagnostics tools of MCP only. `job_log` and `explain_code` are in Pro. An AI agent sees all the tools in every edition. A tool that the edition does not include is refused when the agent calls it, and the message names the editions that include it.

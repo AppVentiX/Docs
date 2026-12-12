@@ -22,7 +22,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 
 ## Commands
 
-**The edition decides which commands run.** The Free edition has the Diagnostics commands, which collect for support: `status`, `jobs`, `support-bundle` and `report-problem`. It also has `help`, `version`, `recipe validate`, `backup` and `restore`, which no edition limits. Basic and Pro have every command, also `log` and `explain`. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
+**The edition decides which commands run.** The Free edition has the Diagnostics commands, which collect for support: `status`, `jobs`, `support-bundle` and `report-problem`. It also has `cancel`, because the window can cancel a job in every edition. And it has `help`, `version`, `recipe validate`, `backup` and `restore`, which no edition limits. Basic and Pro have every command, also `log` and `explain`. In Free, another command is refused with `AP-LC-011` and exit code 1, and the message names the editions that have it. The host service also refuses a job from the command line in Free. See [Editions](editions.md).
 
 | Command | What it does |
 |---|---|
