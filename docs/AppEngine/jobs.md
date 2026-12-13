@@ -65,6 +65,8 @@ The list is kept only while the application is open. A job that ended before the
 | Cancelled | Somebody stopped the job |
 | Abandoned | The program that ran the job ended before the job did |
 
+The detail of a job also says what the job did about the automatic updates of the application. See [Turn off automatic updates](convert.md#turn-off-automatic-updates).
+
 ## Sign a package again
 
 If a job fails only at signing, you can sign its package again. For example, a hardware token asked for a PIN too late.

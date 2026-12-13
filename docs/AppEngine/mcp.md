@@ -91,7 +91,7 @@ These tools read and change nothing:
 | `list_machines` | The workers for a target, free, busy or in maintenance, and the recommended one. A person starts and ends the maintenance mode of a worker; no tool does. A second line for each worker gives the Windows build and the newest installed Windows update. A further line says "End of support" with a date when Microsoft stopped the updates of that release. It is information only. The recommendation is for a silent job with the built-in engine. An MCP job is silent, and it uses that engine unless it or its recipe names another |
 | `list_certificates` | The certificates and Azure profiles that can sign, with their IDs |
 | `list_jobs` | The newest jobs, at most 100, with their state |
-| `job_status` | The state of one job, its package, and its error code |
+| `job_status` | The state of one job, its package, its error code, and what it did about the automatic updates of the application |
 | `job_log` | The end of the log of one job, at most 32,768 characters |
 | `capture_programs` | The programs in the kept capture of a job that failed with `AP-PK-005`, by their whole paths in the package, 50 at most. The product reads the names on the host, from the package |
 | `engine_evidence` | What the built-in engine kept for one job: the number of files and registry values, and what the noise rules removed by rule. Also what the package writer left out and why, and the step that failed |
@@ -100,7 +100,7 @@ These tools read and change nothing:
 | `explain_code` | The title, cause and remedy of an `AP-` error code |
 | `inspect_installer` | What the Build screen fills in for an installer. For an MSI, also its shortcuts and its programs, as `application` takes them. Also each installer repair rule that matches and the rows that it removes. See [Installer repair rules](settings.md#installer-repair-rules) |
 | `check_job` | What stops a job, or what it builds. It does not start the job. It asks the questions of `check` on the command line: the signing tools (`AP-SG-010`), and the images (`AP-IM-023`, `AP-IM-026`, `AP-IM-030`). It does not ask for a free worker |
-| `list_recipes` | The recipes of this host: name, version, SHA-256 and application. See [Recipes](recipes.md) |
+| `list_recipes` | The recipes of this host: name, version, SHA-256 and application. Then the built-in recipes, and whether jobs use them. See [Recipes](recipes.md) |
 | `kept_recipes` | Lists the recipes that this host kept from jobs that succeeded, by application, variant and revision, with the builds of each. With `id`, gives the recipe file of that revision between the markers. With `application`, lists only the applications whose name holds that text. It shows a revision only when one of your own jobs built it, and it lists only your own builds. Other builds, and revisions that only others built, are not shown. Secret values are hidden. It changes nothing. See [Recipes](recipes.md#the-recipes-of-earlier-jobs-built-before) |
 | `validate_recipe` | Checks the text of a recipe file, and does not add it to the host. Only a person adds a recipe |
 | `recipe_schema` | The JSON Schema of the recipe format, for an AI agent that writes a recipe: format version 2 (`.apprecipe`), or 1 with `formatVersion` 1. `validate_recipe` is the check that counts |

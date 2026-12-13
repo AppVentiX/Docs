@@ -2,13 +2,14 @@
 
 A recipe tells a job what to change for one application. It is a JSON file that a person or an AI agent writes. The job applies it in the same way each time, without a person or an AI deciding again.
 
-A recipe can do five things:
+A recipe can do six things:
 
 - **Exclusions.** Leave files, folders and registry keys out of the package. Both engines use them.
 - **Shortcuts.** Keep or drop shortcuts. The built-in engine only.
 - **File types.** Keep or drop file type associations. The built-in engine only.
 - **Protocols, execution aliases and COM classes.** Keep or drop each of them. The built-in engine only.
 - **Fix-ups.** Change the display name of an application, keep it off the Start list, give it arguments, or set its working folder. The built-in engine only.
+- **Updates.** Turn off the automatic updates of the application. Both engines. Format version 2 only.
 
 !!! warning "What a recipe cannot add"
     A recipe cannot add capabilities, services, startup tasks or firewall rules. A person must approve each of these. A recipe with such a field is refused with `AP-IM-028`.
@@ -110,7 +111,7 @@ Format version 2 also holds how a job starts and how it builds. A file of this f
 | `start` | Yes | The minimum to start a job: `name`, `publisher`, `installMode` (`silent` or `interactive`), `mustRunOn`, and optional `arguments`. The package version comes from the installer |
 | `build` | No | Values of the **Build** screen. Each field is optional on its own, for example only `transforms`. A field that is not there takes the value of the host |
 | `advanced` | No | Limits of the **Advanced** window. `build.advanced.psfKind` (`timmangan` or `microsoft`) is the PSF that the job uses when it selects none, before **Settings > Jobs**. `--psf-kind` and **PSF for this job** win over it. A different value makes the file unreadable. For an AppGo job: `appGoFilesGigabytes` (1 to 1024) and `appGoFilesMost` (1 to 10000), the limits on the files beside the `.appgo` file. A job uses them when it sets none of its own, before **Settings > Jobs > AppGo files**. The job log then says "from the recipe". A recipe file with a value outside the range is refused when it is read. `recipe export` writes the values that the job set. `appGoUserSettings` and `appGoUserFiles` (true or false) ask for the user settings and the user files of an AppGo job. A job that an AI agent starts does not use them. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
-| `packaging` | No | The fields of format version 1: exclusions, shortcuts, file types, fix-ups, protocols, execution aliases, COM classes and internet hosts |
+| `packaging` | No | The fields of format version 1: exclusions, shortcuts, file types, fix-ups, protocols, execution aliases, COM classes and internet hosts. Also `updateSwitch`: see [Turn off the updates of an application](#turn-off-the-updates-of-an-application) |
 
 A recipe never holds signing, host paths, a machine or the export. The host gives them. A field such as `certificate` or `machine` is refused with `AP-IM-027`.
 
@@ -118,6 +119,38 @@ A recipe never holds signing, host paths, a machine or the export. The host give
 
 !!! note "A schema for AI agents"
     The MCP tool `recipe_schema` gives the JSON Schema of format version 2. With `formatVersion` 1, it gives the first format.
+
+### Turn off the updates of an application
+
+`packaging.updateSwitch` says how the application's own update is turned off. A job uses it when [Turn off automatic updates](convert.md#turn-off-automatic-updates) is on. It wins over a built-in recipe.
+
+```json
+"packaging": {
+  "updateSwitch": {
+    "registryValues": [
+      { "key": "HKLM\\SOFTWARE\\WOW6432Node\\Contoso\\App", "name": "CheckForUpdates", "type": "dword", "value": 0 }
+    ],
+    "files": [
+      {
+        "path": "C:\\Program Files\\Contoso\\App\\policies.json",
+        "content": "{ \"updates\": false }",
+        "whenExists": "C:\\Program Files\\Contoso\\App\\app.exe"
+      }
+    ],
+    "leaveOut": [ { "rule": "SERVICE\\ContosoUpdate", "note": "The update service." } ]
+  }
+}
+```
+
+| Field | What it is |
+|---|---|
+| `registryValues` | Values that the capture sets after the installer, 20 at most. `type` is `string` or `dword`. A key is below `HKLM\SOFTWARE` or `HKCU\Software`. For a 32-bit program, write `WOW6432Node`. A key that starts a program or registers a class is refused |
+| `files` | Text files that the capture adds after the installer, 10 at most, each with 65536 characters or fewer. The folder is below `Program Files`, `Program Files (x86)`, `ProgramData` or `%USERPROFILE%\AppData`. The type is `.cfg`, `.conf`, `.config`, `.ini`, `.json`, `.prefs`, `.properties`, `.txt` or `.xml`. Without `content`, the file is empty |
+| `whenExists` | A file or folder. The step is done only when it is there after the installer. Use it for an application that can be in one of two folders |
+| `leaveOut` | What the package leaves out, in the syntax of `exclusions` |
+| `noUpdateFunction` | `true` when the application has no update function. Then give no lists |
+
+A switch that breaks one of these rules makes the file unreadable (`AP-IM-027`). The product shows the registry values and the files before it accepts a recipe file.
 
 ## Start a job from a recipe file
 
@@ -199,6 +232,26 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
     ```powershell
     AppEngine.Cli recipe list
+    ```
+
+## Built-in recipes
+
+Some recipes come with the product. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in the product only after a job proved it. You cannot change one.
+
+A job uses a built-in recipe by itself when the installer matches. A recipe of your own with an `updateSwitch` wins. The job log names the built-in recipe that the job used.
+
+=== "GUI"
+
+    **Settings > Recipes** has the card **Built-in recipes**. It shows the ID, the application, and the date and application version of the job that proved the recipe. Clear the box of a recipe to stop the jobs of this host from using it. The choice is saved at once.
+
+    <!-- PICTURE settings-built-in-recipes.png: Settings, Recipes: the card Built-in recipes -->
+
+=== "CLI"
+
+    ```powershell
+    AppEngine.Cli recipe built-in
+    AppEngine.Cli recipe turn-off BR-003
+    AppEngine.Cli recipe turn-on BR-003
     ```
 
 ## The recipes of earlier jobs: Built before
