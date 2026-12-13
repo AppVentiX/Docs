@@ -158,7 +158,7 @@ A switch that breaks one of these rules makes the file unreadable (`AP-IM-027`).
 
     Select the installer on the **Build** screen. Then click **Open recipe file**, the folder button beside the **Recipe** list. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. Until you select the installer, a line at the top of column 1 names the recipe and says to select its installer. The recipe can name a WinGet ID as its application, such as `Mozilla.Firefox.eu`. Then **From WinGet...** opens with that ID searched and its package selected. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
 
-    When the `match` of the recipe does not name the installer, a warning is under **Recipe**. When you click **Build**, the product asks if you want to build this installer with the recipe.
+    The recipe fills the form only when its `match` names this installer, or when the installer came from WinGet under the ID that the recipe names. Else a line under **Recipe** says that the recipe was not used, and the form keeps the values of the installer. A new installer starts the **Recipe** list again.
 
     The recipe joins the recipes of this host when you click **Build**.
 
