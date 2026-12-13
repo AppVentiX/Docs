@@ -429,7 +429,7 @@ The file patterns are regular expressions. The first rule that matches a file is
 
 === "GUI"
 
-    1. Build the package one time. The lists then have the applications of that package.
+    1. Run the job one time. The lists then have the applications of that package. A package that failed its start test is correct too.
     2. Select the installer again on the **Build** screen, and click **Advanced…**.
     3. In **PSF for this job**, select a PSF.
     4. For a fixup, tick **Set fixups by hand**, and click **Add a fixup**. Select the **Application**, then the **Fixup**, and fill in its fields. **Start from detected** fills the list with the fixups that detection found in the last job.
