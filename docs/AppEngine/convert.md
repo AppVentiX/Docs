@@ -10,7 +10,9 @@ You can see what the product reads from an installer before you start a job.
 
     Click the **Build** tab (Ctrl+1). Drop an MSI or EXE on the page, or click **Select file…** (Ctrl+O).
 
-    The box of the installer, in column 1, shows the file name, the size, the type and the full SHA-256. When the product knows the installer framework with high confidence, the type names it, for example "Windows executable · NSIS". A line under it explains the silent switch of the framework.
+    The box of the installer, in column 1, shows the file name, the size, the type and the full SHA-256. When the product knows the installer framework with high confidence, the type names it, for example "Windows executable · NSIS". The question mark of the box explains the silent switch of the framework.
+
+    The help of a setting is behind its blue question mark, at the right edge of its column. Point to the mark, click it, or press Tab to it. A line that stays on the screen is about your job now.
 
     An MSI is also read for a driver and for a scheduled restart. A driver refuses the job before a worker is used.
 
@@ -65,12 +67,13 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     The Build screen has three columns, and each column scrolls. The bar with **Build** stays at the bottom of column 3. Until you select a file, columns 2 and 3 are grey.
 
     ![The Build screen with an MSI selected: the installer and its identity in column 1, the target and engine in column 2, and the program, prerequisites and Build in column 3](images/build-screen.png)
+    <!-- PICTURE build-screen.png: take again. The help is now behind question marks at the right -->
 
     Column 1 shows the file, its size and type, the full SHA-256, and a check box for the installer's folder:
 
     | Setting | What it does |
     |---|---|
-    | **Installer folder** | "Include the other files and folders". Off by default: then only the installer goes to the worker. The product ticks it for you when the `Media` table of the MSI names a cabinet beside the MSI. A line under the box tells which cabinet. When you remove the tick, the product does not tick it again for this installer. A mark after the box tells you more: point to it, or press Tab to it. A warning mark and an orange border tell you that the job fails. The MSI then needs a cabinet that is not included or not beside the MSI. An information mark and a blue border tell you that other files are beside the installer and the job does not include them. The same text shows in the list above **Build**, with a button: **Include files** ticks the box. The marks do not turn **Build** off |
+    | **Installer folder** | "Include the other files and folders". Off by default: then only the installer goes to the worker. The product ticks it for you when the `Media` table of the MSI names a cabinet beside the MSI. A line under the box tells which cabinet. When you remove the tick, the product does not tick it again for this installer. A mark before the question mark tells you more: point to it, or press Tab to it. A warning mark tells you that the job fails. The MSI then needs a cabinet that is not included or not beside the MSI. An information mark tells you that other files are beside the installer and the job does not include them. The same text shows in the list above **Build**, with a button: **Include files** ticks the box. The marks do not turn **Build** off |
 
     The identity of the package is in column 1 too. You can change each value:
 
@@ -84,6 +87,7 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     - **Install command**, under the identity, shows the full command as the worker runs it.
 
     ![The Build screen with the 7-Zip EXE selected: publisher, name and version come from the EXE, and the arguments are /S](images/build-screen-exe.png)
+    <!-- PICTURE build-screen-exe.png: take again. The help is now behind question marks at the right -->
 
     Columns 2 and 3 have the settings. You can use them after you select a file. Each setting has its label at its left:
 
@@ -94,24 +98,25 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     | **Must run on** | The target: "Windows 10 and 11", "Windows 11 only" or "Windows Server". "Windows 11 only" is the default. On a host with only a Windows 10 image, select "Windows 10 and 11". A target that no image of this host serves is grey, and you cannot select it. Its tooltip says which worker adds it. An image counts when it exists, also when its worker is busy or off. When only one target has an image, a new form selects it. A target that a recipe, a Scheduler item, a new version or an earlier job brings stays selected, and **Build** refuses it. With no image on this host, no target is grey. "Captures on …" beside **Build** names the image that the target needs |
     | **Machine** | **Automatic** lets the product select a free worker when the job starts. It looks at the images for the target in order: the healthiest first, then the most recently calibrated. It takes the first free worker of an image that can build the job. Or select one worker. **Recommended** marks the worker that Automatic would select for the selected **Engine** and **Install mode**. The mark moves when you change one of them. **busy** marks a worker that runs a job. A job for a busy worker waits in the queue for that worker. A worker that the job cannot use is in the list too, without the mark. For example, its agent is too old for the job. With the **CIM** disk format, the list leaves out a worker of a build below 26100. The planner would refuse it (`AP-PK-030`) |
     | **Signing** | The certificate or Azure profile. A self-signed certificate shows **SELF-SIGNED** |
-    | **Engine** | A line shows the conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#jobs). The built-in engine is experimental. It is the default until you save another one. An upgrade keeps a default that you saved. **Built-in (experimental)** is the product's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
+    | **Engine** | The conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#jobs). The built-in engine is experimental. It is the default until you save another one. An upgrade keeps a default that you saved. **Built-in (experimental)** is the product's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
     | **Recipe** | **None** by default, or a recipe of this host. The line under the list shows its SHA-256. When the library is empty but this host has recipes of earlier jobs, the box says that they are under **Built before**. A new version of an application shows the recipe of the earlier job; **None** removes it. See [Recipes](recipes.md) |
     | **Built before** | A line above the form, when a job on this host built the same file, the same application or an application with the same name. **Fill from it** puts the settings of that job into the form; **Choose...** selects another kept recipe. The certificate and the output stay. See [Built before](recipes.md#the-recipes-of-earlier-jobs-built-before) |
     | **Program to start** | In column 3. One of three. **Automatic**, the default: the job makes an application from each shortcut that the installer makes. The start test starts the application with the name of the product, or else the application of the desktop shortcut: see [Which program the start test starts](#which-program-the-start-test-starts). **This program**: the job adds an application on the program that you select in the list or type, for example `Contoso\Tool\tool.exe`, and the start test starts it. **No application**: the package gets no application. See [The program to start](#the-program-to-start) |
     | **No application** | The package gets no application, so nothing in it can start. Only a service or a shell extension in it still works. The job installs the package on the worker and removes it again, instead of the start test, and warns |
     | **Prerequisites** | In column 3. Tick the prerequisites for this job only. They are in a drop-down; its face shows how many you selected. Open it with Enter, Space or Alt+Down, tick with Space, close it with Esc. **Library…** opens the **Prerequisites** tab |
-    | **Internal application** | In column 3, under **Prerequisites**. Off by default. Tick it for your own application. The improvement data then has no name and no version for its jobs, and records that the application is internal. Nothing else changes. The blue question mark at the right of the choice gives the same help: point to it, or press Tab to it. See [Settings](settings.md#improvement-data) |
+    | **Internal application** | In column 3, under **Prerequisites**. Off by default. Tick it for your own application. The improvement data then has no name and no version for its jobs, and records that the application is internal. Nothing else changes. See [Settings](settings.md#improvement-data) |
 
     **Arguments** is under **Install mode**. **More** and **Logs** are at the bottom of column 2. **More** has **MSI properties…**, **Add transform…** and **Advanced…** in one row, and each opens a window. Lines under them show what the job has, for example "MSI properties: 1 of 2 on."
 
     ![Column 2: More with MSI properties…, Add transform… and Advanced… in one row, and Logs](images/build-parameters.png)
+    <!-- PICTURE build-parameters.png: take again. The help is now behind question marks at the right -->
 
     | Parameter | What it does |
     |---|---|
     | **Arguments** | Filled in for a known framework, for example `/qn` for an MSI. The installers of 7-Zip and WinRAR are recognised and get `/S`. Until you edit them, the box has a border in the warning colour. A note under it asks you to check them for your installer |
-    | **Add transform…** | MSI only. Opens the **Transforms** window. Tick the `.mst` files to apply, or click **Browse…** to select others. Then click **Use these**. When transforms are beside the MSI and none is ticked, an information mark shows after the **Transforms** line, and a line above **Build** says so. Its button **Apply transform** ticks the one transform. With more than one, **Select transforms** opens the **Transforms** window |
+    | **Add transform…** | MSI only. Opens the **Transforms** window. Tick the `.mst` files to apply, or click **Browse…** to select others. Then click **Use these**. When transforms are beside the MSI and none is ticked, an information mark shows at the right of the **Transforms** line, and a line above **Build** says so. Its button **Apply transform** ticks the one transform. With more than one, **Select transforms** opens the **Transforms** window |
     | **MSI properties…** | MSI only. Opens a window, where `REBOOT=ReallySuppress` is ticked. The window has the full list of public properties of the installer, with a filter. Click **Use these**. A value with a tab is put in quotes. A value with a line break cannot go on the install command: the screen says "Remove the line break from the value of `<NAME>`." |
-    | **Logs** | "Collect the installer log and the conversion log" is on by default. Add other log paths, one on each line. The lines under the box explain what the job collects |
+    | **Logs** | **Collect logs** is on by default: the job collects the installer log and the conversion log. Add other log paths, one on each line. The question marks explain what the job collects |
 
 === "CLI"
 
