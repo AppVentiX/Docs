@@ -294,6 +294,8 @@ A test installs an `.msix` or `.appx` file on a clean worker, starts it and remo
     3. Under **Targets**, select Windows 10, Windows 11 or Windows Server. Each target is one job. A target that the package cannot run on shows **Not for this target** and the reason. A target with no worker on this host is not available.
     4. Click **Start the test**. The jobs go into the queue as one batch. A job that passed reads **Test passed**.
 
+    <!-- PICTURE test-package.png: take again. The explanation is now behind the question mark at the top right -->
+
     ![The Test a package window: the package of a 7-Zip job, its Publisher, the Windows version it needs, no frameworks, the signer, and the three targets](images/test-package.png)
 
 === "CLI"
@@ -391,7 +393,11 @@ While `host.json` cannot be used as written, housekeeping removes nothing. The a
 
 **Free up space…**, on the toolbar of the **Jobs** screen, removes files sooner, of any age. It opens a window, which measures each kind:
 
+<!-- PICTURE jobs-free-up-space.png: take again. The explanation of each kind is now behind a question mark -->
+
 ![The Free up space window: build folders, job logs, exported packages and entries in the Jobs list](images/jobs-free-up-space.png)
+
+The blue question mark at the right of each kind tells what goes with it.
 
 - **Build folders of jobs**: the three build folders of each job that still has them.
 - **Job logs**: the logs of each job that ended.

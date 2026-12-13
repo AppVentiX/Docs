@@ -28,6 +28,10 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | Red cross, after **Apply the changes** | A change failed |
     | Blue circular arrow, after **Apply the changes** | The restart or the sign-in settles the rest |
 
+    The blue question marks at the right explain the page, the fields and the choices: point to one, or press Tab to it.
+
+    <!-- PICTURE wizard-what-changes.png: take again. The explanation of each change is now behind a question mark -->
+
     ![Host preparation, page 1: What this will change, with the eight changes that it can make](images/wizard-what-changes.png)
 
     | # | Page | What it does |

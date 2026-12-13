@@ -131,7 +131,7 @@ Each Azure Blob location has its own connection, for its storage account and its
 
 ### Rights for each step
 
-A step that changes Azure names the right it needs, before you click. For steps 3, 4 and 7 the wizard asks Azure for the rights of your account at that place, and warns when one is missing. It does not stop the click: a deny assignment and the condition of a role assignment are not in that answer. When Azure refuses (HTTP 403), the message names the right, and the way without it.
+The blue question mark beside the title of a step tells what the step asks. A step that changes Azure says what it makes, and its question mark names the right it needs, before you click. For steps 3, 4 and 7 the wizard asks Azure for the rights of your account at that place, and warns when one is missing. It does not stop the click: a deny assignment and the condition of a role assignment are not in that answer. When Azure refuses (HTTP 403), the message names the right, and the way without it.
 
 | Step | Change | The right you need |
 |---|---|---|

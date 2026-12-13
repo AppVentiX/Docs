@@ -19,6 +19,8 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
     | **Prerequisites** | **Select…** selects the prerequisites to install on the image. See [Prerequisites](prerequisites.md) |
     | **Windows activation** | **KMS server**, or **Not activated**. See [Windows activation](#windows-activation) |
 
+    The blue question marks at the right of the window explain the build and the fields: point to one, or press Tab to it.
+
     When you open the Workers screen, it reads the staged media for the **Build a worker** window again. Meanwhile the window shows **Reading the staged media…**, and **Build image** waits.
 
     Click **Build image**, at the bottom of the window. If something needs action, the window shows each problem at the left of the button before anything starts.

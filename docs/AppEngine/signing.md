@@ -100,7 +100,7 @@ An Azure Artifact Signing profile signs with a certificate that stays in Azure. 
 
 1. Go to **Settings > Signing**, card **Azure Artifact Signing**.
 2. Click **Add a profile**. The **Add a profile** window opens. Or click **Fill from Azure…** to fill it from your Azure account.
-3. Enter **Tenant ID**, **Subscription ID**, **Resource group**, **Signing account**, **Certificate profile**, **Region** and **Trust**.
+3. Enter **Tenant ID**, **Subscription ID**, **Resource group**, **Signing account**, **Certificate profile**, **Region** and **Trust**. The blue question marks at the right of the window explain the cards and the fields.
 4. Enter the **Client ID** and **Client secret** of a service principal. The service signs as this principal.
 5. Click **Save profile**. The window closes. **Cancel** or Esc closes it and saves nothing.
 6. Click **Test** on the row of the profile.

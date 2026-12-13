@@ -85,7 +85,7 @@ Click **Add…**. An item has one of four types:
 
 **Items must install offline.** A worker has no route to the internet. A web installer fails.
 
-The important fields:
+The blue question marks at the right of the window explain the cards and the fields: point to one, or press Tab to it. The important fields:
 
 | Field | What it is for |
 |---|---|
