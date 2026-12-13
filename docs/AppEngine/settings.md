@@ -35,24 +35,27 @@ Each MSIX job puts PSF in its package, unless the job or its recipe turns it off
 
 The product knows two PSFs, and ships neither of them:
 
-- **Tim Mangan's PSF**, pinned at `v2026.07.01` from GitHub. This is the default. The package gets `MFRFixup` and the Visual C++ runtime that it loads. A write into the folder of the application goes to the copy of the user.
-- **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. The package gets the launcher only, with no file redirection. A write into the folder of the package then fails, as without PSF.
+- **Tim Mangan's PSF**, pinned at `v2026.11.14` from GitHub. This is the default. The package gets the launcher, and a fixup with the Visual C++ runtime that it loads when the application needs one. With `MFRFixup`, a write into the folder of the application goes to the copy of the user.
+- **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. The package gets the launcher only, with no file redirection, until you set fixups by hand. A write into the folder of the package then fails, as without PSF.
 
 Both are required media. A job needs its PSF. That is the PSF that **Settings > Jobs** selects, unless the job or its recipe selects the other one.
 
 1. On **Settings > Media**, on the row of each PSF, click **Download**. Host preparation ticks both on its Media step.
 2. On **Settings > Jobs**, select the PSF for jobs, if you want Microsoft's PSF. See [Jobs](#jobs). To select the other PSF for one job, use **PSF for this job** in **Advanced**, `--psf-kind` on the command line, or `psfKind` in a recipe. See [Advanced settings](convert.md#advanced-settings).
-3. To make a package without PSF, clear **Package Support Framework** in the **Advanced** settings of the job. On the command line, give `--no-psf` to `convert`. In a recipe, set `"psf": false`.
+3. To set fixups, arguments or scripts yourself, see [Set the PSF of an application by hand](convert.md#set-the-psf-of-an-application-by-hand).
+4. To make a package without PSF, select **Off** in **PSF for this job** in the **Advanced** settings of the job. On the command line, give `--no-psf` to `convert`. In a recipe, set `"psf": false`.
 
-The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The product keeps the files of Tim Mangan's PSF only when each file is signed by TMurgent Technologies LLP, and each runtime file by Microsoft. Before each job with PSF, it checks the files of the PSF of the job again. Without them, this is a fault of the host, not of the job. The job waits in the queue, with `AP-PK-011`, and keeps its place. The **Jobs** screen says "Waiting:", the PSF and the code. When you download the PSF, the queue checks again every 30 seconds, and the job starts. The Scheduler waits too. See [A job waits for the host](convert.md#a-job-waits-for-the-host). If the files change after the job started, the job fails with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
+The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The pinned release of Tim Mangan's PSF is not signed, so the product keeps its files by their SHA-256 too. Any other release must be signed by TMurgent Technologies LLP. Each runtime file must be signed by Microsoft. Before each job with PSF, it checks the files of the PSF of the job again. Without them, this is a fault of the host, not of the job. The job waits in the queue, with `AP-PK-011`, and keeps its place. The **Jobs** screen says "Waiting:", the PSF and the code. When you download the PSF, the queue checks again every 30 seconds, and the job starts. The Scheduler waits too. See [A job waits for the host](convert.md#a-job-waits-for-the-host). If the files change after the job started, the job fails with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
 
-Each PSF has its own folder: `<workingDir>\Distro\Tools\PSF\Microsoft` and `<workingDir>\Distro\Tools\PSF\TimMangan`. Put nothing else in `Distro\Tools\PSF`. Before version 1.0 the files of Tim Mangan's PSF were at the top of that folder. The rows of both PSFs on **Settings > Media** name such files. Move them into the folder `TimMangan`, or delete them and click **Download** on both rows.
+Each PSF has its own folder: `<workingDir>\Distro\Tools\PSF\Microsoft` and `<workingDir>\Distro\Tools\PSF\TimMangan`. Put nothing else in `Distro\Tools\PSF`. After an update from an earlier version, click **Download** on both rows again: the folders now also hold the files for the fixups that you set by hand. Until then, a job waits in the queue (`AP-PK-011`).
+
+Before version 1.0 the files of Tim Mangan's PSF were at the top of that folder. The rows of both PSFs on **Settings > Media** name such files. Move them into the folder `TimMangan`, or delete them and click **Download** on both rows.
 
 A package gets the PSF files of the bitness that each program runs with. A .NET program that is built for any CPU runs as a 64-bit process on an x64 package, also when its file says 32-bit. It gets the 64-bit PSF. Every other program gets the PSF of its own file.
 
 The smoke test checks the fixup. It reads the modules of the started application. The job log names the fixup that it found. When the fixup did not load, the job shows a warning, and **Retry without PSF** on the **Jobs** screen builds the job again with PSF off. See [Retry without PSF](jobs.md#retry-without-psf). The record of the job says which PSF the product put in, and in how many programs. When the modules could not be read, the job log says so.
 
-After the download of Tim Mangan's PSF, the product asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so the product does not ask for Microsoft's PSF. If it has, the product downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the eight files, and it keeps nothing. The product remembers the result for that release.
+After the download of Tim Mangan's PSF, the product asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so the product does not ask for Microsoft's PSF. If it has, the product downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the files, and it keeps nothing. The product remembers the result for that release.
 
 - **The files are signed.** A notification in the bell says that the release is available. The card offers **Adopt** with the name of the release. Jobs continue to use your release until you adopt the new one. Adopt downloads the release again and runs the same checks.
 - **The files are not signed.** No notification shows. The card on **Settings > This host** shows one line: the release, the date of the release, and that it cannot be adopted. The card shows no **Adopt** button for that release. A newer release gets a new check.
@@ -91,7 +94,7 @@ After the download of Tim Mangan's PSF, the product asks GitHub at start if the 
     |---|---|
     | Windows SDK tools | `microsoft.windows.sdk.buildtools.10.0.28000.2705.nupkg` from NuGet. Each tool must be signed by Microsoft |
     | Microsoft's PSF | `microsoft.packagesupportframework.1.0.240212.1.nupkg` from NuGet. The text of **Copy all** gives the SHA-256 that the product checks |
-    | Tim Mangan's PSF | `ZipRelease.zip-v2026-7-1.zip` of release v2026.07.01 from GitHub, and `Microsoft.VCLibs.x64.14.00.Desktop.appx` and `Microsoft.VCLibs.x86.14.00.Desktop.appx` from Microsoft. The two packages give the Visual C++ runtime. When the folder has the runtime already, the release file is enough |
+    | Tim Mangan's PSF | `ZipRelease.zip-v2026-11-14.zip` of release v2026.11.14 from GitHub, and `Microsoft.VCLibs.x64.14.00.Desktop.appx` and `Microsoft.VCLibs.x86.14.00.Desktop.appx` from Microsoft. The two packages give the Visual C++ runtime. When the folder has the runtime already, the release file is enough |
     | Azure Artifact Signing client tools | `microsoft.artifactsigning.client.1.0.128.nupkg` from NuGet |
 
     ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)

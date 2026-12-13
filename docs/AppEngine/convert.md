@@ -331,7 +331,8 @@ These settings apply to one job.
 | Export the package | Copies the package to export locations of the list. See [Export packages](export.md) |
 | Give up on the export after | How many minutes the export may move no data before the job gives up on it. See [How long an export may take](export.md#how-long-an-export-may-take) |
 | Package Support Framework | Puts PSF in front of the programs of the package. On by default for an MSIX job. See [Package Support Framework](settings.md#package-support-framework). Without the PSF of the job on this host, the job waits in the queue until it is there (`AP-PK-011`). An AppGo job does not use PSF |
-| PSF for this job | Which PSF the job puts in its package: Tim Mangan's PSF, with the launcher and file redirection, or Microsoft's PSF, with the launcher only. Without a choice, the job uses the `psfKind` of its recipe, else the PSF that **Settings > Jobs** selects. A job of **New version** keeps the PSF of the earlier job |
+| PSF for this job | Which PSF the job puts in its package, and how its fixups are chosen. Automatic: Tim Mangan's PSF, with the fixups that detection finds. Tim Mangan's PSF: file redirection for each program. Microsoft's PSF: the launcher only, until you set fixups by hand. Without a choice, the job uses the `psfKind` of its recipe, else the PSF that **Settings > Jobs** selects. A job of **New version** keeps the PSF of the earlier job |
+| PSF by hand | The fixups of the job, and the arguments, working folder and scripts of an application. See [Set the PSF of an application by hand](#set-the-psf-of-an-application-by-hand) |
 
 === "GUI"
 
@@ -357,10 +358,12 @@ These settings apply to one job.
     | **PACKAGE**: **Package identity** | 3 to 50 characters: letters, digits, `.` and `-`. It does not start or end with `.`, and is not a device name such as `CON` | Empty: made from the application name |
     | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
     | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
-    | **PACKAGE**: **Package Support Framework** | Tick or clear **Put the Package Support Framework in front of the programs** | Ticked, unless the recipe turns it off |
-    | **PACKAGE**: **PSF for this job** | **Tim Mangan's PSF** or **Microsoft's PSF**. It is under **Package Support Framework**. It is not available when PSF is off, and for an AppGo job | The PSF that [Settings > Jobs](settings.md#jobs) selects, or the `psfKind` of the recipe |
+    | **PACKAGE**: **PSF for this job** | **Automatic**, **Tim Mangan's PSF**, **Microsoft's PSF** or **Off**. It is next to **Package Support Framework**. It is not available for an AppGo job | The PSF that [Settings > Jobs](settings.md#jobs) selects, or the `psfKind` of the recipe, else **Automatic** |
+    | **PACKAGE**: **Set fixups by hand** | Tick, then click **Add a fixup** | Not ticked |
+    | **PACKAGE**: **Arguments, folder and scripts** | Click **Add an application** | None |
 
-    - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **Package Support Framework** is not available, and a line says why.
+    - A question mark at the right of a setting explains it. Point to it, click it, or go to it with Tab.
+    - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **PSF for this job** is not available, and a line says why.
     - **Export the package** is not available while the list of export locations is empty. **Give up on the export after** is not available when the job does not export.
     - Below the first card, a mark at each value names its source, for example **PRODUCT DEFAULT**, **FROM SETTINGS** or **OVERRIDDEN FOR THIS JOB**.
     - A **Package identity** that differs from the last build of the application gives a warning in column 1 of the Build screen. **Build** stays available. Users with the old package do not get the new package as an update.
@@ -389,13 +392,71 @@ These settings apply to one job.
     | Export the package | `--export`, `--no-export`, `--export-to <name>` | Names of the list of export locations | The default locations |
     | Give up on the export after | `--export-idle-minutes <n>` | 1 to 1440 | **Settings > Export**, else 30 |
     | Package Support Framework | `--psf`, `--no-psf` | On or off | On, unless the recipe turns it off |
-    | PSF for this job | `--psf-kind <psf>` | `timmangan` or `microsoft` | The `psfKind` of the recipe, else **Settings > Jobs** |
+    | PSF for this job | `--psf-kind <psf>` | `automatic`, `timmangan` or `microsoft` | The `psfKind` of the recipe, else **Settings > Jobs** |
+    | PSF by hand | `--psf-fixups <file>` | A JSON file | None |
 
     Network mode has no option.
 
     `--psf-kind` wins over the `psfKind` of the recipe. It does not turn PSF on, and it is refused with `--no-psf`. `check`, `batch` and `schedule add` take it too. A job of `--from-job` keeps the PSF of the earlier job.
 
     A `--package-name` that differs from the last Name of this application is refused. Add `--change-identity` to build it. Users with the old package do not get the new package as an update.
+
+### Set the PSF of an application by hand
+
+The Package Support Framework (PSF) can change how a program starts and what it can write. Detection chooses the fixups of a job. Set them by hand when the application needs something else. The choices are those of the **PSF Fixups** page of the MSIX Packaging Tool.
+
+**Fixups** replace the fixups that detection finds. With no fixup in the list, the package gets the launcher only. A fixup loads in each process with the name of the program.
+
+| Fixup | What it does | Tim Mangan's PSF | Microsoft's PSF |
+|---|---|---|---|
+| `MFRFixup` | Redirects writes into the package to a copy for each user | Yes | No |
+| `FileRedirectionFixup` | Redirects the files of your rules: a location, a folder and file patterns | Yes | Yes |
+| `RegLegacyFixups` | Changes how the program opens, deletes or finds registry keys | Yes | Yes, without `JavaBlocker` and `HKLM2HKCU` |
+| `EnvVarFixup` | Gives the program an environment variable | Yes | Yes |
+| `DynamicLibraryFixup` | Tells the program where a DLL of the package is | Yes | Yes |
+| `TraceFixup` | Records the calls of the program, to find a problem | Yes | Yes |
+
+The file patterns are regular expressions. The first rule that matches a file is used, so put exclusions first. Microsoft's `FileRedirectionFixup` on all files stopped some programs on Windows 11 25H2. Use a folder or a narrower pattern.
+
+**Arguments, folder and scripts** belong to one application. They work with each PSF, also on **Automatic**, and they do not change the fixups.
+
+- The **arguments** and the **working folder** replace those of the shortcut. Leave a field empty to keep them. With Microsoft's PSF, each has 255 characters at most.
+- The **start script** runs before the program, and the **end script** after it. A script is a PowerShell file (`.ps1`) of 1 MB at most, in the folder of the installer. The job puts it in the package.
+- PowerShell starts a script with the execution policy `RemoteSigned`. A policy of your domain still wins.
+- Only one script of a package can run one time only.
+- The program waits for the start script, unless you clear that choice. An error in the script does not stop the program. With `stopOnScriptError`, the program does not start when PowerShell does not start, or when the time limit of the script ends.
+- A script that is not there, or an application that the package does not have, stops the job with [`AP-PK-043`](error-codes.md).
+
+=== "GUI"
+
+    1. Build the package one time. The lists then have the applications of that package.
+    2. Select the installer again on the **Build** screen, and click **Advanced…**.
+    3. In **PSF for this job**, select a PSF.
+    4. For a fixup, tick **Set fixups by hand**, and click **Add a fixup**. Select the **Application**, then the **Fixup**, and fill in its fields. **Start from detected** fills the list with the fixups that detection found in the last job.
+    5. For arguments, a working folder or a script, click **Add an application** under **Arguments, folder and scripts**. Select the **Application**, and fill in the fields. The script lists have the `.ps1` files in the folder of the installer, and in the folders below it, two levels at most.
+    6. Click **OK**. While a row is not complete, **OK** is not available, and a line says what the row needs.
+
+=== "CLI"
+
+    Give a JSON file to `convert` with `--psf-fixups <file>`. It can have `fixups`, `applications`, or both. A list in place of the object is the same as `fixups`.
+
+    ```json
+    {
+      "fixups": [
+        { "fixup": "fileredirection", "process": "App", "config": { "redirectedPaths": {
+            "packageRelative": [ { "base": "VFS\\ProgramFilesX64\\Contoso\\Logs", "patterns": [ ".*\\.log" ] } ] } } }
+      ],
+      "applications": [
+        { "application": "APP", "executable": "VFS\\ProgramFilesX64\\Contoso\\App.exe", "arguments": "/quiet",
+          "startScript": { "scriptPath": "start.ps1", "runOnce": false, "timeout": 60 } }
+      ]
+    }
+    ```
+
+    - `fixup` is `mfr`, `fileredirection`, `reglegacy`, `envvar`, `dynamiclibrary` or `trace`. `process` is a regular expression on the process name without `.exe`. `config` is the configuration that the PSF documents.
+    - `application` is the Id of the application in the manifest. `executable` finds it when a new version gives it another Id. The other keys are those of PSF: `arguments`, `workingDirectory`, `inPackageContext` (Microsoft's PSF), `startScript`, `endScript` and `stopOnScriptError`.
+    - A script has `scriptPath`, `scriptArguments`, `runInVirtualEnvironment` (Tim Mangan's PSF), `runOnce`, `showWindow`, `timeout` in seconds, and for a start script `waitForScriptToFinish`. Without `runOnce`, it runs one time only.
+    - A recipe has the same lists as `psfFixups` and `psfApplications` in `build.advanced`.
 
 ## Start the job
 
