@@ -1,6 +1,6 @@
 # Settings
 
-The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The tab opens on **Status** each time you go to it. A link from another screen, for example the **Licence** button, opens its own page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
+The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The blue question marks at the right of a page explain the page, its cards and its fields: point to one, or press Tab to it. The tab opens on **Status** each time you go to it. A link from another screen, for example the **Licence** button, opens its own page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
 
 | Section | What it holds |
 |---|---|
@@ -161,6 +161,7 @@ The check is off, and the host service sends no request, when you untick **Check
 
 The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry says "This host is not ready to build" and names that PSF. The **Media** entry starts with "Not ready" and names each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
 
+<!-- PICTURE settings-status-attention.png, settings-status.png, media-software.png, ic-jobs.png, ic-workers.png and the picture of Improvement data: take again. The explanations are now behind question marks at the right -->
 ![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
 The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
@@ -522,7 +523,7 @@ An example of the lines:
 Record steps can also keep one picture of the window for each step. Support then sees what the
 screen showed, for example the state of a dialog. When a click closes a dialog, the picture of that step shows the window behind the dialog.
 
-1. Tick **Take a picture of the window for each step**. The tick is off each time the application
+1. Tick **Picture of the window for each step**. The tick is off each time the application
    starts.
 2. Click **Start**, do the steps, and click **Stop**.
 3. Click **Review the pictures**.

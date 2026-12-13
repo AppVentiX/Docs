@@ -47,6 +47,7 @@ With a licence file:
 
 **How you know that it is correct:** the page says **Starter**, or "Licensed to …".
 
+<!-- PICTURE each picture of Settings on this page: take again. The explanations are now behind question marks at the right -->
 ![Settings, Licence](images/ic-licence.png)
 
 ## 3. Product updates
@@ -127,7 +128,7 @@ An agent uses the account that starts it. That account must be a member of the l
 
 1. Look at **Members of AppventiX AppEngine Operators**. If your account is not there, type it in **Name or SID** and click **Add**. Sign out of Windows and sign in again.
 2. Click **Copy client setting**. Paste it into the settings of your AI agent.
-3. Keep **Off: agents use a test certificate** until you know the agent. Then no package of an agent has your own signature.
+3. Keep **Off** under **Signing** until you know the agent. Its jobs then use a test certificate. Then no package of an agent has your own signature.
 4. Keep the two ticks under **Workers** off. Then an agent cannot remove a worker or give a job internet.
 
 **How you know that it is correct:** the page says "Your account is in AppventiX AppEngine Operators."

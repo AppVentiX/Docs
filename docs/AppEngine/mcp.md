@@ -61,7 +61,7 @@ An agent's job can wait in the queue for a free worker. The service reads the se
 
 | Signing setting | What happens |
 |---|---|
-| **Off: agents use a test certificate** | The default. The job signs with a test certificate, not with your certificate. The product does not export the package (`AP-SG-014`). See [The test certificate](#the-test-certificate) |
+| **Off** | The default. The job signs with a test certificate, not with your certificate. The product does not export the package (`AP-SG-014`). See [The test certificate](#the-test-certificate) |
 | **Ask each time** | Your MCP client asks you before each signature. If you do not agree, or the client cannot ask, the tool stops with `AP-SG-013` |
 | **Allowed, with a warning** | The job signs. The answer of the tool gives the publisher of the package |
 

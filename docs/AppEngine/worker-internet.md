@@ -18,7 +18,7 @@ The proxy is **off** until you turn it on. While it is off, a job with internet 
 === "GUI"
 
     1. Open **Settings**, then **Workers**.
-    2. On the **Worker internet** card, tick **Let jobs reach their internet hosts through this host**.
+    2. On the **Worker internet** card, tick **On** beside **Host proxy**.
     3. Optional: change the **Port** (default 3128), the **Limit per job** (default 2048 MB and 30 minutes), or set an **Upstream proxy**.
     4. Click **Save worker internet**.
     5. Run host preparation. The check **Host proxy reachable** adds the inbound firewall rule *AppEngine host proxy*. The rule lets only the service receive the port, on the internal address, from the internal subnet.
