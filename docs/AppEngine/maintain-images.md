@@ -187,7 +187,7 @@ Do this when host preparation says "This host has no channel authority", or when
 4. Run host preparation again. All checks pass. Restart the service **AppventiX AppEngine**.
 5. Click **Update** for each worker on the Workers screen. Step 7 of the update gives the worker a certificate from the new authority. If an update fails, use **Rebuild from media…**. Step 7 also removes the old authority from the Root store of the worker, when `agent-channel.json` no longer trusts it. The line of step 7 gives the number of certificates that it removed, and the thumbprint and subject of each.
 
-**With the window of host preparation.** On page 7, select **Create another and issue from it from now on**, then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.
+**With the window of host preparation.** On page 7, select **Create another authority, and use it from now on.** Then apply the changes. That does step 2 without step 1: the window creates a second authority and deletes nothing. The old certificate stays in the store of the computer, and step 3 removes its trust. Continue with step 3.
 
 After step 2, each worker that is not updated reads **Update required**, and the product starts no job on it (`AP-IM-023`).
 
