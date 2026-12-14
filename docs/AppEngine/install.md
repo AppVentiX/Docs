@@ -12,7 +12,7 @@ Install two runtimes from Microsoft first. Get them on Microsoft's page [Downloa
 
 The ASP.NET Core Runtime installer does not install the .NET Runtime, so you need both. The .NET 10 Desktop Runtime is not necessary.
 
-If a runtime is missing, the MSI stops before it installs anything. It says "AppEngine needs the .NET 10 Runtime (x64)…" or "AppEngine needs the ASP.NET Core 10 Runtime (x64)…". Install that runtime, then start the MSI again.
+If a runtime is missing, the MSI stops before it installs anything. It shows "AppEngine needs the .NET 10 Runtime (x64)…" or "AppEngine needs the ASP.NET Core 10 Runtime (x64)…". Install that runtime, then start the MSI again.
 
 ## Run the installer
 
@@ -34,7 +34,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     **The AI agents page.** Tick **Add my account to AppventiX AppEngine Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
     !!! note
-        The folder page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." The program always goes to `%ProgramFiles%\AppventiX\AppEngine`.
+        The folder page is titled **Working directory**. Under the title, it shows: "For media, workers and packages. The program goes to Program Files." The program always goes to `%ProgramFiles%\AppventiX\AppEngine`.
 
 === "CLI"
 
@@ -105,7 +105,7 @@ The working directory contains tens of gigabytes of media and all worker disks. 
 If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message shows the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file. The installer also judges the folder `secrets` in it, where the passwords of the workers are. It stops when `secrets` is a link, or when an account that is not an administrator owns it or a file in it. A file in it that is open to other accounts also stops it.
 
 - If nothing in the folder is yours, delete the folder.
-- If it holds data of AppEngine, run host preparation and apply **Data folder access** and **Password folder**. Delete each file that it names. Then start the installer again.
+- If it contains data of AppEngine, run host preparation and apply **Data folder access** and **Password folder**. Delete each file that it names. Then start the installer again.
 
 ## Uninstall
 
@@ -127,16 +127,16 @@ The application creates these folders under the working directory. It does this 
 <workingDir>\
   _import\<release>\   drop folders: put the two ISOs of a release here
   Distro\
-    OS\<release>\ISO   prepared installation media (the product fills this)
-    OS\<release>\FOD   prepared capture driver media (the product fills this)
+    OS\<release>\ISO   prepared installation media (AppEngine fills this)
+    OS\<release>\FOD   prepared capture driver media (AppEngine fills this)
     Tools\             one folder for each tool, and only its note at the top:
       MsixPackagingTool\  the MSIX Packaging Tool bundle and its licence (you fill this)
-      WindowsSdk\         makeappx, signtool, makecat (the product fills this)
-      PSF\                the Package Support Framework (the product fills this):
+      WindowsSdk\         makeappx, signtool, makecat (AppEngine fills this)
+      PSF\                the Package Support Framework (AppEngine fills this):
         Microsoft\        Microsoft's PSF
         TimMangan\        Tim Mangan's PSF and the Visual C++ runtime
       AppGo\              AppGo Capture Tool.exe (you add it)
-      ArtifactSigning\    the Azure Artifact Signing client tools (the product fills this)
+      ArtifactSigning\    the Azure Artifact Signing client tools (AppEngine fills this)
       ADK\                adksetup.exe, when you put it here by hand
     Prerequisites\     the files of the prerequisites library
   Workers\<name>\      one folder for each worker, with its disks
@@ -151,15 +151,15 @@ Each folder that you fill has a `.what-goes-here.txt` note. Each folder under `D
 
 **Earlier versions kept the tools in other places**: up to 0.3.1 in `<workingDir>\Tools`, in 0.3.2 in `Distro\Tools\Host`. This version does not move them. On such a host the tools are missing: get them again on **Settings > Media**, or put each file in the folder of its tool. Then delete the old folders.
 
-The data folder `%ProgramData%\AppventiX\AppEngine` holds:
+The data folder `%ProgramData%\AppventiX\AppEngine` contains:
 
-| File or folder | What it holds |
+| File or folder | What it contains |
 |---|---|
 | `appengine.db` | Jobs, images, workers and package identities |
 | `agent-channel.json` | The worker listener: address, port, certificate thumbprints, the worker list and the worker limits |
 | `host.json` | Host settings, for example the managed name prefix, housekeeping and export |
 | `secrets\` | Worker passwords, encrypted, one file for each worker |
-| `certificates\` | Channel certificates. Never your signing key |
+| `certificates\` | Channel certificates, and the public certificate (`.cer`) of each test certificate. Never your signing key |
 | `diagnostics\` | Support information files |
 
 Next: [Prepare the host](prepare-host.md).

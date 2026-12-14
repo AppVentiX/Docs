@@ -25,7 +25,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     Click **Build image**, at the bottom of the window. If something needs action, the window shows each problem at the left of the button before anything starts.
 
-    A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it says "Build image waits for the step above." With no worker yet, the **Workers** screen shows the same step. When nothing remains, it offers **Build a worker…**.
+    A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it shows "Build image waits for the step above." With no worker yet, the **Workers** screen shows the same step. When nothing remains, it offers **Build a worker…**.
 
     ![Build a worker: a next step stops the build](images/build-next-step.png)
 
@@ -134,7 +134,7 @@ A build that fails or stops after step 3 **does not remove the machine that it m
 
     Without `--confirm`, the command shows what it found, and removes nothing.
 
-When the machine is gone, AppEngine also deletes the guest password that the build stored for it.
+When the machine is gone, AppEngine also deletes the password that the build stored for it.
 
 AppEngine first makes sure that it can remove the machine. It then turns the machine off and removes it. To build again with the same name, remove the machine first.
 
@@ -148,18 +148,18 @@ When nothing runs on a worker, one line gives its last job: the application, the
 
 A card with a red frame is a held worker: a job keeps it. The line at the top shows why. **Revert** asks first, then reverts the worker and releases it, as on the **Jobs** screen. **Show the job** opens the job. **Update** is not offered.
 
-Under the name of Windows, a card says **End of support** with a date when Microsoft stopped the updates of that release. **Settings > Media** and **Build a worker** say it too. The date is for the Enterprise and Education editions, and Windows 10 can have paid updates. For Windows Server, it is the end of the extended support. The label is information only: you can still build and use such a worker.
+Under the name of Windows, a card shows **End of support** with a date when Microsoft stopped the updates of that release. **Settings > Media** and **Build a worker** show it too. The date is for the Enterprise and Education editions, and Windows 10 can have paid updates. For Windows Server, it is the end of the extended support. The label is information only: you can still build and use such a worker.
 
 <!-- PICTURE worker-card-end-of-support.png: a worker card on the Workers screen that shows End of support and its date -->
 
 A warning line shows on the card when the image was calibrated 90 days ago or more, or when no active worker is built from it.
 
-An image that is behind reads one of these. The Update window of the worker shows which, and lists each reason with its remedy. The card shows each reason as a warning line in that colour.
+An image that is behind shows one of these levels. The Update window of the worker shows which, and lists each reason with its remedy. The card shows each reason as a warning line in that colour.
 
 | Level | Meaning |
 |---|---|
 | **Update required** (red) | The image is behind AppEngine or the settings of this host. AppEngine does not start a job on it. See [When an image is behind](maintain-images.md#when-an-image-is-behind) |
-| **Update recommended** (orange) | The image is behind, and jobs still run. An update is worth doing. An image calibrated 180 days ago or more reads this |
+| **Update recommended** (orange) | The image is behind, and jobs still run. An update is worth doing. An image calibrated 180 days ago or more shows this level |
 
 The **Activation** fact in the Update window shows the state of Windows when the image was sealed. A warning shows when a KMS activation ends within 30 days. **Update** renews it. See [Keep images current](maintain-images.md).
 

@@ -2,7 +2,7 @@
 
 A backup keeps the job history and the settings of a host. Use it to restore the host after a fault, or to move AppEngine to a new host.
 
-## What a backup holds
+## What a backup contains
 
 | In the backup | Not in the backup |
 |---|---|
@@ -25,7 +25,7 @@ The application and the service can stay open while you make a backup. Make a ba
     2. On the **Backup** card, click **Back up now…**.
     3. Select the folder where the backup goes. The backup makes a new folder in it, named `AppEngine-backup-<date>-<time>`.
 
-    The card shows where the backup is, how many files it holds, and the size of the Prerequisites library in it.
+    The card shows where the backup is, how many files it contains, and the size of the Prerequisites library in it.
 
 === "CLI"
 
@@ -133,4 +133,4 @@ What you set again on the new host:
 
 - The signing certificates: import them into the certificate store of the new host. The backup contains no certificate.
 - The Azure secrets of the Azure Artifact Signing profiles: type them again on **Settings > Signing**.
-- The licence, if the backup did not hold one.
+- The licence, if the backup did not contain one.

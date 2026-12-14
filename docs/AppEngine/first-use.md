@@ -56,9 +56,9 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Working directory
 
-    The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It contains all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. AppEngine needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
+    The page is titled **Working directory**. Under the title, it shows: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It contains all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. AppEngine needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
 
-    The label above the box is in bold and says: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
+    The label above the box is in bold: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
 
     1. Enter a folder on a disk with much free space, for example `D:\AppEngine`. Do not use only a drive, such as `D:\`.
     2. Click **Next**.
@@ -159,7 +159,7 @@ If the installer stops, see [Install](install.md).
 
 ### The result of part 3
 
-**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > This host** is open, and **Result** says that this host is not ready to build. [The main window](index.md#the-main-window) describes the parts of the window.
+**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > This host** is open, and **Result** shows that this host is not ready to build. [The main window](index.md#the-main-window) describes the parts of the window.
 
 ## 4. Prepare the host
 
@@ -214,7 +214,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Tick the software
 
-    Each row is a program that AppEngine does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**, until you tick its download or add its files. The line at the bottom of the window shows each program that is left. A program that is on this host already shows its state and has no tick. The ticks start off.
+    Each row is a program that AppEngine does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**. This stays until you tick its download or add its files. The line at the bottom of the window shows each program that is left. A program that is on this host already shows its state and has no tick. The ticks start off.
 
     | Row | Required | What you do |
     |---|---|---|
@@ -223,12 +223,12 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
     | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Tim Mangan's. A package then gets the launcher only, with no file redirection. It comes from NuGet, and AppEngine checks the SHA-256 of each file |
     | **Tim Mangan's Package Support Framework (PSF)** | Yes | Tick it. Each MSIX job puts this PSF in its package by default. It comes from GitHub, signed by TMurgent Technologies LLP |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row shows why |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row shows **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row shows why |
     | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 
     Each tick is your agreement to that download, under the licence of its publisher. AppEngine records who agreed to each download, and when.
 
-    On a host with no internet, the rows of the Windows SDK tools, both PSFs and the Azure client tools have **Copy link** and **Add file…**. Copy the address, download the file on another computer, and add it here. See [Prepare the host](prepare-host.md).
+    On a host with no internet, some rows have **Copy link** and **Add file…**: the Windows SDK tools, both PSFs and the Azure client tools. Copy the address, download the file on another computer, and add it here. See [Prepare the host](prepare-host.md).
 
     **On a host with no internet,** download the two files of the MSIX Packaging Tool on another computer: [Stage media](stage-media.md#1-the-packaging-tool) shows where. Then click **Add files…** on its row, and select the package and the licence file. Hold Ctrl and click the second one. Apply copies them. **Remove** takes them off the page.
 
@@ -261,9 +261,9 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     |---|---|---|
     | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line shows the edition and the build | Nothing |
     | The release with a red **Action needed** and a line that names the missing ISO | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
-    | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO first |
+    | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO shows only that it has the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO first |
     | **Not known yet**, with **reading** | The page reads the file now | Wait |
-    | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or AppEngine does not build its release | Do what the line says |
+    | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or AppEngine does not build its release | Do what the line tells you |
     | The release with **wrong** | Two Windows ISO files of one release | Remove one of them |
 
     **Remove** takes a file off the list. The file stays on the disk.
@@ -309,7 +309,14 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The page opens on **Needs action** when something needs action, and on **All** when nothing does.
 
-    The last column shows who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **This is done after the restart.** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **You can do this on step 3, Media, or later on Settings > Media.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, and needs no action. **Needs you** means that the wizard cannot do it: read the line, it shows what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+    The last column shows who repairs a line:
+
+    - **Fixed when you apply the changes**: page 8 does it.
+    - **Restart first. Then apply the changes again.**: the line waits for Hyper-V, so you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address show this.
+    - **You can do this on step 3, Media, or later on Settings > Media.**: Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK show this. Such a line has a blue information mark: it is a next step, and needs no action.
+    - **You must do this: the wizard cannot do it.**: read the line. It shows what you do.
+
+    Repair the lines that need you first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
     **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. When Apply does all of them, **NEXT STEPS** is not there. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 
@@ -353,13 +360,13 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works. The media does not wait for a restart: it runs before you restart.
 
-    1. Apply downloads each program that you ticked, and copies the files that you added. A program that is there already says **Already on this host.**
+    1. Apply downloads each program that you ticked, and copies the files that you added. A program that is there already shows **Already on this host.**
     2. It copies the ISO files of each release into `_import\<release>` in the working directory.
     3. It prepares each complete release with **Scan and prepare**. This needs the ADK Deployment Tools. It takes some minutes for each release.
 
     **Scan and prepare** makes a copy of each ISO that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, it takes only the capture driver. Your own ISOs do not change.
 
-    **Stop** stops the media. What is complete stays. A row that did not run says **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
+    **Stop** stops the media. What is complete stays. A row that did not run shows **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
 
     ![Host preparation, page 8: Apply while the media rows run, with Stop](images/fu-prep-apply-media.png)
 
@@ -379,10 +386,10 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Apply again
 
-    Sign in to Windows. Host preparation opens by itself on page 8. It says "The changes from before the restart are done. Apply checks the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
+    Sign in to Windows. Host preparation opens by itself on page 8. It shows "The changes from before the restart are done. Apply checks the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
 
     1. The other pages start from their defaults. If you changed an item there, set it again.
-    2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again. A release that was copied and prepared before the restart says **Already on this host** at once.
+    2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again. A release that was copied and prepared before the restart shows **Already on this host** at once.
 
     If the wizard cannot use your media choices, it opens on page 3, **Media**, and shows why. Add the media again there, or later on **Settings > Media**. A file that is not there any more after the restart is named, and its release waits for **Settings > Media**.
 
@@ -390,11 +397,11 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Apply is done
 
-    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "You must still do some things", read that list: each line shows what you do.
+    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page shows "You must still do some things", read that list: each line shows what you do.
 
     **NEXT STEPS** leaves out what the media rows did. A media row that did not work shows what to do.
 
-    If the page asks you to sign out, do that after the wizard. If you apply again before the sign-out, the page says "This account is already in Hyper-V Administrators." This is not an error.
+    If the page asks you to sign out, do that after the wizard. If you apply again before the sign-out, the page shows "This account is already in Hyper-V Administrators." This is not an error.
 
     Click **Next**.
 
@@ -402,10 +409,10 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     This page is the end of host preparation. One sentence shows if this host can build a worker and run a job:
 
-    - "This host can build a worker and run a job." The button is **Open AppEngine**. The bottom bar says "Host preparation is done."
-    - "This host cannot build a worker yet. Do the steps below first." The page shows each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done, but some steps remain."
+    - "This host can build a worker and run a job." The button is **Open AppEngine**. The bottom bar shows "Host preparation is done."
+    - "This host cannot build a worker yet. Do the steps below first." The page shows each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar shows "Host preparation is done, but some steps remain."
 
-    **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the two PSFs, the Windows releases, and the optional programs AppGo Capture Tool and Azure Artifact Signing client tools. An optional program that is not there does not stop the host.
+    **What is ready** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the two PSFs and the Windows releases. Last are the optional programs: the AppGo Capture Tool and the Azure Artifact Signing client tools. An optional program that is not there does not stop the host.
 
     ![Host preparation, page 9: Result, this host can build a worker and run a job](images/fu-prep-result.png)
 
@@ -445,7 +452,7 @@ The bell at the right of the top bar has one message: "This host has no worker, 
 
 ### Look at the next steps
 
-Click **Settings > This host**. When no step remains, **Result** says "This host is ready to build.", and there is no list. When a step remains, for example after **I add the media later**, **Result** says "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
+Click **Settings > This host**. When no step remains, **Result** shows "This host is ready to build.", and there is no list. When a step remains, for example after **I add the media later**, **Result** shows "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
 
 ![Settings, This host: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
 
@@ -467,7 +474,7 @@ If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got the
 
 ### Look at the tools
 
-**How you know that it worked:** the row has a green mark and says "Ready. Each file is signed by Microsoft." The result of the download is under the row, with its time.
+**How you know that it worked:** the row has a green mark and shows "Ready. Each file is signed by Microsoft." The result of the download is under the row, with its time.
 
 ![Settings, Media: each program ready](images/media-ready.png)
 <!-- PICTURE media-ready.png: take again. Each tool has its own folder under Distro\Tools, and each row of Software has Open folder (product CH-1727) -->
@@ -493,7 +500,7 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 ## 6. Prepare the Windows media
 
-**If the Result page of host preparation said that a release is prepared, go to [part 7](#7-build-the-first-worker).** If you ticked **I add the media later**, or a step of the media remains, do the steps below on **Settings > Media**.
+**Did the Result page of host preparation show that a release is prepared? Then go to [part 7](#7-build-the-first-worker).** If you ticked **I add the media later**, or a step of the media remains, do the steps below on **Settings > Media**.
 
 ### Put the files in place
 
@@ -604,7 +611,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     AppEngine reads the installer and fills in the fields. **Name** and **Publisher** are what Windows shows. From them, AppEngine makes the **identity** of the package. Windows uses the identity to see that a later package is an update, so it must not change.
 
-    If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If AppEngine says that the installer is not signed, decide if you trust it.
+    If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If AppEngine shows that the installer is not signed, decide if you trust it.
 
     ![Column 1 of the Build screen with the MSI of 7-Zip, after Select file. There is a warning under Name](images/fu-build-installer.png)
 
@@ -637,7 +644,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
 **How you know that it worked:** the job shows **Built** on the **Jobs** screen. **Open package folder** opens File Explorer with your `.msix` file selected.
 
-If the job fails, the **Jobs** screen shows why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, this package is one of your five packages: see [Licence](index.md#licence).
+If the job fails, the **Jobs** screen shows why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, AppEngine is the Free edition, and 7-Zip is now one of your three active applications: see [Editions](editions.md).
 
 ## 9. Install the package on a test machine
 
@@ -659,7 +666,7 @@ Use a different computer with Windows 11. An MSIX package installs for one user,
 
 **How you know that it worked:** 7-Zip File Manager is in the Start menu and starts. To remove the package, use **Settings > Apps** of Windows.
 
-With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppventiX Agent installs the certificate. If Windows says that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
+With a certificate from a public authority, skip steps 2 and 3. Skip them also on a machine where the AppventiX Agent installs the certificate. If Windows tells you that it cannot verify the publisher, the computer does not trust the certificate: see [A test certificate](signing.md#a-test-certificate).
 
 ## 10. Add the first scheduled item
 

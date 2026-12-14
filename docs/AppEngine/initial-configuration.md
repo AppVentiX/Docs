@@ -2,7 +2,7 @@
 
 This page goes through the settings of a new host, page by page, in the order of the list. It is part 5 of [First use](first-use.md). Do it after host preparation.
 
-For the first package you need only two pages: [This host](#5-this-host) and [Signing](#6-signing). Look at the others when you have time. [Settings](settings.md) describes each setting in full.
+For the first package you need only two pages: [Media](#5-media-the-windows-sdk-tools), for the Windows SDK tools, and [Signing](#6-signing). Look at the others when you have time. [Settings](settings.md) describes each setting in full.
 
 Click the **Settings** tab. It opens on **Status**. Click a page in the list at the left. **Find a setting**, above the list, finds a setting by a word.
 
@@ -13,7 +13,7 @@ Click the **Settings** tab. It opens on **Status**. Click a page in the list at 
 
 Look here first when something does not work. The page reads the service, the versions, the certificates and the disk. Each line has a mark: **OK**, **Warning** or **Failed**. A line that needs action shows what you do. The page changes nothing.
 
-The page starts with **Needs attention**: each entry of Settings with a warning mark, with the reason. **Open** goes to that entry. With no mark, it says "Nothing needs attention."
+The page starts with **Needs attention**: each entry of Settings with a warning mark, with the reason. **Open** goes to that entry. With no mark, it shows "Nothing needs attention: Settings shows no marks."
 
 The buttons at the bottom of the window show the same in short: the working directory, the service, the licence and the version. Each opens its page. The service button shows **OK**, **Starting**, **Problem**, **Different version**, **Not answering**, **Stopped** or **Not installed**.
 
@@ -24,7 +24,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
     **Start** shows only when the service is stopped. **Copy status** copies the text without private names. On the line **Host checks**, **Open This host** shows the checks.
 
-    Before the first worker, the service shows **OK**, and the line **Workers** shows a warning. The line **Host checks** can say "Prepared, 2 next steps on This host". Both are normal. If the service shows **Problem**, read the text on that page.
+    Before the first worker, the service shows **OK**, and the line **Workers** shows a warning. The line **Host checks** can show "Prepared, 2 next steps on This host". Both are normal. If the service shows **Problem**, read the text on that page.
 
 === "CLI"
 
@@ -45,14 +45,14 @@ With a licence file:
 1. Click **Install licence…**.
 2. Select the licence file.
 
-**How you know that it is correct:** the page says **Starter**, or "Licensed to …".
+**How you know that it is correct:** the page shows the edition of the licence, Basic or Pro, and "Licensed to" with the name of your organization.
 
 <!-- PICTURE each picture of Settings on this page: take again. The explanations are now behind question marks at the right -->
 ![Settings, Licence](images/ic-licence.png)
 
 ## 3. Product updates
 
-Keep the tick. At each start, the application asks AppventiX if there is a new version. The server sees the IP address of this host and the AppEngine version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
+Keep the tick. The host service asks AppventiX if there is a new version, when it starts and then every 24 hours. The server sees the IP address of this host and the AppEngine version, and nothing else. AppEngine does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
 To send nothing, untick **Check for product updates**. Keep **Also show pre-releases** off, unless you want to test a version before its release.
 
@@ -60,13 +60,13 @@ To send nothing, untick **Check for product updates**. Keep **Also show pre-rele
 
 ## 4. Folders
 
-Look only. You cannot change the folders here. **Finished packages** is where you find your packages. The working directory is the folder of the installer. **Settings and database** contains the settings, the certificates and the stored passwords.
+Look only. You cannot change the folders here. **Finished packages** is where you find your packages. The working directory is the folder that you selected in the installer. **Settings and database** contains the settings, the certificates and the stored passwords.
 
 **HOUSEKEEPING** removes old files of jobs after 14 and 30 days. It does not remove finished packages. Keep it. **Save housekeeping** saves a change. Look at the free disk space on the page **Status**.
 
 ![Settings, Folders](images/ic-folders.png)
 
-## 5. This host
+## 5. Media: the Windows SDK tools
 
 **Needed for the first package.** A worker makes the package, but this host checks, corrects and signs it. For that, it uses three tools of Microsoft: `makeappx`, `signtool` and `makecat`. AppEngine does not contain them, so you get them here one time.
 
@@ -75,7 +75,7 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 1. In the list, click **Media**.
 2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**. AppEngine checks the signature of each tool.
 
-**How you know that it is correct:** the row has a green mark and says "Ready. Each file is signed by Microsoft."
+**How you know that it is correct:** the row has a green mark and shows "Ready. Each file is signed by Microsoft."
 
 ![Settings, Media: the card SOFTWARE](images/media-software.png)
 
@@ -116,7 +116,7 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 
     The command line shows the certificates. It does not make or remove them.
 
-**How you know that it is correct:** the certificate or the profile is in its list. After **Test**, the page says "… signed a test file in … s."
+**How you know that it is correct:** the certificate or the profile is in its list. After **Test**, the page shows "… signed a test file in … s."
 
 ![Settings, Signing](images/fu-signing.png)
 
@@ -131,7 +131,7 @@ An agent uses the account that starts it. That account must be a member of the l
 3. Keep **Off** under **Signing** until you know the agent. Its jobs then use a test certificate. Then no package of an agent has your own signature.
 4. Keep the two ticks under **Workers** off. Then an agent cannot remove a worker or give a job internet.
 
-**How you know that it is correct:** the page says "Your account is in AppventiX AppEngine Operators."
+**How you know that it is correct:** the page shows "Your account is in AppventiX AppEngine Operators."
 
 ![Settings, AI agents (MCP)](images/ic-agents.png)
 
@@ -148,9 +148,9 @@ Optional. A package is always in the folder of the finished packages on this hos
 1. Go to **Settings > Export**, and click **Add…**.
 2. In the wizard, select **SMB share** and enter the path, for example `\\server\share\packages`.
 3. Give the computer account of this host write access to it. A share that does not know this account, for example a NAS in a workgroup, needs saved credentials. See [Credentials of the share](export.md#credentials-of-the-share).
-4. Click **Test**, then **Next**. Give the location a name, tick **Default** if jobs are to export there when they choose nothing, and click **Save**.
+4. Click **Test**, then **Next**. Give the location a name, tick **Default** if jobs that select no location must export there, and click **Save**.
 
-**How you know that it is correct:** the test says that it wrote, read and removed a file at the path.
+**How you know that it is correct:** the test shows that it wrote, read and removed a file at the path.
 
 <!-- PICTURE ic-export.png: Settings, Export: the list with one location that is a default (replaces the old picture of the Content Store box) -->
 
@@ -201,9 +201,9 @@ On **Settings > Export**, the card **Time limit for an export**: a job gives up 
 
 ## 13. Configuration
 
-Make a backup after you build the first worker, and then regularly. It holds the job history, the settings, the recipes and the prerequisites library. With it, you can bring a new host to the same state. It contains no passwords, no certificates and no workers: keep a copy of your signing certificate yourself. See [Back up, restore and move](backup-restore.md).
+Make a backup after you build the first worker, and then regularly. It contains the job history, the settings, the recipes and the prerequisites library. With it, you can bring a new host to the same state. It contains no passwords, no certificates and no workers: keep a copy of your signing certificate yourself. See [Back up, restore and move](backup-restore.md).
 
-You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot hold.
+You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot have.
 
 === "GUI"
 

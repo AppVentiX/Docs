@@ -15,7 +15,7 @@ The host unpacks, packs and signs with `makeappx.exe`, `signtool.exe` and `makec
 1. Go to **Settings > Media**, card **Software**.
 2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**.
 
-AppEngine gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Distro\Tools\WindowsSdk`. Nothing goes to the network until you click the button. The row then says "Ready. Each file is signed by Microsoft." with a green check.
+AppEngine gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Distro\Tools\WindowsSdk`. Nothing goes to the network until you click the button. The row then shows "Ready. Each file is signed by Microsoft." with a green check.
 
 On a host with no internet, install the Windows SDK. AppEngine then uses the tools under `Windows Kits\10\bin`, and tells you.
 
@@ -53,7 +53,7 @@ Only the **computer** store signs a job: `LocalMachine\My`. The AppEngine servic
 
 ## A test certificate
 
-A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need it.
+A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store.
 
 Go to **Settings > Signing** and click **Generate a test certificate**.
 
@@ -63,7 +63,7 @@ Go to **Settings > Signing** and click **Generate a test certificate**.
 
 When it is done, the card shows "Made a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppventiX\AppEngine\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
-A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppventiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
+A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then shows "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppventiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 
 ```powershell
 Import-Certificate -FilePath '<path to the .cer>' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
@@ -79,7 +79,7 @@ The smoke test trusts the certificate of the job in the worker. You do not need 
 
 Go to **Settings > Signing** and click **Remove** on the row of the certificate. **Remove** is also on the rows under **In your own certificate store**.
 
-- **Only a test certificate that this host made is removed.** For another certificate, AppEngine says that this host has no record that it made it. It removes nothing. This is also so for a certificate of another program with the same friendly name. The record is the file `certificates\<thumbprint>.cer` in the data folder. Keep that file until the certificate is removed. To remove such a certificate, use `certlm.msc`.
+- **Only a test certificate that this host made is removed.** For another certificate, AppEngine shows that this host has no record that it made it. It removes nothing. This is also so for a certificate of another program with the same friendly name. The record is the file `certificates\<thumbprint>.cer` in the data folder. Keep that file until the certificate is removed. To remove such a certificate, use `certlm.msc`.
 - **A certificate in use is not removed.** AppEngine names each item that uses it:
     - **Settings > AI agents (MCP)**, when AI agents can sign with it. Clear its tick and click **Save**.
     - A **Scheduler** item that signs with it. Give the item a different certificate, or remove the item.
@@ -88,7 +88,7 @@ Go to **Settings > Signing** and click **Remove** on the row of the certificate.
     - A **Scheduler** item with no certificate of its own, whose earlier job signed with it. Its next version signs as that job did. Give the item a certificate, or remove the item.
 - **A question shows the subject, the thumbprint and the expiry date.** You cannot undo the removal. Click **OK** to remove the certificate and its private key.
 
-When the same certificate is in the computer's store and in your own store, one **Remove** removes the computer's copy. The message says that your copy stays. To remove it too, click **Remove** on its row under **In your own certificate store**. A certificate whose private key is already gone is removed too.
+When the same certificate is in the computer's store and in your own store, one **Remove** removes the computer's copy. The message shows that your copy stays. To remove it too, click **Remove** on its row under **In your own certificate store**. A certificate whose private key is already gone is removed too.
 
 The public certificate (`<thumbprint>.cer`), the Trusted People entries and the packages that it signed stay. A machine that trusts the certificate still installs those packages.
 

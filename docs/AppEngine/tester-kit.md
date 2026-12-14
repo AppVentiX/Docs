@@ -1,7 +1,7 @@
 # Report findings with an AI
 
 When you test AppEngine, an AI can help you write down what you find. It asks you
-questions, collects evidence, and writes your findings in a format that the product team can use
+questions, collects evidence, and writes your findings in a format that the AppEngine team can use
 directly. You send the findings to the team.
 
 There are two ways. Use the first one if your AI tool can read and write files.
@@ -12,7 +12,7 @@ There are two ways. Use the first one if your AI tool can read and write files.
 
     1. Download the [tester kit](downloads/appengine-tester-kit.zip).
     2. Extract it to a folder of its own, for example `C:\TesterKit`. Do not put it in the
-       working directory of the product.
+       working directory of AppEngine.
     3. Open the `tester-kit` folder in your AI tool as the workspace.
     4. Paste this as your first message:
 
@@ -64,7 +64,7 @@ Before the AI writes a finding, it does a first check:
    file (**Settings > Diagnostics**, **Collect support information**). Send each support file with
    your findings.
 
-If the AI is connected to the product through MCP, it reads these itself. It uses only tools that
+If the AI is connected to AppEngine through MCP, it reads these itself. It uses only tools that
 read, and writes a support file only after you say yes. Each edition has the status and job tools.
 Pro also has the job log and the error codes. See [AI agents (MCP)](mcp.md).
 
@@ -81,13 +81,13 @@ You test a check build. These points are only for check builds, so the other pag
 - The title bar shows the version, for example 0.3.1. The other pages describe version 1.0.
 - A check build is for testing, not for production. Do not share these pages outside the test group.
 - A check build is signed for checking. Windows SmartScreen can show "unknown publisher" when you start the MSI. This is normal.
-- **Settings > Product updates**: the box is not available. The card says "This build has no address for the update information." This is normal.
-- **Settings > Licence**: if the page says "This build has no issuing key, so it does not check licences.", the build asks for no licence.
+- **Settings > Product updates**: the box is not available. The card shows "The check is off: this build has no address for the update information." This is normal.
+- **Settings > Licence**: if the page shows "This build has no issuing key, so it does not check licences.", the build asks for no licence.
 - After each new check build, click **Update** on each worker that shows it. A worker with an older agent refuses some jobs (`AP-IM-030`).
 
 ## Send your findings
 
-1. Open each file in `findings` and read it. Make sure that it holds no computer names, user
+1. Open each file in `findings` and read it. Make sure that it contains no computer names, user
    names, passwords or licence keys. The AI removes them, but check.
 2. Crop each screenshot to the part that matters.
 3. Make a zip file of the `findings` folder, and send it as your tester invitation says.

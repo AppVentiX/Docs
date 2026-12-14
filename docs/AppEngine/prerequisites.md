@@ -10,7 +10,7 @@ Some applications need a runtime before they start: the Visual C++ runtime, WebV
 A WinUI 3 application uses the Windows App SDK. Its vendor builds it in one of two ways:
 
 - **Self-contained.** The application has the runtime, `Microsoft.WindowsAppRuntime.dll`, beside its bootstrapper, `Microsoft.WindowsAppRuntime.Bootstrap.dll`. AppEngine packages it, and the package needs no Windows App SDK on the target.
-- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. AppEngine stops the job with `AP-PK-021` before it signs the package, when a program of the package meets the bootstrapper. That is the case when the bootstrapper is in the folder of a program that the package starts, or when a program imports it. The message shows the bootstrapper. When the bootstrapper is only in another folder, for example the folder of an optional component, the job continues. A warning shows the folder, and says that the component there may not work, as in the native installation. AppEngine does not follow the imports of a DLL beside the program.
+- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. AppEngine stops the job with `AP-PK-021` before it signs the package, when a program of the package meets the bootstrapper. That is the case when the bootstrapper is in the folder of a program that the package starts, or when a program imports it. The message shows the bootstrapper. When the bootstrapper is only in another folder, for example the folder of an optional component, the job continues. A warning shows the folder, and shows that the component there may not work, as in the native installation. AppEngine does not follow the imports of a DLL beside the program.
 
 For a framework-dependent application, get a self-contained build from the vendor. Or use the MSIX package of the vendor, if the vendor has one.
 
@@ -23,7 +23,7 @@ The **Prerequisites** tab (Ctrl+5), between **Workers** and **Settings**, contai
 The list has two kinds of rows:
 
 - The items stored on this host. Each has its ID, and its **STATE** shows if its files agree with their hash.
-- The items that AppEngine can download from the vendor. Their **STATE** says **Not downloaded**.
+- The items that AppEngine can download from the vendor. Their **STATE** shows **Not downloaded**.
 
 Select an item to see its facts, how it installs, and **Used by**: the images, jobs and items that use it.
 
@@ -37,7 +37,7 @@ In the window, a right-click on a row of the library opens a menu with the actio
 
 ### Download from the vendor
 
-Select a row that says **Not downloaded**, then click **Download**. AppEngine keeps the file only when Windows accepts it as signed by Microsoft. Where the vendor publishes a hash, the hash must also match.
+Select a row that shows **Not downloaded**, then click **Download**. AppEngine keeps the file only when Windows accepts it as signed by Microsoft. Where the vendor publishes a hash, the hash must also match.
 
 While the file downloads, its row shows a bar and the percentage in the **STATE** column. The detail pane shows the bytes received and the size. If the vendor does not give the size, the bar moves and the pane shows the bytes only. When the file is complete, the message above the detail pane stays while AppEngine checks the file.
 
@@ -114,11 +114,11 @@ For a feature that is not in the list, type its name as DISM knows it. AppEngine
 - The item has no files and no arguments. The source is the Windows installation ISO of the worker, which the worker keeps as a DVD. AppEngine gives DISM the folder `sources\sxs` of that DVD, with `/LimitAccess`.
 - AppEngine finds the item by the state of the feature.
 - DISM exits with 3010 when the feature needs a restart. **Restart allowed** is ticked for a new item.
-- When **On the target** is empty, the notes of the package say "The Windows feature `<feature>`, enabled."
+- When **On the target** is empty, the notes of the package contain "The Windows feature `<feature>`, enabled."
 
 For .NET Framework 3.5 on Windows 10 and 11, use this type. The offline installer of Microsoft exits with 1603 there.
 
-When an MSI needs .NET Framework 3.5 before it installs, the Build screen and `inspect` say so under **About this installer**, and name the feature `NetFx3`.
+When an MSI needs .NET Framework 3.5 before it installs, the Build screen and `inspect` show this under **About this installer**, and name the feature `NetFx3`.
 
 If DISM does not find the files, the item fails. The message shows the Windows release of the worker and its DVDs. Rebuild the worker from its media if the DVD is missing.
 

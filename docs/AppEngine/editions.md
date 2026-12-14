@@ -5,7 +5,7 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | | Free | Basic | Pro |
 |---|---|---|---|
 | **Applications** | 3 active applications | 25 | 100, and application packs |
-| **How applications count** | You choose the 3 active applications; without a choice, the 3 with the most recent packages | An application counts while it had a package in the last 12 months | An application counts while it had a package in the last 12 months |
+| **How applications count** | You select the 3 active applications. If you do not, the 3 with the most recent packages are active | An application counts while it had a package in the last 12 months | An application counts while it had a package in the last 12 months |
 | **Workers at the same time** | 1 | 1 | 3, and worker add-ons |
 | **Workers out of maintenance** | 1, one operation at a time | No limit | No limit |
 | **Worker images** | No limit | No limit | No limit |
@@ -37,7 +37,7 @@ Application packs add applications to Basic or Pro, and they stack. A worker add
 
 ## Active applications in Free
 
-Free builds new versions of its three **active applications** only. When more than three applications have a package, you choose them.
+Free builds new versions of its three **active applications** only. When more than three applications have a package, you select them.
 
 === "GUI"
 
@@ -61,9 +61,9 @@ Free builds new versions of its three **active applications** only. When more th
 
 ## Diagnostics
 
-Every edition has the Diagnostics tools. They collect for support, so that support can ask for a support file:
+Every edition has the Diagnostics tools. They collect what support needs, so support can ask for a support file in any edition:
 
-- On the [command line](command-line.md): `status`, `jobs`, `support-bundle` and `report-problem`. Every edition also has `cancel`, as the window can cancel a job in every edition. No edition limits `help`, `version`, `recipe validate`, `backup` and `restore`.
+- On the [command line](command-line.md): `status`, `jobs`, `support-bundle` and `report-problem`. Every edition also has `cancel`, as the window can cancel a job in every edition. No edition limits `help`, `version`, `recipe validate`, `media save-script`, `backup` and `restore`.
 - On [MCP](mcp.md): `service_status`, `product_status`, `list_jobs`, `job_status`, `collect_support_bundle` and `draft_issue`.
 
 Free has the Diagnostics commands of the command line only. Basic has all commands, also `log` and `explain`. Every edition can make a backup and restore it. A restore keeps the applications that this installation counted: it never gives a place back. Free and Basic have the Diagnostics tools of MCP only. `job_log` and `explain_code` are in Pro. An AI agent sees all the tools in every edition. A tool that the edition does not include is refused when the agent calls it, and the message shows the editions that include it.
@@ -84,7 +84,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 
 ## At expiry
 
-- A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days it uses one worker, does one operation at a time, and builds new versions of its applications only: a job for a new application does not start (`AP-LC-010`).
+- A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days, AppEngine uses one worker and does one operation at a time. It builds new versions of your applications only, so a job for a new application does not start (`AP-LC-010`).
 - After the grace period, AppEngine works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. Choose the three [active applications](#active-applications-in-free).
 - When you remove the licence, or when the grace period ends, the service switches every scheduled item off. The items stay off when a licence comes back: switch on the items that you need. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free).
 - These licences are not installed: one for another installation (`AP-LC-008`) and one that names no installation (`AP-LC-009`). The same applies to an edition that this version does not know (`AP-LC-015`), and to a licence with no end date (`AP-LC-018`). If such a file is in the data folder, AppEngine works as the Free edition.
