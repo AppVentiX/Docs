@@ -60,7 +60,7 @@ The proxy refuses these entries: an address, a URL or a path, `*` alone, a wildc
     AppEngine.Cli convert D:\Installers\setup.exe --internet-host download.example.com --internet-host "*.cdn.example.com"
     ```
 
-**A recipe** can hold the list in `internetHosts`. See [Recipes](recipes.md). A list in the job wins over the list in the recipe.
+**A recipe** can contain the list in `internetHosts`. See [Recipes](recipes.md). A list in the job wins over the list in the recipe.
 
 **An AI agent (MCP)** can give the hosts in `internetHosts` of `convert` and `check_job`, only if you allow it under **Settings > AI agents (MCP) > Agents can give a job internet hosts**. This is off by default. It also applies to a recipe that contains internet hosts.
 
@@ -101,7 +101,7 @@ Windows sends requests of its own too. They show as refused lines and do not sto
 
 Before the capture, the job sets the proxy for the whole worker: the Windows (WinINet) proxy settings, the same for all users, and the WinHTTP proxy. The host address and names without a dot bypass the proxy. The worker goes back to its checkpoint after the job, so the settings go with it.
 
-The job sets them before the capture, so the package does not hold them. Windows writes its own copy of the settings the first time a program uses them, so the job makes one request itself before the capture. The capture also leaves out the key where Windows keeps that copy (rules `PR-002` and `PR-003` in `exclusions.json`). Last, the job reads the finished package. If it holds these settings, the job fails with `AP-PK-020` and the package is not signed.
+The job sets them before the capture, so the package does not contain them. Windows writes its own copy of the settings the first time a program uses them, so the job makes one request itself before the capture. The capture also leaves out the key where Windows keeps that copy (rules `PR-002` and `PR-003` in `exclusions.json`). Last, the job reads the finished package. If it contains these settings, the job fails with `AP-PK-020` and the package is not signed.
 
 The capture of a job with internet hosts also leaves out what Windows keeps of the downloads:
 
@@ -111,7 +111,7 @@ The capture of a job with internet hosts also leaves out what Windows keeps of t
 | `PR-005` | `%USERPROFILE%\AppData\LocalLow\Microsoft\CryptnetUrlCache`: the certificate revocation data |
 | `PR-006` | `HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\5.0\Cache`: the keys of the cache |
 
-An application that puts its own files in these folders loses them from the package too. That is rare. The `ZoneMap` key stays in the package: it holds real settings for each site.
+An application that puts its own files in these folders loses them from the package too. That is rare. The `ZoneMap` key stays in the package: it contains real settings for each site.
 
 **An installer that does not use the Windows proxy settings cannot use the host proxy.** For example, a downloader that reads only the `HTTP_PROXY` environment variable, or one that connects to an address in its code. The job log then shows no request from it, and the installer fails in its own way. Use the full (offline) installer.
 
@@ -137,7 +137,7 @@ After the Windows updates, step 4 updates Microsoft Edge and the WebView2 Runtim
 
 The step line shows the versions of Edge and WebView2 before and after. If the Edge update fails, the line tells you, and the update continues. If the step cannot turn off the tasks and services again, the update stops before the seal.
 
-The Edge updater decides by itself when it checks for a new version. It can skip the check, and then the step line says that it did not reach its update service. AppventiX has not seen this step update Edge yet, so do not rely on it. After an Update, read the versions of Edge and WebView2 on the step line.
+The Edge updater decides by itself when it checks for a new version. It can skip the check, and then the step line shows that it did not reach its update service. AppventiX has not seen this step update Edge yet, so do not rely on it. After an Update, read the versions of Edge and WebView2 on the step line.
 
 Step 9, **Harden the image**, then sets `DoSvc` and `wuauserv` to Disabled again, and reads both back at that step.
 
@@ -151,7 +151,7 @@ Steps 9 and 12 do the same for the Edge updater: its tasks must be disabled and 
 - If Windows has not finished the updates after 30 minutes, the update also stops with `AP-IM-037`.
 - A cumulative update can be larger than 1 GB and take 30 minutes or more.
 - The service opens the proxy only for a worker of AppEngine that has its own address, and only while an update of that worker runs.
-- The service opens the proxy one time for each update. It closes the proxy when the update no longer holds its worker. One failed read of the update's lease does not close the proxy: the service reads it again. When no read works for the time after which a lease is old, the service closes the proxy. The update then stops at once with `AP-NW-008` and the reason.
+- The service opens the proxy one time for each update. It closes the proxy when the update no longer uses its worker. One failed read of the update's lease does not close the proxy: the service reads it again. When no read works for the time after which a lease is old, the service closes the proxy. The update then stops at once with `AP-NW-008` and the reason.
 
 ## An upstream proxy
 

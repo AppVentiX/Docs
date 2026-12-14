@@ -24,7 +24,7 @@ In the window, a right-click on a worker opens a menu with **Build again**, **Up
 
 An update runs steps 7 to 13 again on the existing machine, and writes the image record again. It does not install Windows or the packaging tool again. When the host proxy is on, step 4 comes before them: it installs the Windows updates of the worker, and then updates Microsoft Edge and the WebView2 Runtime. See [Windows updates in an Update](worker-internet.md#windows-updates-in-an-update).
 
-- Update after you install a newer build of AppEngine. The worker then gets the new agent.
+- Update after you install a newer version of AppEngine. The worker then gets the new agent.
 - For a KMS image, an update activates Windows again. This renews the activation.
 - An update keeps the address of the worker on the internal switch.
 - An update installs prerequisites that you added to the image. It cannot remove a prerequisite.
@@ -95,7 +95,7 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 
 === "GUI"
 
-    1. On the **Workers** screen, click **Start maintenance** on the card of the worker. The chip shows **Maintenance**, and a line on the card tells that the worker gets no new job.
+    1. On the **Workers** screen, click **Start maintenance** on the card of the worker. The chip shows **Maintenance**, and a line on the card shows that the worker gets no new job.
     2. To give the worker jobs again, click **End maintenance** on the card.
 
 === "CLI"
@@ -125,7 +125,7 @@ Click **Update** on the card of the worker, then **Rebuild from media…** in th
 
 Removing deletes the machine and its disks, and forgets the worker. If no other worker is built from the image, the image record goes too. You cannot undo a removal.
 
-Removing also deletes the files that Hyper-V wrote in the worker's folder, for example a `Memory.dmp` after a guest error. Then it deletes the folder. When the folder contains a file that Hyper-V did not write, AppEngine does not delete that file. The folder stays, and the result and the log name the folder and the files. Examine the files, then delete the folder. **Incomplete machines** does the same.
+Removing also deletes the files that Hyper-V wrote in the worker's folder, for example a `Memory.dmp` after an error in the worker. Then it deletes the folder. When the folder contains a file that Hyper-V did not write, AppEngine does not delete that file. The folder stays, and the result and the log name the folder and the files. Examine the files, then delete the folder. **Incomplete machines** does the same.
 
 === "GUI"
 
@@ -133,7 +133,7 @@ Removing also deletes the files that Hyper-V wrote in the worker's folder, for e
     2. Read the question. It names the machine, shows what goes, and shows if jobs for the target can still run.
     3. Click **OK** to go on. **Cancel**, Enter or Esc changes nothing.
 
-    **Incomplete machines…** on the **Workers** screen opens a window with the machines that no image includes. A row marked **password only** there is a stored packaging-account password with no worker and no machine. **Remove** in its row deletes only that password. AppEngine keeps it when a worker has the name, a build holds the name, or a virtual machine has the name. It also keeps it when Hyper-V does not answer.
+    **Incomplete machines…** on the **Workers** screen opens a window with the machines that no image includes. A row marked **password only** there is a stored packaging-account password with no worker and no machine. **Remove** in its row deletes only that password. AppEngine keeps it when a worker has the name, a build uses the name, or a virtual machine has the name. It also keeps it when Hyper-V does not answer.
 
 === "CLI"
 
@@ -142,7 +142,7 @@ Removing also deletes the files that Hyper-V wrote in the worker's folder, for e
     AppEngine.Cli worker remove PKGMGR-001 --confirm
     ```
 
-    Without `--confirm`, the command shows what the question in the window says, and removes nothing. It exits with code 1.
+    Without `--confirm`, the command shows the same text as the question in the window, and removes nothing. It exits with code 1.
 
     For a **password only** row, `worker remove <name> --confirm` then deletes only that password. It refuses when a worker or a virtual machine has the name, or when Hyper-V does not answer.
 
@@ -179,7 +179,7 @@ The workers do not move to a different host. Their passwords are encrypted for t
 
 ### The same host: the authority is lost or must be replaced
 
-Do this when host preparation says "This host has no channel authority", or when somebody could have a copy of the key. Run no job until the last step is done. A worker that is not updated cannot connect to the new listener.
+Do this when host preparation shows "This host has no channel authority", or when somebody could have a copy of the key. Run no job until the last step is done. A worker that is not updated cannot connect to the new listener.
 
 1. If the old authority is still there and you replace it, remove it. Open `certlm.msc`, **Personal > Certificates**. Delete the certificate with the friendly name **AppEngine channel authority**.
 2. Run host preparation, and apply the changes. It creates a new authority and puts it first in `trustedAuthorityThumbprints`. "Listener certificate" fails, because the old authority issued the certificate of the listener. Host preparation issues a new one and writes its thumbprint in `agent-channel.json`. "Certificates of the service" still fails, because the file names the old authority. At the end, host preparation restarts the service when no job runs. Then it removes the old certificate of the listener and its key. If a job stopped the restart, it removes them at the next apply after the service's restart.
@@ -197,10 +197,10 @@ An update copies each trusted authority into the worker. It skips one that this 
 
 - **No action takes a worker from a running job.** These actions refuse a worker that something else holds, and name the holder.
 - **While an action runs, the buttons of the other cards are off.** An Update or a Rebuild shows its steps in the Update window, and **Stop** there stops it. When an action ends, the result stays on the card.
-- **When you start an action on a worker, Update on its card reads Progress while it runs.** It opens the window that shows the steps of the action. The card says: "An action runs on this worker. Click Progress to see its steps." A step shows its time as `hh:mm:ss`, for example `00:02:30`. For an action that did not start in this window, **Progress** is not offered: the card shows its progress.
-- **While a job runs on a worker, its card shows the progress of the job.** The card shows the application and the version of the job, as a link to the job. Six blocks show the steps of the job, as on the **Jobs** screen. A click on a block does nothing on the card. A line shows the step as the **Jobs** screen does, for example "Step 4 of 6: Capturing". When the worker waits for its operator, the card tells you: click **Finish packaging** on the desktop of the worker. An interactive job says that it is interactive. **Update** shows **Progress**: it opens the job on the **Jobs** screen, with the job selected. When the state above the list or the filter text hides the job, the screen shows **All** and clears the filter text. The card reads the job's log every 30 seconds, so the step can be up to 30 seconds behind the **Jobs** screen. **Revert**, **Retire** and **Remove…** are off until the job ends. **Pause** stays on: the job continues to its end.
+- **When you start an action on a worker, the Update button on its card shows Progress while it runs.** It opens the window that shows the steps of the action. The card shows: "An action runs on this worker. Click Progress to see its steps." A step shows its time as `hh:mm:ss`, for example `00:02:30`. For an action that did not start in this window, **Progress** is not offered: the card shows its progress.
+- **While a job runs on a worker, its card shows the progress of the job.** The card shows the application and the version of the job, as a link to the job. Six blocks show the steps of the job, as on the **Jobs** screen. A click on a block does nothing on the card. A line shows the step as the **Jobs** screen does, for example "Step 4 of 6: Capturing". When the worker waits for its operator, the card tells you: click **Finish packaging** on the desktop of the worker. For an interactive job, the card shows that the job is interactive. **Update** shows **Progress**: it opens the job on the **Jobs** screen, with the job selected. When the state above the list or the filter text hides the job, the screen shows **All** and clears the filter text. The card reads the job's log every 30 seconds, so the step can be up to 30 seconds behind the **Jobs** screen. **Revert**, **Retire** and **Remove…** are off until the job ends. **Pause** stays on: the job continues to its end.
 - **A card shows how many jobs wait for its worker, for example "Next: 2 queued".** A job that is pinned to a worker counts for that worker only. Another job counts for each worker that can take it, so one job can count on more than one card. A card with work that runs does not show the line.
-- **A card says "Update recommended: agent x, host y" when the agent in its image is older than AppEngine uses.** The line also shows what an **Update** gives. AppEngine does not judge the Windows updates.
+- **A card shows "Update recommended: agent x, host y" when the agent in its image is older than AppEngine uses.** The line also shows what an **Update** gives. AppEngine does not judge the Windows updates.
 - **A card warns when the drive of the worker disks is low on space.** For example "8 GB free on the worker volume; a job needs 10 GB." This is the drive of the `Workers` folder in the working directory. The minimum is 10 GB unless the image sets another. Free some space on that drive.
 - **While something runs on a worker, a line under its name shows the load of the worker.** For example `CPU 42 % · 5.1 / 8 GB · 41 GB free`. It gives the use of all processors, the memory in use of the total, and the free space on C:. The agent in the worker measures these values every 5 seconds. Click the line to open **Load of** *worker*. It shows a graph of each value over the last 5 minutes. It also shows the 5 processes that used the most processor time. The worker reports these values itself, so they are for display only. A worker that does not run has no line. A worker with an older agent has no line, and its image shows **Update recommended** until you update it.
 - **Closing the window asks first** during a scan, a build, an update, a rebuild, a revert, a retire or a removal. A job continues when the window closes.
