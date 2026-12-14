@@ -115,7 +115,7 @@ A later pass of the same version, and the test on another target, put the same f
 
 ## The result of a check
 
-After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. **Check now** checks the item at the next pass.
+After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. A longer message shows on one line: click **Details…** to read all of it in a window. **Check now** checks the item at the next pass.
 
 ## When this host has a fault
 
