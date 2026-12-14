@@ -18,6 +18,18 @@ A scheduled job counts toward the applications of the edition, as every other jo
 
     The command line has no search. Find the package ID with `winget search`, or on the **Build** tab.
 
+### WinGet packages that the installer needs
+
+Some manifests name other WinGet packages that the installer needs. For example, RStudio needs R 3.3.0 or later. The box then names them, and **Packages the installer needs** has three choices:
+
+- **Include in the package** (the default). The job installs each package on the worker before the application, in the same capture. Then one package contains both.
+- **Install before the capture**. The job installs each package before the capture, as a prerequisite. The package does not contain it, so each target needs it. The job result tells you.
+- **Refuse the version**. The job does not start, and shows the packages.
+
+The job takes the newest version in the range and an x64 installer, else x86. It takes the silent switches of the catalogue, else the default of the type. It checks the SHA-256 of each download. It installs one level only. The job stops for a package with no silent install, with packages of its own, or with no version in the range. The reason names it. The runtimes of the Prerequisites library, such as Visual C++ and .NET, are not taken from WinGet.
+
+The job log shows each package, its version, the address and the SHA-256. The job folder has the same in `dependencies.json`, which the support information includes. A Scheduler item and a recipe keep the choice. On the command line, it is `--winget-dependencies`.
+
 ## Add a package to the Scheduler
 
 === "GUI"

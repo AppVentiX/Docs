@@ -81,7 +81,7 @@ You test a check build. These points are only for check builds, so the other pag
 - The title bar shows the version, for example 0.3.1. The other pages describe version 1.0.
 - A check build is for testing, not for production. Do not share these pages outside the test group.
 - A check build is signed for checking. Windows SmartScreen can show "unknown publisher" when you start the MSI. This is normal.
-- **Settings > Product updates**: the box is not available. The card shows "This build has no address for the update information." This is normal.
+- **Settings > Product updates**: the box is not available. The card shows "The check is off: this build has no address for the update information." This is normal.
 - **Settings > Licence**: if the page shows "This build has no issuing key, so it does not check licences.", the build asks for no licence.
 - After each new check build, click **Update** on each worker that shows it. A worker with an older agent refuses some jobs (`AP-IM-030`).
 

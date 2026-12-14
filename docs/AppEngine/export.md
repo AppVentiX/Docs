@@ -148,7 +148,7 @@ Without a right, ask an administrator. Steps 5 to 7 are also in the script (abov
 
 - The folders and files are the same as on a share. Each folder also gets the empty file `.appventix-folder-marker`, as AppventiX makes it. The export does not change `ContentCache.json`: Management Console updates it.
 - A certificate goes into the folder that the store has, also when it is named `certificates`. The export makes `Certificates` only when there is none.
-- If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job tells you: "not known", or "exported, but not read back". Then click **Export again**.
+- If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job tells you that the state is not known, or that the file could not be read back in the Content Store. Then click **Export again**.
 - A reader never sees a part of a package. Azure checks each part as it arrives. The package gets its name in one step, after the host compared its bytes with the job.
 - An App Attach folder gets its image and its `.appattach` file last. An AppGo folder gets its `.appgo` file in one step. If a step fails, the files that were there come back.
 - Two exports of one package at the same time never make a mix. One of them fails, and tells you.

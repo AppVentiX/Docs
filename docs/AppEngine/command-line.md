@@ -120,6 +120,8 @@ First, the program fills in what the installer gives, as the Build screen does. 
 | `--interactive` | You use the installer in a window onto the worker, and click **Finish packaging** on its desktop. See [Interactive installs](convert.md#interactive-installs) |
 | `--msi-property <NAME=VALUE>` | An MSI public property. You can give it more than once. `REBOOT=ReallySuppress` is added unless you set `REBOOT` |
 | `--no-install-log` | Does not collect the verbose conversion log |
+| `--turn-off-updates <choice>` | `on` (the default) or `off`. On turns off the automatic updates of the application in the package. Without the option, the choice of the recipe or the earlier job stays. See [Turn off automatic updates](convert.md#turn-off-automatic-updates) |
+| `--winget-dependencies <choice>` | What the job does with the WinGet packages that an installer from WinGet needs: `include` (the default), `before` or `refuse`. See [WinGet packages that the installer needs](scheduler.md#winget-packages-that-the-installer-needs) |
 | `--include-folder` | Sends the files and folders beside the installer. At most 4 GB and 20,000 files |
 | `--transform <path>` | An MSI transform (`.mst`). You can give it more than once. Applied in the order given |
 | `--prerequisite <PRQ-nnn>` | A prerequisite to install before the capture. You can give it more than once |

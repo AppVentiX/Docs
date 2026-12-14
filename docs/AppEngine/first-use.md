@@ -312,9 +312,9 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
     The last column shows who repairs a line:
 
     - **Fixed when you apply the changes**: page 8 does it.
-    - **This is done after the restart.**: the line waits for Hyper-V, so you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address show this.
+    - **Restart first. Then apply the changes again.**: the line waits for Hyper-V, so you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address show this.
     - **You can do this on step 3, Media, or later on Settings > Media.**: Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK show this. Such a line has a blue information mark: it is a next step, and needs no action.
-    - **Needs you**: the wizard cannot do it. Read the line: it shows what you do.
+    - **You must do this: the wizard cannot do it.**: read the line. It shows what you do.
 
     Repair the lines that need you first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
