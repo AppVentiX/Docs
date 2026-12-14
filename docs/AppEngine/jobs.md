@@ -347,7 +347,7 @@ To open the menu with the keyboard, select the row. Then press the Menu key or S
 
 | List | Items |
 |---|---|
-| Scheduler | Check now, Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
+| Scheduler | Check now, Switch on or Switch off (saved at once; off while a typed change waits), Edit, Build again, Take over (an AI agent's item), Accept and Reject (a held version), Copy package ID, Copy item ID, Remove |
 | Jobs | Cancel job, New version…, Raise, Lower, Retry signing, Retry without PSF, Report a problem, Select the program, Open the worker's window, Export again, Sign for release, Open log file, Collect support information, Test the package again, Save as recipe…, Copy name, Copy ID, Remove… |
 | Workers | Build again, Update, Revert, Start maintenance or End maintenance, Retire, Copy name, Remove… |
 | Settings > Media, Windows releases | Scan and prepare…, Open drop folder, Copy name |
