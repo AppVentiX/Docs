@@ -287,7 +287,7 @@ It works only for an application that the product knows: from a recipe with its 
 
 When your recipe has no switch and the job uses the built-in rule, the job log says so. To change that, add your own switch to the recipe, or set `turnOffUpdates` to `false` in it.
 
-The capture sets registry values and adds files after the installer, and it leaves updaters out. Then the product reads the finished package to see whether each part is there.
+The capture sets registry values and adds files after the installer, and it leaves updaters out. A built-in recipe never replaces a file that the installer made: the job keeps that file, and says that it cannot confirm that the updates are off. Then the product reads the finished package to see whether each part is there.
 
 === "GUI"
 
