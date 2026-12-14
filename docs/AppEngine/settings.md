@@ -572,7 +572,7 @@ If AppEngine cannot write the value, Settings and `improvement set` save the lev
 
     Go to **Settings > Improvement data**. Under **Level**, select **Off**, **Minimal** or **All**. A level above the policy of your organisation is not available. Then the line under the buttons shows, for example, "Set by your organisation: Minimal at most."
 
-    ![Settings, Improvement data: the levels Off, Minimal and All, what Minimal and All collect, and Show and Save](images/settings-improvement-data.png)
+    ![Settings, Improvement data: the levels Off, Minimal and All, and Show and Save](images/settings-improvement-data.png)
 
 === "CLI"
 

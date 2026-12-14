@@ -83,7 +83,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     Page 3 comes after **Working directory**. It only asks: nothing is downloaded or copied on it. **Apply the changes** on page 8 does the work, after the changes to this host. The page has two parts: **Software that AppEngine does not include** and **Windows releases**. [First use](first-use.md#page-3-media) has each click.
 
-    ![Host preparation, page 3: Media, with the software rows and two complete releases](images/wizard-media-page.png)
+    ![Host preparation, page 3: Media, with the software rows and every release ready](images/wizard-media-page.png)
     <!-- PICTURE wizard-media-page.png: take again if it shows a folder of the tools: each tool has its own folder under Distro\Tools now (product CH-1727) -->
 
     **Software.** One row for each program that AppEngine does not include. Each row shows **Required** or **Optional**, what Apply does with it, where it comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**. It stays red until you tick its download or add its files. The line at the bottom of the window shows each program that is left. **Next** does not wait for the programs, but a worker build or a job needs them. A program that is on this host already shows its state and has no tick. The ticks start off.
