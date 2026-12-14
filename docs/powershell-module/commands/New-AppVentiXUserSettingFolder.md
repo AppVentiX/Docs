@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Adds a folder to the Folders list of the UserSettingFolders XML file at the configured
-Configuration Store, as shown under Available User Settings in AppVentiX Central View.
+Configuration Store, as shown under Available User Settings in AppventiX Management Console.
 Use a backslash for a subfolder.
 Missing parent folders are created as well.
 When the folder already exists, a warning is shown and nothing is changed.

@@ -1,6 +1,6 @@
 # Azure Virtual Desktop (AVD) Integration
 
-AppVentiX supports both Desktop and RemoteApp scenarios. For AVD there is a direct integration available. You can enable this in the Central View settings.
+AppventiX supports both Desktop and RemoteApp scenarios. For AVD there is a direct integration available. You can enable this in the Management Console settings.
 
 ![AVD integration settings](azure-virtual-desktop-01.png)
 
@@ -10,13 +10,13 @@ When the integration is enabled, you can select applications from an App-V, MSIX
 
 ![Publishing application to AVD](azure-virtual-desktop-02.png)
 
-You can also create a new AVD application group directly from AppVentiX. You can also switch the active subscription and tenant if you have multiple AVD environments to manage.
+You can also create a new AVD application group directly from AppventiX. You can also switch the active subscription and tenant if you have multiple AVD environments to manage.
 
-When you save the publishing task, the applications are published in AVD and are accessible by the user. The AppVentiX wrapper will take care that the application is available for the user before it is started. It is also possible to launch PowerShell or cmd scripts.
+When you save the publishing task, the applications are published in AVD and are accessible by the user. The AppventiX wrapper will take care that the application is available for the user before it is started. It is also possible to launch PowerShell or cmd scripts.
 
 It is also possible to edit a publishing task (like the group or application description); the applications will be updated in AVD automatically. When you remove a publishing task, the applications are automatically removed from AVD, making it a fully managed integration which is easy to use and provides complete control and insight from one single point of management.
 
-The Manage Content page in the Central View console also includes a **Remote App Overview** button:
+The Manage Content page in the Management Console also includes a **Remote App Overview** button:
 
 ![Remote App overview button](azure-virtual-desktop-03.png)
 

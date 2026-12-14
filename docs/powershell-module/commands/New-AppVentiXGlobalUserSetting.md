@@ -16,7 +16,7 @@ title: New-AppVentiXGlobalUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX global user setting.
+Creates an AppventiX global user setting.
 
 ## SYNTAX
 
@@ -58,7 +58,7 @@ New-AppVentiXGlobalUserSetting -Type UserStateRoaming -Settings @{
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml

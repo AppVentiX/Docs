@@ -1,4 +1,4 @@
-﻿# AppVentiX Agent Refresh shortcut
+﻿# AppventiX Agent Refresh shortcut
 
 The following shortcut is placed in the Start menu. Open the application to trigger a refresh.
 
@@ -13,4 +13,4 @@ Click the **Show progress** button to see more refresh details. You can close th
 
 ![alt text](agent-refresh-shortcut-03.png)
 
-This refresh updates applications, App Masking rules, App Control policies, and user settings.
+This refresh updates applications, App Masking rules, App Protect policies, and user settings.

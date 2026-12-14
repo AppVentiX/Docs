@@ -1,37 +1,37 @@
-# Install the AppVentiX Agent
+# Install the AppventiX Agent
 
-The AppVentiX Agent handles application delivery on the client machine. It connects to the configuration store to retrieve its configuration and publishing tasks.
+The AppventiX Agent handles application delivery on the client machine. It connects to the configuration store to retrieve its configuration and publishing tasks.
 
 ## Prerequisites
 
 Before installing the agent, ensure the following:
 
 - A supported version of Windows is installed on the machine or master image
-- The AppVentiX configuration store is accessible from the machine
+- The AppventiX configuration store is accessible from the machine
 - You have sufficient permissions to install software (local administrator)
 
 ## Locating the Installer
 
-You can find the Agent easily from Central View by clicking the **Browse Agent** button on the **Machines & Activity** tab.
+You can find the Agent easily from the Management Console by clicking the **Browse Agent** button on the **Machines & Activity** tab.
 
 ![Locate Agent](images/agent-installation/agent-installation-006.png)
 
 The agent installer is available from two locations depending on your configuration store type:
 
-* [Central View machine](#1-appventix-central-machine)
+* [Management Console machine](#1-appventix-management-console-machine)
 * [SMB file share](#2-smb-file-share)
 
-### 1. AppVentiX Central machine
+### 1. AppventiX Management Console machine
 
-If you have configured an Azure Blob Storage account, the agent is located on the machine where Central View is installed:
+If you have configured an Azure Blob Storage account, the agent is located on the machine where the Management Console is installed:
 
-`C:\Program Files\AppVentiX\AppVentiX Central View\Agent\AppVentiX Agent.msi`
+`C:\Program Files\AppVentiX\AppVentiX Central View\Agent\AppventiX Agent.msi`
 
 ### 2. SMB file share
 
 If you have an SMB share configured, the agent is located in the configuration store:
 
-`\\fileserver.domain.local\config\Agent\AppVentiX Agent.msi`
+`\\fileserver.domain.local\config\Agent\AppventiX Agent.msi`
 
 Replace `\\fileserver.domain.local\config` with the actual path to your configuration store.
 
@@ -42,7 +42,7 @@ The agent can be pushed remotely to machines (even when users are logged in, no 
 !!! note
     If you are pushing the agent remotely, skip to [Option A: Push Agent](#option-a-push-agent).
 
-For manual or silent installation, first open Central View, go to the **Machines & Inventory** tab, and click **Agent Installation Information**.
+For manual or silent installation, first open the Management Console, go to the **Machines & Inventory** tab, and click **Agent Installation Information**.
 
 ![Agent Installation Information](images/agent-installation/agent-installation-007.png)
 
@@ -55,7 +55,7 @@ Two values are shown:
 
 ### Option A: Push Agent
 
-In the Central View console:
+In the Management Console:
 
 1. Go to **Machines & Inventory**.
 2. Select the machine group containing the machines you want to target.
@@ -68,20 +68,20 @@ The agent will now be installed or upgraded automatically.
 
 ### Option B: GUI Installation
 
-Run `AppVentiX Agent.msi` by double-clicking it.
+Run `AppventiX Agent.msi` by double-clicking it.
 Click **Next** to start the installation.
 
-![Install AppVentiX Agent.msi](images/agent-installation/agent-installation-002.png)
+![Install AppventiX Agent.msi](images/agent-installation/agent-installation-002.png)
 
 Read the End-User License and click **Next** to continue to the next step.
 
 ![Accept Terms and Install](images/agent-installation/agent-installation-003.png)
 
-Paste the connection string copied from Central View (value 2) and click **Next**.
+Paste the connection string copied from the Management Console (value 2) and click **Next**.
 
 ![Enter configuration store](images/agent-installation/agent-installation-004.png)
 
-Optionally uncheck **Open AppVentiX Agent GUI** if you do not want the Agent GUI to open after installation.
+Optionally uncheck **Open AppventiX Agent GUI** if you do not want the Agent GUI to open after installation.
 Click **Finish** to complete the installation.
 
 ![Finish installation](images/agent-installation/agent-installation-005.png)
@@ -91,7 +91,7 @@ Click **Finish** to complete the installation.
 For scripted or image-based deployments, use the following command:
 
 ```cmd
-msiexec /i "AppVentiX Agent.msi" /quiet CONNECTIONSTRING="<Connection string value>"
+msiexec /i "AppventiX Agent.msi" /quiet CONNECTIONSTRING="<Connection string value>"
 ```
 
 The `/quiet` switch suppresses all UI. The `CONNECTIONSTRING` parameter tells the agent where to find its configuration and how to authenticate if this is required. This is the only required parameter beyond the standard MSI switches.

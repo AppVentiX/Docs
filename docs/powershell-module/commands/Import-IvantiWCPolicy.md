@@ -16,7 +16,7 @@ title: Import-IvantiWCPolicy
 
 ## SYNOPSIS
 
-Imports Group Policy settings from Ivanti Workspace Control XML configuration into AppVentiX.
+Imports Group Policy settings from Ivanti Workspace Control XML configuration into AppventiX.
 
 ## SYNTAX
 
@@ -34,7 +34,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Extracts Group Policy definitions (including ADMX/ADML content) from an Ivanti WC XML file
-and creates corresponding AppVentiX UserSetting XML files.
+and creates corresponding AppventiX UserSetting XML files.
 Optionally presents a GUI for
 selective import.
 Processes Active Directory group assignments and places imported items
@@ -46,7 +46,7 @@ in the 'Migrated User Settings' folder.
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml

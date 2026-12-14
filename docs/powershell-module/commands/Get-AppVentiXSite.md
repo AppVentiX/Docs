@@ -16,7 +16,7 @@ title: Get-AppVentiXSite
 
 ## SYNOPSIS
 
-Retrieves the AppVentiX sites configured in Central View.
+Retrieves the AppventiX sites configured in the Management Console.
 
 ## SYNTAX
 
@@ -44,11 +44,11 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Get-AppVentiXSite function reads the Central View settings files (Settings*.xml) and
+The Get-AppVentiXSite function reads the Management Console settings files (Settings*.xml) and
 returns one object per site.
-Central View can manage multiple sites, each pointing to its
-own Configuration Store, so this data is only available on the machine where AppVentiX
-Central View is installed and configured.
+The Management Console can manage multiple sites, each pointing to its
+own Configuration Store, so this data is only available on the machine where AppventiX
+The Management Console is installed and configured.
 
 ## EXAMPLES
 
@@ -56,7 +56,7 @@ Central View is installed and configured.
 
 Get-AppVentiXSite
 
-Retrieves all sites configured in AppVentiX Central View on the local machine.
+Retrieves all sites configured in AppventiX Management Console on the local machine.
 
 ### EXAMPLE 2
 
@@ -92,10 +92,10 @@ HelpMessage: ''
 
 ### -Path
 
-Specifies the path to a Central View settings file.
+Specifies the path to a Management Console settings file.
 Only the parent folder is used, all
 Settings*.xml files in that folder are read.
-Defaults to the Central View settings file in
+Defaults to the Management Console settings file in
 the local ProgramData folder.
 
 ```yaml

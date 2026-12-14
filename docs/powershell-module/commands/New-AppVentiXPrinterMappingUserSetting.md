@@ -16,7 +16,7 @@ title: New-AppVentiXPrinterMappingUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX UserSetting XML file for a Printer Mapping configuration.
+Creates an AppventiX UserSetting XML file for a Printer Mapping configuration.
 
 ## SYNTAX
 
@@ -45,7 +45,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file that defines a printer mapping.
+Builds and saves an AppventiX UserSetting XML file that defines a printer mapping.
 Supports two input modes:
 
 - PrinterMapping mode: accepts direct parameters describing the printer mapping.
@@ -58,7 +58,7 @@ from an Ivanti export pipeline).
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -137,7 +137,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -164,7 +164,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

@@ -501,7 +501,7 @@ Next depending on your setup you can execute the following commands.
 2. `terraform plan -out="tfplan"` Check if everything is in order and create the plan
 3. `terraform apply "tfplan"` Execute the plan.
 
-When Terraform is finished, you will have the nesecary details to configure AppVentiX Central view to connect to the newly created Storage account.
+When Terraform is finished, you will have the nesecary details to configure AppventiX Management Console to connect to the newly created Storage account.
 
 ![Terraform finished](image.png)
 
@@ -512,11 +512,11 @@ The pfx, pem and certificate password can be found in the output folder
 !!! warning
     The txt file contains the clear text password. Remove the txt file after you store it in a safe location!
 
-## AppVentiX configuration
+## AppventiX configuration
 
 If needed create a [new site first](../sites/index.md)
 
-In the Central View Settings wizard enter a **Site name**. Select **Azure Blob storage** and click **Create New**
+In the Management Console Settings wizard enter a **Site name**. Select **Azure Blob storage** and click **Create New**
 
 ![Create new Azure Blob storage](image-2.png)
 

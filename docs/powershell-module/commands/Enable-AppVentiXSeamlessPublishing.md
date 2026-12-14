@@ -189,9 +189,9 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

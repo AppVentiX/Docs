@@ -1,10 +1,10 @@
 # HowTo: Import User Settings from Ivanti Workspace Control
 
-This guide walks you through migrating your existing Ivanti Workspace Control (WC) configuration into AppVentiX as User Settings. It covers applications, shortcuts, drive mappings, printer mappings, environment variables, registry settings, and Group Policies.
+This guide walks you through migrating your existing Ivanti Workspace Control (WC) configuration into AppventiX as User Settings. It covers applications, shortcuts, drive mappings, printer mappings, environment variables, registry settings, and Group Policies.
 
 ## Overview
 
-Each `Import-IvantiWC*` command reads an Ivanti WC **Building Block XML** file and creates the corresponding AppVentiX User Settings. Imported items are placed in the **Migrated User Settings** folder and, by default, assigned to **All Machine Groups**.
+Each `Import-IvantiWC*` command reads an Ivanti WC **Building Block XML** file and creates the corresponding AppventiX User Settings. Imported items are placed in the **Migrated User Settings** folder and, by default, assigned to **All Machine Groups**.
 
 | Ivanti WC configuration | Import command |
 |-------------------------|----------------|
@@ -19,15 +19,15 @@ Each `Import-IvantiWC*` command reads an Ivanti WC **Building Block XML** file a
 
 Before you begin, ensure you have:
 
-- AppVentiX PowerShell module installed and configured
-- A valid AppVentiX license
+- AppventiX PowerShell module installed and configured
+- A valid AppventiX license
 - An exported Ivanti Workspace Control **Building Block XML** file (see Step 2)
-- Access to the AppVentiX configuration store
+- Access to the AppventiX configuration store
 - The Active Directory groups referenced by your Ivanti WC assignments still exist (so assignments can be resolved)
 
-## Step 1: Verify AppVentiX Configuration
+## Step 1: Verify AppventiX Configuration
 
-First, ensure your AppVentiX environment is properly configured:
+First, ensure your AppventiX environment is properly configured:
 
 ```powershell
 # Install the (latest) module
@@ -51,7 +51,7 @@ Test-AppVentiXIsLicensed
 
 In the Ivanti Workspace Control **Management Console**, export the configuration you want to migrate as a **Building Block** (`.xml`). You can export the full configuration or a subset (for example only Managed Applications).
 
-Save the resulting file somewhere the AppVentiX PowerShell session can reach, for example:
+Save the resulting file somewhere the AppventiX PowerShell session can reach, for example:
 
 ```
 C:\Temp\IvantiWC-BuildingBlock.xml
@@ -125,7 +125,7 @@ After importing, verify your User Settings were created:
 Get-AppVentiXUserSettings
 ```
 
-Imported items are placed in the **Migrated User Settings** folder. You can also review them in the AppVentiX Console under **User Settings**, where you can adjust assignments and filters as needed.
+Imported items are placed in the **Migrated User Settings** folder. You can also review them in the AppventiX Console under **User Settings**, where you can adjust assignments and filters as needed.
 
 ## Common Issues and Solutions
 
@@ -133,7 +133,7 @@ Imported items are placed in the **Migrated User Settings** folder. You can also
 
 **Symptom:** A warning states that an assignment to a *User* is skipped.
 
-**Solution:** AppVentiX assigns User Settings to Active Directory **groups**, not individual users. Direct user assignments from Ivanti WC are intentionally skipped. Recreate them as group-based assignments where required.
+**Solution:** AppventiX assigns User Settings to Active Directory **groups**, not individual users. Direct user assignments from Ivanti WC are intentionally skipped. Recreate them as group-based assignments where required.
 
 ### Issue: Assignment group cannot be resolved
 
@@ -158,14 +158,14 @@ Imported items are placed in the **Migrated User Settings** folder. You can also
 1. **Select interactively:** Use `-GUI` on the first pass so you import only what you need.
 2. **Import in categories:** Migrate one configuration type at a time (for example applications first, then drive mappings) so results are easy to verify.
 3. **Mind the source domain:** For drive mappings, printer mappings, and environment variables, set `-DomainFqdn` explicitly when the configuration originates from a different domain.
-4. **Review after import:** Check the **Migrated User Settings** folder and adjust assignments and filters in the AppVentiX Console.
+4. **Review after import:** Check the **Migrated User Settings** folder and adjust assignments and filters in the AppventiX Console.
 
 ## Next Steps
 
 After importing your Ivanti WC configuration, you may want to:
 
 - Review and refine assignments and [User Settings Filters](../admin-guide/user-settings-filters/index.md)
-- Adjust the imported settings in the AppVentiX Console
+- Adjust the imported settings in the AppventiX Console
 - Test delivery on a pilot group of machines
 
 ## Related Commands

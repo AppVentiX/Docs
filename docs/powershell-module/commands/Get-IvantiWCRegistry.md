@@ -63,15 +63,15 @@ Get-IvantiWCRegistry -Path 'C:\temp\LAB-BB.xml'
 
 ### EXAMPLE 2
 
-# From a standalone .reg file, exported for AppVentiX
-Get-IvantiWCRegistry -Path 'C:\temp\registry.reg' -ExportFor AppVentiX
+# From a standalone .reg file, exported for AppventiX
+Get-IvantiWCRegistry -Path 'C:\temp\registry.reg' -ExportFor AppventiX
 
 ## PARAMETERS
 
 ### -ExportFor
 
 Target export format.
-'AppVentiX' adds the AppVentiXParams property to each output object.
+'AppventiX' adds the AppVentiXParams property to each output object.
 
 ```yaml
 Type: System.String

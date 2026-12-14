@@ -16,7 +16,7 @@ title: Import-IvantiWCGlobalSetting
 
 ## SYNOPSIS
 
-Imports Ivanti Workspace Control global user preference profiles as AppVentiX User State Roaming rule sets.
+Imports Ivanti Workspace Control global user preference profiles as AppventiX User State Roaming rule sets.
 
 ## SYNTAX
 
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Uses Get-IvantiWCGlobalSetting -ExportFor AppVentiX as the data source and creates one
+Uses Get-IvantiWCGlobalSetting -ExportFor AppventiX as the data source and creates one
 User State Roaming rule set per profile with New-AppVentiXGlobalUserSetting.
 Existing rule sets
 are kept.
@@ -58,7 +58,7 @@ Imports the profiles and assigns the rule sets to the machine group 'Test'.
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml

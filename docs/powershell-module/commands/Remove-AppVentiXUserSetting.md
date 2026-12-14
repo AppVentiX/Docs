@@ -16,7 +16,7 @@ title: Remove-AppVentiXUserSetting
 
 ## SYNOPSIS
 
-Removes one or more AppVentiX User Settings.
+Removes one or more AppventiX User Settings.
 
 ## SYNTAX
 
@@ -59,7 +59,7 @@ Shows which User Settings whose name starts with "Test" would be removed.
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the configured store.
 
 ```yaml

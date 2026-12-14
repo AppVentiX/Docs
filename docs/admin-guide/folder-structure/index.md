@@ -3,7 +3,7 @@
 Until version 5.2 the folder structure was fixed, with the introduction of version 5.2 and newer this changed.
 The newer version will keep supporting the old folder structure. Only when creating a new Site, the new folder structure will be used.
 
-In the examples below, `<config store root>` is the share or local path you selected as the AppVentiX configuration store. Names between angle brackets are placeholders that vary per environment.
+In the examples below, `<config store root>` is the share or local path you selected as the AppventiX configuration store. Names between angle brackets are placeholders that vary per environment.
 
 ## The v1 layout
 
@@ -12,7 +12,7 @@ Prior to version 5.2, the following folder structure was used:
 ```text
 <config store root>/
 ├── Agent/
-│   ├── AppVentiX Agent.msi
+│   ├── AppventiX Agent.msi
 │   └── README.txt
 ├── AppControl/
 │   ├── Base/
@@ -65,7 +65,7 @@ From version 5.2 onward, new sites use the layout below. The main change is that
 ```text
 <config store root>/
 ├── Agent/
-│   ├── AppVentiX Agent.msi
+│   ├── AppventiX Agent.msi
 │   └── README.txt
 ├── AppControl/
 │   ├── Base/
@@ -115,10 +115,10 @@ From version 5.2 onward, new sites use the layout below. The main change is that
 | Folder | Contents |
 | --- | --- |
 | `Agent/` | The agent installer and its readme, ready to deploy to your machines. |
-| `AppControl/` | Base policies under `Base/<guid>/` and supplemental policies under `Policies/`. See [App Control](../app-control/index.md). |
+| `AppControl/` | Base policies under `Base/<guid>/` and supplemental policies under `Policies/`. See [App Protect](../app-control/index.md). |
 | `AppMask/Rules/` | FSLogix App Masking rule sets (`.fxa` and `.fxr` per rule). See [FSLogix App Masking](../app-masking/index.md). |
 | `Audit/` | The audit trail. See [Audit Trail](../audit-trail/index.md). |
-| `Configuration/CentralView/` | Central View console configuration. |
+| `Configuration/CentralView/` | Management Console configuration. |
 | `Configuration/Machinegroups/` | The license file and the machine group definitions. |
 | `Configuration/Publishing/` | Assignments and publishing tasks: which packages, policies, masking rules and user settings go to which machine group. |
 | `Inventory/<machine name>/` | `Inventory.xml` as before, plus `Action.xml` for pending actions on that machine. |
@@ -177,11 +177,11 @@ When the configuration store is an Azure Storage Account, each top level folder 
 
 | Container | Contents |
 | --- | --- |
-| `centralview` | Central View console configuration. |
+| `centralview` | Management Console configuration. |
 | `content` | Published content, the MSIX signing certificates and the content cache index. |
 | `inventory` | One folder per machine, containing the inventory reported by the agent. |
 | `machinegroups` | The license file and the machine group definitions. |
-| `publishing` | Everything that gets published to the machines: App Control policies, App Masking rules, the audit trail and user settings, plus the assignment and folder XML files. |
+| `publishing` | Everything that gets published to the machines: App Protect policies, App Masking rules, the audit trail and user settings, plus the assignment and folder XML files. |
 
 !!! note
     Existing sites keep their current layout after upgrading to 5.2. There is no need to move files by hand, and no migration step is required.

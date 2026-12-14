@@ -16,7 +16,7 @@ title: Get-AppVentiXModuleVariable
 
 ## SYNOPSIS
 
-Retrieves the variables from the AppVentiX module.
+Retrieves the variables from the AppventiX module.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-This function retrieves the variables from the AppVentiX module and returns them.
+This function retrieves the variables from the AppventiX module and returns them.
 
 ## EXAMPLES
 
@@ -40,7 +40,7 @@ This function retrieves the variables from the AppVentiX module and returns them
 
 Get-AppVentiXModuleVariable
 
-Retrieves the variables from the AppVentiX module and returns them.
+Retrieves the variables from the AppventiX module and returns them.
 
 ## PARAMETERS
 

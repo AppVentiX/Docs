@@ -1,54 +1,59 @@
-# App Control Setup and Best Practices
+# App Protect Setup and Best Practices
 
-AppVentiX makes it easy to set up and manage Microsoft App Control for Business (formerly known as Windows Defender Application Control, or WDAC) or AppLocker. Both are managed from the **App&nbsp;Control** tab in Central View. App Control for Business controls which applications are allowed to run on your devices, while AppLocker controls which applications are allowed to run for your users. Only explicitly trusted applications can execute, which results in a very secure workspace because users cannot run processes that are not covered by an allow policy.
+AppventiX makes it easy to set up and manage Microsoft App Control for Business (formerly known as Windows Defender Application Control, or WDAC) or AppLocker. In AppventiX 6.0 both are shown together under one name, App Protect, and are managed from the **App&nbsp;Protect** tab in the Management Console. App Control for Business controls which applications are allowed to run on your devices, while AppLocker controls which applications are allowed to run for your users. Only explicitly trusted applications can execute, which results in a very secure workspace because users cannot run processes that are not covered by an allow policy.
 
-From a single interface you can create and manage policies, collect triggered application events from your clients, and build new policies based on those events.
+From a single interface you can create and manage policies, collect triggered application events from your clients, and build new policies based on those events. Changes to App Control policies are recorded in the [Audit Trail](../audit-trail/index.md).
 
 ---
 
 ## Before You Start
 
-Make sure both Central View and the Agent are updated to version 5.0.26 or later to use App Control and 5.4.32 or later to (also) use AppLocker. You can download the latest version from [https://download.appventix.com/latest](https://download.appventix.com/latest).
+Make sure both the Management Console and the Agent are updated to version 5.0.26 or later to use App Control and 5.4.32 or later to (also) use AppLocker. You can download the latest version from [https://download.appventix.com/latest](https://download.appventix.com/latest).
 
-Start with a test environment rather than your entire production environment. Each AppVentiX Agent reports back triggered events, and a large environment can quickly generate an overwhelming amount of data. Start small, create your initial policies, and test thoroughly before rolling out to production.
+Start with a test environment rather than your entire production environment. Each AppventiX Agent reports back triggered events, and a large environment can quickly generate an overwhelming amount of data. Start small, create your initial policies, and test thoroughly before rolling out to production.
 
 !!! warning
-    The machine on which AppVentiX Central View is installed must be Server 2022 or higher if you want to enable and configure App Control. It will not work on a lower version due to the lack of support by Microsoft.
+    The machine on which AppventiX Management Console is installed must be Server 2022 or higher if you want to enable and configure App Control. It will not work on a lower version due to the lack of support by Microsoft.
 
 ---
 
-## Enabling App Control and AppLocker
+## Enabling App Protect
 
-You have two options to enable App Control and AppLocker: directly from the App Control pane, or through the Machine Group settings. Make sure you have permission to edit and change Machine Groups.
+You have two options to enable App Control and AppLocker: directly from the App Protect pane, or through the Machine Group settings. Make sure you have permission to edit and change Machine Groups.
 
-### Option 1: From the App Control Pane
+### Option 1: From the App Protect Pane
 
-Click the **App Control** tab in Central View. On the left you will see your policies (once created), and on the right the Machine Groups configured in AppVentiX.
+Click the **App Protect** tab in the Management Console. On the left, in **Available App Protect Policies**, you will see your policies (once created). On the right, in **AppProtect-enabled machine groups and their assigned policies**, you will see the Machine Groups configured in AppventiX.
 
-Right-click a Machine Group and select **Enable App Control Feature**.
+Right-click a Machine Group and select **Enable AppControl Feature**.
 
-!!! important
-    This only enables App Control for Business, not AppLocker. To enable AppLocker, use Option 2.
+The **Select App Control type** window asks how you want to manage application control for this Machine Group:
 
-![Enable App Control from the App Control pane](app-control-01.png)
+- **Microsoft App Locker**: rules per user group (Active Directory or Entra ID). Standard users are restricted, administrators keep full access. You start from a default policy that allows Microsoft applications and processes, and add your own rules per user group.
+- **Microsoft App Control for Business**: machine-wide policies that Windows enforces in the kernel (Code Integrity). They apply to every user, including administrators, and also to services and drivers. You start from a base policy that allows Microsoft applications and processes, and add your own supplemental policies. This gives strong machine-based protection, but takes a bit more work to implement than AppLocker.
+
+You can change this later in the App Protect settings. Both types can be enabled at the same time, but then you have two sets of policies to manage.
+
+![Enable App Control from the App Protect pane](app-control-01.png)
 
 ### Option 2: From Machine Group Settings
 
-Go to the **Machines & Inventory** tab and click the **Machine Group** button in the toolbar. Select your environment (preferably a test environment) and click **Configure Agent for selected Machine Group**. Under **General settings**, check **Enable App Control management**.
+Go to the **Machines & Inventory** tab and click the **Machine Group** button in the toolbar. Select your environment (preferably a test environment) and click **Configure Agent for selected Machine Group**. Under **General settings**, in the **Enable Features** group, check **Enable App Protect management**. By default the Machine Group operates in Learning Mode, so you can create policies based on the audit events collected centrally.
 
 ![Enable App Control in Machine Group settings](app-control-02.png)
 
 Repeat this step for each Machine Group you want to enable.
 
-In the Machine Group General settings you can also fine-tune the history and event collection settings:
+On the **App Protect** tab, in the **General App Protect settings** group, you can fine-tune the history and event collection settings:
 
-1. By default, 7 days of history are retained. Older data is purged.
-2. The interval to check for new App Control events is 30 minutes (1800 seconds) by default. Only new events triggered since the last retrieval are added to the log.
-3. App Control for Business is enabled by default when you enable the App Control feature.
-4. Enable **signed App Control policies** if you want to sign your policies.
-5. Enable **AppLocker** to add support for AppLocker policies.
+1. **Number of days to retain App Protect block and audit history (days)**: 7 by default. Older data is purged.
+2. **Interval to check for new App Protect block and audit events (seconds)**: 1800 (30 minutes) by default. Only new events triggered since the last retrieval are added to the log.
+3. **Inventory App Protect events**: on by default. When you turn it off, no audit or block events are inventoried and they are not visible in the App Protect Log.
+4. **Enable App Control (machine wide policies)**: App Control for Business policies, a base policy per Machine Group plus the assigned supplemental policies, applied to the whole machine (all users).
+5. **Enable App Locker (user group based rules)**: AppLocker policies. The rules apply to the user groups you select when you assign the policy to the Machine Group.
+6. **Only allow signed App Control policies**: when enabled, the Management Console blocks assigning unsigned App Control policies to this Machine Group. Use this if you sign your policies.
 
-![App Control history and event collection settings](app-control-03.png)
+![App Protect history and event collection settings](app-control-03.png)
 
 If you enable both AppLocker and App Control for Business, a message appears. We recommend choosing only one of the two. Read the message and click **Close**.
 
@@ -62,11 +67,11 @@ After enabling the feature, restart the agent service or the machine to activate
 
 ### Learning Mode and Enforced Mode
 
-When a Machine Group is initially enabled for App Control, it starts in **Learning Mode**. Nothing is blocked, everything is allowed to run, and events are written to the event log so you can build your policies.
+When a Machine Group is initially enabled for App Protect, it starts in **Learning Mode**. Nothing is blocked, everything is allowed to run, and events are written to the event log so you can build your policies.
 
 When you have configured all your policies, switch a Machine Group to **Enforced Mode**. In this mode all applications that are not allowed to run are blocked.
 
-You can switch between Learning Mode and Enforced Mode at any time by right-clicking the Machine Group.
+You can switch between Learning Mode and Enforced Mode at any time by right-clicking the Machine Group and selecting **Enable Learning mode** or **Enable Enforced mode**. For a Machine Group with AppLocker enabled, the menu shows **Enable Learning mode (AppLocker)** and **Enable Enforced mode (AppLocker)**. For App Control for Business, **Edit Base Policy** opens the base policy of the Machine Group.
 
 ![Switch between Learning Mode and Enforced Mode](app-control-04.png)
 
@@ -74,7 +79,7 @@ You can switch between Learning Mode and Enforced Mode at any time by right-clic
 
 ## Understanding the Default Behavior
 
-With the App Control or AppLocker feature enabled, nothing is blocked by default. The agent starts collecting events from the Windows event log and reports them back to Central View for review.
+With App Protect enabled, nothing is blocked by default. The agent starts collecting events from the Windows event log and reports them back to the Management Console for review.
 
 ### Generating Events
 
@@ -82,7 +87,7 @@ Log into a machine as a user and start several applications, open files, and per
 
 ### Speeding Up the Sync
 
-Events are synced automatically in the background. To investigate a specific event in Central View right away, you can trigger a manual sync. On the client, open the Start Menu and select **Refresh Workspace**.
+Events are synced automatically in the background. To investigate a specific event in the Management Console right away, you can trigger a manual sync. On the client, open the Start Menu and select **Refresh Workspace**.
 
 ![Refresh Workspace in the Start Menu](app-control-05.png)
 
@@ -93,11 +98,33 @@ A popup shows the sync progress. Click **Show progress** for more detail.
 !!! note
     This sync happens automatically. The manual method only speeds it up.
 
-### Reviewing Events in Central View
+### Reviewing Events in the Management Console
 
-After some time has passed, open the **App Control Log** in Central View to see the events triggered by your users. Click **Refresh Log** to load the latest data, or use **Select a Time Range** to filter by a specific period. The **Type** column will show you if the rule was detected by App Control for Business or AppLocker.
+After some time has passed, open the **App Protect Log** in the Management Console to see the events triggered by your users. Click **Refresh Log** to load the latest data, or use **Select a Time Range** to filter by a specific period. The **Type** column will show you if the rule was detected by App Control for Business or AppLocker. Use **Show hidden columns** to see more columns, and **Export to PDF** or **Export to Excel** to export the log.
 
-![App Control Log](app-control-07.png)
+![App Protect Log](app-control-07.png)
+
+The log also shows:
+
+- The scripts and installers that App Control stopped through script enforcement.
+- The AppLocker events for packaged apps.
+
+For AppLocker events on a mapped network drive, the log reports the UNC path (`\\server\share\...`) of the file. If the UNC path is unknown, because the user had logged off before the agent collected the event, you get a warning when you create a rule from the event (see [AppLocker path rules and network drives](#applocker-path-rules-and-network-drives)).
+
+### Keeping Known Noise Out of the Log
+
+Use excluded keywords to keep events you cannot solve with a rule out of the log, for example the AMSI provider of an antivirus product that App Control always logs as blocked.
+
+- To exclude from an event, select it in the log and click **Exclude from future logs**. The file name of the event is added as an excluded keyword. If the event has no file name that can be used, add the keyword by hand.
+- To manage the list, click **Manage Exclusions** in the **Exclusions** group of the **App Protect Log** ribbon. In the **App Protect Log Exclusions** window, type a file name or part of a file path in the text box (for example `SentinelAmsi64.dll`) and click **Add Keyword**. The list shows who added each keyword and when. Select a keyword and click **Remove Selected** to remove it.
+
+How exclusions work:
+
+- An event is excluded when the path of the blocked file contains the keyword (not case sensitive). The process that loaded the file is not checked.
+- The list applies to App Control and AppLocker events of all Machine Groups. Agents no longer collect the matching events, and the events are hidden from the log.
+- The Management Console hides the events at once. Agents apply a change after their next refresh cycle and App Control inventory. After you remove a keyword, its events return as far as Windows still has them.
+- A keyword also hides real blocks of matching files, so keep keywords specific.
+- Only users with the Admin role can manage the exclusions.
 
 ---
 
@@ -139,15 +166,18 @@ In practice you will often combine rule types: Publisher rules for mainstream so
 
 ## Creating Policies
 
-Policies can be created in two ways: manually, or from the App Control (learned) logs.
+Policies can be created in two ways: manually, or from the App Protect (learned) logs.
 
 ### Creating Policies Manually
 
-Open the **App Control** tab and click **Create new policy**.
+Open the **App Protect** tab and click **Create new Policy**.
 
 ![Create a policy manually](app-control-09.png)
 
-Choose whether the policy is an App Control for Business or an AppLocker policy.
+Choose whether the policy is an App Control for Business or an AppLocker policy in the **Select Policy Type** window:
+
+- **App Control policy** applies to the whole machine (all users of the machines in the Machine Group).
+- **AppLocker policy** applies to the user groups selected when the policy is assigned to a Machine Group. It is only deployed to Machine Groups with AppLocker enabled in the App Protect settings.
 
 ![App Control or AppLocker](app-control-2.png)
 
@@ -177,7 +207,7 @@ A name is generated based on the rule you created. You can change it if needed.
 
 ### Creating a Policy from the Logs (Learning Mode)
 
-You can also create rules from the logs (learned rules). On the **App Control** tab, click the **App Control Log** button in the toolbar.
+You can also create rules from the logs (learned rules). On the **App Protect** tab, click the **App Protect Log** button in the toolbar.
 
 Select an entry you want to add. In this example "Notepad++" has a publisher named "NOTEPAD++", so a publisher rule can be created from this single entry. Click **Create New Policy from event(s)** in the toolbar, or right-click the selected entry and choose **Create New Policy from event(s)**.
 
@@ -223,18 +253,54 @@ When you are finished adding rules, click **Save Policy**.
 
 ![Save the policy](app-control-22.png)
 
+### Creating Rules from Script and Installer Events
+
+When you create a rule from events that are scripts or installers stopped by script enforcement, the rule type window explains the options:
+
+- A signed script or installer gets a Publisher rule without product, file name or version. It allows everything signed by that publisher, also after the file changes.
+- An unsigned script or installer gets a File Hash rule that allows exactly the current content of the file. Every change of the script, or a new version of the installer, needs a new rule.
+- File name rules do not exist for scripts.
+- Recommended for scripts: sign your scripts with a code signing certificate and allow that publisher in a policy. Inline PowerShell scripts of External Tasks can be signed in the script editor of the Management Console.
+
+A PowerShell script that is not allowed still runs, in Constrained Language mode. Windows Script Host scripts (`.vbs`, `.js`, `.wsf`) are not started.
+
+### AppLocker Rules
+
+For AppLocker policies the rule options differ slightly from App Control for Business:
+
+- The **Select Rule Type** window offers **Publisher (recommended)**, **File hash**, **File path** and **Folder path**.
+- **File path** allows the file at that location, whatever its content. **Folder path** allows everything in the folder of the file and its subfolders. Both are only safe when standard users cannot write to the folder.
+- Packaged apps only support Publisher rules. If an event has no data for the chosen rule type, the rule is created as a publisher, hash or file path rule instead. Check these rules in the policy before you save.
+- For a **Folder path** rule you can check **Any user: replace the user's own folder in the path with \***. Users can write to their own home folder, so a path rule there allows whatever a user saves under that name. A publisher rule is safer.
+- When you add a folder manually, choose what to allow in it under **Allow in this folder:** with **Programs (exe)** and **Scripts (ps1, bat, cmd, vbs, js)**. Only allow scripts in folders standard users cannot write to: in a user-writable folder users could run their own scripts, and PowerShell no longer runs them in Constrained Language mode.
+- With the **Folder Scan** rule type, AppLocker scans a folder and creates publisher rules (hash rules for unsigned files) for all programs, scripts and installers found. You can exclude specific subdirectories.
+
+#### AppLocker path rules and network drives
+
+You can enter a UNC path as the reference path or folder path. AppLocker path rules only match the UNC path (`\\server\share\...`) of a file on a network share, so a rule for a drive letter does not work. If you select a path on a mapped network drive, you are asked whether to use the UNC path of that drive on this computer instead. For events on a mapped network drive whose UNC path is unknown, use a publisher or hash rule, or change the path to the UNC path in the policy.
+
 ---
 
 ## Assign and Activate Policies
 
-Assigning a policy determines where it is applied, for example to **All Machine Groups** or to one or more specific Machine Groups. Select the policies you want to assign and drag them onto a group to make them active there, or drag them onto **All Machine Groups** to activate them everywhere.
+Assigning a policy determines where it is applied, for example to **All Machine Groups** or to one or more specific Machine Groups. Select the policies you want to assign and drag them onto a group to make them active there, or drag them onto **All Machine Groups** to activate them everywhere. To remove an assignment, right-click the policy under the Machine Group and select **Unassign Policy**.
 
 ![Assign and activate policies](app-control-23.gif)
 
 The policies become available immediately and are applied when the agent next checks for updates.
 
 !!! note
-    Applications or processes that are allowed are no longer logged in the App Control log.
+    Applications or processes that are allowed are no longer logged in the App Protect Log.
+
+### AppLocker User Groups
+
+For AppLocker, you select the user groups the rules apply to. Right-click the Machine Group and select **Edit User Groups**. The **AppLocker User Groups** window lists the groups with their type and SID. Use **Add Everyone** and **Remove** to change the list. **Copy** copies the selected (or all) user groups, and **Paste** pastes user groups copied from a publishing task or another assignment.
+
+Entra ID groups only match on Entra ID joined devices where the user signs in with an Entra ID account (the group SIDs are then part of the logon token). On hybrid joined devices with an Active Directory sign-in, use Active Directory groups.
+
+### AppGo Applications
+
+For AppGo packages, one automatically created policy allows all AppGo applications. See [AppGo](../appgo/index.md). A hiding rule for [App Masking](../app-masking/index.md) is created from the console by right-clicking the AppGo package.
 
 ---
 
@@ -248,16 +314,17 @@ In the example below Notepad++ starts because it was allowed and its policy was 
 
 ![Notepad++ allowed and 7-Zip blocked](app-control-25.png)
 
-When an application is blocked, an administrator can review the event in the App Control log and create an allow policy in the same way as a learned event. After the new policy is created, the user can click **Refresh Workspace** and start the application immediately, without needing to log off and back on.
+When an application is blocked, an administrator can review the event in the App Protect Log and create an allow policy in the same way as a learned event. After the new policy is created, the user can click **Refresh Workspace** and start the application immediately, without needing to log off and back on.
 
 ---
 
 ## Policy Management and Best Practices
 
-- Applications or processes that are allowed are no longer logged in the App Control log.
-- Creating policies that allow files or paths on UNC locations is supported only on Windows 11 and Windows Server 2025.
+- Applications or processes that are allowed are no longer logged in the App Protect Log.
+- Creating App Control for Business policies that allow files or paths on UNC locations is supported only on Windows 11 and Windows Server 2025.
 - Publisher policies may not apply to service executables (processes launched by background services). In these cases, use folder path-based allow policies instead.
 - Policies that allow files in user-writable locations (for example, the user profile) require the **Path is writable** checkbox. This option is automatically enabled for profile paths. For other locations, verify that users have write permissions and enable this setting if necessary.
 - Folder path rules (`C:\Program Files\MyApp\*`) apply to all files in the directory.
 - With the **Folder Scan** rule type, you can connect to a remote UNC share to scan a whole folder at once. It extracts publisher information and falls back to file path or hash when files are not signed.
 - Creating policies from events is the easiest and most effective way to manage your App Control implementation.
+- Changes to App Control policies are recorded in the [Audit Trail](../audit-trail/index.md).

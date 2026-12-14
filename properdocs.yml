@@ -1,7 +1,7 @@
-site_name: AppVentiX Documentation
-site_description: Technical documentation for AppVentiX - Modern Workspace Control for Microsoft environments
+site_name: AppventiX Documentation
+site_description: Technical documentation for AppventiX - Modern Workspace Control for Microsoft environments
 site_url: https://docs.appventix.com
-site_author: AppVentiX
+site_author: AppventiX
 
 repo_url: https://github.com/AppVentiX/Docs
 repo_name: AppVentiX/Docs
@@ -59,13 +59,13 @@ extra:
   social:
     - icon: fontawesome/brands/x-twitter
       link: https://x.com/AppVentiX
-      name: AppVentiX on X
+      name: AppventiX on X
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/company/appventix
-      name: AppVentiX on LinkedIn
+      name: AppventiX on LinkedIn
     - icon: fontawesome/brands/youtube
       link: https://www.youtube.com/@appventix
-      name: AppVentiX on YouTube
+      name: AppventiX on YouTube
   homepage: https://appventix.com
   # Hidden sections: reachable by URL only, for a limited group of readers.
   # hooks.py keeps their pages out of search and adds noindex,
@@ -112,11 +112,12 @@ extra:
         - Report findings with an AI: AppEngine/tester-kit.md
 
 # Pages that exist but are not in the navigation. Without this, the build
-# reports them; with it, they are built and reachable by URL only.
+# reports them; with it, they are built and reachable by URL only. Only the
+# AppEngine tab is in `nav:`; its pages get the AppEngine sidebar.
 not_in_nav: |
   /AppEngine/
 
-copyright: Copyright &copy; AppVentiX
+copyright: Copyright &copy; AppventiX
 
 plugins:
   - search:
@@ -137,9 +138,14 @@ plugins:
   - redirects:
       redirect_maps:
         admin-guide/azure-manual-sa-creation/index.md: admin-guide/azure-blob-storage/index.md#manual-setup
-        admin-guide/central-view-advanced/index.md: admin-guide/central-view-settings/index.md#advanced-settings
+        admin-guide/central-view/index.md: admin-guide/management-console/index.md
+        admin-guide/central-view-advanced/index.md: admin-guide/management-console-settings/index.md#advanced-settings
+        admin-guide/central-view-console/index.md: admin-guide/management-console-overview/index.md
+        admin-guide/central-view-inventory/index.md: admin-guide/management-console-inventory/index.md
+        admin-guide/central-view-settings/index.md: admin-guide/management-console-settings/index.md
         admin-guide/firewall-and-communication-ports/index.md: admin-guide/firewall-ports/index.md
         admin-guide/package-management/index.md: admin-guide/app-delivery/index.md
+        quickstart/appventix-central-view-installation.md: quickstart/appventix-management-console-installation.md
 
 validation:
   links:
@@ -175,9 +181,9 @@ nav:
   - Home: index.md
   - Quickstart:
     - quickstart/index.md
-    - 1. Central View Installation: quickstart/appventix-central-view-installation.md
+    - 1. Management Console Installation: quickstart/appventix-management-console-installation.md
     - 2. Create Machine Group(s): quickstart/create-machine-groups.md
-    - 3. Install AppVentiX Agent: quickstart/agent-installation.md
+    - 3. Install AppventiX Agent: quickstart/agent-installation.md
     - 4. Verify the Agent: quickstart/verify-agent.md
     - (Optional) Optimize the Workspace: quickstart/optimization-script.md
   - Admin Guide:
@@ -185,9 +191,9 @@ nav:
     - Architecture:
       - admin-guide/architecture/index.md
       - Technical Architecture: admin-guide/technical-architecture/index.md
-    - AppVentiX Central View:
-      - admin-guide/central-view/index.md
-      - Central View Console: admin-guide/central-view-console/index.md
+    - AppventiX Management Console:
+      - admin-guide/management-console/index.md
+      - Management Console Overview: admin-guide/management-console-overview/index.md
       - Supported Operating Systems: admin-guide/supported-os/index.md
       - Sites: admin-guide/sites/index.md
       - Machine Groups: admin-guide/machine-groups/index.md
@@ -197,7 +203,7 @@ nav:
       - Branding: admin-guide/branding/index.md
       - Azure Blob Storage Configuration: admin-guide/azure-blob-storage/index.md
       - PowerShell Module: admin-guide/powershell-module/index.md
-    - AppVentiX Agent:
+    - AppventiX Agent:
       - admin-guide/agent/index.md
       - Agent Service: admin-guide/agent-service/index.md
       - Agent GUI: admin-guide/agent-gui/index.md
@@ -208,6 +214,12 @@ nav:
       - Manage Content and Publishing Tasks: admin-guide/manage-content/index.md
       - MSIX and MSIX App Attach: admin-guide/msix/index.md
       - MSIX Certificate Management: admin-guide/msix-certificates/index.md
+      - AppGo: admin-guide/appgo/index.md
+      - Create an AppGo Application: admin-guide/appgo-create-application/index.md
+      - Local Installed Apps: admin-guide/local-installed-apps/index.md
+      - Self-service Portal: admin-guide/self-service/index.md
+      - Import from a Store or Catalog: admin-guide/import-wizard/index.md
+      - Convert and Edit Packages: admin-guide/package-editors/index.md
       - Application Overview: admin-guide/application-overview/index.md
       - Reports: admin-guide/application-reports/index.md
       - Deploy, Update and Remove: admin-guide/deploy-update-remove/index.md
@@ -224,7 +236,7 @@ nav:
       - Role Based Access Control (RBAC): admin-guide/rbac/index.md
       - Firewall and Communication Ports: admin-guide/firewall-ports/index.md
       - FSLogix App Masking: admin-guide/app-masking/index.md
-      - App Control (App Control for Business/AppLocker): admin-guide/app-control/index.md
+      - App Protect (App Control and AppLocker): admin-guide/app-control/index.md
       - App Control Signing Certificate: admin-guide/app-control-create-certificate/index.md
       - Audit Trail: admin-guide/audit-trail/index.md
     - Integrations:
@@ -241,8 +253,8 @@ nav:
       - Configuration Store Folder Structure: admin-guide/folder-structure/index.md
       - Share Permissions and Configuration: admin-guide/share-permissions/index.md
       - Service Accounts: admin-guide/service-accounts/index.md
-      - Central View Inventory: admin-guide/central-view-inventory/index.md
-      - Central View (Advanced) settings: admin-guide/central-view-settings/index.md
+      - Management Console Inventory: admin-guide/management-console-inventory/index.md
+      - Management Console (Advanced) settings: admin-guide/management-console-settings/index.md
       - FSLogix and Roaming Profiles: admin-guide/fslogix-profiles/index.md
       - Automated Image Building: admin-guide/automated-image-building/index.md
       - Create (manual) storage account via Terraform (IaC): admin-guide/azure-blob-storage-terraform/index.md
@@ -259,14 +271,19 @@ nav:
       - Organize User Settings in Folders: howto/Organize-user-settings-in-folders.md
       - Manage External Tasks: howto/Manage-external-tasks-with-PowerShell.md
       - Remove User Settings: howto/Remove-user-settings-with-PowerShell.md
+    - MSIX Applications:
+      - Install the Windows App SDK Runtime: howto/Install-the-Windows-App-SDK-runtime.md
   - PowerShell Module:
     - powershell-module/index.md
     # Command reference nav is generated from the 'category' front matter of each
     # command page (scripts/gen_nav.py -> literate-nav). Do not hand-edit; run
     # scripts/Build-CommandReference.ps1 to regenerate the pages.
     - Command Reference: powershell-module/commands/
+  - AppEngine: AppEngine/index.md
   - Release Notes:
     - release-notes/index.md
+    - AppventiX 6.0:
+      - "6.0.12": release-notes/appventix-6-0-12.md
     - AppVentiX 5.4:
       - "5.4.32": release-notes/appventix-5-4-32.md
     - AppVentiX 5.3:

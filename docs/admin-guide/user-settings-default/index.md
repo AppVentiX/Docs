@@ -1,18 +1,18 @@
 # Default User settings
 
-AppVentiX offers a set of ready-made User Settings, built and maintained by the AppVentiX team, that you can import straight into your environment. They cover the workspace fine-tuning most deployments apply anyway: hiding Start menu and Control Panel items, cleaning up the desktop, disabling Copilot and cloud content, and locking the session automatically. Importing them saves building each policy by hand and gives you a working baseline for a single session or multi-session environment.
+AppventiX offers a set of ready-made User Settings, built and maintained by the AppventiX team, that you can import straight into your environment. They cover the workspace fine-tuning most deployments apply anyway: hiding Start menu and Control Panel items, cleaning up the desktop, disabling Copilot and cloud content, and locking the session automatically. Importing them saves building each policy by hand and gives you a working baseline for a single session or multi-session environment.
 
 Every template is a User Setting of the Group Policy type. Once imported it becomes a normal item in your **Available User Settings** list, so you can inspect it, adjust it, scope it with [filters](../user-settings-filters/index.md) and assign it to user groups exactly like a setting you created yourself. Nothing reaches a user until you assign it.
 
 ## Importing the default settings
 
-Open the **User Settings** tab and click **Import from AppVentiX Store** in the **Import** group.
+Open the **User Settings** tab and click **Import from AppventiX Store** in the **Import** group.
 
 ![alt text](user-settings-default-01.png)
 
-The **Import Default User Settings from AppVentiX** window lists what is available, with a description, the type and a version per template. Select the templates you want and click **Import selected user settings**.
+The **Import Default User Settings from AppventiX** window lists what is available, with a description, the type and a version per template. Select the templates you want and click **Import selected user settings**.
 
-![Import Default User Settings from AppVentiX](user-settings-default-02.png)
+![Import Default User Settings from AppventiX](user-settings-default-02.png)
 
 ## What is available
 

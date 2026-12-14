@@ -1,6 +1,6 @@
 # HowTo: Create Common User Settings with PowerShell
 
-This guide shows common User Settings created with the AppVentiX PowerShell module: drive mappings, printer mappings, environment variables, registry settings, files and folders, and global User State Roaming rules. Each example is a typical real-world requirement, from creating the setting to assigning it.
+This guide shows common User Settings created with the AppventiX PowerShell module: drive mappings, printer mappings, environment variables, registry settings, files and folders, and global User State Roaming rules. Each example is a typical real-world requirement, from creating the setting to assigning it.
 
 ## Overview
 
@@ -11,6 +11,7 @@ This guide shows common User Settings created with the AppVentiX PowerShell modu
 | Environment Variables | `New-AppVentiXEnvironmentVariableUserSetting` |
 | Registry Settings | `New-AppVentiXRegistryUserSetting` |
 | Files and Folders | `New-AppVentiXFilesAndFoldersUserSetting` |
+| Shortcuts | `New-AppVentiXShortcutUserSetting`, see [Create Managed Shortcuts with PowerShell](Create-managed-shortcuts-with-PowerShell.md) |
 | External Tasks | `New-AppVentiXExternalTasksUserSetting`, see [Manage External Tasks with PowerShell](Manage-external-tasks-with-PowerShell.md) |
 | Global User State Roaming | `New-AppVentiXGlobalUserSetting` |
 | Assign to a user group | `Set-AppVentiXUserSettingsAssignment` |
@@ -23,9 +24,9 @@ Every `New-AppVentiX*UserSetting` command returns an object with the `Id` of the
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1117.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1117.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 - User Settings enabled in the [Agent Settings](../admin-guide/agent-settings/index.md) of the machine groups
 
 ```powershell
@@ -42,10 +43,10 @@ Set-AppVentiXSite -Name 'Test'
 |-----------|---------|---------|
 | `-MachineGroupFriendlyName` | All machine groups | Apply the setting only on machines in these machine groups. |
 | `-ProcessAtLogin` | `$true` | Apply at login. |
-| `-ProcessAtRefresh` | `$true` | Also apply when the user refreshes the workspace. Central View enables only login for new settings. |
+| `-ProcessAtRefresh` | `$true` | Also apply when the user refreshes the workspace. The Management Console enables only login for new settings. |
 | `-ProcessAtReconnectAndUnlock` | `$false` | Also apply when the user reconnects or unlocks the session. |
-| `-ExecutionOrder` | `100` | Lower numbers run first. Same default as Central View. |
-| `-Description` | empty | Free text shown in Central View. |
+| `-ExecutionOrder` | `100` | Lower numbers run first. Same default as the Management Console. |
+| `-Description` | empty | Free text shown in the Management Console. |
 
 !!! warning
     Check machine group names with `Get-AppVentiXMachineGroup | Select-Object FriendlyName` before you use `-MachineGroupFriendlyName`. A name that does not exist is skipped without a warning. When none of the names exist, the setting has no machine group and is not applied anywhere.
@@ -54,7 +55,7 @@ Set-AppVentiXSite -Name 'Test'
 
 When you create several settings with the same options, put those options in a hashtable once and pass it to each command with `@` ([splatting](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_splatting)). You can combine a splatted hashtable with normal parameters.
 
-**Scenario:** all settings for developers should only apply on the **Developer Desktops** machine group, only at login (like Central View), and run after the settings with the default Execution Order (100):
+**Scenario:** all settings for developers should only apply on the **Developer Desktops** machine group, only at login (like the Management Console), and run after the settings with the default Execution Order (100):
 
 ```powershell
 $developerDefaults = @{
@@ -176,7 +177,7 @@ Each entry needs a `RootKey` (`HKCU` or `HKLM`) and a `KeyPath`. Optional are `V
 `Action` is `Set` (default) to create or change a value, or `Remove` to delete it. With `Remove` and no `ValueName` the whole key is removed.
 
 !!! note
-    Central View also supports REG_QWORD. Create those entries in Central View.
+    The Management Console also supports REG_QWORD. Create those entries in the Management Console.
 
 ### Show file extensions in File Explorer
 
@@ -208,7 +209,7 @@ A Files and Folders User Setting copies or deletes one or more files or folders.
 
 | Action | Keys |
 |--------|------|
-| `Copy` | `SourcePath` and `DestinationPath` (file or folder). Optional `AlwaysOverwrite` and `OnlyNewer`, the **Overwrite** and **Only Newer** options in Central View. By default only `OnlyNewer` is set. |
+| `Copy` | `SourcePath` and `DestinationPath` (file or folder). Optional `AlwaysOverwrite` and `OnlyNewer`, the **Overwrite** and **Only Newer** options in the Management Console. By default only `OnlyNewer` is set. |
 | `Delete` | `Path`, the file or folder to delete. |
 
 Use `-RunOnce $true` to run the operations only once per user. As a best practice, keep Copy and Delete actions in separate User Settings.
@@ -285,7 +286,7 @@ New-AppVentiXGlobalUserSetting -Type UserStateRoaming -Settings @{
 | External Tasks | `ExternalTasks` |
 | Files and Folders | `ManageFiles` |
 
-The domain is added to the group name when you leave it out. Entra ID groups can be assigned in Central View. A setting that is linked to a shortcut as prelaunch or postlaunch setting cannot be assigned to user groups.
+The domain is added to the group name when you leave it out. Entra ID groups can be assigned in the Management Console. A setting that is linked to a shortcut as prelaunch or postlaunch setting cannot be assigned to user groups.
 
 ## Combine settings with Execution Order
 

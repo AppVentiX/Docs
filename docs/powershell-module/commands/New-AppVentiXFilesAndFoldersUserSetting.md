@@ -16,7 +16,7 @@ title: New-AppVentiXFilesAndFoldersUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX Files and Folders UserSetting to copy or delete files and folders.
+Creates an AppventiX Files and Folders UserSetting to copy or delete files and folders.
 
 ## SYNTAX
 
@@ -36,8 +36,8 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file of type ManageFiles ("Files and Folders" in
-AppVentiX Central View) with one or more file operations.
+Builds and saves an AppventiX UserSetting XML file of type ManageFiles ("Files and Folders" in
+AppventiX Management Console) with one or more file operations.
 Each operation copies a file or folder,
 or deletes a file or folder.
 Operations are written in the given order.
@@ -67,7 +67,7 @@ New-AppVentiXFilesAndFoldersUserSetting -FriendlyName "Default signature" -RunOn
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -134,7 +134,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -159,7 +159,7 @@ Array of hashtables describing the file operations.
 Each entry must contain an Action: Copy or Delete.
 Copy: SourcePath and DestinationPath (file or folder).
 Optional keys, the Overwrite and Only Newer
-options in Central View: AlwaysOverwrite (bool, defaults to $false) and OnlyNewer (bool, defaults to
+options in the Management Console: AlwaysOverwrite (bool, defaults to $false) and OnlyNewer (bool, defaults to
 the opposite of AlwaysOverwrite).
 Delete: Path, the file or folder to delete (DestinationPath is accepted as well).
 
@@ -182,7 +182,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

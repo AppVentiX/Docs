@@ -1,16 +1,16 @@
 ﻿# Create (your first) Machine Group(s)
 
-Machine Groups are an important part of the AppVentiX environment. They scope your deployment: each group maps to an AD OU, AD Group, or Azure AD tenant and controls which packages are delivered, which content stores are used, and which agent settings apply.
+Machine Groups are an important part of the AppventiX environment. They scope your deployment: each group maps to an AD OU, AD Group, or Azure AD tenant and controls which packages are delivered, which content stores are used, and which agent settings apply.
 
 Create your first Machine Group by clicking the **Create Machine Group** button.
 
-![AppVentiX welcome screen with Create Machine Group button](images/create-machine-groups/create-machine-groups-01.png)
+![AppventiX welcome screen with Create Machine Group button](images/create-machine-groups/create-machine-groups-01.png)
 
 ---
 
 ## Configure Agent Settings
 
-First you need to configure the Agent settings. These settings tell the agent which AppVentiX features to enable on the target machines. You have two options:
+First you need to configure the Agent settings. These settings tell the agent which AppventiX features to enable on the target machines. You have two options:
 
 | Option | Description |
 |---|---|
@@ -38,7 +38,7 @@ Select the Machine Group you want to copy from and choose what to include:
 
 | Option | Description |
 |---|---|
-| Copy agent settings | Copies the agent feature configuration (which AppVentiX features are enabled) from the selected Machine Group. |
+| Copy agent settings | Copies the agent feature configuration (which AppventiX features are enabled) from the selected Machine Group. |
 | Copy content store(s) | Copies the content store locations from the selected Machine Group, so the new group uses the same package sources. |
 
 Click **Click here to copy** to apply the selected settings.
@@ -51,7 +51,7 @@ Click **Click here to copy** to apply the selected settings.
 
 ## Machine Group Details
 
-Select what the Machine Group is based on. AppVentiX supports three types:
+Select what the Machine Group is based on. AppventiX supports three types:
 
 ![Add new Machine Group - type selection](images/create-machine-groups/create-machine-groups-02.png)
 
@@ -71,7 +71,7 @@ The AD group must contain the computer accounts of the machines you want to assi
 
 ![AD Group members showing computer accounts](images/create-machine-groups/create-machine-groups-04.png)
 
-Enter a **Friendly Name** to identify this Machine Group in Central View. Choose something descriptive, like "RDS Production" or "VDI Test".
+Enter a **Friendly Name** to identify this Machine Group in the Management Console. Choose something descriptive, like "RDS Production" or "VDI Test".
 
 ![Machine Group details with AD Group and Friendly Name](images/create-machine-groups/create-machine-groups-05.png)
 
@@ -88,7 +88,7 @@ Click **Done** when finished.
 
 ![Select OU dialog](images/create-machine-groups/create-machine-groups-06.png)
 
-Enter a **Friendly Name** to identify this Machine Group in Central View.
+Enter a **Friendly Name** to identify this Machine Group in the Management Console.
 
 ![Machine Group details with OU and Friendly Name](images/create-machine-groups/create-machine-groups-07.png)
 
@@ -103,7 +103,7 @@ With the **Entra ID** option you target machines registered in your Entra ID ten
 | **Include all machines** | Targets every machine registered in the Entra ID tenant. Use this when you want to manage all cloud-joined machines. |
 | **Dynamic name filter** | Targets machines whose name matches a pattern. For example, machines named `LAB-T-001`, `LAB-T-002`, etc. can be targeted with the filter `LAB-T*`. This is useful when you use naming conventions to distinguish machine types. |
 
-Enter a **Friendly Name** to identify this Machine Group in Central View.
+Enter a **Friendly Name** to identify this Machine Group in the Management Console.
 
 ![Machine Group details with Entra ID and name filter](images/create-machine-groups/create-machine-groups-08.png)
 
@@ -165,7 +165,7 @@ After selecting a content store location, you can configure two additional optio
 | Option | Description |
 |---|---|
 | **Enable Pre-cache** | When enabled, the agent will automatically pre-load packages from this store when the machine starts or when the refresh cycle runs. This is particularly useful for large packages or packages that are used frequently, as it ensures they are ready before the user needs them. When pre-cache is disabled, packages are delivered on the fly the moment a user needs them - a fully dynamic delivery model. |
-| **Skip Application Inventory** | When enabled, packages from this content store will not appear in the Central View application overview. This can be useful when you have multiple content stores and want to keep the overview focused on a specific set of packages. |
+| **Skip Application Inventory** | When enabled, packages from this content store will not appear in the Management Console application overview. This can be useful when you have multiple content stores and want to keep the overview focused on a specific set of packages. |
 
 ![Content store options - Enable Pre-cache and Skip Application Inventory](images/create-machine-groups/create-machine-groups-14.png)
 

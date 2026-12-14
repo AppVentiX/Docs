@@ -1,22 +1,22 @@
-# AppVentiX Technical Documentation
+# AppventiX Technical Documentation
 
-AppVentiX. One platform for application delivery and workspace control across your Microsoft environment. Continue using App-V, adopt MSIX at your own pace, and replace legacy workspace tools with a simpler, more secure approach.
+AppventiX. One platform for application delivery and workspace control across your Microsoft environment. Continue using App-V, adopt MSIX at your own pace, deliver classic applications with [AppGo](admin-guide/appgo/index.md), install MSI and EXE installers with [Local Installed Apps](admin-guide/local-installed-apps/index.md), and replace legacy workspace tools with a simpler, more secure approach.
 
-This site covers the technical documentation for AppVentiX.
+This site covers the technical documentation for AppventiX.
 
 ---
 
 ## Quickstart
 
-Get AppVentiX up and running in about 10 minutes. This guide covers installing Central View, setting up the configuration store, installing the agent, and verifying your deployment - whether you are targeting physical machines, persistent VDI, or non-persistent single or multi session environments.
+Get AppventiX up and running in about 10 minutes. This guide covers installing the Management Console, setting up the configuration store, installing the agent, and verifying your deployment - whether you are targeting physical machines, persistent VDI, or non-persistent single or multi session environments.
 
-[Get started with the AppVentiX deployment](quickstart/index.md)
+[Get started with the AppventiX deployment](quickstart/index.md)
 
 ---
 
 ## Admin Guide
 
-Full administrator documentation for installing, configuring, and managing AppVentiX components.
+Full administrator documentation for installing, configuring, and managing AppventiX components.
 
 [Administrator Guide](admin-guide/index.md)
 
@@ -24,7 +24,7 @@ Full administrator documentation for installing, configuring, and managing AppVe
 
 ## HowTo Guides
 
-Step-by-step guides for common AppVentiX tasks and scenarios.
+Step-by-step guides for common AppventiX tasks and scenarios.
 
 [HowTo Guides](howto/index.md)
 
@@ -32,7 +32,7 @@ Step-by-step guides for common AppVentiX tasks and scenarios.
 
 ## PowerShell Module
 
-The AppVentiX PowerShell module provides command-line tooling for managing packages and user settings, and integrating AppVentiX into automated workflows.
+The AppventiX PowerShell module provides command-line tooling for managing packages and user settings, and integrating AppventiX into automated workflows.
 
 [Get started with the PowerShell module](powershell-module/index.md)
 
@@ -40,8 +40,8 @@ The AppVentiX PowerShell module provides command-line tooling for managing packa
 
 ## Support
 
-For questions, issues, or feature requests, please contact [AppVentiX Support](https://support.appventix.com/).
+For questions, issues, or feature requests, please contact [AppventiX Support](https://support.appventix.com/).
 
 ---
 
-*Copyright (c) AppVentiX*
+*Copyright (c) AppventiX*

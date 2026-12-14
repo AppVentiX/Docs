@@ -40,7 +40,7 @@ This cmdlet has the following aliases,
 
 Processes Ivanti Workspace Control XML building block file(s) and extracts the global user
 preference profiles ("Zero Profiles"), converting each enabled profile's capture settings
-(folder, file and registry rules) into AppVentiX User State Roaming capture rules.
+(folder, file and registry rules) into AppventiX User State Roaming capture rules.
 Supports
 both a single XML file and a directory containing multiple XML files.
 
@@ -84,7 +84,7 @@ HelpMessage: ''
 ### -ExportFor
 
 Target system for export.
-Valid value: AppVentiX.
+Valid value: AppventiX.
 
 ```yaml
 Type: System.String

@@ -16,7 +16,7 @@ title: Get-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Retrieves the publishing tasks from the AppVentiX configuration share.
+Retrieves the publishing tasks from the AppventiX configuration share.
 
 ## SYNTAX
 
@@ -53,8 +53,8 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Get-AppVentiXPublishingTask function retrieves the publishing tasks from the specified AppVentiX configuration share.
-It checks if AppVentiX is licensed and if the publishing tasks file exists.
+The Get-AppVentiXPublishingTask function retrieves the publishing tasks from the specified AppventiX configuration share.
+It checks if AppventiX is licensed and if the publishing tasks file exists.
 If successful, it returns the publishing tasks as an output.
 
 ## EXAMPLES
@@ -62,22 +62,22 @@ If successful, it returns the publishing tasks as an output.
 ### EXAMPLE 1
 
 Get-AppVentiXPublishingTask
-Retrieves the (User) publishing tasks from the default AppVentiX configuration share.
+Retrieves the (User) publishing tasks from the default AppventiX configuration share.
 
 ### EXAMPLE 2
 
 Get-AppVentiXPublishingTask -ConfigShare "\\fileserver.domain.local\config"
-Retrieves the (User) publishing tasks from the specified AppVentiX configuration share "\\fileserver.domain.local\config".
+Retrieves the (User) publishing tasks from the specified AppventiX configuration share "\\fileserver.domain.local\config".
 
 ### EXAMPLE 3
 
 Get-AppVentiXPublishingTask -All
-Retrieves both the global and user publishing tasks from the default AppVentiX configuration share.
+Retrieves both the global and user publishing tasks from the default AppventiX configuration share.
 
 ### EXAMPLE 4
 
 Get-AppVentiXPublishingTask -MachineGroupFriendlyName "MyMachineGroup"
-Retrieves user publishing tasks that are configured for the "MyMachineGroup" Machine Group from the default AppVentiX configuration share.
+Retrieves user publishing tasks that are configured for the "MyMachineGroup" Machine Group from the default AppventiX configuration share.
 
 ## PARAMETERS
 
@@ -104,9 +104,9 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

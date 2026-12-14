@@ -1,6 +1,6 @@
 # HowTo: Create Managed Shortcuts with PowerShell
 
-This guide shows how to create native Start menu shortcuts (Shortcuts User Settings) with the AppVentiX PowerShell module, including the icon, file type associations and User State Roaming. It uses Microsoft Edge and Notepad++ as examples.
+This guide shows how to create native Start menu shortcuts (Shortcuts User Settings) with the AppventiX PowerShell module, including the icon, file type associations and User State Roaming. It uses Microsoft Edge and Notepad++ as examples.
 
 ## Overview
 
@@ -17,9 +17,9 @@ A Shortcuts User Setting can hold one or more shortcuts (entries). For each entr
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1117.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1117.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 - The application installed on the machine where you run the commands, if you want to take the icon from its executable
 
 ```powershell
@@ -63,7 +63,7 @@ Set-AppVentiXUserSettingFolder -FolderName 'Applications\Browsers' -Id $edge.Id
 
 About the icon:
 
-- `-IconFile` accepts an `.exe` or `.dll`, as well as `.png` and `.ico` files. For an executable, the icon is taken from the file at each size AppVentiX stores (16, 32, 48 and 256 pixels), so it stays sharp in the Start menu and in Central View.
+- `-IconFile` accepts an `.exe` or `.dll`, as well as `.png` and `.ico` files. For an executable, the icon is taken from the file at each size AppventiX stores (16, 32, 48 and 256 pixels), so it stays sharp in the Start menu and in the Management Console.
 - The icon is read on the machine where you run the command. The path only needs to exist there.
 - Without `-IconFile` the shortcut is created without an icon and a warning is shown.
 
@@ -76,12 +76,12 @@ About file type associations:
 - `-EnforceFileTypeAssociations` (default `$true`) reapplies the default program at every logon and refresh. This overrides a choice the user made under **Open with**. Use `-EnforceFileTypeAssociations $false` to set the default once and let users change it.
 
 !!! warning "Protected file types"
-    On Windows 10 and Windows 11, the User Choice Protection Driver (since February 2024) protects the default program for some file types, for example `.htm`, `.html` and `.pdf`. For those file types the shortcut is registered and offered under **Open with**, but it does not become the default program. Central View shows which of the configured file types are protected on the **File Type Associations** tab of the shortcut.
+    On Windows 10 and Windows 11, the User Choice Protection Driver (since February 2024) protects the default program for some file types, for example `.htm`, `.html` and `.pdf`. For those file types the shortcut is registered and offered under **Open with**, but it does not become the default program. The Management Console shows which of the configured file types are protected on the **File Type Associations** tab of the shortcut.
 
     In this scenario that applies to all three file types: Edge is offered under **Open with**, and the user (or the default associations of the image) decides the default program.
 
 !!! note
-    The file type associations in this guide are part of a native Shortcuts User Setting. Central View can also create file type associations as an MSIX package, see [File Type Association](../admin-guide/user-settings-detailed/index.md#file-type-association).
+    The file type associations in this guide are part of a native Shortcuts User Setting. The Management Console can also create file type associations as an MSIX package, see [File Type Association](../admin-guide/user-settings-detailed/index.md#file-type-association).
 
 ## Example 2: Notepad++ with User State Roaming
 
@@ -125,14 +125,14 @@ Other useful parameters of `New-AppVentiXShortcutUserSetting`:
 |-----------|---------|
 | `-MachineGroupFriendlyName` | Limit the shortcut to one or more machine groups. Defaults to all machine groups. Check the names with `Get-AppVentiXMachineGroup`: a name that does not exist is skipped without a warning. |
 | `-ProcessAtRefresh` | Also apply the setting when the user refreshes the workspace. Defaults to `$true`. |
-| `-ExecutionOrder` | Lower numbers run first. Defaults to `100`, the same as Central View. |
+| `-ExecutionOrder` | Lower numbers run first. Defaults to `100`, the same as the Management Console. |
 
 ## Skip shortcuts when the application is missing
 
 **Scenario:** not every machine has all applications installed, and users should not get shortcuts that do not work. With `-SkipWhenTargetMissing $true` the agent first checks that the executable exists, and does not create the shortcut when it is missing.
 
 !!! note
-    This option requires AppVentiX PowerShell module version 2026.1201.1700 or later.
+    This option requires AppventiX PowerShell module version 2026.1201.1700 or later.
 
 ```powershell
 $sevenZip = New-AppVentiXShortcutUserSetting -FriendlyName '7-Zip' -SkipWhenTargetMissing $true `
@@ -142,7 +142,7 @@ $sevenZip = New-AppVentiXShortcutUserSetting -FriendlyName '7-Zip' -SkipWhenTarg
     )
 ```
 
-The option applies to all shortcuts in the User Setting and is off by default. In Central View it is the check box **Only create a shortcut when its local target exists on the machine** on the **Shortcuts** tab.
+The option applies to all shortcuts in the User Setting and is off by default. In the Management Console it is the check box **Only create a shortcut when its local target exists on the machine** on the **Shortcuts** tab.
 
 Change it for existing shortcuts, with `-WhatIf` first to see which ones will change:
 
@@ -161,11 +161,11 @@ Set-AppVentiXUserSettingsAssignment -Id $edge.Id -ADGroup 'Everyone' -Type Short
 Set-AppVentiXUserSettingsAssignment -Id $npp.Id -ADGroup 'App - Notepad++' -Type Shortcuts
 ```
 
-The domain is added to the group name automatically. Entra ID groups can be assigned in Central View.
+The domain is added to the group name automatically. Entra ID groups can be assigned in the Management Console.
 
 ## Verify
 
-Open Central View and select **User Settings**. The shortcuts are in the folders you chose. Open a shortcut to check the icon on the **Shortcuts** tab, the associations on the **File Type Associations** tab and the rules on the **User State Roaming** tab.
+Open the Management Console and select **User Settings**. The shortcuts are in the folders you chose. Open a shortcut to check the icon on the **Shortcuts** tab, the associations on the **File Type Associations** tab and the rules on the **User State Roaming** tab.
 
 ## Related
 

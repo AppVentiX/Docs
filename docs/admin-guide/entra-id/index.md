@@ -1,14 +1,14 @@
 # Azure AD (Entra ID) Integration
 
-After you have enabled the Entra ID integration in the Central View settings, you have the option to use the AppVentiX Azure application registration or provide your own application registration. This is only used by the agent, not the Central View console. The Central View console uses the account you select to authenticate to Entra ID.
+After you have enabled the Entra ID integration in the Management Console settings, you have the option to use the AppventiX Azure application registration or provide your own application registration. This is only used by the agent, not the Management Console. The Management Console uses the account you select to authenticate to Entra ID.
 
-It is not needed to configure and provide secrets for AppVentiX. A basic application registration is enough for AppVentiX because AppVentiX will not connect to Entra ID by itself but instead uses the access token from the user using MSAL. This makes the solution secure because the secrets do not have to be stored by AppVentiX.
+It is not needed to configure and provide secrets for AppventiX. A basic application registration is enough for AppventiX because AppventiX will not connect to Entra ID by itself but instead uses the access token from the user using MSAL. This makes the solution secure because the secrets do not have to be stored by AppventiX.
 
 Navigate to **Configuration & Activity** and click on the **Settings** menu button.
 
 ![Entra ID integration settings](entra-id-01.png)
 
-For Central View to be able to retrieve user groups and devices from Entra ID, the following Graph permissions need to be assigned to the account you use to log in to Entra ID:
+For the Management Console to be able to retrieve user groups and devices from Entra ID, the following Graph permissions need to be assigned to the account you use to log in to Entra ID:
 
 - `Device.Read.All`
 - `Group.Read.All`
@@ -16,7 +16,7 @@ For Central View to be able to retrieve user groups and devices from Entra ID, t
 
 ---
 
-## Using the AppVentiX Azure Application Registration
+## Using the AppventiX Azure Application Registration
 
 The user will see a consent window after login. The only permissions requested are `user.read` to retrieve the group membership of the user. It is recommended to let an admin perform a consent one time (with the checkbox checked) so users will not see the consent window at all.
 
@@ -26,7 +26,7 @@ The user will see a consent window after login. The only permissions requested a
 
 ## Using Your Own Azure Application Registration
 
-Create a new application registration in the Azure portal and give it a name like "AppVentiX".
+Create a new application registration in the Azure portal and give it a name like "AppventiX".
 
 Choose **This organization only**. You can enter the redirect URLs later; click **Save**.
 
@@ -57,10 +57,10 @@ Now go to the **Overview** menu for the application registration and copy the ap
 
 ![Application and tenant ID](entra-id-06.png)
 
-In the Central View settings window under **Integrations**, uncheck **Use AppVentiX Azure Application Registration**.
+In the Management Console settings window under **Integrations**, uncheck **Use AppventiX Azure Application Registration**.
 Paste the **Tenant ID** value and the **Application ID** values in the following fields:
 
-![Central View settings with app registration](entra-id-07.png)
+![Management Console settings with app registration](entra-id-07.png)
 
 You are now finished. Click **Save**.
 
@@ -72,7 +72,7 @@ There are some advanced Azure AD settings that can be configured. You only need 
 
 ![Advanced Azure AD settings](entra-id-08.png)
 
-- **Disable SSO:** By default, SSO will be used in the Central View console to retrieve machines and user groups. If you do not want to use SSO, you can enable this setting.
+- **Disable SSO:** By default, SSO will be used in the Management Console to retrieve machines and user groups. If you do not want to use SSO, you can enable this setting.
 - **Disable Windows Token Broker integration (WAM):** In newer operating systems (Win10/11) the integrated authentication broker will be used by default. For Azure AD-joined VMs this will work out of the box and normally you do not want to disable this.
 - **Show authentication progress to user:** Normally the authentication and Azure AD group retrieval happens silently in the background. With this option the progress will always be shown to the user. This can be used for testing but is normally not needed.
 - **Enable fall-back method for Azure AD authentication:** Uses older Azure AD integration. Only enable this option when MSAL cannot be used.
@@ -97,17 +97,17 @@ Machines that are only joined to Azure AD can be configured with an Azure file s
 
 ## Logging & Caching
 
-AppVentiX Central View and the AppVentiX Agent store Entra ID logs and cache details in your user profile at `%APPDATA%\AppVentiX`.
+AppventiX Management Console and the AppventiX Agent store Entra ID logs and cache details in your user profile at `%APPDATA%\AppVentiX`.
 
 ![Log and Cache location](entra-id-09.png)
 
-The AppVentiX Agent also writes to its own Windows Event Log channel, "AppVentiX".
+The AppventiX Agent also writes to its own Windows Event Log channel, "AppventiX".
 
-![AppVentiX Eventlog](entra-id-10.png)
+![AppventiX Eventlog](entra-id-10.png)
 
-You can also retrieve this information via the Central View console. Select the machine where you want the eventlog from and click on the Eventlog Inventory button.
+You can also retrieve this information via the Management Console. Select the machine where you want the eventlog from and click on the Eventlog Inventory button.
 
-![View eventlog items from Central View](entra-id-11.png)
+![View eventlog items from the Management Console](entra-id-11.png)
 
 Next, select a timeframe for the event log items.
 

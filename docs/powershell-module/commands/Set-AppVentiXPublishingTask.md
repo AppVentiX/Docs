@@ -16,7 +16,7 @@ title: Set-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Updates the properties of an AppVentiX publishing task.
+Updates the properties of an AppventiX publishing task.
 
 ## SYNTAX
 
@@ -34,7 +34,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Set-AppVentiXPublishingTask function is used to update the properties of an existing AppVentiX publishing task.
+The Set-AppVentiXPublishingTask function is used to update the properties of an existing AppventiX publishing task.
 It allows you to modify the MachineGroupFriendlyname, AD groups, Entra ID groups, and Priority of the task.
 
 Every run also brings the task up to date with the RelativePath element, which holds the
@@ -68,7 +68,7 @@ This example adds the missing relative path to the publishing task with the spec
 
 ### EXAMPLE 4
 
-Set-AppVentiXPublishingTask -Id "12345678-1234-1234-1234-1234567890AB" -ADGroup "DOMAIN.LOCAL\GROUP" -EntraIDGroup "AppVentiX - Apps"
+Set-AppVentiXPublishingTask -Id "12345678-1234-1234-1234-1234567890AB" -ADGroup "DOMAIN.LOCAL\GROUP" -EntraIDGroup "AppventiX - Apps"
 
 This example replaces the groups of the publishing task with an AD group and an Entra ID group.
 
@@ -128,9 +128,9 @@ HelpMessage: ''
 ### -EntraIDGroup
 
 Specifies the display names or object IDs of the Entra ID groups associated with the publishing task, e.g.
-"AppVentiX - Apps".
+"AppventiX - Apps".
 Can be combined with -ADGroup.
-Requires Entra ID integration to be enabled in AppVentiX.
+Requires Entra ID integration to be enabled in AppventiX.
 The groups are looked up in Microsoft Graph, which asks for a device-code sign-in when no cached sign-in is available.
 Use Connect-AppVentiXAzure to sign in beforehand.
 

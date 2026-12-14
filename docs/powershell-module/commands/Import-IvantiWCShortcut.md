@@ -16,7 +16,7 @@ title: Import-IvantiWCShortcut
 
 ## SYNOPSIS
 
-Imports shortcuts from Ivanti Workspace Control XML configuration into AppVentiX.
+Imports shortcuts from Ivanti Workspace Control XML configuration into AppventiX.
 
 ## SYNTAX
 
@@ -34,7 +34,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Extracts shortcut definitions from an Ivanti WC XML file and creates corresponding
-AppVentiX UserSetting XML files.
+AppventiX UserSetting XML files.
 Optionally presents a GUI for selective import.
 Processes Active Directory group assignments and places imported items in the
 'Migrated User Settings' folder.
@@ -45,7 +45,7 @@ Processes Active Directory group assignments and places imported items in the
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml

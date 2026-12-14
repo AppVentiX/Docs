@@ -8,14 +8,14 @@ This guide will describe the manual steps. The steps can also be found as part i
 
 ## Create the client certificate
 
-The agent authenticates to the storage account with a certificate. The Central View wizard and the Terraform deployment generate this certificate for you. When you create the App Registration manually, or when you want to use a certificate from your own PKI, you create it yourself.
+The agent authenticates to the storage account with a certificate. The Management Console wizard and the Terraform deployment generate this certificate for you. When you create the App Registration manually, or when you want to use a certificate from your own PKI, you create it yourself.
 
 You always end up with two files, both based on the same key pair.
 
 | File | Contains | Used for |
 |---|---|---|
 | `.cer` (or `.pem` / `.crt`) | The public certificate only, without private key | Uploaded to the App Registration under **Certificates & secrets** |
-| `.pfx` (PKCS#12) | The private key plus the certificate, password protected | Imported in AppVentiX Central View |
+| `.pfx` (PKCS#12) | The private key plus the certificate, password protected | Imported in AppventiX Management Console |
 
 !!! warning
     Never upload the `.pfx` to Entra ID and never share the private key outside the machines that need it. Store the PFX password in a safe location such as a password manager. Anyone holding the PFX file and its password can authenticate as the agent.
@@ -33,7 +33,7 @@ Any tool can be used, as long as the resulting certificate meets the following r
 - **Key usage:** `digitalSignature` and `keyEncipherment`.
 - **Extended key usage:** Client Authentication (`1.3.6.1.5.5.7.3.2`). Entra ID does not enforce this, but set it anyway so the certificate is scoped to what it is used for.
 - **Private key:** must be exportable at the moment of creation, otherwise the `.pfx` file cannot be created afterwards.
-- **PFX password:** required. AppVentiX Central View asks for it when the certificate is imported.
+- **PFX password:** required. AppventiX Management Console asks for it when the certificate is imported.
 - **Chain:** when the certificate is issued by a CA, upload only the leaf public certificate. Entra ID matches on the thumbprint, not on the chain.
 
 !!! Note
@@ -161,7 +161,7 @@ Click **New registration**
 
 ![New registration](custom-app-registration-04.png)
 
-Give the App Registration a meaningful name (e.g. "AppVentiX").
+Give the App Registration a meaningful name (e.g. "AppventiX").
 **Single tenant only - xxx** is good for most configurations.
 No **Redirect URI** is necessary.
 When finished click **Register**.
@@ -206,7 +206,7 @@ Navigate to **API permissions**.
 
 ![Navigate to API permissions](custom-app-registration-14.png)
 
-Click the **Grant admin consent for AppVentiX Corp** button
+Click the **Grant admin consent for AppventiX Corp** button
 
 ![Grant admin consent](custom-app-registration-15.png)
 
@@ -214,7 +214,7 @@ Click **Yes**.
 
 ![Click Yes](custom-app-registration-16.png)
 
-You are ready for the next steps in AppVentiX.
+You are ready for the next steps in AppventiX.
 
 To continue you need the following details:
 
@@ -242,7 +242,7 @@ Import-Module Microsoft.Graph.Identity.SignIns
 
 ![Install and Import modules](custom-app-registration-17.png)
 
-Set the variables. Adjust the display name, the tenant ID and the path to the `.cer` file to your environment. The redirect URI is a fixed value used by AppVentiX and has to be entered exactly as shown.
+Set the variables. Adjust the display name, the tenant ID and the path to the `.cer` file to your environment. The redirect URI is a fixed value used by AppventiX and has to be entered exactly as shown.
 
 ```powershell
 $appDisplayName  = 'AppVentiX'
@@ -329,7 +329,7 @@ New-MgOauth2PermissionGrant `
 
 ![Grant permissions](custom-app-registration-22.png)
 
-Show the values needed in AppVentiX Central View.
+Show the values needed in AppventiX Management Console.
 
 ```powershell
 [PSCustomObject]@{
@@ -347,7 +347,7 @@ Disconnect when you are done.
 Disconnect-MgGraph
 ```
 
-You are ready for the next steps in AppVentiX.
+You are ready for the next steps in AppventiX.
 
 To continue you need the following details:
 

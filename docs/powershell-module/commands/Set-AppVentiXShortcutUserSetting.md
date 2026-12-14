@@ -16,7 +16,7 @@ title: Set-AppVentiXShortcutUserSetting
 
 ## SYNOPSIS
 
-Changes an AppVentiX Shortcuts UserSetting.
+Changes an AppventiX Shortcuts UserSetting.
 
 ## SYNTAX
 
@@ -56,7 +56,7 @@ Sets the option on all Shortcuts User Settings.
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml

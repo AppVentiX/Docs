@@ -1,8 +1,8 @@
-# Deploy, Update and Remove Applications with AppVentiX
+# Deploy, Update and Remove Applications with AppventiX
 
-With AppVentiX it is easy to deploy and update applications in real-time. It is possible to run multiple versions of an application side by side or replace an application with a new version immediately.
+With AppventiX it is easy to deploy and update applications in real-time. It is possible to run multiple versions of an application side by side or replace an application with a new version immediately.
 
-There are a couple of approaches, and they are largely the same for App-V and MSIX. Try out the different approaches to get familiar with them; you will see results in real-time. Managing applications with AppVentiX puts you back in control and will make you confident about application deployment and updates.
+There are a couple of approaches, and they are largely the same for App-V and MSIX. Try out the different approaches to get familiar with them; you will see results in real-time. Managing applications with AppventiX puts you back in control and will make you confident about application deployment and updates.
 
 ---
 
@@ -57,13 +57,13 @@ There are a couple of approaches, and they are largely the same for App-V and MS
 
 - Remove the publishing task for the package
 - The application will be removed for the users
-- After a while, remove the package from the content store. It will be removed from the cache on the machines by the balance cache mechanism of AppVentiX.
+- After a while, remove the package from the content store. It will be removed from the cache on the machines by the balance cache mechanism of AppventiX.
 
 ### Approach 3: Remove application for all users (hard remove)
 
 - Remove the publishing task for the package
 - The application will no longer be published for users
-- Remove the package from the content store and invoke the refresh cycle. This will prevent the package from being pre-cached and it will be removed from the cache on the machines by the balance cache mechanism of AppVentiX.
+- Remove the package from the content store and invoke the refresh cycle. This will prevent the package from being pre-cached and it will be removed from the cache on the machines by the balance cache mechanism of AppventiX.
 
 ### Approach 4: Remove application using the drain mechanism
 

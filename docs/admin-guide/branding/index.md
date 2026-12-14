@@ -1,8 +1,8 @@
 ﻿# Branding
 
-As of version 5.4, AppVentiX supports branding. Use branding to give the management console and the AppVentiX Agent progress windows your company's own look and feel.
+As of version 5.4, AppventiX supports branding. Use branding to give the management console and the AppventiX Agent progress windows your company's own look and feel.
 
-To configure branding, go to **Configuration & Activity** in the Central View app.
+To configure branding, go to **Configuration & Activity** in the Management Console app.
 
 ![Branding](branding.png)
 
@@ -14,9 +14,9 @@ To change the **Background color**, **Text color**, or **Accent color**, click t
 
 ![Change Colors](branding-2.png)
 
-To revert to the original AppVentiX colors, click **Reset to AppVentiX default**.
+To revert to the original AppventiX colors, click **Reset to AppventiX default**.
 
-![Reset to AppVentiX default](branding-3.png)
+![Reset to AppventiX default](branding-3.png)
 
 When you are done, click **OK** to save and close.
 

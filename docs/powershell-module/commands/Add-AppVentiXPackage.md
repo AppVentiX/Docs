@@ -16,7 +16,7 @@ title: Add-AppVentiXPackage
 
 ## SYNOPSIS
 
-Adds an App-V or MSIX package to an AppVentiX machine group content share.
+Adds an App-V or MSIX package to an AppventiX machine group content share.
 
 ## SYNTAX
 
@@ -33,12 +33,12 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Add-AppVentiXPackage function adds an App-V (.appv) or MSIX (.msix) package to an AppVentiX machine group's content share.
+The Add-AppVentiXPackage function adds an App-V (.appv) or MSIX (.msix) package to an AppventiX machine group's content share.
 It validates the package file, checks licensing, manages machine group associations, and copies the package to the appropriate content share location.
 
 The function performs the following operations:
 - Validates that the package file exists and has a supported extension (.appv or .msix)
-- Verifies that AppVentiX is properly licensed
+- Verifies that AppventiX is properly licensed
 - Retrieves the specified machine group configuration
 - Validates the content share configuration (handles single or multiple content shares)
 - Extracts package metadata from the manifest
@@ -68,7 +68,7 @@ Adds the Office 365 MSIX package to the "All" machine group using the MachineGro
 
 ### -ConfigShare
 
-Specifies the AppVentiX configuration share path.
+Specifies the AppventiX configuration share path.
 By default, uses the configuration share from the module's current session variable.
 This parameter is hidden from normal parameter discovery.
 
