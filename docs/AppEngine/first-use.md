@@ -1,6 +1,6 @@
 # First use
 
-This page takes you from a host without the product to your first package. Do the parts in order. Each step has its text first, then its picture.
+This page takes you from a host without AppEngine to your first package. Do the parts in order. Each step has its text first, then its picture.
 
 The pages for later are linked. You do not need them now.
 
@@ -9,7 +9,7 @@ The pages for later are linked. You do not need them now.
 
 ## 1. Collect what you need
 
-**The host.** This is the computer that runs the product. Select a computer that you can restart. It must not do other important work, because host preparation changes Windows on it.
+**The host.** This is the computer that runs AppEngine. Select a computer that you can restart. It must not do other important work, because host preparation changes Windows on it.
 
 - Windows Pro, Enterprise, Education or Business. Windows Home has no Hyper-V.
 - Virtualization (VT-x or AMD-V) is on in the firmware. No software can turn it on for you. To check it, open **Task Manager > Performance > CPU**: it shows **Virtualization: Enabled**.
@@ -20,9 +20,9 @@ The pages for later are linked. You do not need them now.
 - Internet, for the downloads of the packaging tools, the ADK and 7-Zip.
 - The .NET 10 Runtime (x64) and the ASP.NET Core 10 Runtime (x64). The installer stops without them. See [two runtimes](install.md#before-you-start-two-runtimes).
 
-**The files that you supply.** The product contains no files of Microsoft, so you bring them.
+**The files that you supply.** AppEngine contains no files of Microsoft, so you bring them.
 
-- A Windows 11 25H2 installation ISO. The product installs Windows on the worker from it.
+- A Windows 11 25H2 installation ISO. AppEngine installs Windows on the worker from it.
 - The Features on Demand ISO of Windows 11 25H2. Microsoft calls it Languages and Optional Features. It is the only source of the capture driver, and the worker cannot make packages without that driver.
 - The MSIX Packaging Tool. It is necessary also when you use the built-in engine.
 - The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
@@ -32,9 +32,9 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
 **A second computer with Windows 11.** You install the package there. Do not use the host or a worker: you want to see that the package works on a computer that did not make it.
 
-[Requirements](requirements.md#what-you-supply) says where you get each file. You can start with a different Windows release: see [Which release to start with](requirements.md#which-release-to-start-with).
+[Requirements](requirements.md#what-you-supply) shows where you get each file. You can start with a different Windows release: see [Which release to start with](requirements.md#which-release-to-start-with).
 
-## 2. Install the product
+## 2. Install AppEngine
 
 === "GUI"
 
@@ -56,7 +56,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Working directory
 
-    The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It holds all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. The product needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
+    The page is titled **Working directory**. It says: "For media, workers and packages. The program goes to Program Files." This folder is the **working directory**. It contains all large files: the Windows media, the disks of the workers, the jobs, the logs and your finished packages. AppEngine needs 60 GB there for one worker, and 200 GB is better. The program itself does not go there: it always goes to `C:\Program Files\AppventiX\AppEngine`.
 
     The label above the box is in bold and says: "Working directory. It holds tens of gigabytes, and you cannot change it later:". See [Select the working directory with care](install.md#select-the-working-directory-with-care).
 
@@ -67,7 +67,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Improvement data
 
-    The host can keep records that help AppventiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with codes and durations, and no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them.
+    The host can keep records that help AppventiX to make AppEngine better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with codes and durations, and no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: AppEngine does not send them.
 
     Keep **Off** if you are not sure. You can change it later, on **Settings > Improvement data**. [Improvement data](settings.md#improvement-data) lists each item that a level keeps. Click **Next**.
 
@@ -93,7 +93,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     ### Completed
 
-    The product is installed. Nothing runs on Hyper-V yet: that is part 4. The page has the box **Prepare this host now**. At a first installation, it is ticked.
+    AppEngine is installed. Nothing runs on Hyper-V yet: that is part 4. The page has the box **Prepare this host now**. At a first installation, it is ticked.
 
     1. Leave **Prepare this host now** ticked.
     2. Click **Finish**.
@@ -163,7 +163,7 @@ If the installer stops, see [Install](install.md).
 
 ## 4. Prepare the host
 
-Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of the product. It is a wizard with nine pages. You look at pages 1 to 7 and click **Next**. Nothing changes this computer before page 8, **Apply**, so you can close the wizard before that without a risk. Page 3, **Media**, asks what the product must get. Apply then gets the software and prepares the Windows media too. Page 9, **Result**, tells if this host can build a worker.
+Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a network for the workers, and closes the folders of AppEngine. It is a wizard with nine pages. You look at pages 1 to 7 and click **Next**. Nothing changes this computer before page 8, **Apply**, so you can close the wizard before that without a risk. Page 3, **Media**, asks what AppEngine must get. Apply then gets the software and prepares the Windows media too. Page 9, **Result**, shows if this host can build a worker.
 
 === "GUI"
 
@@ -180,13 +180,13 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The bar at the top shows the nine pages. The top right corner shows, for example, "Step 1 of 9". A tick marks each page behind you. **This host** has its own mark:
 
-    - A blue circular arrow: **Apply the changes** puts right what needs action.
+    - A blue circular arrow: **Apply the changes** repairs what needs action.
     - An orange warning mark: something needs you.
-    - After **Apply the changes**, a tick when nothing is left, or a red cross when a change failed. A blue circular arrow shows that the restart or the sign-in settles the rest.
+    - After **Apply the changes**, a tick when nothing is left, or a red cross when a change failed. A blue circular arrow shows that the rest is done after the restart or the sign-in.
 
     ### Page 1: What this will change
 
-    This page lists all that host preparation can change on this computer. It changes only what is necessary: for example, it leaves Hyper-V as it is when Hyper-V is already on. Read the list, and show it to your security team if they must know. Page 3, **Media**, asks what to get. Apply downloads it, copies the ISO files and prepares them, after the changes to this host. [Prepare the host](prepare-host.md) has the details. Click **Next**.
+    This page lists all that host preparation can change on this computer. It changes only what is necessary: for example, it leaves Hyper-V as it is when Hyper-V is already on. Read the list, and show it to your security team if they must know. On page 3, **Media**, you choose what to get. After the changes to this host, Apply downloads it, copies the ISO files and prepares them. [Prepare the host](prepare-host.md) has the details. Click **Next**.
 
     ![Host preparation, page 1: What this will change](images/fu-prep-1.png)
 
@@ -194,12 +194,12 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     The page shows the folder that you selected in the installer. You cannot change it here. Below it are the folders for the media that you supply:
 
-    - **`_import`** has one folder for each Windows release that the product supports. A release has its own folder because each worker is built from the two ISOs of one release. Apply copies the ISO files of page 3 into the folder of their release.
+    - **`_import`** has one folder for each Windows release that AppEngine supports. A release has its own folder because each worker is built from the two ISOs of one release. Apply copies the ISO files of page 3 into the folder of their release.
     - **`Distro\Tools\MsixPackagingTool`** is for the MSIX Packaging Tool and its licence file. One copy is sufficient for all releases.
 
     The release decides where your packages can run. **Windows 11 25H2**, **24H2** or **22H2** is for packages for Windows 11. **Windows 10 22H2** is for packages that must run on Windows 10 and 11. **Server 2025** is for packages for Windows Server.
 
-    The product also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Distro\Tools` gets one folder for each tool of this host: `WindowsSdk`, `PSF`, `AppGo`, `ArtifactSigning` and `ADK`. [What lives where](install.md#what-lives-where) lists them all.
+    AppEngine also makes folders that it fills itself. `Distro\OS` gets the prepared Windows media. `Workers` gets the disks of the workers. `jobs` gets the files of each job. `Packages` gets your finished packages, and `Logs` gets the logs. `Distro\Tools` gets one folder for each tool of this host: `WindowsSdk`, `PSF`, `AppGo`, `ArtifactSigning` and `ADK`. [What lives where](install.md#what-lives-where) lists them all.
 
     You do not copy files now. Apply puts the software and the ISO files of page 3 into these folders. Click **Next**.
 
@@ -207,34 +207,34 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 3: Media
 
-    This page asks what the product must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software the product does not include** and **Windows releases**.
+    This page asks what AppEngine must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software that AppEngine does not include** and **Windows releases**.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
     <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707). Each tool has its own folder under Distro\Tools: MsixPackagingTool, WindowsSdk, PSF, AppGo, ArtifactSigning, ADK (product CH-1727) -->
 
     ### Tick the software
 
-    Each row is a program that the product does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**, until you tick its download or add its files. The line at the bottom of the window names each program that is left. A program that is on this host already shows its state and has no tick. The ticks start off.
+    Each row is a program that AppEngine does not include. A row shows **Required** or **Optional**, what Apply does, where the program comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**, until you tick its download or add its files. The line at the bottom of the window shows each program that is left. A program that is on this host already shows its state and has no tick. The ticks start off.
 
     | Row | Required | What you do |
     |---|---|---|
     | **MSIX Packaging Tool** | Yes | Tick it. Apply downloads version 1.2024.405.0 and its licence file from Microsoft. Each worker gets this tool, also when your jobs use the built-in engine |
     | **Windows SDK tools (MakeAppx, SignTool, MakeCat)** | Yes | Tick it. Apply gets them from NuGet, and keeps only files signed by Microsoft |
     | **Windows ADK Deployment Tools** | Yes, to prepare ISO files | Tick it. Apply downloads and installs them. Without the tick, Apply leaves the ADK alone |
-    | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Tim Mangan's. Then a package gets the launcher only, with no file redirection. It comes from NuGet, and the product checks the SHA-256 of each file |
+    | **Microsoft's Package Support Framework (PSF)** | Yes | Tick it. **Settings > Jobs** can select it in place of Tim Mangan's. A package then gets the launcher only, with no file redirection. It comes from NuGet, and AppEngine checks the SHA-256 of each file |
     | **Tim Mangan's Package Support Framework (PSF)** | Yes | Tick it. Each MSIX job puts this PSF in its package by default. It comes from GitHub, signed by TMurgent Technologies LLP |
-    | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row tells why |
+    | **AppGo Capture Tool** | No: only for jobs that capture with it | When the AppventiX Management Console is on this host, jobs use its copy, and the row says **Ready**. Else click **Add file…**, and select the file that AppventiX gave you. You can also add it later on **Settings > Media**. When jobs cannot use the console's copy, the row shows why |
     | **Azure Artifact Signing client tools** | No: only for jobs that sign with Azure Artifact Signing | Tick it if you sign with Azure. Apply gets them from NuGet, and keeps them only when each file is signed by Microsoft |
 
-    Each tick is your agreement to that download, under the licence of its publisher. The product records who agreed to each download, and when.
+    Each tick is your agreement to that download, under the licence of its publisher. AppEngine records who agreed to each download, and when.
 
     On a host with no internet, the rows of the Windows SDK tools, both PSFs and the Azure client tools have **Copy link** and **Add file…**. Copy the address, download the file on another computer, and add it here. See [Prepare the host](prepare-host.md).
 
-    **On a host with no internet,** download the two files of the MSIX Packaging Tool on another computer: [Stage media](stage-media.md#1-the-packaging-tool) says where. Then click **Add files…** on its row, and select the package and the licence file. Hold Ctrl and click the second one. Apply copies them. **Remove** takes them off the page.
+    **On a host with no internet,** download the two files of the MSIX Packaging Tool on another computer: [Stage media](stage-media.md#1-the-packaging-tool) shows where. Then click **Add files…** on its row, and select the package and the licence file. Hold Ctrl and click the second one. Apply copies them. **Remove** takes them off the page.
 
     ### The Windows ISO files
 
-    A worker is a Windows computer that the product builds itself. For that it needs two files of the same Windows release. The two files are ISOs. An ISO is one file that holds a full disc.
+    A worker is a Windows computer that AppEngine builds itself. For that it needs two files of the same Windows release. The two files are ISOs. An ISO is one file that contains a full disc.
 
     - **The Windows ISO** installs Windows on the worker.
     - **The Features on Demand ISO** has the driver that records what an installer changes. For Windows 11, Microsoft calls it **Languages and Optional Features**. Windows 11 24H2 and 25H2 use the same one, and Windows Server 2025 uses that one too.
@@ -259,11 +259,11 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     | The page shows | Meaning | Do this |
     |---|---|---|
-    | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line names the edition and the build | Nothing |
+    | The release with **complete** | Its Windows ISO and its Features on Demand ISO are there. The Windows ISO line shows the edition and the build | Nothing |
     | The release with a red **Action needed** and a line that names the missing ISO | One of the two is there | Add the other one, or let it wait. Apply copies the one that is there, and **Settings > Media** shows the other as a next step |
     | **Features on Demand ISO without a release**, with **select a release** | A Features on Demand ISO tells only that it carries the capture driver, not its release | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one. It does this also when it reads the Features on Demand ISO first |
     | **Not known yet**, with **reading** | The page reads the file now | Wait |
-    | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or the product does not build its release | Do what the line says |
+    | **Cannot be used**, with **wrong** | The file is not a Windows ISO or a Features on Demand ISO. Or its build has no capture driver, or AppEngine does not build its release | Do what the line says |
     | The release with **wrong** | Two Windows ISO files of one release | Remove one of them |
 
     **Remove** takes a file off the list. The file stays on the disk.
@@ -276,21 +276,21 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Go on
 
-    **Next** goes on when one release is complete, or when **I add the media later** is ticked. When you run host preparation again, a release that is ready on this host counts too: the page shows it with a check. The bottom bar says what Apply does, or what **Next** waits for. Click **Next**.
+    **Next** goes on when one release is complete, or when **I add the media later** is ticked. When you run host preparation again, a release that is ready on this host counts too: the page shows it with a check. The bottom bar shows what Apply does, or what **Next** waits for. Click **Next**.
 
-    After **Apply the changes** on page 8, this page takes no more changes. To add media after that, use **Settings > Media** in the application, or run host preparation again.
+    After **Apply the changes** on page 8, you cannot change this page. To add media after that, use **Settings > Media** in the application, or run host preparation again.
 
     ### Page 4: The hypervisor
 
-    The hypervisor is the part of Windows that runs virtual machines. The product uses Microsoft Hyper-V. A worker is a virtual machine, and it is connected to an **internal switch**. That is a network inside this computer. A worker can talk to this host on it, but not to your network or the internet. So an installer that runs in a worker cannot reach your network. You can allow internet later: see [Internet for a worker](worker-internet.md).
+    The hypervisor is the part of Windows that runs virtual machines. AppEngine uses Microsoft Hyper-V. A worker is a virtual machine, and it is connected to an **internal switch**. That is a network inside this computer. A worker can talk to this host on it, but not to your network or the internet. So an installer that runs in a worker cannot reach your network. You can allow internet later: see [Internet for a worker](worker-internet.md).
 
-    The page shows the settings of that network. You can type in the fields, but the product uses only the defaults. **Leave each field as it is.**
+    The page shows the settings of that network. You can type in the fields, but AppEngine uses only the defaults. **Leave each field as it is.**
 
     - **Hypervisor:** where the workers run. The only choice is **Microsoft Hyper-V**. Leave this.
     - **Virtual switch:** the name of the internal switch. Workers always use `PkgRobot-Internal`. Leave this. With a different name, host preparation makes a switch that no worker uses.
     - **Host address:** the address of this host on that switch. Workers may connect only to `172.31.7.1`. Leave this.
     - **Host port:** the port that the workers connect to, `8443`. The page does not keep a different value. Leave this.
-    - **Managed name prefix:** the page shows `PKG-`, but the product does not use this value. Leave this. The real prefix is `PKGMGR-`. The product changes only virtual machines with that prefix. **You can change that one** on **Settings > Workers**, before you build the first worker.
+    - **Managed name prefix:** the page shows `PKG-`, but AppEngine does not use this value. Leave this. The real prefix is `PKGMGR-`. AppEngine changes only virtual machines with that prefix. **You can change that one** on **Settings > Workers**, before you build the first worker.
     - **Worker folder:** where the disks of the workers go. They always go to the folder `Workers` in the working directory. Leave this. For a different disk, select a different working directory when you install.
 
     Click **Next**. If **Next** is not available, a field is empty or not valid: put the default back.
@@ -301,15 +301,15 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 5: This host
 
-    The product now checks this computer: Windows, Hyper-V, memory, disk space, folders, certificates and firewall. Each line is one check. The buttons above the list filter it:
+    AppEngine now checks this computer: Windows, Hyper-V, memory, disk space, folders, certificates and firewall. Each line is one check. The buttons above the list filter it:
 
-    - **Needs action:** this stops the product. Something must change.
-    - **Worth knowing:** the product can work, but look at it.
+    - **Needs action:** this stops AppEngine. Something must change.
+    - **Worth knowing:** AppEngine can work, but look at it.
     - **Fine:** nothing to do.
 
     The page opens on **Needs action** when something needs action, and on **All** when nothing does.
 
-    The last column says who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **The restart settles this** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **Step 3, Media, asks about this. Or Settings > Media does it later.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, and needs no action. **Needs you** means that the wizard cannot do it: read the line, it says what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
+    The last column shows who repairs a line. **Fixed when you apply the changes** means that page 8 does it. **This is done after the restart.** means that the line waits for Hyper-V: you do nothing now. On a new host, the PowerShell module, the virtual switch and the host address say this. **You can do this on step 3, Media, or later on Settings > Media.** means that Apply does it when you add the media on page 3. On a new host, the **Media** line and a warning about the ADK say this. Such a line has a blue information mark: it is a next step, and needs no action. **Needs you** means that the wizard cannot do it: read the line, it shows what you do. Repair such lines first. For example, if **Hardware virtualisation** fails, host preparation does not turn on Hyper-V: go back to [part 1](#1-collect-what-you-need).
 
     **NEXT STEPS**, above the tables, lists what comes after host preparation, for example the Windows media. It leaves out what Apply does with the media of page 3. When Apply does all of them, **NEXT STEPS** is not there. It is not a fault, and you do nothing about it now. A filter button does not hide it.
 
@@ -321,7 +321,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 6: Accounts
 
-    The product uses this account to sign in to a worker and to run the capture there. The account is local to the worker: it does not exist on this host or in your domain. The product makes the password when it builds the worker, and keeps it encrypted on this host. Normally, you never need to know or use this account.
+    AppEngine uses this account to sign in to a worker and to run the capture there. The account is local to the worker: it does not exist on this host or in your domain. AppEngine makes the password when it builds the worker, and keeps it encrypted on this host. Normally, you never need to know or use this account.
 
     Leave **Account name** and **Generate it** as they are. A worker that you build in the window always gets the account `pkgbuilder` and a generated password, so a different choice here changes nothing. See [The account of a worker](prepare-host.md#the-account-of-a-worker). Click **Next**.
 
@@ -343,7 +343,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 8: Apply
 
-    The page lists the changes that it makes. The last column says which changes need a restart or a new sign-in. Under the changes, the table **Media** lists what Apply does with the media of page 3. Click **Apply the changes**. This takes some minutes.
+    The page lists the changes that it makes. The last column shows which changes need a restart or a new sign-in. Under the changes, the table **Media** lists what Apply does with the media of page 3. Click **Apply the changes**. This takes some minutes.
 
     <!-- PICTURE fu-prep-8.png: page 8, Apply, before the run, with the table Media. Capture it again with the bar of nine steps -->
 
@@ -379,20 +379,20 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Apply again
 
-    Sign in to Windows. Host preparation opens by itself on page 8. It says "The changes from before the restart are in place. Apply goes on with the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
+    Sign in to Windows. Host preparation opens by itself on page 8. It says "The changes from before the restart are done. Apply checks the media that you chose." Now that Hyper-V is there, it can make the internal switch and its address.
 
     1. The other pages start from their defaults. If you changed an item there, set it again.
     2. Click **Apply the changes** again. It does not start by itself. What is done already is not done again. A release that was copied and prepared before the restart says **Already on this host** at once.
 
-    If the wizard cannot use your media choices, it opens on page 3, **Media**, and tells why. Add the media again there, or later on **Settings > Media**. A file that is not there any more after the restart is named, and its release waits for **Settings > Media**.
+    If the wizard cannot use your media choices, it opens on page 3, **Media**, and shows why. Add the media again there, or later on **Settings > Media**. A file that is not there any more after the restart is named, and its release waits for **Settings > Media**.
 
     ![Host preparation after the restart: Apply goes on with the media that you chose](images/fu-prep-continue-media.png)
 
     ### Apply is done
 
-    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "Some things still need action", read that list: each line says what you do.
+    The table shows what the wizard did. **Done** and **Did not take** count the media rows too. If the page says "You must still do some things", read that list: each line shows what you do.
 
-    **NEXT STEPS** leaves out what the media rows did. A media row that did not work says what to do.
+    **NEXT STEPS** leaves out what the media rows did. A media row that did not work shows what to do.
 
     If the page asks you to sign out, do that after the wizard. If you apply again before the sign-out, the page says "This account is already in Hyper-V Administrators." This is not an error.
 
@@ -400,10 +400,10 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     ### Page 9: Result
 
-    This page is the end of host preparation. One sentence tells if this host can build a worker and run a job:
+    This page is the end of host preparation. One sentence shows if this host can build a worker and run a job:
 
     - "This host can build a worker and run a job." The button is **Open AppEngine**. The bottom bar says "Host preparation is done."
-    - "This host cannot build a worker yet. Do the steps below first." The page names each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done. Some steps remain."
+    - "This host cannot build a worker yet. Do the steps below first." The page shows each step that remains. When a step of the media remains, the button is **Open Settings > Media**. The bottom bar says "Host preparation is done, but some steps remain."
 
     **WHAT IS READY** lists Hyper-V with the accounts and the authority, the MSIX Packaging Tool and the Windows SDK tools. Then it lists the Windows ADK Deployment Tools, the two PSFs, the Windows releases, and the optional programs AppGo Capture Tool and Azure Artifact Signing client tools. An optional program that is not there does not stop the host.
 
@@ -455,7 +455,7 @@ Two settings are necessary for the first package: the Windows SDK tools and a ce
 
 ### Get the Windows SDK tools
 
-A worker makes the package, but this host checks, corrects and signs it. For that, it uses three small tools of the Windows SDK: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you download them once. It downloads them from Microsoft and checks their signature. If this host has no internet, see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
+A worker makes the package, but this host checks, corrects and signs it. For that, it uses three small tools of the Windows SDK: `makeappx`, `signtool` and `makecat`. AppEngine does not contain them, so you download them once. It downloads them from Microsoft and checks their signature. If this host has no internet, see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host).
 
 If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got them, and the tools are there. Go to [Look at the tools](#look-at-the-tools).
 
@@ -474,7 +474,7 @@ If you ticked **Windows SDK tools** on page 3 of host preparation, Apply got the
 
 ### Make a test certificate
 
-Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For this first package, a **test certificate** is sufficient. The product makes it, and it is free. The computer that gets the package must trust it first: you do that in part 9. An AppGo package does not need a certificate.
+Windows installs an MSIX package only when it is signed, and only when the computer trusts the signature. For this first package, a **test certificate** is sufficient. AppEngine makes it, and it is free. The computer that gets the package must trust it first: you do that in part 9. An AppGo package does not need a certificate.
 
 For packages that go to your users, a certificate that their computers already trust is recommended. A test certificate also works: the AppventiX Agent automatically installs the certificates in the `Certificates` folder of the Content Store. See [MSIX certificates](../admin-guide/msix-certificates/index.md).
 
@@ -497,9 +497,9 @@ If you already have a certificate for production, see [Signing](initial-configur
 
 ### Put the files in place
 
-On **Settings > Media**, **Add ISO files…** in the card **Windows releases** copies ISO files into the folder of the selected release. On the row **MSIX Packaging Tool**, **Download** gets the tool from Microsoft, and **Add files…** copies its two files. [The Windows ISO files](#the-windows-iso-files) tells where you get them.
+On **Settings > Media**, **Add ISO files…** in the card **Windows releases** copies ISO files into the folder of the selected release. On the row **MSIX Packaging Tool**, **Download** gets the tool from Microsoft, and **Add files…** copies its two files. [The Windows ISO files](#the-windows-iso-files) shows where you get them.
 
-You can also copy the files yourself, with File Explorer. The folders are closed to other accounts, because the product trusts what is in them.
+You can also copy the files yourself, with File Explorer. The folders are closed to other accounts, because AppEngine trusts what is in them.
 
 1. Use an account that is an administrator of this host. Click **Continue** when Windows asks for permission to a folder.
 2. Copy the two Windows ISOs to `_import\Windows11-25H2` in the working directory.
@@ -509,7 +509,7 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
 ### Scan and prepare
 
-**Scan and prepare…** reads the two ISOs and makes a copy of each that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, the product takes only the capture driver. Your own ISOs do not change. You do this one time for each release.
+**Scan and prepare…** reads the two ISOs and makes a copy of each that a worker build can use. The copy of the Windows ISO starts without a key press, because nobody sits at the worker. From the Features on Demand ISO, AppEngine takes only the capture driver. Your own ISOs do not change. You do this one time for each release.
 
 === "GUI"
 
@@ -522,7 +522,7 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
     ### Wait
 
-    Each ISO takes some minutes. A moving bar and a line in the card show what the product does. You can use the other tabs, but do not close the application.
+    Each ISO takes some minutes. A moving bar and a line in the card show what AppEngine does. You can use the other tabs, but do not close the application.
 
 === "CLI"
 
@@ -536,7 +536,7 @@ You can also copy the files yourself, with File Explorer. The folders are closed
 
 ## 7. Build the first worker
 
-A worker is a virtual machine with a clean Windows. The product installs an application on it, records what the installer changes, and makes the package from that. After each job, the product puts the worker back to its clean state, so one application never sees another.
+A worker is a virtual machine with a clean Windows. AppEngine installs an application on it, records what the installer changes, and makes the package from that. After each job, AppEngine puts the worker back to its clean state, so one application never sees another.
 
 You build a worker one time. Later you only update it: see [Keep images current](maintain-images.md).
 
@@ -550,12 +550,12 @@ You build a worker one time. Later you only update it: see [Keep images current]
 
     ### Fill it in
 
-    Most fields are correct already. **Windows activation** is the one that you decide. **KMS server** activates Windows on the worker against the KMS server of your organization. The worker is not on your network, so the product sends the request through this host. **Not activated** leaves Windows without activation, and it shows notifications. The worker can still make packages. With both, you need a Windows licence for the worker. See [Windows activation](build-image.md#windows-activation).
+    Most fields are correct already. **Windows activation** is the one that you decide. **KMS server** activates Windows on the worker against the KMS server of your organization. The worker is not on your network, so AppEngine sends the request through this host. **Not activated** leaves Windows without activation, and it shows notifications. The worker can still make packages. With both, you need a Windows licence for the worker. See [Windows activation](build-image.md#windows-activation).
 
     1. **Windows release:** keep `Windows11-25H2`.
     2. **Edition:** keep the default.
     3. **Machine name:** the window suggests a name. For this guide, replace the part after `PKGMGR-` with `001`.
-    4. **Address:** leave it empty. The product selects a free address.
+    4. **Address:** leave it empty. AppEngine selects a free address.
     5. **Windows activation:** click **KMS server** and type the name of your server. Without a KMS server, click **Not activated** and tick the confirmation.
     6. **Prerequisites:** leave **None**.
     7. Click **Build image**.
@@ -564,7 +564,7 @@ You build a worker one time. Later you only update it: see [Keep images current]
 
     ### Wait for the build
 
-    A build takes 30 to 60 minutes. The product makes the virtual machine and installs Windows on it. This is the longest part. Then it installs the packaging tool and its agent, and turns off what disturbs a capture. At the end, it makes some empty captures, to learn what Windows changes by itself. It saves this clean state and turns the worker off.
+    A build takes 30 to 60 minutes. AppEngine makes the virtual machine and installs Windows on it. This is the longest part. Then it installs the packaging tool and its agent, and turns off what disturbs a capture. At the end, it makes some empty captures, to learn what Windows changes by itself. It saves this clean state and turns the worker off.
 
     A bar shows the steps. Step 4 shows **Skipped**: this is correct, it is only for an update. You can close this window, but do not close the application. [The steps of a build](build-image.md#the-steps-of-a-build) describes each step.
 
@@ -590,7 +590,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     ### Find 7-Zip
 
-    WinGet is the public catalogue of applications of Microsoft. The product searches it, downloads the installer and checks that the file is the one from the catalogue. If you have an MSI, you can click **Select file…** instead.
+    WinGet is the public catalogue of applications of Microsoft. AppEngine searches it, downloads the installer and checks that the file is the one from the catalogue. If you have an MSI, you can click **Select file…** instead.
 
     1. Click the **Build** tab.
     2. Click **From WinGet…**.
@@ -602,9 +602,9 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     ### Check the first column
 
-    The product reads the installer and fills in the fields. **Name** and **Publisher** are what Windows shows. From them, the product makes the **identity** of the package. Windows uses the identity to see that a later package is an update, so it must not change.
+    AppEngine reads the installer and fills in the fields. **Name** and **Publisher** are what Windows shows. From them, AppEngine makes the **identity** of the package. Windows uses the identity to see that a later package is an update, so it must not change.
 
-    If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If the product says that the installer is not signed, decide if you trust it.
+    If there is a warning under **Name**, remove the version from the name, for example `7-Zip`. Keep the other fields. If AppEngine says that the installer is not signed, decide if you trust it.
 
     ![Column 1 of the Build screen with the MSI of 7-Zip, after Select file. There is a warning under Name](images/fu-build-installer.png)
 
@@ -618,7 +618,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     ### Build
 
-    Now the product does the work. It starts the worker and runs the installer there. It records what the installer changes: files, registry and shortcuts. This is the **capture**. On this host, it makes the package from the capture and signs it. Then it puts the worker back to its clean state, installs the package and starts the application. This is the **smoke test**: the job is **Built** only if the application starts and continues to run. See [What the job does](convert.md#what-the-job-does).
+    Now AppEngine does the work. It starts the worker and runs the installer there. It records what the installer changes: files, registry and shortcuts. This is the **capture**. On this host, it makes the package from the capture and signs it. Then it puts the worker back to its clean state, installs the package and starts the application. This is the **smoke test**: the job is **Built** only if the application starts and continues to run. See [What the job does](convert.md#what-the-job-does).
 
     1. Look at **BEFORE THE JOB STARTS**. A red mark is a reason why you cannot build. An orange mark is a note.
     2. Click **Build**.
@@ -637,7 +637,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
 **How you know that it worked:** the job shows **Built** on the **Jobs** screen. **Open package folder** opens File Explorer with your `.msix` file selected.
 
-If the job fails, the **Jobs** screen says why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, this package is one of your five packages: see [Licence](index.md#licence).
+If the job fails, the **Jobs** screen shows why and what to try. See [Running a job](troubleshooting.md#running-a-job). Without a licence, this package is one of your five packages: see [Licence](index.md#licence).
 
 ## 9. Install the package on a test machine
 

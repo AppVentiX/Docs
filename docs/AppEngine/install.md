@@ -29,7 +29,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
 
     **The last page.** At a first installation, the box **Prepare this host now** is ticked. At an upgrade, it is not ticked. A repair or a removal does not show it. If you untick the box, the application starts host preparation at its first start.
 
-    **The Product updates page.** With **Check for updates** ticked, the host service asks AppventiX if a newer version is published. It asks when it starts, and then every 24 hours. Untick the box, and the product sends no request. At an upgrade, the box shows the choice of this host. You can change it later on **Settings > Product updates**.
+    **The Product updates page.** With **Check for updates** ticked, the host service asks AppventiX if a newer version is published. It asks when it starts, and then every 24 hours. Untick the box, and AppEngine sends no request. At an upgrade, the box shows the choice of this host. You can change it later on **Settings > Product updates**.
 
     **The AI agents page.** Tick **Add my account to AppventiX AppEngine Operators (only needed for AI agents)** only when you want to connect an AI agent to this host. After the installation, sign out of Windows and sign in again. The box is grey when your account is not an administrator of this host. See [AI agents (MCP)](mcp.md).
 
@@ -56,7 +56,7 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
     msiexec /i AppventiX-AppEngine-<version>.msi /qn CHECKFORUPDATES=0
     ```
 
-    Without `CHECKFORUPDATES`, an installation turns the check on, and an upgrade keeps the choice of this host. The installer ignores a value that is not `0` or `1`. It writes the answer to `HKLM\Software\AppventiX\AppEngine`, value `CheckForUpdates`. The product uses it until you change the setting on **Settings > Product updates**. See [Product updates](settings.md#product-updates).
+    Without `CHECKFORUPDATES`, an installation turns the check on, and an upgrade keeps the choice of this host. The installer ignores a value that is not `0` or `1`. It writes the answer to `HKLM\Software\AppventiX\AppEngine`, value `CheckForUpdates`. AppEngine uses it until you change the setting on **Settings > Product updates**. See [Product updates](settings.md#product-updates).
 
     `OPERATORS` adds accounts to **AppventiX AppEngine Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
 
@@ -72,9 +72,9 @@ If a runtime is missing, the MSI stops before it installs anything. It says "App
 
 The installer also creates the working directory, closed from the start, before it starts the service. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it. The virtual machines can write in it. When the folder is already there, the installer does not change it.
 
-An upgrade does not stop for a folder that is already there. An installation on a host that had the product before does not stop either. Host preparation checks the folder in **Working directory access**. See [Folder access](prepare-host.md#folder-access).
+An upgrade does not stop for a folder that is already there. An installation on a host that had AppEngine before does not stop either. Host preparation checks the folder in **Working directory access**. See [Folder access](prepare-host.md#folder-access).
 
-A first installation on a host checks a folder that is already there. It stops if an account that is not an administrator owns the folder, can write it, or can replace it from a folder above. It also stops if the folder holds a link. The installer then names the folder and each problem, and installs nothing. If nothing in the folder is yours, delete it. If it holds files that you need, move them to a different folder, then delete it. Then run the installer again. You can also give the installer a different working directory.
+A first installation on a host checks a folder that is already there. It stops if an account that is not an administrator owns the folder, can write it, or can replace it from a folder above. It also stops if the folder contains a link. The installer then names the folder and each problem, and installs nothing. If nothing in the folder is yours, delete it. If it has files that you need, move them to a different folder, then delete it. Then run the installer again. You can also give the installer a different working directory.
 
 **The working directory must be a folder, not a drive.** A first installation with the root of a drive, for example `WORKINGDIR=D:\`, stops and installs nothing. Run the installer again and give a folder, for example `D:\AppEngine`. A host that already has the root of a drive as its working directory keeps it at an upgrade.
 
@@ -86,26 +86,26 @@ When the service starts, it examines the working directory again. The window and
 |---|---|
 | The Start menu | **AppEngine** is there |
 | **Services** (`services.msc`) | **AppventiX AppEngine** shows **Running**, with startup type **Automatic** |
-| The registry, `HKLM\Software\AppventiX\AppEngine` | The value `WorkingDirectory` holds the folder that you selected |
+| The registry, `HKLM\Software\AppventiX\AppEngine` | The value `WorkingDirectory` contains the folder that you selected |
 | `net localgroup "AppventiX AppEngine Operators"` | The group exists. It has no members, unless you added them at the installation |
 
 If the service is not running, start it in **Services**. If it does not start, read `<workingDir>\Logs\service-<date>.log`.
 
 ## Select the working directory with care
 
-The working directory holds tens of gigabytes of media and all worker disks. **You cannot change it after the installation.** The installer writes it to the registry, `HKLM\Software\AppventiX\AppEngine`, value `WorkingDirectory`. The product reads that value. An upgrade keeps the value.
+The working directory contains tens of gigabytes of media and all worker disks. **You cannot change it after the installation.** The installer writes it to the registry, `HKLM\Software\AppventiX\AppEngine`, value `WorkingDirectory`. AppEngine reads that value. An upgrade keeps the value.
 
 ## What the installer does
 
 - It installs the application, the command line, the host preparation wizard and the MCP relay.
 - It adds the Windows service **AppventiX AppEngine**. The service runs every job.
-- It creates the local group **AppventiX AppEngine Operators**. It adds only the members that you ask for. Members can use the product from MCP clients.
+- It creates the local group **AppventiX AppEngine Operators**. It adds only the members that you ask for. Members can use AppEngine from MCP clients.
 - It creates the data folder `%ProgramData%\AppventiX\AppEngine`. Only `Administrators`, `SYSTEM` and `Hyper-V Administrators` can change it.
 
-If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message names the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file. The installer also judges the folder `secrets` in it, where the passwords of the workers are. It stops when `secrets` is a link, or when an account that is not an administrator owns it or a file in it. A file in it that is open to other accounts also stops it.
+If the data folder is already there and is not safe, the installation stops. Nothing is installed. The message shows the folder and each problem: an owner that is not an administrator, write access for other accounts, or a refused file. The installer also judges the folder `secrets` in it, where the passwords of the workers are. It stops when `secrets` is a link, or when an account that is not an administrator owns it or a file in it. A file in it that is open to other accounts also stops it.
 
 - If nothing in the folder is yours, delete the folder.
-- If it holds data of this product, run host preparation and apply **Data folder access** and **Password folder**. Delete each file that it names. Then start the installer again.
+- If it holds data of AppEngine, run host preparation and apply **Data folder access** and **Password folder**. Delete each file that it names. Then start the installer again.
 
 ## Uninstall
 

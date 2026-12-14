@@ -1,10 +1,10 @@
 # Build a worker image
 
-A worker is a Hyper-V virtual machine that the product builds and manages. An image is the record of that build: the Windows release, the agent and the prerequisites. A job runs on a worker that is built from an image for its target.
+A worker is a Hyper-V virtual machine that AppEngine builds and manages. An image is the record of that build: the Windows release, the agent and the prerequisites. A job runs on a worker that is built from an image for its target.
 
 A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
-**A next step stops every build.** While the MSIX Packaging Tool or a prepared Windows release is missing, the product refuses the build before it starts, and names the step. The **Settings** tab and its **Media** entry show the warning mark, and the bell has an entry with a **Media** button. Do the step on **Settings > Media**.
+**A next step stops every build.** While the MSIX Packaging Tool or a prepared Windows release is missing, AppEngine refuses the build before it starts, and shows the step. The **Settings** tab and its **Media** entry show the warning mark, and the bell has an entry with a **Media** button. Do the step on **Settings > Media**.
 
 === "GUI"
 
@@ -12,7 +12,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     | Field | What to enter |
     |---|---|
-    | **Windows release** | A staged release. If the list is empty, no release is staged. The window names the folder |
+    | **Windows release** | A staged release. If the list is empty, no release is staged. The window shows the folder |
     | **Edition** | Shows only when the ISO has more than one edition. The default is the default of the media |
     | **Machine name** | Starts with the managed prefix, `PKGMGR-`. The field has a suggested name that no worker or virtual machine on this host has, for example `PKGMGR-7K3Q`. You can change it. Use 15 characters at most |
     | **Address (optional)** | The address of the worker on the internal switch. Leave it empty to get the lowest free address. The box then shows **Automatic: 172.31.7.n** |
@@ -25,7 +25,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
     Click **Build image**, at the bottom of the window. If something needs action, the window shows each problem at the left of the button before anything starts.
 
-    A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it says "Build image waits for the step above." With no worker yet, the **Workers** screen names the same step. When nothing remains, it offers **Build a worker…**.
+    A next step shows above the form, with **Open Settings > Media**. **Build image** then waits, and the line beside it says "Build image waits for the step above." With no worker yet, the **Workers** screen shows the same step. When nothing remains, it offers **Build a worker…**.
 
     ![Build a worker: a next step stops the build](images/build-next-step.png)
 
@@ -63,7 +63,7 @@ A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
 ## The machine name
 
-- It must start with the managed prefix. The prefix stops the product from changing a virtual machine that it did not make.
+- It must start with the managed prefix. The prefix stops AppEngine from changing a virtual machine that it did not make.
 - It has at most 15 characters: letters, digits and hyphens. The name is also the Windows computer name of the worker.
 - A name that is already in use is refused.
 
@@ -75,8 +75,8 @@ The address must be on the subnet of the internal switch. The address of the hos
 
 | Choice | What happens |
 |---|---|
-| **KMS server** | Give the name or address of your KMS server, with `:port` when it is not 1688. A worker has no DNS, so the server is necessary. Do not give `localhost`, a loopback or link-local address, an address of this host, or an address on the internal switch. The relay does not connect to them. So this host cannot be the KMS server of its workers. This host can still activate itself against a KMS server on your network: the product does not change the activation of this host. Windows activates at step 10 through a relay on this host. The relay accepts connections only from the address of that worker. The worker stays on the internal switch. The host needs the **KMS relay reachable** firewall rule, which host preparation makes |
-| **Not activated** | Windows stays in notification mode. You confirm that your organization has a valid Windows licence for the image. The product records who confirmed it, and when |
+| **KMS server** | Give the name or address of your KMS server, with `:port` when it is not 1688. A worker has no DNS, so the server is necessary. Do not give `localhost`, a loopback or link-local address, an address of this host, or an address on the internal switch. The relay does not connect to them. So this host cannot be the KMS server of its workers. This host can still activate itself against a KMS server on your network: AppEngine does not change the activation of this host. Windows activates at step 10 through a relay on this host. The relay accepts connections only from the address of that worker. The worker stays on the internal switch. The host needs the **KMS relay reachable** firewall rule, which host preparation makes |
+| **Not activated** | Windows stays in notification mode. You confirm that your organization has a valid Windows licence for the image. AppEngine records who confirmed it, and when |
 
 The choice starts from the newest image. After the build, the Update window of the worker shows it. You can change the KMS server there, before an **Update**.
 
@@ -132,21 +132,21 @@ A build that fails or stops after step 3 **does not remove the machine that it m
     AppEngine.Cli worker remove PKGMGR-001 --confirm
     ```
 
-    Without `--confirm`, the command says what it found, and removes nothing.
+    Without `--confirm`, the command shows what it found, and removes nothing.
 
-When the machine is gone, the product also deletes the guest password that the build stored for it.
+When the machine is gone, AppEngine also deletes the guest password that the build stored for it.
 
-The product first makes sure that it can remove the machine. It then turns the machine off and removes it. To build again with the same name, remove the machine first.
+AppEngine first makes sure that it can remove the machine. It then turns the machine off and removes it. To build again with the same name, remove the machine first.
 
 ## Image states
 
-Each image has a card on the **Workers** screen, with the name of its worker. **Cards** and **Rows**, under **Incomplete machines…**, show the workers as cards or as one row each. A chip on the card shows the state of the worker, for example **Ready**, **Updating**, **Maintenance** or **Retired**. **Updated** on the card tells how many days ago the image was calibrated. The next line gives the Windows patch level of the image: the Windows build, and the newest installed Windows update with the day of installation. This line is information only: an old patch level does not stop a job. **Details** beside it lists all the installed Windows updates by KB article, newest first. An image that an earlier version recorded shows that its updates are not recorded: the next **Update** records them. The `machines` command and the MCP tool `list_machines` show the build and the newest update too.
+Each image has a card on the **Workers** screen, with the name of its worker. **Cards** and **Rows**, under **Incomplete machines…**, show the workers as cards or as one row each. A chip on the card shows the state of the worker, for example **Ready**, **Updating**, **Maintenance** or **Retired**. **Updated** on the card shows how many days ago the image was calibrated. The next line gives the Windows patch level of the image: the Windows build, and the newest installed Windows update with the day of installation. This line is information only: an old patch level does not stop a job. **Details** beside it lists all the installed Windows updates by KB article, newest first. An image that an earlier version recorded shows that its updates are not recorded: the next **Update** records them. The `machines` command and the MCP tool `list_machines` show the build and the newest update too.
 
 While a job, a build, an Update, a revert, **Retire** or **Remove…** runs on a worker, its card shows that work. It shows the steps as blocks and a line that names the step, for example "Step 4 of 6: Capturing". It also shows the time that the work has run, for example `12 min`. The blocks of a job have the accent colour. The blocks of a build or an Update are grey, with their step numbers. Only the steps that the run does have a block. A revert, **Retire** and **Remove…** have no numbered steps. The step can be up to 30 seconds behind. While a job runs, the application and the version of the job are a link: it opens the job on the **Jobs** screen.
 
 When nothing runs on a worker, one line gives its last job: the application, the version, the result and the time. The result is **Built**, **Tested**, **Cancelled**, **Abandoned** or the error code. A job of an earlier day shows its date.
 
-A card with a red frame is a held worker: a job keeps it. The line at the top says why. **Revert** asks first, then reverts the worker and releases it, as on the **Jobs** screen. **Show the job** opens the job. **Update** is not offered.
+A card with a red frame is a held worker: a job keeps it. The line at the top shows why. **Revert** asks first, then reverts the worker and releases it, as on the **Jobs** screen. **Show the job** opens the job. **Update** is not offered.
 
 Under the name of Windows, a card says **End of support** with a date when Microsoft stopped the updates of that release. **Settings > Media** and **Build a worker** say it too. The date is for the Enterprise and Education editions, and Windows 10 can have paid updates. For Windows Server, it is the end of the extended support. The label is information only: you can still build and use such a worker.
 
@@ -154,11 +154,11 @@ Under the name of Windows, a card says **End of support** with a date when Micro
 
 A warning line shows on the card when the image was calibrated 90 days ago or more, or when no active worker is built from it.
 
-An image that is behind reads one of these. The Update window of the worker says which, and lists each reason with its remedy. The card shows each reason as a warning line in that colour.
+An image that is behind reads one of these. The Update window of the worker shows which, and lists each reason with its remedy. The card shows each reason as a warning line in that colour.
 
 | Level | Meaning |
 |---|---|
-| **Update required** (red) | The image is behind this product or the settings of this host. The product does not start a job on it. See [When an image is behind](maintain-images.md#when-an-image-is-behind) |
+| **Update required** (red) | The image is behind AppEngine or the settings of this host. AppEngine does not start a job on it. See [When an image is behind](maintain-images.md#when-an-image-is-behind) |
 | **Update recommended** (orange) | The image is behind, and jobs still run. An update is worth doing. An image calibrated 180 days ago or more reads this |
 
 The **Activation** fact in the Update window shows the state of Windows when the image was sealed. A warning shows when a KMS activation ends within 30 days. **Update** renews it. See [Keep images current](maintain-images.md).

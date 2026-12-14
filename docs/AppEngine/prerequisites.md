@@ -3,33 +3,33 @@
 Some applications need a runtime before they start: the Visual C++ runtime, WebView2, a .NET runtime or a Windows feature. A prerequisite installs such a runtime on the worker, **outside** the package. You can put it on an image, or on one job.
 
 !!! warning "A prerequisite is not in the package"
-    Each machine that gets the package needs the same prerequisites first. The notes of the package say which ones.
+    Each machine that gets the package needs the same prerequisites first. The notes of the package show which ones.
 
 ## The Windows App SDK
 
 A WinUI 3 application uses the Windows App SDK. Its vendor builds it in one of two ways:
 
-- **Self-contained.** The application has the runtime, `Microsoft.WindowsAppRuntime.dll`, beside its bootstrapper, `Microsoft.WindowsAppRuntime.Bootstrap.dll`. The product packages it, and the package needs no Windows App SDK on the target.
-- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. The product stops the job with `AP-PK-021` before it signs the package, when a program of the package meets the bootstrapper. That is the case when the bootstrapper is in the folder of a program that the package starts, or when a program imports it. The message names the bootstrapper. When the bootstrapper is only in another folder, for example the folder of an optional component, the job continues. A warning names the folder, and says that the component there may not work, as in the native installation. The product does not follow the imports of a DLL beside the program.
+- **Self-contained.** The application has the runtime, `Microsoft.WindowsAppRuntime.dll`, beside its bootstrapper, `Microsoft.WindowsAppRuntime.Bootstrap.dll`. AppEngine packages it, and the package needs no Windows App SDK on the target.
+- **Framework-dependent.** The application has the bootstrapper, but not the runtime. In a package, the bootstrapper stops the application before it starts. A prerequisite, or the Windows App SDK runtime on the target, does not change this. AppEngine stops the job with `AP-PK-021` before it signs the package, when a program of the package meets the bootstrapper. That is the case when the bootstrapper is in the folder of a program that the package starts, or when a program imports it. The message shows the bootstrapper. When the bootstrapper is only in another folder, for example the folder of an optional component, the job continues. A warning shows the folder, and says that the component there may not work, as in the native installation. AppEngine does not follow the imports of a DLL beside the program.
 
 For a framework-dependent application, get a self-contained build from the vendor. Or use the MSIX package of the vendor, if the vendor has one.
 
-The packaging tool writes a dependency on `Microsoft.WindowsAppRuntime.1.4` into each package. The product removes it, because with it the package does not deploy. The note of step 7 in the job log tells if the package has the runtime.
+The packaging tool writes a dependency on `Microsoft.WindowsAppRuntime.1.4` into each package. AppEngine removes it, because with it the package does not deploy. The note of step 7 in the job log shows if the package has the runtime.
 
 ## The library
 
-The **Prerequisites** tab (Ctrl+5), between **Workers** and **Settings**, holds the library. Each item gets an ID when you add it, for example `PRQ-001`. An ID is never used again, also not after you remove the item. You manage the library in the application window. The command line uses the IDs.
+The **Prerequisites** tab (Ctrl+5), between **Workers** and **Settings**, contains the library. Each item gets an ID when you add it, for example `PRQ-001`. An ID is never used again, also not after you remove the item. You manage the library in the application window. The command line uses the IDs.
 
 The list has two kinds of rows:
 
-- The items stored on this host. Each has its ID, and its **STATE** says if its files agree with their hash.
-- The items that the product can download from the vendor. Their **STATE** says **Not downloaded**.
+- The items stored on this host. Each has its ID, and its **STATE** shows if its files agree with their hash.
+- The items that AppEngine can download from the vendor. Their **STATE** says **Not downloaded**.
 
 Select an item to see its facts, how it installs, and **Used by**: the images, jobs and items that use it.
 
 The screen opens at once. While it reads the library and the files of each item, a moving bar shows "Reading the library and its files…".
 
-A newer version of the product can store an item of a kind that this version does not know. You can see this after you go back to an earlier version, or restore a backup from a newer one. The list does not show such an item, and a message names it. The product keeps the item and its files as they are. An image or a job that asks for it is refused, with that reason. Update the product to use the item again.
+A newer version of AppEngine can store an item of a kind that this version does not know. You can see this after you go back to an earlier version, or restore a backup from a newer one. The list does not show such an item, and a message names it. AppEngine keeps the item and its files as they are. An image or a job that asks for it is refused, with that reason. Update AppEngine to use the item again.
 
 ![The Prerequisites screen: the library and the offered items in one list, with a Visual C++ item selected and its facts at the right](images/prerequisites.png)
 
@@ -37,9 +37,9 @@ In the window, a right-click on a row of the library opens a menu with the actio
 
 ### Download from the vendor
 
-Select a row that says **Not downloaded**, then click **Download**. The product keeps the file only when Windows accepts it as signed by Microsoft. Where the vendor publishes a hash, the hash must also match.
+Select a row that says **Not downloaded**, then click **Download**. AppEngine keeps the file only when Windows accepts it as signed by Microsoft. Where the vendor publishes a hash, the hash must also match.
 
-While the file downloads, its row shows a bar and the percentage in the **STATE** column. The detail pane shows the bytes received and the size. If the vendor does not give the size, the bar moves and the pane shows the bytes only. When the file is complete, the message above the detail pane stays while the product checks the file.
+While the file downloads, its row shows a bar and the percentage in the **STATE** column. The detail pane shows the bytes received and the size. If the vendor does not give the size, the bar moves and the pane shows the bytes only. When the file is complete, the message above the detail pane stays while AppEngine checks the file.
 
 | Item | Source |
 |---|---|
@@ -52,16 +52,16 @@ While the file downloads, its row shows a bar and the percentage in the **STATE*
 | ASP.NET Core Runtime 6.0, 7.0, 8.0, 9.0 and 10.0 (x64) | Microsoft's .NET release data |
 | PowerShell 7 (x64) | The newest release on `github.com/PowerShell/PowerShell` that has a Windows MSI and a `hashes.sha256` file. Drafts and prereleases are not used |
 
-An item that Microsoft no longer supports shows **End of life** beside its name, before and after the download. The product uses the end date that Microsoft gives for each .NET version: 6.0 on 2024-11-12, 7.0 on 2024-05-14, 8.0 and 9.0 on 2026-11-10, and 10.0 on 2028-11-14. A Visual C++ runtime before v14 has the end date of its Visual Studio: 2013 on 2024-04-09, 2012 on 2023-01-10, 2010 on 2020-07-14, 2008 on 2018-04-10 and 2005 on 2016-04-12.
+An item that Microsoft no longer supports shows **End of life** beside its name, before and after the download. AppEngine uses the end date that Microsoft gives for each .NET version: 6.0 on 2024-11-12, 7.0 on 2024-05-14, 8.0 and 9.0 on 2026-11-10, and 10.0 on 2028-11-14. A Visual C++ runtime before v14 has the end date of its Visual Studio: 2013 on 2024-04-09, 2012 on 2023-01-10, 2010 on 2020-07-14, 2008 on 2018-04-10 and 2005 on 2016-04-12.
 
 The list does not show the items to download that are end of life. To see them, select **Show end-of-life items** above the list. Beside the box, the screen tells you how many items it does not show. While the box is clear, its label and the count are bold. The box is clear when the application starts. An item in the library always shows, with its label.
 
 You can still download and use an end-of-life item. Use it only for an application that needs that version.
 
-The product does not keep a download in these conditions:
+AppEngine does not keep a download in these conditions:
 
 - The file is larger than 1 GiB. The largest item, the WebView2 x64 installer, was about 294 MB.
-- The file changed after the download and before the check. The product hashes the file when the download ends, and again when it opens the file for the check. The two hashes must agree.
+- The file changed after the download and before the check. AppEngine hashes the file when the download ends, and again when it opens the file for the check. The two hashes must agree.
 - The file has a second name on the drive (a hard link).
 
 In each case, click **Download** again.
@@ -95,11 +95,11 @@ The blue question marks at the right of the window explain the cards and the fie
 | **Success codes** | The exit codes that mean success, for example `0` |
 | **Minutes allowed** | 1 to 240 minutes, default 30 |
 | **Restart allowed** | When ticked, exit code 3010 or 1641 restarts the worker |
-| **Detected by** | How the product finds the item: a file, a registry value, an MSI product code, or a script |
+| **Detected by** | How AppEngine finds the item: a file, a registry value, an MSI product code, or a script |
 | **Needs first** | Items that this item needs first |
 | **On the target** | What a target machine needs. This text goes into the notes of each package |
 
-Click **Save**. The product records the hash of the files. A file changed by hand in `Distro\Prerequisites` stops the item with `AP-PK-012`.
+Click **Save**. AppEngine records the hash of the files. A file changed by hand in `Distro\Prerequisites` stops the item with `AP-PK-012`.
 
 To change the files, select **New version…**. The item keeps its ID.
 
@@ -107,12 +107,12 @@ To change the files, select **New version…**. The item keeps its ID.
 
 Some applications need a feature of Windows that is off, such as .NET Framework 3.5. Select the type **Windows feature**. Then click **Feature**, or press Alt+Down, to see the list. The list shows 16 features that applications often need. Each row has the name that Windows shows and the name that DISM knows. For example, `NetFx3` is ".NET Framework 3.5 (includes .NET 2.0 and 3.0)". The item keeps the DISM name.
 
-When you select a feature, the product writes "Microsoft" in **Vendor** and the Windows name in **Name**, but only when the field is empty. A second selection replaces only the text that the first selection wrote. **Version** stays as you type it.
+When you select a feature, AppEngine writes "Microsoft" in **Vendor** and the Windows name in **Name**, but only when the field is empty. A second selection replaces only the text that the first selection wrote. **Version** stays as you type it.
 
-For a feature that is not in the list, type its name as DISM knows it. The product does not fill **Vendor** or **Name** for a typed name. `Get-WindowsOptionalFeature -Online` on a Windows machine shows the names. Letters, digits, dots, dashes and underscores only.
+For a feature that is not in the list, type its name as DISM knows it. AppEngine does not fill **Vendor** or **Name** for a typed name. `Get-WindowsOptionalFeature -Online` on a Windows machine shows the names. Letters, digits, dots, dashes and underscores only.
 
-- The item has no files and no arguments. The source is the Windows installation ISO of the worker, which the worker keeps as a DVD. The product gives DISM the folder `sources\sxs` of that DVD, with `/LimitAccess`.
-- The product finds the item by the state of the feature.
+- The item has no files and no arguments. The source is the Windows installation ISO of the worker, which the worker keeps as a DVD. AppEngine gives DISM the folder `sources\sxs` of that DVD, with `/LimitAccess`.
+- AppEngine finds the item by the state of the feature.
 - DISM exits with 3010 when the feature needs a restart. **Restart allowed** is ticked for a new item.
 - When **On the target** is empty, the notes of the package say "The Windows feature `<feature>`, enabled."
 
@@ -120,18 +120,18 @@ For .NET Framework 3.5 on Windows 10 and 11, use this type. The offline installe
 
 When an MSI needs .NET Framework 3.5 before it installs, the Build screen and `inspect` say so under **About this installer**, and name the feature `NetFx3`.
 
-If DISM does not find the files, the item fails. The message names the Windows release of the worker and its DVDs. Rebuild the worker from its media if the DVD is missing.
+If DISM does not find the files, the item fails. The message shows the Windows release of the worker and its DVDs. Rebuild the worker from its media if the DVD is missing.
 
 **Limits.** A feature whose files are not in Windows and not in `sources\sxs` cannot be installed. Windows capabilities, such as language packs or RSAT tools, are not supported.
 
 ### A framework package (MSIX)
 
-A package can need a framework package, such as `Microsoft.VCLibs.140.00.UWPDesktop` or the Windows App Runtime. Its AppxManifest names each one as a `PackageDependency`, with a lowest version. The [test of a package](jobs.md#test-a-package) installs these frameworks first. The product does not supply them: add each one as an item of type **Framework package (MSIX)**. The list shows the type as **Framework MSIX**.
+A package can need a framework package, such as `Microsoft.VCLibs.140.00.UWPDesktop` or the Windows App Runtime. Its AppxManifest names each one as a `PackageDependency`, with a lowest version. The [test of a package](jobs.md#test-a-package) installs these frameworks first. AppEngine does not supply them: add each one as an item of type **Framework package (MSIX)**. The list shows the type as **Framework MSIX**.
 
 - **Files**: one `.msix` or `.appx` file, the framework package itself. Get it from Microsoft or from the vendor of the application. Use the architecture of the packages that you test, mostly x64.
 - **No arguments and no detection rule.** The worker is reverted after each test, so the framework is never on it already.
 - The host sends the file to the worker with its SHA-256. The agent checks the hash, then installs the file together with the package. A file with another hash is not installed (`AP-PK-012`).
-- **Vendor**, **Name** and **Version** are labels for you. The product does not use them to find the item. It reads the identity in the AppxManifest of the file: the name, the publisher, the version and the architecture.
+- **Vendor**, **Name** and **Version** are labels for you. AppEngine does not use them to find the item. It reads the identity in the AppxManifest of the file: the name, the publisher, the version and the architecture.
 
 The test takes the item whose name and publisher are the same as the dependency. Its architecture is the architecture of the package (x64 for a neutral package), or neutral. Its version must be the lowest version of the dependency or later. When more than one item agrees, the test takes the highest version.
 
@@ -153,8 +153,8 @@ The [Scheduler](scheduler.md) tests a vendor MSIX from WinGet as it is. WinGet c
 
 - The test takes the newest item of that download that is not retired. It installs the item as a conversion installs a prerequisite, with its arguments, success codes and detection rule. Then the worker restarts one time, before the test installs the package. The worker is reverted after the test.
 - An item that its detection rule finds on the worker does not run, and the worker does not restart.
-- With no such item in the library, the version is not tested (`AP-PK-028`). The message names the library entry with its vendor, as the list shows it. For `Microsoft.DotNet.DesktopRuntime.8`, download "Microsoft .NET Desktop Runtime 8.0 (x64)" on the **Prerequisites** screen. For an end-of-life runtime, the message tells you to select **Show end-of-life items** on that screen first, then to download the item.
-- The product does not install other packages that WinGet names, for example PowerToys, Teams or Intel OpenVINO.
+- With no such item in the library, the version is not tested (`AP-PK-028`). The message shows the library entry with its vendor, as the list shows it. For `Microsoft.DotNet.DesktopRuntime.8`, download "Microsoft .NET Desktop Runtime 8.0 (x64)" on the **Prerequisites** screen. For an end-of-life runtime, the message tells you to select **Show end-of-life items** on that screen first, then to download the item.
+- AppEngine does not install other packages that WinGet names, for example PowerToys, Teams or Intel OpenVINO.
 
 ## On an image
 

@@ -3,17 +3,17 @@
 !!! note
     Preview. This section describes version 1.0, which is not released yet.
 
-AppventiX AppEngine turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, the product installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
+AppventiX AppEngine turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, AppEngine installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
-Think of it as a small workshop. The product is the office: it takes your orders, plans the work and keeps the signing keys. Each worker is a clean room, where one installer at a time is recorded and tested. A worker is a virtual machine: a separate Windows computer that exists only in software. So an installer never runs on the computer itself.
+Think of it as a small workshop. AppEngine is the office: it takes your orders, plans the work and keeps the signing keys. Each worker is a clean room, where one installer at a time is recorded and tested. A worker is a virtual machine: a separate Windows computer that exists only in software. So an installer never runs on the computer itself.
 
 ![The packaging workshop: the office is AppEngine, the clean rooms are the workers, and Hyper-V is the foundation](images/ov-workshop.png)
 
 ## How one job works
 
-For an MSIX package, the product does these steps:
+For an MSIX package, AppEngine does these steps:
 
 1. It puts a worker back to a clean baseline.
 2. It installs your installer in the worker, and a capture engine records what the installer changes. The engine is the built-in engine or Microsoft's MSIX Packaging Tool. The built-in engine is experimental. It is the default until you save another one.
@@ -23,11 +23,11 @@ For an MSIX package, the product does these steps:
 
 ![A job in four steps: clean, record, sign and test](images/ov-job.png)
 
-You build the worker once, from Windows media that you supply. The product ships no Microsoft binaries.
+You build the worker once, from Windows media that you supply. AppEngine includes no Microsoft files.
 
 ## Where it runs
 
-You install the product on one Windows computer, and the workers are on that same computer. It can be a physical computer, or a virtual machine on your server. In a virtual machine, "nested virtualization" must be on, because the workers are virtual machines in a virtual machine. The people who manage your server can turn it on.
+You install AppEngine on one Windows computer, and the workers are on that same computer. It can be a physical computer, or a virtual machine on your server. In a virtual machine, "nested virtualization" must be on, because the workers are virtual machines in a virtual machine. The people who manage your server can turn it on.
 
 ![AppEngine on a physical computer, and in a virtual machine](images/ov-where.png)
 
@@ -53,7 +53,7 @@ The first time, go to [First use](first-use.md). It takes you from a bare host t
 The order is fixed. The first time, allow half a day. Most of that time is a Windows installation.
 
 1. [Check the requirements](requirements.md) of the host, and collect the media that you supply.
-2. [Install](install.md) the product.
+2. [Install](install.md) AppEngine.
 3. [Prepare the host](prepare-host.md): Hyper-V, the network switch, firewall rules and folder access.
 4. [Stage the media](stage-media.md): the Windows ISOs and the packaging tool. Each worker build needs the packaging tool, whichever engine your jobs use.
 5. [Build a worker image](build-image.md).
@@ -82,9 +82,9 @@ At the start, a small window shows the name, the version and the step: **Reading
 
 ## Licence
 
-The product has three editions: **Free**, **Basic** and **Pro**. With no licence installed, the product is the Free edition: three active applications, no Scheduler, one worker and one operation at a time. See [Editions](editions.md) for what each edition allows, how applications count, and what happens at a limit and at expiry.
+The product has three editions: **Free**, **Basic** and **Pro**. With no licence installed, AppEngine is the Free edition: three active applications, no Scheduler, one worker and one operation at a time. See [Editions](editions.md) for what each edition allows, how applications count, and what happens at a limit and at expiry.
 
-**A licence is for one installation.** At its first start, the product makes an **installation ID**. Send this ID when you order a licence: the licence names it, and works on this installation only. A licence for another ID is refused with `AP-LC-008`, and one that names no ID with `AP-LC-009`. A restore from a backup brings back the ID of the backup, with its licence.
+**A licence is for one installation.** At its first start, AppEngine makes an **installation ID**. Send this ID when you order a licence: the licence names it, and works on this installation only. A licence for another ID is refused with `AP-LC-008`, and one that names no ID with `AP-LC-009`. A restore from a backup brings back the ID of the backup, with its licence.
 
 === "GUI"
 

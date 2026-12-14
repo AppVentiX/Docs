@@ -12,7 +12,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
     2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
     3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` for Azure, or `<container>-<folder> on <account>` with a folder.
     4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
-    5. Optional: under **After an export**, tick **Remove from the output folder**, and click **Save export**. The product then removes a package and its notes after the export, but only when each location of the job has the whole package. This does not remove an App Attach folder.
+    5. Optional: under **After an export**, tick **Remove from the output folder**, and click **Save export**. AppEngine then removes a package and its notes after the export, but only when each location of the job has the whole package. This does not remove an App Attach folder.
 
     <!-- PICTURE settings-export-list.png: Settings, Export: the list with two locations, one a default, and Add, Check location, Edit and Remove -->
 
@@ -38,7 +38,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
 ## Safe by design
 
 - A reader never sees a part of a package. Each file is written with a temporary name, and gets its name when it is complete.
-- A package that did not reach each of its locations shows **Built, not exported** on the **Jobs** screen. The reason names the location. **Export again** sends it.
+- A package that did not reach each of its locations shows **Built, not exported** on the **Jobs** screen. The reason shows the location. **Export again** sends it.
 - The wizard saves a location only after its test passed. A change after the test takes the test away.
 - An AI agent can choose locations of the list by name. No AI agent can add, change or remove a location, or read or change credentials.
 
@@ -79,16 +79,16 @@ Enter the **Password**. The **Test** step saves the credentials for this share, 
 
 Where the credentials are used:
 
-- The product uses them for an export, **Export again**, **Retry signing**, **Sign for release**, **Check location** and **Free up space**. It uses them only for the share that they were saved for.
+- AppEngine uses them for an export, **Export again**, **Retry signing**, **Sign for release**, **Check location** and **Free up space**. It uses them only for the share that they were saved for.
 - Windows connects to the share with them for the time of the export, and keeps that sign-in for some minutes after it. In that time, all programs in the same Windows session reach that server with this account: the service's own account, or your elevated programs. Other shares of that server count too.
-- Windows allows one account for each server in a session. When this host is already connected to that server with another account, the export stops and says so (error 1219). Wait some minutes, or close the other connection, then try again.
+- Windows allows one account for each server in a session. When this host is already connected to that server with another account, the export stops and tells you (error 1219). Wait some minutes, or close the other connection, then try again.
 - Each job uses them, whoever started it: the window, the command line, the Scheduler or an AI agent. No command and no AI agent can read them or change them.
-- The product refuses them on a DFS path, because Windows would send them to the server that the DFS link names. Enter the path of the share on its own server, `\\server\share`.
+- AppEngine refuses them on a DFS path, because Windows would send them to the server that the DFS link names. Enter the path of the share on its own server, `\\server\share`.
 - Windows ignores such credentials for a share of this host itself. For that share, the computer account counts. Use the local path instead.
 
 Where the credentials are kept:
 
-- The product encrypts them for this computer, in the folder `secrets\export` of the data folder. Only Administrators and SYSTEM can open that folder and the file in it. Hyper-V Administrators cannot.
+- AppEngine encrypts them for this computer, in the folder `secrets\export` of the data folder. Only Administrators and SYSTEM can open that folder and the file in it. Hyper-V Administrators cannot.
 - After an update, the service closes the folder of an older version when it starts. Nothing is lost. **Prepare this host** checks the folder as **Password folder**.
 - They are not in `host.json`, a backup, the support information or a log. The window does not show them again.
 - A restore does not bring them back. Enter them again on the new host.
@@ -98,7 +98,7 @@ Use an account that has write access to this one share and nothing more. It must
 
 ## Add a container in Azure Blob
 
-AppventiX Management Console and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. The product keeps no secret. Do not use the App Registration of the AppventiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
+AppventiX Management Console and its agents can read packages from a container of a storage account. The host signs in as an App Registration of its own, with a certificate that stays on this host. AppEngine keeps no secret. Do not use the App Registration of the AppventiX agents. Its certificate is on each managed computer, so each of them could then replace packages.
 
 On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and click **Next**. The first step has a link to this section.
 
@@ -106,8 +106,8 @@ On **Settings > Export**, click **Add…**, select **Azure Blob Storage**, and c
 2. **Directory**: the step reads the subscriptions of the directory when it opens, and again when you select another directory. One subscription is selected; select another if you need it. Or type the **Directory (tenant) ID**.
 3. **Storage account**: **Existing storage account** is the default, and the step reads the list when it opens. Select one. Or select **New storage account**, and enter a name, a resource group and a region. Read what **Make new** makes, and click **Make new**. A new account is private: no anonymous read, HTTPS and TLS 1.2 only.
 4. **Container**: the step reads the containers when it opens. Select one, or enter a name, read what **Make new** makes, and click **Make new**. Enter a folder in the container if you use one.
-5. **App Registration**: select one of the directory, or click **Make new**. Before the click, the step says what **Make new** makes. It makes the App Registration and its service principal in the directory. It makes a certificate with the same name in `LocalMachine\My` on this computer. The App Registration gets the public part of the certificate. It gets no client secret and no API permission.
-6. **Certificate**: after **Make new** on step 5, the certificate made with it is selected, and the step says so. Click **Next**. Otherwise, **Make a certificate**, or select one. For an App Registration that you selected, read what **Upload to the App Registration** adds, and click it. Or click **Save the public part (.cer)** and upload it in the Azure portal. The list leaves out the channel authorities of the workers: a certificate that signs the workers' channel does not sign in to Azure.
+5. **App Registration**: select one of the directory, or click **Make new**. Before the click, the step shows what **Make new** makes. It makes the App Registration and its service principal in the directory. It makes a certificate with the same name in `LocalMachine\My` on this computer. The App Registration gets the public part of the certificate. It gets no client secret and no API permission.
+6. **Certificate**: after **Make new** on step 5, the certificate made with it is selected, and the step tells you. Click **Next**. Otherwise, **Make a certificate**, or select one. For an App Registration that you selected, read what **Upload to the App Registration** adds, and click it. Or click **Save the public part (.cer)** and upload it in the Azure portal. The list leaves out the channel authorities of the workers: a certificate that signs the workers' channel does not sign in to Azure.
 7. **Role**: the step reads whether the App Registration has **Storage Blob Data Contributor** on the container when it opens. **Check** reads it again and changes nothing. When the role is missing, **Give the role** shows, with what it gives. Click it.
 8. **Test**: click **Test**. It writes, replaces, reads, lists and removes a file of its own. Azure can need some minutes to know a new role, so the test tries again until three tests in a row pass.
 9. **Summary**: give the location a name, tick **Default** if you want, and click **Save**. The summary lists what the wizard made in Azure.
@@ -131,7 +131,7 @@ Each Azure Blob location has its own connection, for its storage account and its
 
 ### Rights for each step
 
-The blue question mark beside the title of a step tells what the step asks. A step that changes Azure says what it makes, and its question mark names the right it needs, before you click. For steps 3, 4 and 7 the wizard asks Azure for the rights of your account at that place, and warns when one is missing. It does not stop the click: a deny assignment and the condition of a role assignment are not in that answer. When Azure refuses (HTTP 403), the message names the right, and the way without it.
+The blue question mark beside the title of a step shows what the step asks. A step that changes Azure shows what it makes, and its question mark shows the right it needs, before you click. For steps 3, 4 and 7 the wizard asks Azure for the rights of your account at that place, and warns when one is missing. It does not stop the click: a deny assignment and the condition of a role assignment are not in that answer. When Azure refuses (HTTP 403), the message shows the right, and the way without it.
 
 | Step | Change | The right you need |
 |---|---|---|
@@ -148,10 +148,10 @@ Without a right, ask an administrator. Steps 5 to 7 are also in the script (abov
 
 - The folders and files are the same as on a share. Each folder also gets the empty file `.appventix-folder-marker`, as AppventiX makes it. The export does not change `ContentCache.json`: Management Console updates it.
 - A certificate goes into the folder that the store has, also when it is named `certificates`. The export makes `Certificates` only when there is none.
-- If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job says so: "not known", or "exported, but not read back". Then click **Export again**.
+- If the answer to the last step is lost, the host reads what the store has and decides from that. If it cannot read it, the job tells you: "not known", or "exported, but not read back". Then click **Export again**.
 - A reader never sees a part of a package. Azure checks each part as it arrives. The package gets its name in one step, after the host compared its bytes with the job.
 - An App Attach folder gets its image and its `.appattach` file last. An AppGo folder gets its `.appgo` file in one step. If a step fails, the files that were there come back.
-- Two exports of one package at the same time never make a mix. One of them fails, and says so.
+- Two exports of one package at the same time never make a mix. One of them fails, and tells you.
 - **Free up space** removes a package from the output folder only when the bytes in the Content Store are the exported ones. It reads the whole package there to know this.
 
 Limits and requirements:
@@ -192,7 +192,7 @@ A job exports to the defaults of the list, unless it chooses.
     AppEngine.Cli convert D:\installers\7z2408-x64.msi --certificate-thumbprint <thumbprint> --export-to "Management Console" --export-to Archive
     ```
 
-    `--export-to` takes a name of the list, not a path. A name that is not in the list is refused, and the message names the list. `--export` is refused when the list has no default. Exit code 4 means that the package is built, and did not reach each of its locations.
+    `--export-to` takes a name of the list, not a path. A name that is not in the list is refused, and the message shows the list. `--export` is refused when the list has no default. Exit code 4 means that the package is built, and did not reach each of its locations.
 
 A scheduled item keeps the choice of its form. When a location that it chose is removed from the list, that export fails and the others go on. An AI agent uses `exportTo`: see [MCP](mcp.md).
 
@@ -209,7 +209,7 @@ A scheduled item keeps the choice of its form. When a location that it chose is 
 - Each file is written with a temporary `.partial` name, then renamed. A reader never sees half a package.
 - `dependencies.txt` lists what the target needs first: the dependencies of the package and the prerequisites of the job.
 - The AppventiX Agent automatically installs the certificates that it finds in the `Certificates` folder of the share.
-- The certificate file holds only the public key. A certificate from a certificate authority is not exported.
+- The certificate file contains only the public key. A certificate from a certificate authority is not exported.
 - A folder under the Content Store that is a junction or a symbolic link is refused.
 
 An AppGo package is exported as the `.appgo` file. See [The export of an AppGo package](convert.md#the-export-of-an-appgo-package).
@@ -218,14 +218,14 @@ An AppGo package is exported as the `.appgo` file. See [The export of an AppGo p
 
 The job still ends as succeeded. The package is in the output folder. The job log ends with the warning `AP-PK-010` and the reason. A failure at one location does not stop the export to the next.
 
-- The **Jobs** screen shows **Built, not exported**, with the reason under the facts of the job. With more than one location, the reason names the location.
+- The **Jobs** screen shows **Built, not exported**, with the reason under the facts of the job. With more than one location, the reason shows the location.
 - The command line ends with exit code 4.
 
 <!-- PICTURE jobs-not-exported.png: the Jobs screen with a job that shows Built, not exported, and the reason of AP-PK-039 -->
 
 To try again:
 
-1. Correct the location. **Check location** on **Settings > Export** says if it works now.
+1. Correct the location. **Check location** on **Settings > Export** shows if it works now.
 2. Select the job on the **Jobs** screen.
 3. Click **Export again**. A window shows the list. The locations of the job that do not have the package are ticked. You can tick other locations too. A location that has the package gets it again only after you agree.
 
@@ -240,7 +240,7 @@ Two jobs with the same name and version write the same file in the output folder
 **Free up space** on the **Jobs** screen offers exported packages in two groups:
 
 - **Exported packages**: each location of the job has the whole package.
-- **Packages that only some export locations have**: the window names the locations that do not have them. After the removal, you cannot export them there again.
+- **Packages that only some export locations have**: the window shows the locations that do not have them. After the removal, you cannot export them there again.
 
 It never offers a package that no location has. Each copy is read back just before the removal.
 

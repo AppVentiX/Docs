@@ -9,7 +9,7 @@ The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a
 | **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
 | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
 | **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
-| **Media** | The software that the product does not ship, and the Windows releases: see [Media](#media) |
+| **Media** | The software that AppEngine does not ship, and the Windows releases: see [Media](#media) |
 | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
 | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-appengine-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
@@ -33,7 +33,7 @@ Some applications write into their own installation folder. A package does not a
 
 Each MSIX job puts PSF in its package, unless the job or its recipe turns it off. An AppGo job does not use PSF.
 
-The product knows two PSFs, and ships neither of them:
+AppEngine knows two PSFs, and ships neither of them:
 
 - **Tim Mangan's PSF**, pinned at `v2026.11.14` from GitHub. This is the default. The package gets the launcher, and a fixup with the Visual C++ runtime that it loads when the application needs one. With `MFRFixup`, a write into the folder of the application goes to the copy of the user.
 - **Microsoft's PSF**, `Microsoft.PackageSupportFramework` 1.0.240212.1 from NuGet, the last release of Microsoft. The package gets the launcher only, with no file redirection, until you set fixups by hand. A write into the folder of the package then fails, as without PSF.
@@ -45,7 +45,7 @@ Both are required media. A job needs its PSF. That is the PSF that **Settings > 
 3. To set fixups, arguments or scripts yourself, see [Set the PSF of an application by hand](convert.md#set-the-psf-of-an-application-by-hand).
 4. To make a package without PSF, select **Off** in **PSF for this job** in the **Advanced** settings of the job. On the command line, give `--no-psf` to `convert`. In a recipe, set `"psf": false`.
 
-The files of Microsoft's PSF are not signed. The product keeps them only when the NuGet package and each file have the SHA-256 that the product records. The pinned release of Tim Mangan's PSF is not signed, so the product keeps its files by their SHA-256 too. Any other release must be signed by TMurgent Technologies LLP. Each runtime file must be signed by Microsoft. Before each job with PSF, it checks the files of the PSF of the job again. Without them, this is a fault of the host, not of the job. The job waits in the queue, with `AP-PK-011`, and keeps its place. The **Jobs** screen says "Waiting:", the PSF and the code. When you download the PSF, the queue checks again every 30 seconds, and the job starts. The Scheduler waits too. See [A job waits for the host](convert.md#a-job-waits-for-the-host). If the files change after the job started, the job fails with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
+The files of Microsoft's PSF are not signed. AppEngine keeps them only when the NuGet package and each file have the SHA-256 that AppEngine records. The pinned release of Tim Mangan's PSF is not signed, so AppEngine keeps its files by their SHA-256 too. Any other release must be signed by TMurgent Technologies LLP. Each runtime file must be signed by Microsoft. Before each job with PSF, it checks the files of the PSF of the job again. Without them, this is a fault of the host, not of the job. The job waits in the queue, with `AP-PK-011`, and keeps its place. The **Jobs** screen says "Waiting:", the PSF and the code. When you download the PSF, the queue checks again every 30 seconds, and the job starts. The Scheduler waits too. See [A job waits for the host](convert.md#a-job-waits-for-the-host). If the files change after the job started, the job fails with `AP-PK-011`. The **Status** page shows a red line while one of the two is missing.
 
 Each PSF has its own folder: `<workingDir>\Distro\Tools\PSF\Microsoft` and `<workingDir>\Distro\Tools\PSF\TimMangan`. Put nothing else in `Distro\Tools\PSF`. After an update from an earlier version, click **Download** on both rows again: the folders now also hold the files for the fixups that you set by hand. Until then, a job waits in the queue (`AP-PK-011`).
 
@@ -53,31 +53,31 @@ Before version 1.0 the files of Tim Mangan's PSF were at the top of that folder.
 
 A package gets the PSF files of the bitness that each program runs with. A .NET program that is built for any CPU runs as a 64-bit process on an x64 package, also when its file says 32-bit. It gets the 64-bit PSF. Every other program gets the PSF of its own file.
 
-The smoke test checks the fixup. It reads the modules of the started application. The job log names the fixup that it found. When the fixup did not load, the job shows a warning, and **Retry without PSF** on the **Jobs** screen builds the job again with PSF off. See [Retry without PSF](jobs.md#retry-without-psf). The record of the job says which PSF the product put in, and in how many programs. When the modules could not be read, the job log says so.
+The smoke test checks the fixup. It reads the modules of the started application. The job log shows the fixup that it found. When the fixup did not load, the job shows a warning, and **Retry without PSF** on the **Jobs** screen builds the job again with PSF off. See [Retry without PSF](jobs.md#retry-without-psf). The record of the job shows which PSF AppEngine put in, and in how many programs. When the modules could not be read, the job log tells you.
 
-After the download of Tim Mangan's PSF, the product asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so the product does not ask for Microsoft's PSF. If it has, the product downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the files, and it keeps nothing. The product remembers the result for that release.
+After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so AppEngine does not ask for Microsoft's PSF. If it has, AppEngine downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the files, and it keeps nothing. AppEngine remembers the result for that release.
 
 - **The files are signed.** A notification in the bell says that the release is available. The card offers **Adopt** with the name of the release. Jobs continue to use your release until you adopt the new one. Adopt downloads the release again and runs the same checks.
 - **The files are not signed.** No notification shows. The card on **Settings > This host** shows one line: the release, the date of the release, and that it cannot be adopted. The card shows no **Adopt** button for that release. A newer release gets a new check.
 - **Not now** hides the notification for that release. It comes again only for a newer release.
 - **On a host with no internet**, the question gets no answer, and nothing shows.
-- If **Adopt** refuses a release, the product says why, under **LAST ACTION** at the right of the section. It gives each reason one time, with the files under it. The product keeps the release that you have, and it does not offer the refused release again.
+- If **Adopt** refuses a release, AppEngine shows why, under **LAST ACTION** at the right of the section. It gives each reason one time, with the files under it. AppEngine keeps the release that you have, and it does not offer the refused release again.
 
 ## Media
 
-**Settings > Media** has the software that the product does not ship, and the Windows releases that workers are built from. It opens also on a host that is not prepared. Each button then says what it waits for.
+**Settings > Media** has the software that AppEngine does not ship, and the Windows releases that workers are built from. It opens also on a host that is not prepared. Each button then shows what it waits for.
 
 === "GUI"
 
-    The card **Software** has a row for each program: the MSIX Packaging Tool, the Windows SDK tools (MakeAppx, SignTool, MakeCat), the Windows ADK Deployment Tools, Microsoft's Package Support Framework (PSF), Tim Mangan's Package Support Framework (PSF), the AppGo Capture Tool, and the Azure Artifact Signing client tools. Each row says if this host has the program, where it comes from, and its folder. Each program has its own folder under `<workingDir>\Distro\Tools`, and **Open folder** on its row opens it. The row of the ADK names the folder where the ADK is installed; before that, the folder for `adksetup.exe`.
+    The card **Software** has a row for each program: the MSIX Packaging Tool, the Windows SDK tools (MakeAppx, SignTool, MakeCat), the Windows ADK Deployment Tools, Microsoft's Package Support Framework (PSF), Tim Mangan's Package Support Framework (PSF), the AppGo Capture Tool, and the Azure Artifact Signing client tools. Each row shows if this host has the program, where it comes from, and its folder. Each program has its own folder under `<workingDir>\Distro\Tools`, and **Open folder** on its row opens it. The row of the ADK names the folder where the ADK is installed; before that, the folder for `adksetup.exe`.
 
     - **Download**, **Download again**, **Download and install** (the ADK) and **Check for a newer release** (Tim Mangan's PSF) go to the network only when you click them.
     - Each click shows its result under its row, with its time. **LAST ACTION** keeps the last three results.
     - While one download runs, its row shows a moving bar and **Cancel**. The other buttons wait.
-    - The product records each download that you click: your account, the time, the item and its version. The support information contains this record.
+    - AppEngine records each download that you click: your account, the time, the item and its version. The support information contains this record.
     - **Download** on the row of the Azure Artifact Signing client tools gets them from NuGet, as **Get the client tools** on **Settings > Signing** does. It keeps them only when each file is the file of the pinned version and is signed by Microsoft. **Open Signing** opens **Settings > Signing**, where the Azure profiles are.
 
-    The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons says why one of them waits.
+    The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons shows why one of them waits.
 
     While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
 
@@ -88,17 +88,17 @@ After the download of Tim Mangan's PSF, the product asks GitHub at start if the 
     3. On a computer with internet, download each file. Then copy the files to this host.
     4. Click **Add file…** on the row, and select the files.
 
-    The product does the checks of a download on the files, with no network, and puts them in the same folder. When it refuses a file, the row says why, and the folder does not change. Nothing is recorded as a download. Host preparation does the same on its Media step.
+    AppEngine does the checks of a download on the files, with no network, and puts them in the same folder. When it refuses a file, the row shows why, and the folder does not change. Nothing is recorded as a download. Host preparation does the same on its Media step.
 
     | Row | Files to download |
     |---|---|
     | Windows SDK tools | `microsoft.windows.sdk.buildtools.10.0.28000.2705.nupkg` from NuGet. Each tool must be signed by Microsoft |
-    | Microsoft's PSF | `microsoft.packagesupportframework.1.0.240212.1.nupkg` from NuGet. The text of **Copy all** gives the SHA-256 that the product checks |
+    | Microsoft's PSF | `microsoft.packagesupportframework.1.0.240212.1.nupkg` from NuGet. The text of **Copy all** gives the SHA-256 that AppEngine checks |
     | Tim Mangan's PSF | `ZipRelease.zip-v2026-11-14.zip` of release v2026.11.14 from GitHub, and `Microsoft.VCLibs.x64.14.00.Desktop.appx` and `Microsoft.VCLibs.x86.14.00.Desktop.appx` from Microsoft. The two packages give the Visual C++ runtime. When the folder has the runtime already, the release file is enough |
     | Azure Artifact Signing client tools | `microsoft.artifactsigning.client.1.0.128.nupkg` from NuGet |
 
     ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
-    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). Each row names its own folder under Distro\Tools and has Open folder (product CH-1727) -->
+    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). Each row shows its own folder under Distro\Tools and has Open folder (product CH-1727) -->
 
 === "CLI"
 
@@ -110,7 +110,7 @@ After the download of Tim Mangan's PSF, the product asks GitHub at start if the 
 
 === "GUI"
 
-    - The **state** of the licence, and who it is for and until when. A licence that ends, or that the product cannot use, shows its code. The product then works as the Free edition.
+    - The **state** of the licence, and who it is for and until when. A licence that ends, or that AppEngine cannot use, shows its code. AppEngine then works as the Free edition.
     - The **edition**: Free, Basic or Pro.
     - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and the bell has a notification (`AP-LC-013`). Click the count to open the counted applications: the name, the publisher, the days of the first and last package, and a status. In Basic and Pro, an application past the limit is orange: it gets new versions while the licence is valid. In Free, the window lists every application, and an application that is not active is red: it gets no new versions.
     - **Workers**: the jobs that run now, against the limit. For example `2 of 4 running (Pro 3 + 1)`.
@@ -126,9 +126,9 @@ After the download of Tim Mangan's PSF, the product asks GitHub at start if the 
 
 ## Product updates
 
-The product can tell you when AppventiX publishes a newer version. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The installer asks it first: see [Install](install.md).
+AppEngine can tell you when AppventiX publishes a newer version. The setting is **Check for product updates**, in the card **Update check** on **Settings > Product updates**. It is on by default. The installer asks it first: see [Install](install.md).
 
-When the check is on, the host service sends one request when it starts, and then one every 24 hours. After a request that gets no answer, it tries again in one hour. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the product version. The product sends nothing else.
+When the check is on, the host service sends one request when it starts, and then one every 24 hours. After a request that gets no answer, it tries again in one hour. The request goes to an AppventiX address over HTTPS. The server sees the IP address of this host and the AppEngine version. AppEngine sends nothing else.
 
 The request goes through the upstream proxy of **Settings > Worker internet**, when one is set. Without one, it uses the proxy settings of Windows for the account of the host service, not your own settings.
 
@@ -142,7 +142,7 @@ The application window does not send a request. It shows what the last check of 
 
     `status` shows what the last check of the host service found, with the time of the check, on the line **Product updates**. The MCP tool `service_status` shows the same line. The command line does not send a request, and it does not change the setting.
 
-The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. The product uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
+The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. AppEngine uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
 - **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.
@@ -150,9 +150,9 @@ The answer is the file `ae-releases.json`, which AppventiX signs with the key th
 - **On a host with no internet**, the check gets no answer, and nothing shows. It tries again in one hour.
 - **After an upgrade**, the card says that the host service has not checked yet, until the host service of the new version checks.
 
-The check is off, and the host service sends no request, when you untick **Check for product updates**. The host service reads the setting before each request, so the change applies at once. When you tick it again, the host service asks in less than one minute. It is also off in a build without an address for the update information: only a release of the product sets the address. Then the box is not available, and the card says why.
+The check is off, and the host service sends no request, when you untick **Check for product updates**. The host service reads the setting before each request, so the change applies at once. When you tick it again, the host service asks in less than one minute. It is also off in a build without an address for the update information: only a release of AppEngine sets the address. Then the box is not available, and the card shows why.
 
-**Also show pre-releases** is off by default. A pre-release is a version that AppventiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification names the highest version, and says when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
+**Also show pre-releases** is off by default. A pre-release is a version that AppventiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification shows the highest version, and shows when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** say so. When that version becomes the release, they say "the newest".
 
 <!-- PICTURE settings-product-updates.png: Settings > Product updates in a release, with Check for product updates and Also show pre-releases -->
 
@@ -162,16 +162,16 @@ The check is off, and the host service sends no request, when you untick **Check
 
 **Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
 
-The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry says "This host is not ready to build" and names that PSF. The **Media** entry starts with "Not ready" and names each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
+The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it says "Nothing needs attention." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry says "This host is not ready to build" and shows that PSF. The **Media** entry starts with "Not ready" and shows each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
 
 <!-- PICTURE settings-status-attention.png, settings-status.png, media-software.png, ic-jobs.png, ic-workers.png and the picture of Improvement data: take again. The explanations are now behind question marks at the right -->
 ![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
-The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that the product judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
+The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that AppEngine judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
 
 After host preparation and before the first worker, the service shows **OK**, and the line **Workers** shows a warning. **Host checks** can read "Prepared, 2 next steps on This host".
 
-- **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that the product puts on a worker. If it differs from the window, repair the product or install it again.
+- **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that AppEngine puts on a worker. If it differs from the window, repair AppEngine or install it again.
 - **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
 - **Packaging tools** shows each tool that a job or an image build can use, with its version. These are the built-in engine, the MSIX Packaging Tool with its licence, and the AppGo Capture Tool. The others are the Package Support Framework, the Windows SDK tools and the ADK Deployment Tools. A tool that is not on this host is information only. A tool that is there and that a job refuses is a warning, with the reason. The AppGo Capture Tool shows its signer. A known unsigned build shows its file date and the start of its SHA-256. The line of the AppGo Capture Tool starts with where the file comes from: the AppventiX Management Console or the tools folder. The line under it gives the path of the file that jobs use. When the console has the tool and jobs do not use it, the line is a warning with the reason. MCP shows the source, not the path. The status reads the files, and runs no tool.
 - **Recent problems** lists the newest failed jobs with their error code. MCP shows the job ID and the code only.
@@ -187,7 +187,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
     The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It says "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 
-    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips say what they are.
+    The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips show what they are.
 
 === "CLI"
 
@@ -200,7 +200,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
 ## Members of AppventiX AppEngine Operators
 
-On **Settings > AI agents (MCP)**, this card shows the accounts that can use this host through MCP. Each account has its name, its kind and its SID. When Windows does not know a SID, or a domain does not answer, the card says so.
+On **Settings > AI agents (MCP)**, this card shows the accounts that can use this host through MCP. Each account has its name, its kind and its SID. When Windows does not know a SID, or a domain does not answer, the card tells you.
 
 - **Name or SID** and **Add** add one account: a user, a domain group or an Entra account. The account must sign out of Windows and sign in again.
 - **Remove** removes one member, after a question. An open session keeps its access until it signs out.
@@ -219,7 +219,7 @@ An exclusion is a path that a capture leaves out of a package. **Settings > Excl
 
 | Layer | Where it comes from | What you can do |
 |---|---|---|
-| **Built-in rules** | The product. `FL-001` to `FL-035` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Each rule has a switch. Click the switch to turn the rule off on this host, and again to turn it on. `FL-001` and `FL-002` stay on, and their switch cannot change |
+| **Built-in rules** | AppEngine. `FL-001` to `FL-035` are for the packaging tool. `BI-001` and up are for the built-in engine | Read them. Each rule has a switch. Click the switch to turn the rule off on this host, and again to turn it on. `FL-001` and `FL-002` stay on, and their switch cannot change |
 | **Rules of this host** | You | Add, change and remove rules. Export them to a file, and import them on a different host |
 | **Image** | The calibration of the image, when it was built or updated | Read them. An **Update** of the image calibrates them again |
 | **Job** | The **Additional exclusions** of the job, in its **Advanced** settings | Change them for each job |
@@ -242,18 +242,18 @@ An AI agent can read the list with the MCP tool `list_exclusions`. MCP cannot ch
 
 ### The image's calibration
 
-The **Image** card shows the set of the selected image for the packaging tool. Below the set, a line tells how many entries the built-in engine calibrated on the image. The built-in engine leaves these entries out of each capture on that image. An image with no calibration of the built-in engine cannot run the built-in engine. An **Update** of the image calibrates it. You cannot change the sets of an image.
+The **Image** card shows the set of the selected image for the packaging tool. Below the set, a line shows how many entries the built-in engine calibrated on the image. The built-in engine leaves these entries out of each capture on that image. An image with no calibration of the built-in engine cannot run the built-in engine. An **Update** of the image calibrates it. You cannot change the sets of an image.
 
 ### Write a rule
 
-A rule names one path. It removes the path and all that is below it. A rule has no wildcards. Write the rule in one of these forms:
+Each rule has one path. It removes the path and everything below it. A rule has no wildcards. Write the rule in one of these forms:
 
 - A full path, for example `C:\ProgramData\Vendor\Logs`.
 - A path in the profile of the packaging account, for example `%USERPROFILE%\AppData\Local\Vendor`.
 - A registry key, for example `HKLM\SOFTWARE\Vendor\Telemetry` or `HKCU\Software\Vendor`.
 - A service, for example `SERVICE\VendorUpdate`.
 
-Both engines use the same rules. The product gives each engine the rule in the form that it reads. The product refuses a rule that removes a whole drive, a whole hive or the whole profile. It also refuses the whole `HKCU\Software\Classes` key, because the package then loses its COM and file type keys.
+Both engines use the same rules. AppEngine gives each engine the rule in the form that it reads. AppEngine refuses a rule that removes a whole drive, a whole hive or the whole profile. It also refuses the whole `HKCU\Software\Classes` key, because the package then loses its COM and file type keys.
 
 === "GUI"
 
@@ -281,7 +281,7 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 ### Turn off a built-in rule
 
 !!! warning
-    Turn off a built-in rule only when a package needs what the rule removes. Without the rule, the packages that this host makes can hold files and keys that Windows wrote by itself.
+    Turn off a built-in rule only when a package needs what the rule removes. Without the rule, your packages can contain files and keys that Windows itself wrote.
 
 === "GUI"
 
@@ -324,7 +324,7 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 
 ### Export and import
 
-The export file holds the rules of this host and the built-in rules that are off. An import adds the rules of such a file that this host does not have. It also turns off the built-in rules that the file turned off. If one rule in the file is not correct, the product imports nothing.
+The export file contains the rules of this host and the built-in rules that are off. An import adds the rules of such a file that this host does not have. It also turns off the built-in rules that the file turned off. If one rule in the file is not correct, AppEngine imports nothing.
 
 === "GUI"
 
@@ -341,13 +341,13 @@ The export file holds the rules of this host and the built-in rules that are off
 
     `exclusions export` does not write over a file. Give the name of a new file.
 
-    `exclusions import <file> [--confirm] [--json]`: Adds the rules of a file that `exclusions export` or **Export…** made. It skips the rules that the list has already. It turns off the built-in rules that the file turned off. If the file turns off a built-in rule that is on, give `--confirm`. Without it, the command names the rules, shows the warning and changes nothing. A file with one bad rule adds nothing.
+    `exclusions import <file> [--confirm] [--json]`: Adds the rules of a file that `exclusions export` or **Export…** made. It skips the rules that the list has already. It turns off the built-in rules that the file turned off. If the file turns off a built-in rule that is on, give `--confirm`. Without it, the command shows the rules, shows the warning and changes nothing. A file with one bad rule adds nothing.
 
 ### Installer repair rules
 
 Some MSI files hold registry rows from the computer that made them. A repackaging tool can copy them from its own computer. Examples are the run history of Windows, the proxy settings of a user, and files that the computer had to rename at its next start. On a worker, these rows can stop the installation, or send the connections of the worker to a proxy that is not there.
 
-Before a job, the product reads the MSI with the installer repair rules. When a rule matches a row, the product makes a transform of its own for that job. The transform removes the rows from the installation. The MSI does not change. The job applies the transform after your own transforms, with both engines. Each row that a rule removes shows in the job log, with the code `AP-AN-014`.
+Before a job, AppEngine reads the MSI with the installer repair rules. When a rule matches a row, AppEngine makes a transform of its own for that job. The transform removes the rows from the installation. The MSI does not change. The job applies the transform after your own transforms, with both engines. Each row that a rule removes shows in the job log, with the code `AP-AN-014`.
 
 The **Installer repair rules** card is a list of its own, beside the exclusions. An exclusion works after the installer, on what the capture found. A repair rule works before the installer, on the rows of the MSI.
 
@@ -356,14 +356,14 @@ The **Installer repair rules** card is a list of its own, beside the exclusions.
 | `IR-001` | `HKLM\SYSTEM\CurrentControlSet\Services\bam\State` and all keys below it | Windows writes this key for each program that ran. Windows protects it, and the installation fails with error 1406. This occurs in an installation for one user |
 | `IR-002` | The values `ProxyEnable`, `ProxyServer` and `ProxyOverride` of `HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings`, and the key `Wpad` below it | The proxy settings of the user who made the MSI. On the worker, they send connections to a proxy that is not there |
 | `IR-003` | The values `PendingFileRenameOperations` and `PendingFileRenameOperations2` of `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` | The files that the computer which made the MSI had to rename or delete at its next start |
-| `IR-004` | The value `Inno Setup: User` of each key in `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall` whose name ends with `_is1` | The name of the user who ran the original setup on the computer that made the MSI. The package carries the name to each computer. The other values of the key stay |
+| `IR-004` | The value `Inno Setup: User` of each key in `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall` whose name ends with `_is1` | The name of the user who ran the original setup on the computer that made the MSI. The package has the name to each computer. The other values of the key stay |
 | `IR-005` | The values `LastUsedSource` and `InstallSource`, and the key `SourceList\Net`, in the registration that Windows Installer keeps for a product | The folder from which a different product was installed on the computer that made the MSI. The folder name can hold the name of a user. The registration of that product stays |
 
 Only a built-in rule can have a `*` in a key. It stands for any characters in one key name.
 
 The Build screen, `inspect`, `check` and the MCP tools `inspect_installer` and `check_job` show the rows before the job starts. The job writes `installer-repair.json` into its folder, with each rule that matched, its rows and the hash of the transform. The job also leaves out the copy of its transform that Windows Installer keeps for an installation for one user. `exclusions.json` lists it as rule `PR-001`.
 
-An interactive job does not apply the transform: you run the installer yourself, and the job log names the rows. An EXE installer, or an MSI that writes these rows through a custom action, cannot be read before the job. The rules read the MSI only: a row that one of your transforms adds is not seen.
+An interactive job does not apply the transform: you run the installer yourself, and the job log shows the rows. An EXE installer, or an MSI that writes these rows through a custom action, cannot be read before the job. The rules read the MSI only: a row that one of your transforms adds is not seen.
 
 #### Turn off a repair rule
 
@@ -388,7 +388,7 @@ Write one registry key on each line:
 - `HKLM\SOFTWARE\Vendor\Key` removes the key, its values and all keys below it.
 - `HKCU\Software\Vendor\Key|Name` removes one value of the key.
 
-A key starts with `HKLM`, `HKCU`, `HKCR` or `HKU`, and has at least two levels below the hive. A key has no wildcards. A row of the MSI with `-1` as its root is `HKCU` or `HKLM` at install time, so both match it. A row whose key holds a property, such as `[SID]`, does not match. A rule of this host gets the ID `IH-001`, `IH-002` and up. The ID of a removed rule is not used again.
+A key starts with `HKLM`, `HKCU`, `HKCR` or `HKU`, and has at least two levels below the hive. A key has no wildcards. A row of the MSI with `-1` as its root is `HKCU` or `HKLM` at install time, so both match it. A row whose key contains a property, such as `[SID]`, does not match. A rule of this host gets the ID `IH-001`, `IH-002` and up. The ID of a removed rule is not used again.
 
 === "GUI"
 
@@ -427,7 +427,7 @@ The file has no passwords, no private keys and no certificate content. The messa
 - A signing profile needs its certificate on this host before it can sign.
 - A repair rule or an exclusion that this host has already is not added again. A repair rule with the same keys is the same rule, also with a different reason.
 - A new repair rule gets the next `IH-` ID of this host. A new exclusion gets the next `HO-` ID.
-- The import checks each rule as **Add** does. If a rule is not correct, the import does not add it, and adds the other rules. The message names each rule that it did not add, with the reason.
+- The import checks each rule as **Add** does. If a rule is not correct, the import does not add it, and adds the other rules. The message shows each rule that it did not add, with the reason.
 
 If the file has built-in rules off that are on here, the import asks first. Click **Yes** to turn them off on this host too. Click **No** to keep them on: the import adds the other items. `FL-001` and `FL-002` always stay on. A rule that this version does not know also stays on.
 
@@ -435,7 +435,7 @@ If the file has built-in rules off that are on here, the import asks first. Clic
 
 **Settings > Configuration** has the card **Backup**. **Back up now…** writes the job history and the settings of this host to a new folder. **Restore…** opens host preparation on its **Restore a backup** page, and closes the application. See [Back up, restore and move](backup-restore.md).
 
-A backup is not the configuration bundle. The bundle carries settings between hosts and merges them. A backup holds the whole database, and a restore replaces it.
+A backup is not the configuration bundle. The bundle has settings between hosts and merges them. A backup contains the whole database, and a restore replaces it.
 
 ## Diagnostics
 
@@ -454,7 +454,7 @@ The screen gives the path of the file, what is in it and what redaction replaced
 - the chosen settings of this host (`settings.json`): the PSF, the default engine, and the names and kinds of the export locations. Also the worker internet switch, its limits and whether an upstream proxy is set, the MCP switches, the retention days and the improvement data level. It has no address, sign-in, certificate, folder or password,
 - the state of each tool of **Settings > Media** (`media.json`): both PSFs, the packaging tool, the SDK tools, the ADK, AppGo and the Azure client tools. It has the text of the page and the source,
 - for each of these jobs, the log of the installer and of the packaging tool (the last 4 MB of each), what the built-in engine kept, and the repair rules and exclusions of the job, at most 16 MB for each job,
-- for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what the product got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
+- for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what AppEngine got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
 - the images, workers, claims and holds of this host,
 - the 20 newest worker builds, updates and cleans, and the log of the newest one that failed,
 - the three newest reports of host preparation,
@@ -472,7 +472,7 @@ Before a file goes into the zip file, redaction replaces these values with a num
 
 A version number of four parts has the same form as an IP address. It stays where the text or the name of the field says that it is a version, for example the version of a job.
 
-Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. The product does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have guest evidence.
+Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. AppEngine does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have guest evidence.
 
 It does not hold worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
 
@@ -489,11 +489,11 @@ Support reads the file to see what happened before a problem.
 4. Go to **Settings > Diagnostics** and click **Collect support information**. The zip file includes the steps file.
 
 The file is `<workingDir>\Logs\steps-<date>-<time>.log`. Click **Show** to open it. Each start makes a
-new file. Record steps stops after 30 minutes or 2000 steps, and when the application closes.
+new file. Record steps stops after 30 minutes or 2000 steps, and when AppEngine closes.
 
 Each line has the time, the screen, the step and the name of the control. A step is a screen or a
 dialog that opens, a button that you click, or a setting that you change. The name is the text that
-the product gives the control, for example `Collect support information`.
+AppEngine gives the control, for example `Collect support information`.
 
 | The control | What the line says |
 |---|---|
@@ -533,7 +533,7 @@ screen showed, for example the state of a dialog. When a click closes a dialog, 
 4. Select each picture and look at it. **Next picture** goes to the next one that you did not see.
 5. Untick **Keep this picture** for each picture that must not go to support. **Remove all**
    unticks all of them.
-6. Click **Use the kept pictures**. The product deletes the pictures that you removed.
+6. Click **Use the kept pictures**. AppEngine deletes the pictures that you removed.
 7. Go to **Settings > Diagnostics** and click **Collect support information**.
 
 !!! warning "Redaction cannot read a picture"
@@ -543,22 +543,22 @@ screen showed, for example the state of a dialog. When a click closes a dialog, 
 The pictures are in `<workingDir>\Logs\steps-<date>-<time>-captures\step-<n>.png`. The number is
 the step in the steps file. A picture shows only the window of the application, also when another
 window is in front of it. Record steps keeps 100 pictures or 50 MB at most for each steps file. After
-that, it writes only the steps, and the steps file says so.
+that, it writes only the steps, and the steps file tells you.
 
 **Use the kept pictures** is available only when you saw each picture that you keep. The zip file
 takes a picture only after your review, and only if the picture did not change after it. A picture
-that you did not review stays out, and `manifest.txt` says how many. After the application
+that you did not review stays out, and `manifest.txt` shows how many. After the application
 restarts, review the pictures again. In the zip file, the pictures are in `captures\`.
 
 ### Improvement data
 
-**Improvement data** helps AppventiX make the product better. Select a level: **Off**, **Minimal** or **All**. Off is the default. The installer asks for the level. While the level is not Off, the host keeps one record for each job, each worker build and each worker update. The support information does not contain these records.
+**Improvement data** helps AppventiX make AppEngine better. Select a level: **Off**, **Minimal** or **All**. Off is the default. The installer asks for the level. While the level is not Off, the host keeps one record for each job, each worker build and each worker update. The support information does not contain these records.
 
 Settings and `improvement set` also write the level that they save to the value of the installer. Without `IMPROVEMENTDATA`, a silent installation uses the value that is there, or Off.
 
-**At an upgrade**, the question shows the level of this host: the level saved on Settings or with the command line, else the answer of the install before. If you select a different level, or give a different `IMPROVEMENTDATA`, the product uses it. If the answer is the same, the level stays. When the level goes down, or a policy limits it, the product removes the records of a higher level. It does this when the application starts and when the host service starts.
+**At an upgrade**, the question shows the level of this host: the level saved on Settings or with the command line, else the answer of the install before. If you select a different level, or give a different `IMPROVEMENTDATA`, AppEngine uses it. If the answer is the same, the level stays. When the level goes down, or a policy limits it, AppEngine removes the records of a higher level. It does this when the application starts and when the host service starts.
 
-If the product cannot write the value, Settings and `improvement set` save the level and tell you. Then the question at an upgrade can show an earlier level. The application writes the value again each time it starts.
+If AppEngine cannot write the value, Settings and `improvement set` save the level and tell you. Then the question at an upgrade can show an earlier level. The application writes the value again each time it starts.
 
 === "GUI"
 
@@ -602,17 +602,17 @@ If the product cannot write the value, Settings and `improvement set` save the l
 
 1. Click **Show**. The screen shows the full file, exactly as **Save** writes it.
 2. Click **Save**. The file goes to `<dataFolder>\diagnostics\appengine-improvement-<date>-<time>.json`.
-3. Read the file before you send it. The product does not send the file.
+3. Read the file before you send it. AppEngine does not send the file.
 
-When you select **Off**, the product removes the records and the outbox folder.
+When you select **Off**, AppEngine removes the records and the outbox folder.
 
-**A policy of your organisation.** An administrator can limit the level on each host with a registry value. The product then uses the lower of the two levels. Settings, `improvement` on the command line and the MCP tool `product_status` say "Set by your organisation". The levels above the policy are not available.
+**A policy of your organisation.** An administrator can limit the level on each host with a registry value. AppEngine then uses the lower of the two levels. Settings, `improvement` on the command line and the MCP tool `product_status` say "Set by your organisation". The levels above the policy are not available.
 
 | Key | Value | Data |
 |---|---|---|
 | `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\AppventiX\AppEngine` | `ImprovementDataLevel` | `0` or `Off`, `1` or `Minimal`, `2` or `All` (REG_DWORD or REG_SZ) |
 
-A value that is not one of these reads as Off. Set the value with Group Policy Preferences or with a script. The product reads it each time it writes a record, so a change applies at once.
+A value that is not one of these reads as Off. Set the value with Group Policy Preferences or with a script. AppEngine reads it each time it writes a record, so a change applies at once.
 
 **A silent install.** The property `IMPROVEMENTDATA` sets the level without the question:
 
@@ -620,25 +620,25 @@ A value that is not one of these reads as Off. Set the value with Group Policy P
 msiexec /i AppventiX-AppEngine-<version>.msi /qn IMPROVEMENTDATA=Minimal
 ```
 
-The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEngine`, value `ImprovementDataLevel`. The product uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
+The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEngine`, value `ImprovementDataLevel`. AppEngine uses it until a level is saved on Settings or with the command line. Without the property, a silent install uses Off, or the answer of the install before.
 
 ## Jobs
 
-**Settings > Jobs** holds the defaults of each new job. The Build screen and the Scheduler start from them. You can change them for one job in **Advanced…** on the Build screen.
+**Settings > Jobs** contains the defaults of each new job. The Build screen and the Scheduler start with them. You can change them for one job in **Advanced…** on the Build screen.
 
-**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. An item of the Scheduler with no engine uses it too. Until you save one, it is **Built-in engine (experimental)**. An upgrade keeps a default that you saved. **Built-in engine (experimental)** is the product's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
+**The conversion engine** is the engine that converts the installer to a package. A job uses it when nobody selects an engine on the Build screen or on the command line. An MCP job uses the built-in engine when the client gives no engine. An item of the Scheduler with no engine uses it too. Until you save one, it is **Built-in engine (experimental)**. An upgrade keeps a default that you saved. **Built-in engine (experimental)** is AppEngine's own engine. A job on it needs a worker whose image records it. Select an engine under **Default conversion engine** and click **Save engine**.
 
 **The Package Support Framework (PSF)** is the PSF that each MSIX job puts in its package: **Tim Mangan's PSF** or **Microsoft's PSF 1.0.240212.1**. Until you save one, it is Tim Mangan's PSF. With Microsoft's PSF, a package gets the launcher only, with no file redirection. Select it under **PSF for jobs** and click **Save PSF**. The command line, MCP and the Scheduler use the same choice, unless a job selects another PSF: see [Advanced settings](convert.md#advanced-settings). Both PSFs are required media on [Settings > Media](#media). See [Package Support Framework](#package-support-framework).
 
-**AppGo files** holds the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also holds two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
+**AppGo files** contains the limits for the files that an AppGo job brings back beside the `.appgo` file: **All files together** (1 to 1024 GB, default 4) and **Most files** (1 to 10000, default 100). It also contains two choices for the data of the user, both off by default: **User settings** and **User files**. See [User settings and user files](convert.md#user-settings-and-user-files-appgo). Click **Save AppGo settings**. The next job uses them. Raise them for a large application, for example AutoCAD. A job, or a format 2 recipe, can set its own limits, and those of the recipe come before these. A file above a limit is left out with a warning, and the job is still built. See [The output](convert.md#the-output-msix-appgo-or-app-attach).
 
 ![Settings, Jobs](images/ic-jobs.png)
 
 ## Workers
 
-**Settings > Workers** holds the names that the product gives its workers, and how a worker gets to the internet.
+**Settings > Workers** contains the names that AppEngine gives its workers, and how a worker gets to the internet.
 
-**The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. The product creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
+**The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. AppEngine creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
 
 **Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also holds the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
 
@@ -650,7 +650,7 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEng
 
 ## Configuration
 
-**Settings > Configuration** has the card **Configuration bundle**. It holds the configuration of this host, with its package identities. A package identity is how Windows knows that a new package updates an installed application. **Export configuration…** writes it, and **Import configuration…** reads it. The bundle holds no passwords, no private keys and no certificates.
+**Settings > Configuration** has the card **Configuration bundle**. It contains the configuration of this host, with its package identities. A package identity is how Windows knows that a new package updates an installed application. **Export configuration…** writes it, and **Import configuration…** reads it. The bundle contains no passwords, no private keys and no certificates.
 
 ## Worker limits
 

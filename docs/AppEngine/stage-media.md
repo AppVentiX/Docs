@@ -6,7 +6,7 @@ A worker is built from media that you supply. The files go in folders of the wor
 
 Each worker build installs the MSIX Packaging Tool, also when the built-in engine is the default. Without it, no worker can be built. You need **two files** from Microsoft: the tool bundle **and** its licence file.
 
-**On a host with internet,** tick **MSIX Packaging Tool** on the **Media** page of host preparation. Or click **Download** on its row on **Settings > Media**. The product gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools\MsixPackagingTool`. It keeps the package only when Microsoft signed it, and the licence file only when the product knows it. If one of the two fails, it keeps neither.
+**On a host with internet,** tick **MSIX Packaging Tool** on the **Media** page of host preparation. Or click **Download** on its row on **Settings > Media**. AppEngine gets version 1.2024.405.0 and its licence file from Microsoft into `<workingDir>\Distro\Tools\MsixPackagingTool`. It keeps the package only when Microsoft signed it, and the licence file only when AppEngine knows it. If one of the two fails, it keeps neither.
 
 **On a host with no internet,** download the two files on a computer with internet access:
 
@@ -20,14 +20,14 @@ The two links go directly to `download.microsoft.com`. No sign-in is necessary. 
 !!! warning "The licence file is necessary"
     Microsoft's page offers the licence only "if you encounter issues". AppEngine always needs it. Without the licence, the tool installs and then does not run. Activation fails with `0x80072EE7`. This looks like a broken image, not like a missing file. A worker in this state fails with `AP-IM-009`.
 
-The product finds the two files by their extension, not by their name:
+AppEngine finds the two files by their extension, not by their name:
 
 - the first `.msix`, `.msixbundle` or `.appxbundle` file in the folder,
 - the first `.xml` file in the folder.
 
-So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagingTool`, and no other file: **Settings > Media** names another file there as wrong. Use lowercase extensions: the product does not find `.MSIX` or `.MSIXBUNDLE`.
+So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagingTool`, and no other file: **Settings > Media** names another file there as wrong. Use lowercase extensions: AppEngine does not find `.MSIX` or `.MSIXBUNDLE`.
 
-### Check that the product found the tool
+### Check that AppEngine found the tool
 
 === "GUI"
 
@@ -39,9 +39,9 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagi
     | The row **Media** says | Meaning |
     |---|---|
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |
-    | "No packaging tool package. The product ships no Microsoft binaries." | The bundle or the licence is missing. The text does not say which. Look in `<workingDir>\Distro\Tools\MsixPackagingTool` for both files |
+    | "No packaging tool package. AppEngine includes no Microsoft files." | The bundle or the licence is missing. The text does not show which. Look in `<workingDir>\Distro\Tools\MsixPackagingTool` for both files |
 
-    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** says when the package or the licence file is missing.
+    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** shows when the package or the licence file is missing.
 
 === "CLI"
 
@@ -70,7 +70,7 @@ To install the Deployment Tools manually:
 adksetup.exe /ceip off /norestart /quiet /features OptionId.DeploymentTools
 ```
 
-A download by the product keeps the file only when all three are true:
+A download by AppEngine keeps the file only when all three are true:
 
 - Its name is `adksetup.exe`.
 - It is smaller than 32 MB.
@@ -87,7 +87,7 @@ For Windows 11, Microsoft calls the second one Languages and Optional Features. 
 
 **Add ISO files…** on the **Media** page of host preparation takes the ISOs of one or more releases. Apply copies them into the folder of their release for you. See [What the Media page shows](#what-the-media-page-shows). On **Settings > Media**, **Add ISO files…** copies them into the folder of the selected release.
 
-The folder name tells the product the release of the two ISOs. See [Supported Windows releases](requirements.md#supported-windows-releases) for the folder names.
+The folder name tells AppEngine the release of the two ISOs. See [Supported Windows releases](requirements.md#supported-windows-releases) for the folder names.
 
 In the window, a right-click on a release of **Settings > Media** opens a menu with **Scan and prepare…**, **Open drop folder** and **Copy name**. See [The right-click menu of a list](jobs.md#the-right-click-menu-of-a-list).
 
@@ -126,11 +126,11 @@ The release is ready when its two ISOs show **staged**. Its badge then shows **r
 This is page 3 of host preparation. It only asks: nothing is copied on it. See [The Media page](prepare-host.md#the-media-page).
 
 - **Add ISO files…** takes the ISO files of one or more releases. The page reads each file at once: it mounts the ISO and reads what it is. The file name does not count.
-- A moving bar shows on the release and at the bottom of the window while a file is read. **Next** waits until it is read.
+- A moving bar shows on the release and at the bottom of the window while a file is read. You can click **Next** when that is done.
 - The window shows the drives of the account that runs host preparation. If a network drive is not there, type the path of the share as the file name, for example `\\server\share`.
 - **Remove** takes a file off the list. The file stays on the disk.
 - **Apply the changes**, on page 8, copies the files into `_import\<release>` and prepares each complete release.
-- After **Apply the changes**, the page takes no more changes. To add media then, use **Settings > Media**, or run host preparation again.
+- After **Apply the changes**, you cannot change the page. To add media then, use **Settings > Media**, or run host preparation again.
 
 The page sorts the files into releases. A release or a group shows a badge:
 
@@ -140,7 +140,7 @@ The page sorts the files into releases. A release or a group shows a badge:
 | **one ISO missing** | One of the two is there | Add the other one, or add it later on **Settings > Media** |
 | **select a release** | A Features on Demand ISO does not tell its release. It is in the group **Features on Demand ISO without a release** | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one |
 | **reading** | The page reads the file now. It is in the group **Not known yet** | Wait. It can take a minute |
-| **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or the product cannot use its build. At a release: two Windows ISO files | Do what the line says. Remove the file that is wrong |
+| **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or AppEngine cannot use its build. At a release: two Windows ISO files | Do what the line says. Remove the file that is wrong |
 
 ## What Settings > Media shows
 
@@ -163,6 +163,6 @@ The label shows only after the date. Windows 10 22H2 and Windows 11 22H2 show it
 
 **Add ISO files…** always copies. If you put files in the folder yourself, copy them, do not move them. A file that you move on the same drive can keep the permissions of its old folder. The check **Working directory access** can then fail, and **Build** and **Workers** are locked until you apply host preparation again.
 
-The product repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. The product refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on **Settings > Media**.
+AppEngine repairs the permissions of such an ISO itself, before it reads it. An ISO whose permissions an administrator closed keeps them. AppEngine refuses an ISO that belongs to a person who is not an administrator of this host, and a link. Remove that one. Then add the ISO again with **Add ISO files…** on **Settings > Media**.
 
 Next: [Build a worker image](build-image.md).

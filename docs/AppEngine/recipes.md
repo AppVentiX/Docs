@@ -45,10 +45,10 @@ You select a recipe on the **Build** screen, from the command line (`--recipe`),
 | `name` | Yes | A letter or digit, then letters, digits, `.`, `-` and `_`. 64 characters at most |
 | `version` | Yes | A whole number from 1 to 999999. Give a changed recipe a higher version |
 | `application` | No | The name of the application, for the list of recipes |
-| `notes` | No | Text for people. The product does not use it |
+| `notes` | No | Text for people. AppEngine does not use it |
 | `exclusions` | No | At most 500 rules, each with `rule` and an optional `note`. A rule uses the syntax of [Exclusions](settings.md#exclusions). The rules get the IDs `RC-001`, `RC-002` and so on |
 | `shortcuts` | No | `keep` or `drop`, not both: shortcut names, without the folder and without `.lnk`. With `keep`, the job keeps only these |
-| `fileTypes` | No | `keep` or `drop`, not both: file types with their dot, for example `.7z`. Windows does not accept some types from a package, for example `.chm`. The built-in engine leaves them out, and the job log names each one |
+| `fileTypes` | No | `keep` or `drop`, not both: file types with their dot, for example `.7z`. Windows does not accept some types from a package, for example `.chm`. The built-in engine leaves them out, and the job log shows each one |
 | `protocols` | No | `keep` or `drop`, not both: URL schemes, for example `sevenzip-help`. A scheme starts with a letter |
 | `executionAliases` | No | `keep` or `drop`, not both: alias names, for example `7z.exe` |
 | `comClasses` | No | `keep` or `drop`, not both: COM class IDs, with or without braces. A dropped class takes its shell menu handlers with it |
@@ -70,16 +70,16 @@ Where `arguments` and `workingFolder` apply:
 - On Windows 11, **Open** on the application in `shell:AppsFolder` gives neither. That is how Windows starts it from there.
 - With the Package Support Framework on, its launcher starts the program. The program gets the arguments, and starts in the folder.
 
-Any other field is refused with `AP-IM-027`. The error names the field.
+Any other field is refused with `AP-IM-027`. The error shows the field.
 
 !!! note "A schema for AI agents"
-    An AI agent gets the JSON Schema of the recipe format with the MCP tool `recipe_schema`. The product's own check is the authority. Always check a recipe with `recipe validate` or `validate_recipe`.
+    An AI agent gets the JSON Schema of the recipe format with the MCP tool `recipe_schema`. AppEngine's own check is the authority. Always check a recipe with `recipe validate` or `validate_recipe`.
 
 A dropped shortcut is not in the package, and does not make an application.
 
 ## A recipe to share: format version 2
 
-Format version 2 also holds how a job starts and how it builds. A file of this format has the extension `.apprecipe`. Give it to another host, or keep it for the next version of the installer. The product still reads format version 1.
+Format version 2 also holds how a job starts and how it builds. A file of this format has the extension `.apprecipe`. Give it to another host, or keep it for the next version of the installer. AppEngine still reads format version 1.
 
 ```json
 {
@@ -107,15 +107,15 @@ Format version 2 also holds how a job starts and how it builds. A file of this f
 
 | Part | Required | What it is |
 |---|---|---|
-| `match` | No | How the product knows the installer, also for the next versions: `installerType` (`msi` or `exe`), `fileName` (with `*` and `?`), `signerSubject`, `upgradeCode` and `productName`. Each field that the recipe gives must agree with the installer. There is no SHA-256: each new version has a new one |
+| `match` | No | How AppEngine knows the installer, also for the next versions: `installerType` (`msi` or `exe`), `fileName` (with `*` and `?`), `signerSubject`, `upgradeCode` and `productName`. Each field that the recipe gives must agree with the installer. There is no SHA-256: each new version has a new one |
 | `start` | Yes | The minimum to start a job: `name`, `publisher`, `installMode` (`silent` or `interactive`), `mustRunOn`, and optional `arguments`. The package version comes from the installer |
 | `build` | No | Values of the **Build** screen. Each field is optional on its own, for example only `transforms`. A field that is not there takes the value of the host |
 | `advanced` | No | Limits of the **Advanced** window. `build.advanced.psfKind` (`automatic`, `timmangan` or `microsoft`) is the PSF that the job uses when it selects none, before **Settings > Jobs**. `--psf-kind` and **PSF for this job** win over it. A different value makes the file unreadable. `psfFixups` and `psfApplications` have the fixups, and the arguments, working folder and scripts of an application. The recipe has only the name of a script: put the file in the folder of the installer. See [Set the PSF of an application by hand](convert.md#set-the-psf-of-an-application-by-hand). For an AppGo job: `appGoFilesGigabytes` (1 to 1024) and `appGoFilesMost` (1 to 10000), the limits on the files beside the `.appgo` file. A job uses them when it sets none of its own, before **Settings > Jobs > AppGo files**. The job log then says "from the recipe". A recipe file with a value outside the range is refused when it is read. `recipe export` writes the values that the job set. `appGoUserSettings` and `appGoUserFiles` (true or false) ask for the user settings and the user files of an AppGo job. A job that an AI agent starts does not use them. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
 | `packaging` | No | The fields of format version 1: exclusions, shortcuts, file types, fix-ups, protocols, execution aliases, COM classes and internet hosts. Also `afterInstall`: see [After the installer](#after-the-installer) |
 
-A recipe never holds signing, host paths, a machine or the export. The host gives them. A field such as `certificate` or `machine` is refused with `AP-IM-027`.
+A recipe never has signing, host paths, a machine or the export. The host gives them. A field such as `certificate` or `machine` is refused with `AP-IM-027`.
 
-**Transforms by file name.** A transform is its file name, with an optional SHA-256. The product looks for it beside the installer first, then in the folders below the installer, three folders down at most. Two files with the name below the installer are refused. When the recipe gives the SHA-256, the file must have it.
+**Transforms by file name.** A transform is its file name, with an optional SHA-256. AppEngine looks for it beside the installer first, then in the folders below the installer, three folders down at most. Two files with the name below the installer are refused. When the recipe gives the SHA-256, the file must have it.
 
 !!! note "A schema for AI agents"
     The MCP tool `recipe_schema` gives the JSON Schema of format version 2. With `formatVersion` 1, it gives the first format.
@@ -157,9 +157,9 @@ A recipe never holds signing, host paths, a machine or the export. The host give
 
 The limits are for each list on its own: `afterInstall` can have 10 files, and its `updates` 10 more. When both write the same file or value, the one of `afterInstall` stays. It also stays when a built-in recipe writes the same one.
 
-The job log names each item that the package has or does not have as asked. An item of `afterInstall` that is not in the package gives the job a warning.
+The job log shows each item that the package has or does not have as asked. An item of `afterInstall` that is not in the package gives the job a warning.
 
-A part that breaks one of these rules makes the file unreadable (`AP-IM-027`). The product shows the registry values and the files before it accepts a recipe file.
+A part that breaks one of these rules makes the file unreadable (`AP-IM-027`). AppEngine shows the registry values and the files before it accepts a recipe file.
 
 ## Start a job from a recipe file
 
@@ -177,7 +177,7 @@ A part that breaks one of these rules makes the file unreadable (`AP-IM-027`). T
     AppEngine.Cli convert D:\Installers\7z2601-x64.msi --recipe-file D:\Recipes\7-zip.apprecipe
     ```
 
-    The product adds the file to the recipes of this host, as `recipe add` does. An option on the command line wins over the file. An installer that the `match` does not name is refused with `AP-IM-038`, and so is a recipe whose `match` names only the installer type; add `--ignore-match` to use the recipe one time. A transform that is not found once is refused with `AP-IM-039`. A file that gives internet hosts or fix-ups is refused until you add `--accept-recipe`; the refusal names each host and each fix-up.
+    AppEngine adds the file to the recipes of this host, as `recipe add` does. An option on the command line wins over the file. An installer that the `match` does not name is refused with `AP-IM-038`, and so is a recipe whose `match` names only the installer type; add `--ignore-match` to use the recipe one time. A transform that is not found once is refused with `AP-IM-039`. A file that gives internet hosts or fix-ups is refused until you add `--accept-recipe`; the refusal shows each host and each fix-up.
 
 An AI agent sets `recipe` on `convert` to a recipe of this host. A recipe of format version 2 fills the job, and the values of the call win. Set `ignoreMatch` to use it with another installer. MCP refuses a recipe with transforms or the files beside the installer: start such a job on the **Build** screen or with the command line.
 
@@ -193,13 +193,13 @@ An AI agent sets `recipe` on `convert` to a recipe of this host. A recipe of for
     AppEngine.Cli recipe export 20261124-101500-a1b2c3 --out D:\Recipes\7-zip.apprecipe
     ```
 
-The file has the values of the job and the packaging rules of the recipe of the job. A transform is its file name, with its SHA-256 while the file is there. `match` has the installer type, and the signer and UpgradeCode while the installer is still there. Add a `fileName` or `productName` pattern when the next versions use the same form. The file holds the arguments and the MSI properties of the job: do not share it when they hold a key or a password. An AI agent gets the text of the file with the MCP tool `export_recipe`, for its own jobs only.
+The file has the values of the job and the packaging rules of the recipe of the job. A transform is its file name, with its SHA-256 while the file is there. `match` has the installer type, and the signer and UpgradeCode while the installer is still there. Add a `fileName` or `productName` pattern when the next versions use the same form. The file contains the arguments and the MSI properties of the job: do not share it when they hold a key or a password. An AI agent gets the text of the file with the MCP tool `export_recipe`, for its own jobs only.
 
 ## Check and add a recipe
 
 === "GUI"
 
-    Open **Settings > Recipes** and click **Add recipe...**. Select the file. The application checks the file first. A file with internet hosts or fix-ups shows a question that names each host and each fix-up, as **Open recipe file** on the Build screen does. Click **Yes** to add the file, or **No** to add nothing. The message under the list says what happened.
+    Open **Settings > Recipes** and click **Add recipe...**. Select the file. The application checks the file first. A file with internet hosts or fix-ups shows a question that names each host and each fix-up, as **Open recipe file** on the Build screen does. Click **Yes** to add the file, or **No** to add nothing. The message under the list shows what happened.
 
 === "CLI"
 
@@ -229,7 +229,7 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
     Select a row to see its recipe under the list: the arguments, the MSI properties, the transforms, the exclusions and the jobs that used it. A value whose name looks like a password, key, serial, licence, token or credential is hidden. Click **Show** to see it. A file that a job cannot use shows why, for example `AP-IM-027`. You cannot change a recipe there. The buttons under the recipe:
 
-    - **Use on Build**: for a library recipe, the Build screen opens with that recipe in the **Recipe** box. The rest of the form stays. For a kept recipe, the Build screen is filled from the newest job that used it, as **Fill the form again** does. When that job is no longer in the job list, the screen says so.
+    - **Use on Build**: for a library recipe, the Build screen opens with that recipe in the **Recipe** box. The rest of the form stays. For a kept recipe, the Build screen is filled from the newest job that used it, as **Fill the form again** does. When that job is no longer in the job list, the screen tells you.
     - **Save as file…** writes the recipe as a recipe file. A hidden value of a kept recipe is replaced in the file, so the file does not build the job as it is. Click **Show** first to save the values as the host keeps them, and keep that file safe.
     - **Remove** removes a library file, after a question. A job or a schedule that names the recipe cannot use it after this. A kept recipe cannot be removed: it records how its jobs were built.
 
@@ -245,9 +245,9 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
 ## Built-in recipes
 
-Some recipes come with the product. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in the product only after a job proved it. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
+Some recipes come with AppEngine. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in AppEngine only after a job proved it. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
 
-A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log names the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log say that the built-in rule is used.
+A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log shows the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log say that the built-in rule is used.
 
 === "GUI"
 
@@ -280,7 +280,7 @@ On the Build screen, a line **Built before** shows after you select an installer
 - **This application**: the same UpgradeCode, or the same signer and product name.
 - **The same name only**: only the application name is the same.
 
-When one variant fits as the same file or the same application, the line names the revision that a job used last. Click **Fill from it** to put its settings into the form. Nothing changes before you click. When more variants fit, or only the name, click **Choose...** and select a revision. **Fill from it** in that window fills the form. The certificate and the output on the form stay as they are. The form uses the recipe of this host that the earlier job used, when this host still has the same file. If not, the form has no recipe, and the line says so. The line does not show for a new version of a job (Jobs > **New version...**) or while a recipe file that you opened fills the form.
+When one variant fits as the same file or the same application, the line shows the revision that a job used last. Click **Fill from it** to put its settings into the form. Nothing changes before you click. When more variants fit, or only the name, click **Choose...** and select a revision. **Fill from it** in that window fills the form. The certificate and the output on the form stay as they are. The form uses the recipe of this host that the earlier job used, when this host still has the same file. If not, the form has no recipe, and the line tells you. The line does not show for a new version of a job (Jobs > **New version...**) or while a recipe file that you opened fills the form.
 
 === "GUI"
 
@@ -288,7 +288,7 @@ When one variant fits as the same file or the same application, the line names t
 
 === "CLI"
 
-    `AppEngine.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name holds that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the detail pane does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
+    `AppEngine.Cli recipe kept` lists the kept revisions with their numbers. Give an application to list only the applications whose name contains that text. `recipe kept --id <n>` prints the recipe file of one revision. Both hide the secret values, as the detail pane does before you click **Show**. `recipe kept --id <n> --show` prints them. Add `--json` to the list for JSON. The exit code is 1 when there is no such revision. Neither command changes anything.
 
 An AI agent uses the MCP tool `kept_recipes`. It takes an optional `id` and an optional `application`. It never shows a secret value. An AI agent sees a revision only when one of its builds is a job that the agent queued, and it sees only those builds.
 

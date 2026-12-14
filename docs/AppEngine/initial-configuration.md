@@ -11,7 +11,7 @@ Click the **Settings** tab. It opens on **Status**. Click a page in the list at 
 
 ## 1. Status
 
-Look here first when something does not work. The page reads the service, the versions, the certificates and the disk. Each line has a mark: **OK**, **Warning** or **Failed**. A line that needs action says what you do. The page changes nothing.
+Look here first when something does not work. The page reads the service, the versions, the certificates and the disk. Each line has a mark: **OK**, **Warning** or **Failed**. A line that needs action shows what you do. The page changes nothing.
 
 The page starts with **Needs attention**: each entry of Settings with a warning mark, with the reason. **Open** goes to that entry. With no mark, it says "Nothing needs attention."
 
@@ -38,7 +38,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
 ## 2. Licence
 
-Without a licence, the product is the **Free edition**: three active applications, no Scheduler, one worker and one operation at a time. This is sufficient to try the product. See [Editions](editions.md).
+Without a licence, AppEngine is the **Free edition**: three active applications, no Scheduler, one worker and one operation at a time. This is sufficient to try AppEngine. See [Editions](editions.md).
 
 With a licence file:
 
@@ -52,7 +52,7 @@ With a licence file:
 
 ## 3. Product updates
 
-Keep the tick. At each start, the application asks AppventiX if there is a new version. The server sees the IP address of this host and the product version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
+Keep the tick. At each start, the application asks AppventiX if there is a new version. The server sees the IP address of this host and the AppEngine version, and nothing else. The application does not download or install an update: it only tells you. See [Product updates](troubleshooting.md#product-updates).
 
 To send nothing, untick **Check for product updates**. Keep **Also show pre-releases** off, unless you want to test a version before its release.
 
@@ -60,7 +60,7 @@ To send nothing, untick **Check for product updates**. Keep **Also show pre-rele
 
 ## 4. Folders
 
-Look only. You cannot change the folders here. **Finished packages** is where you find your packages. The working directory is the folder of the installer. **Settings and database** holds the settings, the certificates and the stored passwords.
+Look only. You cannot change the folders here. **Finished packages** is where you find your packages. The working directory is the folder of the installer. **Settings and database** contains the settings, the certificates and the stored passwords.
 
 **HOUSEKEEPING** removes old files of jobs after 14 and 30 days. It does not remove finished packages. Keep it. **Save housekeeping** saves a change. Look at the free disk space on the page **Status**.
 
@@ -68,12 +68,12 @@ Look only. You cannot change the folders here. **Finished packages** is where yo
 
 ## 5. This host
 
-**Needed for the first package.** A worker makes the package, but this host checks, corrects and signs it. For that, it uses three tools of Microsoft: `makeappx`, `signtool` and `makecat`. The product does not contain them, so you get them here one time.
+**Needed for the first package.** A worker makes the package, but this host checks, corrects and signs it. For that, it uses three tools of Microsoft: `makeappx`, `signtool` and `makecat`. AppEngine does not contain them, so you get them here one time.
 
 A host with the Windows SDK finds the tools there. Jobs run with that copy too. On a host without internet, install the Windows SDK: see [The packaging tools of the host](signing.md#the-packaging-tools-of-the-host). You do not need the row **Package Support Framework (PSF)** now.
 
 1. In the list, click **Media**.
-2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**. The product checks the signature of each tool.
+2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**. AppEngine checks the signature of each tool.
 
 **How you know that it is correct:** the row has a green mark and says "Ready. Each file is signed by Microsoft."
 
@@ -158,14 +158,14 @@ Optional. A package is always in the folder of the finished packages on this hos
 
 You do not need these four pages now.
 
-- **Exclusions:** what a capture must not put in a package. The product has a good set. See [Exclusions](settings.md#exclusions).
+- **Exclusions:** what a capture must not put in a package. AppEngine has a good set. See [Exclusions](settings.md#exclusions).
 - **Recipes:** what one application needs, kept for the next time. See [Recipes](recipes.md).
 - **Diagnostics:** makes a file for AppventiX when you need help. See [The support information](troubleshooting.md#the-support-information).
 - **Record steps:** off. Writes what you do in the window to a file. See [Record steps](settings.md#record-steps).
 
 ## 11. Improvement data
 
-The host can keep records that help AppventiX to make the product better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: the product does not send them. **Show** opens them.
+The host can keep records that help AppventiX to make AppEngine better. **Off** keeps nothing. **Minimal** keeps how each job and each worker build ended, with no application names. **All** also keeps the name and the version of each application that is not internal. The records stay on this host: AppEngine does not send them. **Show** opens them.
 
 Keep the level that you selected at installation. A policy of your organization can limit it. [Improvement data](settings.md#improvement-data) lists each item.
 
@@ -201,7 +201,7 @@ On **Settings > Export**, the card **Time limit for an export**: a job gives up 
 
 ## 13. Configuration
 
-Make a backup after you build the first worker, and then regularly. It holds the job history, the settings, the recipes and the prerequisites library. With it, you can bring a new host to the same state. It holds no passwords, no certificates and no workers: keep a copy of your signing certificate yourself. See [Back up, restore and move](backup-restore.md).
+Make a backup after you build the first worker, and then regularly. It holds the job history, the settings, the recipes and the prerequisites library. With it, you can bring a new host to the same state. It contains no passwords, no certificates and no workers: keep a copy of your signing certificate yourself. See [Back up, restore and move](backup-restore.md).
 
 You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPLICATIONS** now. In a name of a scheduled application, `_` takes the place of a character that a name cannot hold.
 
@@ -210,7 +210,7 @@ You do not need the cards **CONFIGURATION BUNDLE** and **NAMES OF SCHEDULED APPL
     1. On the card **BACKUP**, click **Back up now…**.
     2. Select a folder on a different disk.
 
-    **How you know that it is correct:** the card names the new folder, its number of files and its size.
+    **How you know that it is correct:** the card shows the new folder, its number of files and its size.
 
     **Restore…** opens host preparation on its restore page, and closes the application.
 

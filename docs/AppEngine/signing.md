@@ -6,18 +6,18 @@ You can sign with:
 
 - a code signing certificate in the computer store of the host,
 - an Azure Artifact Signing profile,
-- a test certificate that the product makes.
+- a test certificate that AppEngine makes.
 
 ## The packaging tools of the host
 
-The host unpacks, packs and signs with `makeappx.exe`, `signtool.exe` and `makecat.exe` from the Windows SDK. The product does not ship them.
+The host unpacks, packs and signs with `makeappx.exe`, `signtool.exe` and `makecat.exe` from the Windows SDK. AppEngine does not ship them.
 
 1. Go to **Settings > Media**, card **Software**.
 2. On the row **Windows SDK tools (MakeAppx, SignTool, MakeCat)**, click **Download**.
 
-The product gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Distro\Tools\WindowsSdk`. Nothing goes to the network until you click the button. The row then says "Ready. Each file is signed by Microsoft." with a green check.
+AppEngine gets the pinned `Microsoft.Windows.SDK.BuildTools` package from Microsoft. It checks that each file is signed by Microsoft, and puts the files in `<workingDir>\Distro\Tools\WindowsSdk`. Nothing goes to the network until you click the button. The row then says "Ready. Each file is signed by Microsoft." with a green check.
 
-On a host with no internet, install the Windows SDK. The product then uses the tools under `Windows Kits\10\bin`, and says so.
+On a host with no internet, install the Windows SDK. AppEngine then uses the tools under `Windows Kits\10\bin`, and tells you.
 
 ## Certificates
 
@@ -61,7 +61,7 @@ Go to **Settings > Signing** and click **Generate a test certificate**.
 - The certificate goes into the computer store, with a key that cannot be exported. It is valid for two years.
 - It shows as **self-signed** on Settings and on the Build screen.
 
-When it is done, the card shows "Generated a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppventiX\AppEngine\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
+When it is done, the card shows "Made a test certificate, valid until …", with the **Subject**, **Thumbprint**, **Publisher ID** and **Public certificate**. The public certificate is `%ProgramData%\AppventiX\AppEngine\certificates\<thumbprint>.cer`. Below "To import it by hand on a target machine, as administrator:", the card gives the command with that path filled in.
 
 A package signed this way installs only where the certificate is trusted. **Trust it on this machine…** adds it to Trusted People on the host. The card then says "This machine trusts it." [Export](export.md) puts the `.cer` file in the `Certificates` folder of the Content Store. The AppventiX Agent automatically installs the certificates that it finds in that folder of the share, so you do nothing on machines with the agent. See [MSIX certificates](../admin-guide/msix-certificates/index.md). On other machines, copy the `.cer` file to each machine, and run this command there as administrator:
 
@@ -69,7 +69,7 @@ A package signed this way installs only where the certificate is trusted. **Trus
 Import-Certificate -FilePath '<path to the .cer>' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
 ```
 
-On a machine that does not trust the certificate, the package does not install. The package itself is correct. The product's code for this is `AP-VF-004`.
+On a machine that does not trust the certificate, the package does not install. The package itself is correct. AppEngine's code for this is `AP-VF-004`.
 
 A certificate that the machines already trust is recommended for production. An AppGo package is not signed, so it needs no certificate.
 
@@ -79,14 +79,14 @@ The smoke test trusts the certificate of the job in the worker. You do not need 
 
 Go to **Settings > Signing** and click **Remove** on the row of the certificate. **Remove** is also on the rows under **In your own certificate store**.
 
-- **Only a test certificate that this host made is removed.** For another certificate, the product says that this host has no record that it made it. It removes nothing. This is also so for a certificate of another program with the same friendly name. The record is the file `certificates\<thumbprint>.cer` in the data folder. Keep that file until the certificate is removed. To remove such a certificate, use `certlm.msc`.
-- **A certificate in use is not removed.** The product names each item that uses it:
+- **Only a test certificate that this host made is removed.** For another certificate, AppEngine says that this host has no record that it made it. It removes nothing. This is also so for a certificate of another program with the same friendly name. The record is the file `certificates\<thumbprint>.cer` in the data folder. Keep that file until the certificate is removed. To remove such a certificate, use `certlm.msc`.
+- **A certificate in use is not removed.** AppEngine names each item that uses it:
     - **Settings > AI agents (MCP)**, when AI agents can sign with it. Clear its tick and click **Save**.
     - A **Scheduler** item that signs with it. Give the item a different certificate, or remove the item.
     - Jobs in the queue that sign with it. Wait for them, or cancel them.
-    - A job that failed at signing and waits for **Retry signing**, or a test-signed job that waits for **Sign for release**. The product names each job by its application and ID. Sign it, or remove the job on the **Jobs** screen. A job whose package is no longer in its folder does not count.
+    - A job that failed at signing and waits for **Retry signing**, or a test-signed job that waits for **Sign for release**. AppEngine names each job by its application and ID. Sign it, or remove the job on the **Jobs** screen. A job whose package is no longer in its folder does not count.
     - A **Scheduler** item with no certificate of its own, whose earlier job signed with it. Its next version signs as that job did. Give the item a certificate, or remove the item.
-- **A question names the subject, the thumbprint and the expiry date.** You cannot undo the removal. Click **OK** to remove the certificate and its private key.
+- **A question shows the subject, the thumbprint and the expiry date.** You cannot undo the removal. Click **OK** to remove the certificate and its private key.
 
 When the same certificate is in the computer's store and in your own store, one **Remove** removes the computer's copy. The message says that your copy stays. To remove it too, click **Remove** on its row under **In your own certificate store**. A certificate whose private key is already gone is removed too.
 
@@ -111,13 +111,13 @@ An Azure Artifact Signing profile signs with a certificate that stays in Azure. 
 
 **Get the client tools** gets the Artifact Signing client tools from NuGet. **Test** also gets them when they are missing. **Download** on their row of **Settings > Media** does the same, and host preparation gets them when you tick them on its **Media** page.
 
-The service principal needs the *Artifact Signing Certificate Profile Signer* role on the certificate profile. The product keeps the client secret encrypted in the data folder, in `secrets\azure-signing`. Only Administrators and SYSTEM can open that folder, as for the credentials of a share ([Export packages](export.md#credentials-of-the-share)).
+The service principal needs the *Artifact Signing Certificate Profile Signer* role on the certificate profile. AppEngine keeps the client secret encrypted in the data folder, in `secrets\azure-signing`. Only Administrators and SYSTEM can open that folder, as for the credentials of a share ([Export packages](export.md#credentials-of-the-share)).
 
 A profile must pass **Test** before it can sign a job. The publisher of the package is the subject that the last test signed as. A Private Trust package shows a warning on the host (`AP-VF-004`), because its root is not trusted there. This is not a failure.
 
 ## A certificate on a hardware token
 
-A certificate on a hardware token asks for its PIN each time SignTool signs. The product stops SignTool after 2 minutes. If nobody types the PIN in that time, the job fails with `AP-SG-008`.
+A certificate on a hardware token asks for its PIN each time SignTool signs. AppEngine stops SignTool after 2 minutes. If nobody types the PIN in that time, the job fails with `AP-SG-008`.
 
 To give more time, go to **Settings > Signing**, card **Time limit for SignTool**. Type a number of minutes from 1 to 30, and click **Save time limit**. The next job, **Test** and **Retry signing** use it.
 

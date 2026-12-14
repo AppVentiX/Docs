@@ -70,7 +70,7 @@ Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
 
 ## How the parts fit together
 
-On a physical computer, Hyper-V runs the workers next to the Windows with the product. The internal switch connects the workers to the host service.
+On a physical computer, Hyper-V runs the workers next to the Windows with AppEngine. The internal switch connects the workers to the host service.
 
 ![The parts on a physical computer](images/ov-detail-physical.png)
 
@@ -80,7 +80,7 @@ In a virtual machine, the same parts are in that machine. The hypervisor below i
 
 ## What you supply
 
-The product ships no Microsoft binaries. This is a licensing decision.
+AppEngine includes no Microsoft files. This is a licensing decision.
 
 | What | How many | Where to get it |
 |---|---|---|
@@ -88,9 +88,9 @@ The product ships no Microsoft binaries. This is a licensing decision.
 | Features on Demand ISO | One for each release. Only this ISO installs the capture driver. A standalone driver `.cab` file does not work (`0x800f0818`) | Volume Licensing |
 | MSIX Packaging Tool offline bundle, **and its licence file** | One copy for the host | Microsoft's page [MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment). Host preparation can download both for you, when you tick it on its **Media** page |
 | `adksetup.exe` | One | Microsoft's ADK download. Host preparation can download it for you |
-| A code signing certificate | One | Your certificate authority, Azure Artifact Signing, or a test certificate that the product makes |
+| A code signing certificate | One | Your certificate authority, Azure Artifact Signing, or a test certificate that AppEngine makes |
 
-For Windows 11, Microsoft also publishes the Features on Demand ISO as a direct download. The product does not download it for you:
+For Windows 11, Microsoft also publishes the Features on Demand ISO as a direct download. AppEngine does not download it for you:
 
 | Release | Features on Demand ISO |
 |---|---|
@@ -99,7 +99,7 @@ For Windows 11, Microsoft also publishes the Features on Demand ISO as a direct 
 
 ## Supported Windows releases
 
-The product creates one drop folder for each supported release:
+AppEngine creates one drop folder for each supported release:
 
 | Release folder | Worker |
 |---|---|

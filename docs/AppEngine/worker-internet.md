@@ -46,7 +46,7 @@ Write one entry on each line:
 | `files.example.com:8443` | That name on port 8443 only |
 | `lan:fs01` or `lan:files.corp.example` | That name, also when it is an address on your network. Only an exact name, never a wildcard |
 
-The proxy refuses these entries: an address, a URL or a path, `*` alone, a wildcard over one part (`*.com`), and `lan:` before a wildcard. A name of one part needs `lan:`. A job with such an entry is refused with `AP-IM-031`, and the message names each entry.
+The proxy refuses these entries: an address, a URL or a path, `*` alone, a wildcard over one part (`*.com`), and `lan:` before a wildcard. A name of one part needs `lan:`. A job with such an entry is refused with `AP-IM-031`, and the message shows each entry.
 
 === "GUI"
 
@@ -62,7 +62,7 @@ The proxy refuses these entries: an address, a URL or a path, `*` alone, a wildc
 
 **A recipe** can hold the list in `internetHosts`. See [Recipes](recipes.md). A list in the job wins over the list in the recipe.
 
-**An AI agent (MCP)** can give the hosts in `internetHosts` of `convert` and `check_job`, only if you allow it under **Settings > AI agents (MCP) > Agents can give a job internet hosts**. This is off by default. It also applies to a recipe that holds internet hosts.
+**An AI agent (MCP)** can give the hosts in `internetHosts` of `convert` and `check_job`, only if you allow it under **Settings > AI agents (MCP) > Agents can give a job internet hosts**. This is off by default. It also applies to a recipe that contains internet hosts.
 
 The worker must have its own address on the internal switch. A worker that has none, or that shares one with another worker, is refused with `AP-NW-009`. Update its image on the **Workers** screen to give it its own address.
 
@@ -75,7 +75,7 @@ proxy: GET x1.c.lencr.org:80 refused: not on the job's list of internet hosts.
 proxy: GET ctldl.windowsupdate.com:80 refused: not on the job's list of internet hosts.
 ```
 
-Add the hosts that the log names, for example `*.c.lencr.org` and `ctldl.windowsupdate.com`, and start the job again. A refused request that looks like such a check says so in its line: "It looks like a certificate revocation check".
+Add the hosts that the log names, for example `*.c.lencr.org` and `ctldl.windowsupdate.com`, and start the job again. A refused request that looks like such a check tells you in its line: "It looks like a certificate revocation check".
 
 ## What the job log shows
 
@@ -135,7 +135,7 @@ After the Windows updates, step 4 updates Microsoft Edge and the WebView2 Runtim
 3. The step waits until no part of the update runs, for 20 minutes at most.
 4. The step turns off the tasks again and sets both services to Manual. It reads them back.
 
-The step line shows the versions of Edge and WebView2 before and after. If the Edge update fails, the line says so, and the update continues. If the step cannot turn off the tasks and services again, the update stops before the seal.
+The step line shows the versions of Edge and WebView2 before and after. If the Edge update fails, the line tells you, and the update continues. If the step cannot turn off the tasks and services again, the update stops before the seal.
 
 The Edge updater decides by itself when it checks for a new version. It can skip the check, and then the step line says that it did not reach its update service. AppventiX has not seen this step update Edge yet, so do not rely on it. After an Update, read the versions of Edge and WebView2 on the step line.
 
@@ -145,12 +145,12 @@ Step 12, **Seal the image**, sets both to Disabled again and reads them back bef
 
 Steps 9 and 12 do the same for the Edge updater: its tasks must be disabled and its two services set to Manual. There is no Edge policy on the worker, because a policy also stops an installer that brings Edge or the WebView2 Runtime.
 
-- When the proxy is off, the step is skipped, and its line says why. The update continues without Windows updates.
+- When the proxy is off, the step is skipped, and its line shows why. The update continues without Windows updates.
 - The update log shows each update, its result and each request of the proxy.
 - If an update is not installed, the update stops with `AP-IM-037` before the seal. The worker keeps the image it had.
 - If Windows has not finished the updates after 30 minutes, the update also stops with `AP-IM-037`.
 - A cumulative update can be larger than 1 GB and take 30 minutes or more.
-- The service opens the proxy only for a worker of this product that has its own address, and only while an update of that worker runs.
+- The service opens the proxy only for a worker of AppEngine that has its own address, and only while an update of that worker runs.
 - The service opens the proxy one time for each update. It closes the proxy when the update no longer holds its worker. One failed read of the update's lease does not close the proxy: the service reads it again. When no read works for the time after which a lease is old, the service closes the proxy. The update then stops at once with `AP-NW-008` and the reason.
 
 ## An upstream proxy
@@ -168,7 +168,7 @@ The upstream proxy cannot ask for a user name and a password.
 | `AP-NW-008` | The job names internet hosts, and the proxy is off or could not listen |
 | `AP-NW-009` | The worker has no address of its own on the internal switch |
 | `AP-IM-031` | An internet host of the job or its recipe is not valid |
-| `AP-PK-020` | The package holds the proxy settings of the worker |
+| `AP-PK-020` | The package contains the proxy settings of the worker |
 | `AP-IM-037` | An update did not install the Windows updates, so it stopped before the seal |
 
 See [Error codes](error-codes.md).
