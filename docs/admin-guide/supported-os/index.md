@@ -1,8 +1,8 @@
 # Supported Operating Systems
 
-## AppVentiX Agent
+## AppventiX Agent
 
-The following operating systems are supported by the AppVentiX agent:
+The following operating systems are supported by the AppventiX agent:
 
 - Windows Server 2016 (64-bit) **_(*1)_**
 - Windows Server 2019 (64-bit) (App-V and MSIX client are embedded in Server 2019) **_(*1)_**
@@ -10,9 +10,9 @@ The following operating systems are supported by the AppVentiX agent:
 - Windows Server 2025 (64-bit) (App-V and MSIX client are embedded in Server 2025)
 - Windows 7, 10 and 11 (64-bit) (App-V and MSIX client are embedded in Win10/11)
 
-## AppVentiX Central View Console
+## AppventiX Management Console
 
-The following operating systems are supported by the AppVentiX Central View console:
+The following operating systems are supported by the AppventiX Management Console:
 
 - Windows Server 2019 (64-bit) **_(*1)_**
 - Windows Server 2022 (64-bit)
@@ -24,7 +24,7 @@ The following operating systems are supported by the AppVentiX Central View cons
 
 ## .NET Requirement
 
-For all AppVentiX components you need at least .NET 4.8.
+For all AppventiX components you need at least .NET 4.8.
 
 ## MSIX and App Attach Compatibility
 
@@ -35,8 +35,8 @@ Please check the MSIX and MSIX App Attach compatibility with the OS you are usin
 
 ---
 
-## Upgrade from an Earlier Version of AppVentiX
+## Upgrade from an Earlier Version of AppventiX
 
-The upgrade from an earlier AppVentiX version to the latest version is straightforward. The components are upgraded in place (no need to uninstall first). Before upgrading, create a copy/backup of the configuration store.
+The upgrade from an earlier AppventiX version to the latest version is straightforward. The components are upgraded in place (no need to uninstall first). Before upgrading, create a copy/backup of the configuration store.
 
-Upgrade the Central View console first, then the agents. The version of the agent is always 1 major version backward compatible with the Central View console. This means you do not have to upgrade all agents at once, but it is recommended to keep this period as short as possible.
+Upgrade the Management Console first, then the agents. The version of the agent is always 1 major version backward compatible with the Management Console. This means you do not have to upgrade all agents at once, but it is recommended to keep this period as short as possible.

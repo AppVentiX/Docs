@@ -2,7 +2,7 @@
 
 ## Image Build Events
 
-AppVentiX is often used as part of automated image building procedures. To check if AppVentiX has finished pre-caching packages in the image, the below PowerShell scripts can be used. The script will check the AppVentiX finished event and then continue.
+AppventiX is often used as part of automated image building procedures. To check if AppventiX has finished pre-caching packages in the image, the below PowerShell scripts can be used. The script will check the AppventiX finished event and then continue.
 
 ### App-V: Check for Pre-Cached Event (Event ID 122)
 
@@ -50,7 +50,7 @@ Do {
 
 ## Run the Refresh Cycle from the Command Line
 
-The refresh cycle automatically runs when the machine boots. The refresh cycle can also be invoked from the Agent GUI, based on a timer, or remotely through the Central View console (recommended).
+The refresh cycle automatically runs when the machine boots. The refresh cycle can also be invoked from the Agent GUI, based on a timer, or remotely through the Management Console (recommended).
 
 It is also possible to invoke the refresh cycle with PowerShell:
 
@@ -60,9 +60,9 @@ It is also possible to invoke the refresh cycle with PowerShell:
 
 ---
 
-## When Central View Console Takes Longer to Start
+## When Management Console Takes Longer to Start
 
-When the machine running the Central View console does not have internet access, the console can be slow to start. This is default behaviour for .NET applications that are signed with a certificate: because there is no internet connection, the Microsoft CRL checking process cannot check the certificate used to sign the AppVentiX executables.
+When the machine running the Management Console does not have internet access, the console can be slow to start. This is default behaviour for .NET applications that are signed with a certificate: because there is no internet connection, the Microsoft CRL checking process cannot check the certificate used to sign the AppventiX executables.
 
 To work around the issue:
 
@@ -73,4 +73,4 @@ To work around the issue:
 | Enable internet access | Allow outbound connections for certificate validation. |
 
 !!! note
-    AppVentiX does not make any internet (outbound) connections at all, so internet access is not needed for AppVentiX to work. Also make sure to check the connection to the central configuration store. The further the Central View console is placed from the central configuration store, the longer it can take to retrieve the configuration.
+    AppventiX does not make any internet (outbound) connections at all, so internet access is not needed for AppventiX to work. Also make sure to check the connection to the central configuration store. The further the Management Console is placed from the central configuration store, the longer it can take to retrieve the configuration.

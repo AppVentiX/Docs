@@ -10,9 +10,13 @@ User Settings can be created and assigned to user groups:
 
 ![User settings assignment view](user-settings-general-02.png)
 
-The **Everyone** group is a built-in AppVentiX group which means the setting is applied to everyone. Just create your user setting and drag it to the treeview to create assignments based on user groups. New user groups can be added with **Add User Group**. Both Active Directory and Entra ID groups are supported.
+The **Everyone** group is a built-in AppventiX group which means the setting is applied to everyone. Just create your user setting and drag it to the treeview to create assignments based on user groups. New user groups can be added with **Add User Group**. Both Active Directory and Entra ID groups are supported.
 
-In each user setting there is a **Filters** tab. In this tab you can narrow the user setting down to a specific machine group, and configure whether the user setting should be executed only at login (default) or also when the Workspace of the user is refreshed.
+You can also add and remove user groups in the user setting itself, on its **Assignments** tab. Changes on that tab are saved together with the user setting.
+
+To switch a user setting off without touching its assignments, clear the **Enabled** check box of the user setting, or right-click it and choose **Disable User Setting**. While a user setting is disabled, the agents skip it and remove what it applied earlier, as if it was not assigned. The assignments stay in place. Select **Enable User Setting** (or check **Enabled**) to apply it again.
+
+In each user setting there is a **Filters** tab. In this tab you can narrow the user setting down to a specific machine group, exclude user groups, add [reusable filters](../user-settings-filters/index.md), and configure when the user setting is applied. By default it is applied at login (**Apply at login**). You can also select **Apply at manual refresh** and **Apply at reconnect and unlock**.
 
 ---
 
@@ -32,17 +36,29 @@ The following user setting types are tracked:
 
 ## RunOnce Setting
 
-Some user settings have a **RunOnce** setting:
+Some user settings have a **RunOnce** setting. This includes **Registry Settings**, which can be applied once per user. The registry entries are then applied once and what the user or the application changes afterwards is kept. This needs agent 6.0 or later: older agents apply the entries at every logon.
 
 ![RunOnce option](user-settings-general-04.png)
 
-When enabled, the user setting is applied/executed for the user one time, like copying a file or importing a registry key. When the user setting is applied, a registry key is created in the AppVentiX registry key:
+When enabled, the user setting is applied/executed for the user one time, like copying a file or importing a registry key. When the user setting is applied, a registry key is created in the AppventiX registry key:
 
 ![RunOnce registry key](user-settings-general-05.png)
 
-All user setting activities are also logged in the AppVentiX agent event log:
+All user setting activities are also logged in the AppventiX agent event log:
 
 ![User settings event log entries](user-settings-general-06.png)
+
+---
+
+## Managed Shortcuts
+
+A **Shortcuts** user setting creates shortcuts for your users. See [Shortcuts](../user-settings-detailed/index.md#shortcuts) in the reference for the details. In AppventiX 6.0 you can:
+
+- Create a shortcut only when its local target exists on the machine, with **Only create a shortcut when its local target exists on the machine**.
+- Choose per shortcut whether it appears in the Start Menu, with the **Start Menu** column.
+- Use an `.ico` file as the icon of a shortcut.
+
+To start from a package, right-click the package in App Delivery and choose **Create managed shortcuts**. This gives you a **Shortcuts** user setting that is already filled in. See [Convert and edit packages](../package-editors/index.md).
 
 ---
 

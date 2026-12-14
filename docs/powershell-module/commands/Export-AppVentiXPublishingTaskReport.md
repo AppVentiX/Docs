@@ -16,7 +16,7 @@ title: Export-AppVentiXPublishingTaskReport
 
 ## SYNOPSIS
 
-Exports the AppVentiX publishing task report to a CSV file.
+Exports the AppventiX publishing task report to a CSV file.
 
 ## SYNTAX
 
@@ -47,7 +47,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Export-AppVentiXPublishingTaskReport function exports the AppVentiX publishing task report to a CSV file.
+The Export-AppVentiXPublishingTaskReport function exports the AppventiX publishing task report to a CSV file.
 It can export all publishing tasks or a specific task based on the provided parameters.
 
 ## EXAMPLES
@@ -62,9 +62,9 @@ This example exports all publishing tasks to a CSV file located at 'C:\Reports'.
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

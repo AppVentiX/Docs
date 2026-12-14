@@ -158,11 +158,11 @@ Get-SmbClientAccessToServer -Name quic.mycorp.com
 
 ---
 
-## Configure in Central View
+## Configure in the Management Console
 
-![QUIC share type in Central View](quic-share-13.jpg)
+![QUIC share type in the Management Console](quic-share-13.jpg)
 
-Configure the QUIC share in the Central View console:
+Configure the QUIC share in the Management Console:
 
 ![QUIC share configuration](quic-share-14.png)
 

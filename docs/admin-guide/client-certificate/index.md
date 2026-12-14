@@ -6,7 +6,7 @@ Before the certificate expires, you will receive a message that the certificate 
 
 ![Client Expiring](client-certificate-01.png)
 
-To rotate the certificate, go to the Central View Settings under **Configuration & Activity**.
+To rotate the certificate, go to the Management Console Settings under **Configuration & Activity**.
 Click the **Rotate Certificate** button.
 
 ![Rotate Certificate](client-certificate-02.png)

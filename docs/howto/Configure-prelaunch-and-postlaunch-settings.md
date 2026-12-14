@@ -2,7 +2,7 @@
 
 A managed shortcut can run other User Settings right before the application starts (prelaunch) and after it closes (postlaunch). This lets you prepare a user's workspace only for the people who actually use an application, instead of applying everything to everyone at login.
 
-This guide walks through two example scenarios with the AppVentiX PowerShell module:
+This guide walks through two example scenarios with the AppventiX PowerShell module:
 
 - **Visual Studio Code** maps a source code share and sets an environment variable before it starts, and cleans up its cache after it closes.
 - **Notepad++** connects a printer before it starts.
@@ -10,7 +10,7 @@ This guide walks through two example scenarios with the AppVentiX PowerShell mod
 !!! note "About the examples"
     The scenarios in this guide are examples to show how the commands work together. Server names, shares, groups and paths such as `\\fileserver.domain.local` are placeholders. Replace them with the values from your own environment, and only use the parts that fit your situation.
 
-For the Central View side of this feature, see [Prelaunch and Postlaunch Settings](../admin-guide/user-settings-pre-post-launch/index.md).
+For the Management Console side of this feature, see [Prelaunch and Postlaunch Settings](../admin-guide/user-settings-pre-post-launch/index.md).
 
 ## How it works
 
@@ -21,11 +21,11 @@ For the Central View side of this feature, see [Prelaunch and Postlaunch Setting
 
 These User Setting types can be linked:
 
-| Type in Central View | Type in PowerShell | Create with PowerShell |
+| Type in the Management Console | Type in PowerShell | Create with PowerShell |
 |----------------------|--------------------|------------------------|
 | Drive Mapping | `DriveMapping` | `New-AppVentiXDriveMappingUserSetting` |
 | Environment Variables | `EnvironmentVariables` | `New-AppVentiXEnvironmentVariableUserSetting` |
-| External Tasks | `ExternalTasks` | Central View |
+| External Tasks | `ExternalTasks` | Management Console |
 | Files and Folders | `ManageFiles` | `New-AppVentiXFilesAndFoldersUserSetting` |
 | Printer Mapping | `PrinterMapping` | `New-AppVentiXPrinterMappingUserSetting` |
 | Registry Settings | `RegistrySettings` | `New-AppVentiXRegistryUserSetting` |
@@ -37,9 +37,9 @@ These User Setting types can be linked:
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1117.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1117.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 - A Shortcuts User Setting for the application, see [Create Managed Shortcuts with PowerShell](Create-managed-shortcuts-with-PowerShell.md)
 
 ```powershell
@@ -103,7 +103,7 @@ $clearCache = New-AppVentiXFilesAndFoldersUserSetting -FriendlyName 'VS Code - C
 ```
 
 !!! tip
-    A setting you created in Central View can be linked as well. Look up its Id by name, for example for an External Tasks setting:
+    A setting you created in the Management Console can be linked as well. Look up its Id by name, for example for an External Tasks setting:
 
     ```powershell
     $task = Get-AppVentiXUserSettings -Type ExternalTasks -FriendlyName 'VS Code - Cleanup script'
@@ -131,7 +131,7 @@ Set-AppVentiXShortcutLinkedUserSetting @linkParams
         -Postlaunch $clearCache.Id -PassThru
     ```
 
-Keep the linked settings together in a folder, the same way Central View puts settings it creates from the Prelaunch and Postlaunch tabs in the **Linked** folder:
+Keep the linked settings together in a folder, the same way the Management Console puts settings it creates from the Prelaunch and Postlaunch tabs in the **Linked** folder:
 
 ```powershell
 foreach ($setting in $sourceDrive, $caVariable, $clearCache) {
@@ -217,7 +217,7 @@ When the links did not change, nothing is written.
 
 ## Settings that are assigned to user groups
 
-A linked User Setting cannot be assigned to user groups. When you link a setting that is still assigned, you are asked to unassign it, the same question Central View asks:
+A linked User Setting cannot be assigned to user groups. When you link a setting that is still assigned, you are asked to unassign it, the same question the Management Console asks:
 
 ```
 'Map Public' is assigned to 1 user group(s). Linked user settings cannot be assigned to user groups.

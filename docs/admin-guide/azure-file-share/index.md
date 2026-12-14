@@ -1,6 +1,6 @@
 # Azure File Share Configuration
 
-AppVentiX supports Azure file shares that are AD integrated and/or stand-alone shares.
+AppventiX supports Azure file shares that are AD integrated and/or stand-alone shares.
 
 ---
 
@@ -30,7 +30,7 @@ Select **New File Share**:
 
 ![New file share](azure-file-share-04.png)
 
-Select the default tier and settings. They have been tested to work and perform well with AppVentiX. Optionally you can decide to pick a higher or lower tier; you can always change the tier later.
+Select the default tier and settings. They have been tested to work and perform well with AppventiX. Optionally you can decide to pick a higher or lower tier; you can always change the tier later.
 
 ![File share tier selection](azure-file-share-05.png)
 
@@ -50,9 +50,9 @@ Go to the storage account main menu and click on **Access Keys**:
 
 From here, copy the storage account name and the access key.
 
-### Step 5: Configure in Central View
+### Step 5: Configure in the Management Console
 
-Go to the Central View settings page. Enter the file share you just created in the following format (note the config folder at the end):
+Go to the Management Console settings page. Enter the file share you just created in the following format (note the config folder at the end):
 
 ```
 \\appventixstorageaccount.file.core.windows.net\appventixshare\config
@@ -60,7 +60,7 @@ Go to the Central View settings page. Enter the file share you just created in t
 
 Replace the storage account name and share name with the ones you just created.
 
-![Central View share configuration](azure-file-share-08.png)
+![Management Console share configuration](azure-file-share-08.png)
 
 Clear the integrated authentication checkbox and copy the storage account name in the username textbox. Make sure to use the format `localhost\storageaccountname`. In the password field, paste the access key.
 
@@ -85,7 +85,7 @@ Use an existing file share or create an Azure file share just like in the previo
 ![Join share to Active Directory](azure-file-share-11.png)
 
 !!! note
-    You can also use Azure AD Kerberos integrated, but the steps to configure the share in AppVentiX will be the same as the stand-alone share configuration.
+    You can also use Azure AD Kerberos integrated, but the steps to configure the share in AppventiX will be the same as the stand-alone share configuration.
 
 After completing the steps to integrate the share with your Active Directory, you have 2 options to authenticate to the share:
 
@@ -103,6 +103,6 @@ Create a service account and give this user account read/write permissions on th
 
 ![Service account permissions](azure-file-share-13.png)
 
-Then enter this account in the Central View settings window:
+Then enter this account in the Management Console settings window:
 
-![Service account in Central View settings](azure-file-share-14.png)
+![Service account in the Management Console settings](azure-file-share-14.png)

@@ -41,7 +41,7 @@ A publishing task stores the full package path, for example
 The leading part of
 that path is already configured per Machine Group, so the remainder
 "App_1.0.1.0_x64\App_1.0.1.0_x64.msix" is stored as well.
-The AppVentiX Agent decides which
+The AppventiX Agent decides which
 of the two it uses, so a task keeps working on Agent versions that do not know the
 RelativePath element yet.
 
@@ -81,9 +81,9 @@ Adds the relative paths and returns a per task overview of the result.
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

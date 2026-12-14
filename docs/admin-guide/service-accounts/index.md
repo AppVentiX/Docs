@@ -1,38 +1,38 @@
 # Service Accounts
 
-By default Central View accesses the configuration and content shares as the logged in user, and the agent accesses them with the computer account. Where that is not possible or not wanted, you can configure a service account for either of them. See [Share Permissions and Share Configuration](../share-permissions/index.md) for the permissions each identity needs on the store.
+By default the Management Console accesses the configuration and content shares as the logged in user, and the agent accesses them with the computer account. Where that is not possible or not wanted, you can configure a service account for either of them. See [Share Permissions and Share Configuration](../share-permissions/index.md) for the permissions each identity needs on the store.
 
 !!! warning
-    A service account changes which identity reaches the share, so file permissions can no longer tell AppVentiX Central View console users apart. Every user of the AppVentiX Central View console reaches the store as the same account. The roles from [Role Based Access Control (RBAC)](../rbac/index.md) still apply inside the console.
+    A service account changes which identity reaches the share, so file permissions can no longer tell AppventiX Management Console users apart. Every user of the AppventiX Management Console reaches the store as the same account. The roles from [Role Based Access Control (RBAC)](../rbac/index.md) still apply inside the console.
 
-## Service account for Central View
+## Service account for the Management Console
 
-When AppVentiX uses the default enabled Active Directory integrated option, AppVentiX Central View uses the identity of the logged in user to access and modify the resources.
-You can change this behavior to configure a _service account_. All actions in Central View will at that point be executed under the context of the configured _service account_.
+When AppventiX uses the default enabled Active Directory integrated option, AppventiX Management Console uses the identity of the logged in user to access and modify the resources.
+You can change this behavior to configure a _service account_. All actions in the Management Console will at that point be executed under the context of the configured _service account_.
 
-Open **Settings** on the **Configuration & Activity** tab. In the **Central View Settings** uncheck the **Central View uses integrated authentication to access the share (using the logged in user)** option.
+Open **Settings** on the **Configuration & Activity** tab. In the **Management Console Settings** clear the check box **The Management Console uses integrated authentication to access the share (using the logged in user)**.
 Next enter a user account, either `DOMAIN\Serviceaccount` or `serviceaccount@domain.local`, and the password.
 
-![Configure a service account for Central View](service-accounts-01.png)
+![Configure a service account for the Management Console](service-accounts-01.png)
 
 ## Service account for the agent
 
 By default the agent reads the shares with the computer account. It might be preferred or necessary to configure a _service account_ instead, for example when the machines are not domain joined or when the computer accounts cannot be granted access to the share.
 
-Open **Settings** on the **Configuration & Activity** tab. In the **Central View Settings** uncheck the **Agent uses integrated authentication to access the share (using the machine account)** option. The **Agent access** box becomes available.
+Open **Settings** on the **Configuration & Activity** tab. In the **Management Console Settings** uncheck the **Agent uses integrated authentication to access the share (using the machine account)** option. The **Agent access** box becomes available.
 
 ![Uncheck Agent uses integrated authentication to access the share](service-accounts-02.png)
 
-When the option **Use the same account as Central View** is checked, the Agent connects to the share with the same account configured for Central View. Uncheck to assign the Agent a separate service account that you can rotate by editing the credentials and clicking Save Settings.
+When the option **Use the same account as the Management Console** is checked, the Agent connects to the share with the same account configured for the Management Console. Uncheck to assign the Agent a separate service account that you can rotate by editing the credentials and clicking Save Settings.
 
-![Agent access, Use the same account as Central View](service-accounts-03.png)
+![Agent access, Use the same account as the Management Console](service-accounts-03.png)
 
 Specify the credentials you want the agent to use to connect to the share.
 
-![Central View and agent service accounts configured](service-accounts-04.png)
+![Management Console and agent service accounts configured](service-accounts-04.png)
 
 !!! note
-    The account configured here is used to reach the configuration and content shares. When the machines are Active Directory integrated, the agent keeps using the computer account to query AD for user groups. The options that affect that behavior, such as multiple domain support, optimized group retrieval and LDAPS, are described under [Central View Advanced Settings](../central-view-settings/index.md#active-directory-settings).
+    The account configured here is used to reach the configuration and content shares. When the machines are Active Directory integrated, the agent keeps using the computer account to query AD for user groups. The options that affect that behavior, such as multiple domain support, optimized group retrieval and LDAPS, are described under [Management Console Advanced Settings](../management-console-settings/index.md#active-directory-settings).
 
 ### Update an already-installed agent
 
@@ -42,7 +42,7 @@ Open the **Agent Installation Information** dialog on the **Machines & Inventory
 
 ![Agent Installation Information](service-accounts-05.png)
 
-Click **Copy to Clipboard** next to **Connection string only** to copy the connection string without the rest of the install command line. The other button on that dialog is for installing a new agent, see [Install AppVentiX Agent](../../quickstart/agent-installation.md). Then write it to the following registry value on each machine where the agent is installed, manually, through Group Policy, or with any other tool you use to configure registry values:
+Click **Copy to Clipboard** next to **Connection string only** to copy the connection string without the rest of the install command line. The other button on that dialog is for installing a new agent, see [Install AppventiX Agent](../../quickstart/agent-installation.md). Then write it to the following registry value on each machine where the agent is installed, manually, through Group Policy, or with any other tool you use to configure registry values:
 
 | Setting | Value |
 |---------|-------|

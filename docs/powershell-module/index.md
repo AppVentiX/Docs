@@ -1,11 +1,11 @@
-# AppVentiX PowerShell Module
+# AppventiX PowerShell Module
 
-The AppVentiX PowerShell module provides command-line tooling for managing and publishing packages (App-V, MSIX, App Attach) and user settings (drive mappings, shortcuts, registry keys, environment variables, and more), and for integrating AppVentiX into automated workflows.
+The AppventiX PowerShell module provides command-line tooling for managing and publishing packages (App-V, MSIX, App Attach) and user settings (drive mappings, shortcuts, registry keys, environment variables, and more), and for integrating AppventiX into automated workflows.
 
 ## Prerequisites
 
 - Windows PowerShell 5.1 or later
-- Valid AppVentiX license
+- Valid AppventiX license
 
 ## Installing the Module
 
@@ -19,7 +19,7 @@ Import-Module AppVentiX
 
 ## Connecting to the Configuration Store
 
-Before using the module, a connection must be made to the configuration store. When the AppVentiX PowerShell module is installed on the same machine as the AppVentiX Central Management Console, it will automatically detect the configuration store when configured correctly.
+Before using the module, a connection must be made to the configuration store. When the AppventiX PowerShell module is installed on the same machine as the AppventiX Management Console, it will automatically detect the configuration store when configured correctly.
 
 You can also configure the share manually if auto-detection does not succeed, or when running from a different machine:
 
@@ -50,12 +50,12 @@ Set-AppVentiXConfigShare -ConfigShare "azure://appventix/publishing"
 
 The account or app registration you sign in with needs data access to the storage account, for example the **Storage Blob Data Contributor** role. The `-Credential` parameter of `Set-AppVentiXConfigShare` is ignored for an Azure Blob store.
 
-### Central View Sites
+### Management Console Sites
 
-AppVentiX Central View can manage multiple sites, each with its own configuration store. On the machine where Central View is installed, the module reads the Central View settings and can switch between these sites.
+AppventiX Management Console can manage multiple sites, each with its own configuration store. On the machine where the Management Console is installed, the module reads the Management Console settings and can switch between these sites.
 
 ```powershell
-# List all sites configured in Central View
+# List all sites configured in the Management Console
 Get-AppVentiXSite
 
 # Get one site by name or GUID
@@ -80,7 +80,7 @@ Set-AppVentiXSite
 
 `Set-AppVentiXSite` sets the configuration store of that site with `Set-AppVentiXConfigShare`, so the choice is also remembered for later sessions. When the site uses an Azure Blob configuration store, sign in first with `Connect-AppVentiXAzure`.
 
-The default site is the site without a `SiteGuid`. If there is no such site, the module uses the oldest Central View settings file.
+The default site is the site without a `SiteGuid`. If there is no such site, the module uses the oldest Management Console settings file.
 
 To check which configuration store is active:
 
@@ -93,15 +93,15 @@ Get-AppVentiXConfigShare
 When the module is imported, it picks the configuration store in this order:
 
 1. `$Env:AppVentiXConfigShare`, when set.
-2. `$Env:AppVentiXSiteName`, the Central View site with that name. An unknown name shows a warning and the module continues with the next step.
+2. `$Env:AppVentiXSiteName`, the Management Console site with that name. An unknown name shows a warning and the module continues with the next step.
 3. The store saved earlier with `Set-AppVentiXConfigShare` or `Set-AppVentiXSite`.
-4. The default Central View site. When Central View has more than one site, the module shows a warning that it selected the default site.
+4. The default Management Console site. When the Management Console has more than one site, the module shows a warning that it selected the default site.
 
 ## Signing in to Azure
 
 The module signs in to Azure with Entra ID for two things: an Azure Blob configuration store, and looking up Entra ID groups (also when your configuration store is on a file share). Sign in once with `Connect-AppVentiXAzure`. The sign-in is cached per Windows user (encrypted with Windows DPAPI) in `%LOCALAPPDATA%\AppVentiX\TokenCache`, so later sessions connect silently.
 
-This sign-in is separate from AppVentiX Central View. Signing in to Central View does not sign in the module, and the other way around. The earlier name of this command, `Connect-AppVentiXAzureBlobStore`, still works.
+This sign-in is separate from AppventiX Management Console. Signing in to the Management Console does not sign in the module, and the other way around. The earlier name of this command, `Connect-AppVentiXAzureBlobStore`, still works.
 
 `Connect-AppVentiXAzure` supports these sign-in methods:
 
@@ -179,9 +179,9 @@ $Env:AppVentiXConfigShare         = "\\domain.local\AppVentiX\Config" # Override
 $Env:AppVentiXConfigShareUsername = "DOMAIN\AppVentiXUser"            # Username if required (e.g. "DOMAIN\User" or "user@domain.local")
 $Env:AppVentiXConfigSharePassword = "P@ssw0rd"                        # Password for the specified username
 
-#Optional when there are multiple sites and run on Machine where AppVentiX Central View is installed.
+#Optional when there are multiple sites and run on Machine where AppventiX Management Console is installed.
 #The $Env:AppVentiXConfigShare takes precedence over this variable if configured.
-$Env:AppVentiXSiteName = "Site A"                                     # Name of the Site configured in AppVentiX Central View
+$Env:AppVentiXSiteName = "Site A"                                     # Name of the Site configured in AppventiX Management Console
 
 # Active Directory details
 $Env:AppVentiXADDomainServer      = "lab-dc-001.lab.local"            # Domain controller hostname
@@ -204,7 +204,7 @@ Publishing tasks can be assigned to Entra ID groups, to Active Directory groups,
 
 ### Requirements
 
-- Entra ID integration must be enabled in AppVentiX Central View ("Enable Entra ID (Azure AD) integration"). Without it, the commands return an error and no task is created or changed.
+- Entra ID integration must be enabled in AppventiX Management Console ("Enable Entra ID (Azure AD) integration"). Without it, the commands return an error and no task is created or changed.
 - The account you sign in with must be able to read groups in Entra ID. An app registration needs the Microsoft Graph application permission **Group.Read.All**.
 
 ### Signing in
@@ -251,7 +251,7 @@ Things to know:
 
 ## Troubleshooting
 
-For Azure sign-in errors, first see [When the sign-in does not work](#when-the-sign-in-does-not-work). If the problem remains, record it in a debug log and send the log to AppVentiX support.
+For Azure sign-in errors, first see [When the sign-in does not work](#when-the-sign-in-does-not-work). If the problem remains, record it in a debug log and send the log to AppventiX support.
 
 ### Recording a problem
 
@@ -318,4 +318,4 @@ See the [Command Reference](commands/index.md) for a full overview of all availa
 
 ---
 
-*Copyright (c) AppVentiX*
+*Copyright (c) AppventiX*

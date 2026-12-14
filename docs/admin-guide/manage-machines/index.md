@@ -1,6 +1,6 @@
 # Manage Machines
 
-The Manage Machines page in Central View allows you to inventory machines and easily check which packages are deployed on a machine. You can compare machines with each other (check if they have similar packages deployed) and search packages by name.
+The Manage Machines page in the Management Console allows you to inventory machines and easily check which packages are deployed on a machine. You can compare machines with each other (check if they have similar packages deployed) and search packages by name.
 
 ![Manage Machines page overview](manage-machines-01.png)
 
@@ -10,10 +10,12 @@ You can select multiple packages and then click **Remove Package** to remove a p
 
 Actions can be performed per machine (for example inventory or refresh) or per machine group (using the machine group actions ribbon menu).
 
-If you have enabled both App-V and MSIX for a specific machine group, you will be asked which feature (App-V or MSIX) you want to manage. You can switch the active feature with the dropdown box in the ribbon menu. You can manage App-V and MSIX side by side.
+If you have enabled more than one feature for a specific machine group, you will be asked which feature you want to inventory: App-V, MSIX, App Masking, App Protect, AppGo or Local Apps. You can switch the active feature at any time with the **Select active feature** dropdown box in the **Active Feature** group of the ribbon menu. You can manage the features side by side.
 
-With the **Show Virtual Process** button, you can inventory the virtual processes on machines and close them if needed (for example if you want to remove a package that is in use).
+The inventory shows what AppventiX installed where. For AppGo and Local Installed Apps, see [AppGo](../appgo/index.md) and [Local Installed Apps](../local-installed-apps/index.md). In AppventiX 6.0 the inventory is faster in large environments.
+
+With the **Process Inventory** button, you can inventory the processes on machines and close them with **End process** if needed (for example if you want to remove a package that is in use).
 
 With the **User Inventory** button you can see in real-time which users are logged in and which packages they have published. You can also invoke a repair from there.
 
-The **Event Inventory** will allow you to see all the latest events from the agent.
+The **Event Inventory** will allow you to see all the latest events from the agent. You can select the time range: events from the past 24 hours, 7 days or 14 days.

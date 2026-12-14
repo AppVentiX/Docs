@@ -44,7 +44,7 @@ and Registry Settings User Settings can be linked.
 
 A linked User Setting cannot be assigned to user groups.
 When a User Setting to link is
-assigned to one or more user groups, you are asked to unassign it, as AppVentiX Central View
+assigned to one or more user groups, you are asked to unassign it, as AppventiX Management Console
 does.
 Use -Force to unassign without asking.
 When you decline, nothing is changed.

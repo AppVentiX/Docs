@@ -1,20 +1,20 @@
 # HowTo: Import packages from App-V Management Database
 
-This guide walks you through the process of importing your existing App-V packages from the Microsoft App-V Management Server database into AppVentiX.
+This guide walks you through the process of importing your existing App-V packages from the Microsoft App-V Management Server database into AppventiX.
 
 ## Prerequisites
 
 Before you begin, ensure you have:
 
-- AppVentiX PowerShell module installed and configured
+- AppventiX PowerShell module installed and configured
 - SqlServer PowerShell module installed
 - Network access to the SQL Server hosting the App-V Management database
 - Appropriate permissions to read from the App-V Management database
-- content stores already configured in AppVentiX (Machine Groups) that match your App-V package locations
+- content stores already configured in AppventiX (Machine Groups) that match your App-V package locations
 
-## Step 1: Verify AppVentiX Configuration
+## Step 1: Verify AppventiX Configuration
 
-First, ensure your AppVentiX environment is properly configured:
+First, ensure your AppventiX environment is properly configured:
 
 ```powershell
 
@@ -151,10 +151,10 @@ Import-AppVManagementPackage @params
 
 ### Option D: Copy Packages to the content store of a Machine Group
 
-Use this option when you want to move your packages to a new location while importing, for example to a new file server or share that is the content store of an AppVentiX Machine Group. You select the target Machine Group with `-MachineGroupFriendlyName`, and `-CopyPackages` copies each package to the content store of that Machine Group before the publishing task is created. The publishing task then points to the copied package.
+Use this option when you want to move your packages to a new location while importing, for example to a new file server or share that is the content store of an AppventiX Machine Group. You select the target Machine Group with `-MachineGroupFriendlyName`, and `-CopyPackages` copies each package to the content store of that Machine Group before the publishing task is created. The publishing task then points to the copied package.
 
 !!! important
-    The package will be copied to the first content store you have added to the Machine Group in AppVentiX.
+    The package will be copied to the first content store you have added to the Machine Group in AppventiX.
 
 ```powershell
 $params = @{
@@ -213,7 +213,7 @@ Import-AppVManagementPackage -SQLServer "sql01.domain.local" -MachineGroupFriend
     With `-RenamePackageFolder`, packages with the same file name in different source folders get the same target folder. The first package is copied. The next ones get an "already exists" warning and their publishing task points to the first package. With `-Force`, each next package overwrites the previous one. Check your packages for duplicate file names before you use this option.
 
 !!! Important
-    You may have publishing rules without a group assignment, these will be skipped by default. If you sill like to import these you can specify a parameter to assign a certain group while importing these in AppVentiX. To use this feature specify the following parameter `-UnassignedADGroup "domain.local\AppVentiX Unassigned Group"`
+    You may have publishing rules without a group assignment, these will be skipped by default. If you sill like to import these you can specify a parameter to assign a certain group while importing these in AppventiX. To use this feature specify the following parameter `-UnassignedADGroup "domain.local\AppVentiX Unassigned Group"`
 
 ## Step 5: Verify the Import
 
@@ -232,10 +232,10 @@ Get-AppVentiXPublishingTask -Id ebaaaed1-03c6-4319-b352-dfd264476f20
 ```
 ![Get all publishing tasks by Id](images/get-publishingtask-by-id.png)
 
-You can also verify the imported packages (publishing tasks) in the AppVentiX Console.
+You can also verify the imported packages (publishing tasks) in the AppventiX Console.
 On the tab "Packages" click "All Publishing Tasks" to see all, including the newly added publishing tasks.
 
-![Imported packages in AppVentiX Console](images/import-packages-result.png)
+![Imported packages in AppventiX Console](images/import-packages-result.png)
 
 ## Common Issues and Solutions
 
@@ -243,7 +243,7 @@ On the tab "Packages" click "All Publishing Tasks" to see all, including the new
 
 **Symptom:** Import reports that a package cannot be found.
 
-**Solution:** Ensure the content store path is accessible and the package files exist at the expected location. Verify the content store is configured in AppVentiX.
+**Solution:** Ensure the content store path is accessible and the package files exist at the expected location. Verify the content store is configured in AppventiX.
 
 ### Issue: Authentication failed
 
@@ -279,7 +279,7 @@ On the tab "Packages" click "All Publishing Tasks" to see all, including the new
 ## Best Practices
 
 1. **Test First:** Always use the `-GUI` parameter initially to review which packages will be imported
-2. **Verify content stores:** Ensure all content stores are configured in AppVentiX before importing
+2. **Verify content stores:** Ensure all content stores are configured in AppventiX before importing
 3. **Import in Batches:** For large environments, consider importing packages in smaller batches
 4. **Copy a few packages first:** When you use `-CopyPackages`, start with a few packages selected with `-GUI` and check the result in the content store before you copy everything
 
@@ -288,7 +288,7 @@ On the tab "Packages" click "All Publishing Tasks" to see all, including the new
 After importing packages, you may want to:
 
 - [Import Connection Groups](../powershell-module/commands/Import-AppVManagementConnectionGroup.md) to maintain application dependencies
-- Review and adjust publishing task settings in the AppVentiX Console
+- Review and adjust publishing task settings in the AppventiX Console
 - Test package delivery on a pilot group of machines
 
 ## Related Commands

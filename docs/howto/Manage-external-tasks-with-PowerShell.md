@@ -1,6 +1,6 @@
 # HowTo: Manage External Tasks with PowerShell
 
-External Tasks run applications and scripts for the user, for example to open an intranet site or run a logon script. This guide shows how to create and change External Tasks User Settings with the AppVentiX PowerShell module.
+External Tasks run applications and scripts for the user, for example to open an intranet site or run a logon script. This guide shows how to create and change External Tasks User Settings with the AppventiX PowerShell module.
 
 ## Overview
 
@@ -14,16 +14,16 @@ External Tasks run applications and scripts for the user, for example to open an
 One External Tasks User Setting holds one or more tasks, which run from top to bottom.
 
 !!! warning "Inline scripts"
-    Inline scripts, and the option **Execute as SYSTEM** that belongs to them, can only be managed in Central View. You can change the other tasks and options of a User Setting that contains inline scripts. The scripts themselves are kept as they are.
+    Inline scripts, and the option **Execute as SYSTEM** that belongs to them, can only be managed in the Management Console. You can change the other tasks and options of a User Setting that contains inline scripts. The scripts themselves are kept as they are.
 
 !!! note "About the examples"
     Server names, shares, groups and paths are placeholders. Replace them with the values from your own environment.
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1201.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1201.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 - User Settings enabled in the [Agent Settings](../admin-guide/agent-settings/index.md) of the machine groups
 
 ```powershell
@@ -36,7 +36,7 @@ Set-AppVentiXSite -Name 'Test'
 
 ## Task types
 
-| `ScriptType` | Task type in Central View |
+| `ScriptType` | Task type in the Management Console |
 |--------------|---------------------------|
 | `Process` (default) | Execute process |
 | `PS1File` | Execute PowerShell Script File |
@@ -88,7 +88,7 @@ $logon = New-AppVentiXExternalTasksUserSetting -FriendlyName 'Profile preparatio
 `ScriptPath` runs a PowerShell script with Windows PowerShell and `-ExecutionPolicy Bypass`.
 
 !!! note
-    **Reset Run Once** is only available in Central View.
+    **Reset Run Once** is only available in the Management Console.
 
 ## Example 3: Use PowerShell 7 or script parameters
 
@@ -173,7 +173,7 @@ $setting | Set-AppVentiXExternalTasksUserSetting -Description 'Logon tasks' -Exe
 - Positions refer to the list before the change. After you remove a task, show the list again before the next change.
 - Nothing is saved when one of the changes in a command is invalid.
 - At least one task must remain.
-- New tasks are added to the end. To change the order, use Central View.
+- New tasks are added to the end. To change the order, use the Management Console.
 - A machine group name that does not exist returns an error.
 - Use `Enable-AppVentiXUserSetting` and `Disable-AppVentiXUserSetting` to enable or disable the User Setting.
 
@@ -181,7 +181,7 @@ $setting | Set-AppVentiXExternalTasksUserSetting -Description 'Logon tasks' -Exe
 
 | Message | Solution |
 |---------|----------|
-| `Task 4 is an inline script. Inline scripts can only be managed in AppVentiX Central View.` | Change the inline script in Central View, or select another position. |
+| `Task 4 is an inline script. Inline scripts can only be managed in AppVentiX Central View.` | Change the inline script in the Management Console, or select another position. |
 | `Specify ScriptPath, or ExecutablePath and Arguments, not both.` | Remove `ScriptPath`, or remove the other two keys. |
 | `ScriptPath can only be used with ScriptType PS1File or CMDFile.` | Add the `ScriptType`, or use `ExecutablePath` for a process. |
 

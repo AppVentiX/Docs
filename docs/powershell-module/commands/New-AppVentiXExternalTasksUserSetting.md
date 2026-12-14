@@ -16,7 +16,7 @@ title: New-AppVentiXExternalTasksUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX External Tasks UserSetting.
+Creates an AppventiX External Tasks UserSetting.
 
 ## SYNTAX
 
@@ -36,10 +36,10 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file of type ExternalTasks with one or more tasks:
+Builds and saves an AppventiX UserSetting XML file of type ExternalTasks with one or more tasks:
 a process, a PowerShell script file or a CMD script file.
 Tasks are written in the given order.
-Inline scripts, and the option to execute them as SYSTEM, can only be managed in AppVentiX Central View.
+Inline scripts, and the option to execute them as SYSTEM, can only be managed in AppventiX Management Console.
 
 ## EXAMPLES
 
@@ -60,7 +60,7 @@ New-AppVentiXExternalTasksUserSetting -FriendlyName "Logon scripts" -RunOnce $tr
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml
@@ -127,7 +127,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -182,7 +182,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

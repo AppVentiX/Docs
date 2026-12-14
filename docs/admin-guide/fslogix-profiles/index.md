@@ -1,6 +1,6 @@
 # FSLogix and Roaming Profile Settings
 
-AppVentiX has been verified to work very well with FSLogix and other profile management solutions like Citrix UPM and Windows roaming profiles. Contact [support@appventix.com](mailto:support@appventix.com) if you have any questions.
+AppventiX has been verified to work very well with FSLogix and other profile management solutions like Citrix UPM and Windows roaming profiles. Contact [support@appventix.com](mailto:support@appventix.com) if you have any questions.
 
 ---
 

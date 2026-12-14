@@ -16,7 +16,7 @@ title: Import-IvantiWCApplication
 
 ## SYNOPSIS
 
-Imports application shortcuts from Ivanti Workspace Control XML configuration into AppVentiX.
+Imports application shortcuts from Ivanti Workspace Control XML configuration into AppventiX.
 
 ## SYNTAX
 
@@ -34,12 +34,12 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Extracts application definitions from an Ivanti WC XML file and creates corresponding
-AppVentiX Shortcut UserSetting XML files.
+AppventiX Shortcut UserSetting XML files.
 Optionally presents a GUI for selective import.
 Processes Active Directory group assignments and places imported items in the
 'Migrated User Settings' folder.
 
-Uses Get-IvantiWCApplication -ExportFor AppVentiX as the data source.
+Uses Get-IvantiWCApplication -ExportFor AppventiX as the data source.
 Icon data (base64)
 is included in the AppVentiXApplicationParams from the source function.
 
@@ -49,7 +49,7 @@ is included in the AppVentiXApplicationParams from the source function.
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml

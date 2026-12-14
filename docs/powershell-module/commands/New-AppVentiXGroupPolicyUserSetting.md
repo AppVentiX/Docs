@@ -16,7 +16,7 @@ title: New-AppVentiXGroupPolicyUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX UserSetting XML file for a Group Policy configuration.
+Creates an AppventiX UserSetting XML file for a Group Policy configuration.
 
 ## SYNTAX
 
@@ -56,12 +56,12 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file that defines a Group Policy configuration,
+Builds and saves an AppventiX UserSetting XML file that defines a Group Policy configuration,
 including configured policies, policy elements, and registry entries.
 Supports three input modes:
 
 - AppVentiXParamsFile: ADMX/ADML supplied as file paths, policy data as PSCustomObject array
-  from Get-IvantiWCPolicy -ExportFor AppVentiX.
+  from Get-IvantiWCPolicy -ExportFor AppventiX.
 - AppVentiXParamsContent: ADMX/ADML supplied as raw or base64 content strings, policy data
   as PSCustomObject array.
 - InputObject: a fully pre-structured PSCustomObject (e.g.
@@ -73,7 +73,7 @@ The ADMX and ADML files are saved alongside the XML if they do not already exist
 
 ### EXAMPLE 1
 
-$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppVentiX
+$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppventiX
 $Policies | ForEach-Object {
     New-AppVentiXGroupPolicyUserSetting `
         -FriendlyName       $_.Name `
@@ -229,7 +229,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -320,7 +320,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -353,7 +353,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String
@@ -441,7 +441,7 @@ HelpMessage: ''
 
 ### -PolicyInputObject
 
-Array of PSCustomObject items from Get-IvantiWCPolicy -ExportFor AppVentiX (the AppVentiXParams
+Array of PSCustomObject items from Get-IvantiWCPolicy -ExportFor AppventiX (the AppVentiXParams
 property).
 Each object must contain: PolicyName, PolicyDisplayName, PolicyKey, PolicyValueName,
 Enabled, Elements, RegistryEntries.

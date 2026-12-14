@@ -16,7 +16,7 @@ title: Set-AppVentiXExternalTasksUserSetting
 
 ## SYNOPSIS
 
-Changes an AppVentiX External Tasks UserSetting.
+Changes an AppventiX External Tasks UserSetting.
 
 ## SYNTAX
 
@@ -43,7 +43,7 @@ specified options are changed.
 Nothing is written when there are no changes or when one of the
 changes is invalid.
 Inline scripts (PowerShell or CMD), and the option to execute them as SYSTEM, can only be managed in
-AppVentiX Central View.
+AppventiX Management Console.
 They are kept as they are, and an error is returned when an inline script is
 selected with -UpdateTasks or -RemoveTaskIndex.
 Use Enable-AppVentiXUserSetting or Disable-AppVentiXUserSetting to change the enabled state.
@@ -98,7 +98,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml
@@ -185,7 +185,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

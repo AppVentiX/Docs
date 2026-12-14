@@ -16,7 +16,7 @@ title: New-AppVentiXRegistryUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX UserSetting XML file for a registry configuration.
+Creates an AppventiX UserSetting XML file for a registry configuration.
 
 ## SYNTAX
 
@@ -44,7 +44,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file that defines a set of registry entries.
+Builds and saves an AppventiX UserSetting XML file that defines a set of registry entries.
 Supports two input modes:
 
 - RegistryEntries mode: accepts a flat array of hashtables, each describing a single registry entry.
@@ -67,9 +67,9 @@ Creates a registry User Setting with a single registry value.
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String
@@ -147,7 +147,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -174,7 +174,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

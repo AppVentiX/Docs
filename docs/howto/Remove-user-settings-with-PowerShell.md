@@ -1,6 +1,6 @@
 # HowTo: Remove User Settings with PowerShell
 
-This guide shows how to remove User Settings, their user group assignments and their folders with the AppVentiX PowerShell module.
+This guide shows how to remove User Settings, their user group assignments and their folders with the AppventiX PowerShell module.
 
 ## Overview
 
@@ -18,9 +18,9 @@ This guide shows how to remove User Settings, their user group assignments and t
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1201.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1201.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 
 ```powershell
 Import-Module AppVentiX
@@ -121,7 +121,7 @@ Remove-AppVentiXUserSettingFolder -FolderName 'Applications' -Force
 
 - Each change is recorded in the audit trail.
 - Assignments, links and the folder placement are removed first, the User Setting last. If a step fails, the User Setting still exists and you can run the command again.
-- Do not edit the same User Setting in Central View at the same time. Saving it there can create it again.
+- Do not edit the same User Setting in the Management Console at the same time. Saving it there can create it again.
 
 ## Related
 

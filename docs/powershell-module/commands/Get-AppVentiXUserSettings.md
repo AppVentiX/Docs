@@ -16,7 +16,7 @@ title: Get-AppVentiXUserSettings
 
 ## SYNOPSIS
 
-Retrieves the AppVentiX User Settings from the configuration share.
+Retrieves the AppventiX User Settings from the configuration share.
 
 ## SYNTAX
 
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Get-AppVentiXUserSettings function reads the User Setting XML files from the AppVentiX
+The Get-AppVentiXUserSettings function reads the User Setting XML files from the AppventiX
 configuration share and returns them as objects.
 You can retrieve all User Settings or filter
 on type, Id and FriendlyName.
@@ -51,7 +51,7 @@ element (created with an older version) is enabled.
 
 Get-AppVentiXUserSettings
 
-Retrieves all User Settings from the AppVentiX configuration share.
+Retrieves all User Settings from the AppventiX configuration share.
 
 ### EXAMPLE 2
 
@@ -82,9 +82,9 @@ Retrieves one User Setting by Id.
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

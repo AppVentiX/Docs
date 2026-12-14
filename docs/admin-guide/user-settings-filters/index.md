@@ -1,6 +1,6 @@
 ﻿# User Settings - Reusable Filters
 
-With Reusable Filters you have the option to scope any user setting. A Filter can be created once and be applied to one or mre USer Settings.
+With Reusable Filters you have the option to scope any user setting. A Filter can be created once and be applied to one or more User Settings.
 
 You will have the following Filter options available.
 
@@ -8,6 +8,7 @@ You will have the following Filter options available.
 * [Subnet](#subnet)
 * [Clientname](#clientname)
 * [Registry key](#registry-key)
+* [Computer AD group](#computer-ad-group)
 
 Navigate to User Settings and click **Manage Reusable Filters**.
 
@@ -17,9 +18,11 @@ Click **Add Filter**.
 
 ![alt text](user-settings-filters-02.png)
 
+Enter a **Filter name** and select a **Condition type**. Changing the condition type removes the values already entered for the filter, after you confirm. Use **Add value** to add more values: the filter matches when any value matches. To find a filter in the list, search on the filter name or on a value of the filter.
+
 ## Machine
 
-Enter a machine name filter. You may can make use of wildcards like ***** for one or more or **?** for a single character.
+Enter a machine name filter. You can use wildcards like ***** for one or more or **?** for a single character.
 The match is case insensitive.
 You can include multiple matches, separate them with **;**
 
@@ -36,7 +39,7 @@ Click **Save** to save and close or **Add Filter** to add a new filter.
 
 ## Subnet
 
-Enter a part of a ip-address that wil be used for the matching. You may can make use of wildcards like ***** for one or more characters.
+Enter a part of an IP address that will be used for the matching. You can use wildcards like ***** for one or more characters.
 
 | Filter | Matches |
 |---|---|
@@ -51,7 +54,7 @@ Click **Save** to save and close or **Add Filter** to add a new filter.
 ## Clientname
 
 Enter a endpoint (client) machine name filter from within your single or multi session environment.
-You may can make use of wildcards like ***** for one or more or **?** for a single character.
+You can use wildcards like ***** for one or more or **?** for a single character.
 The match is case insensitive.
 You can include multiple matches, separate them with **;**
 
@@ -71,7 +74,7 @@ Click **Save** to save and close or **Add Filter** to add a new filter.
 
 ## Registry key
 
-With the Registry key option you can match for the existance for a key, value name or the value data content.
+With the Registry key option you can match for the existence of a key, value name or the value data content.
 The Value data is matched as a string value regardless of the registry type.
 
 | Filter | Matches |
@@ -81,3 +84,23 @@ The Value data is matched as a string value regardless of the registry type.
 | Root key: HKEY_LOCAL_MACHINE<br>Key path: Software\Microsoft\Office\Word\Addins\PDFMaker.OfficeAddin<br>Value name: LoadBehavior <br>Value data: 3 | Is only `true` if the path with value and the value is equal to `3` else `false` |
 
 ![Enter registry data](user-settings-filters-06.png)
+
+Use **Add registry key** to add another registry key. The filter matches when any of the registry keys matches. Value data supports wildcards.
+
+## Computer AD group
+
+With the Computer AD group option the filter matches when the computer the user works on is a member of one of the selected Active Directory groups. This is the endpoint (client) machine in a VDI/RDS session (`%CLIENTNAME%`), or the machine itself in a local session. Nested group membership is supported.
+
+Click **Browse AD** to select one or more AD groups. The filter matches when the computer is a member of any of them. To remove a group from the filter, use the remove button next to it.
+
+!!! note
+    AD groups can only be selected on a machine that is joined to an Active Directory domain. A group is not added when no SID can be read for it.
+
+## Use filters in a user setting
+
+Add the filters to a user setting on its **Filters** tab, under **Reusable Filters**. Use **Add**, **Remove** and **Manage Filters** there. With **Execute this usersetting when** you choose how the filters are used:
+
+* **one of the following filters matches** - The user setting runs when at least one of the filters matches.
+* **none of the following filters match** - The user setting runs only when none of the filters match. For example, use this to run a user setting everywhere except on the machines of a filter.
+
+When you delete a filter that is used by a user setting, the dialog lists the user settings that use it. The reference is removed from them.

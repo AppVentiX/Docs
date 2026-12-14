@@ -16,7 +16,7 @@ title: Enable-AppVentiXUserSetting
 
 ## SYNOPSIS
 
-Enables one or more AppVentiX User Settings.
+Enables one or more AppventiX User Settings.
 
 ## SYNTAX
 
@@ -34,7 +34,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Enable-AppVentiXUserSetting sets the Enabled element of a User Setting to True.
-User Settings created with an older version of AppVentiX Central View have no Enabled element
+User Settings created with an older version of AppventiX Management Console have no Enabled element
 and are treated as enabled.
 These are not changed.
 A User Setting that is already enabled is not changed.
@@ -57,9 +57,9 @@ Enables all disabled User Settings.
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

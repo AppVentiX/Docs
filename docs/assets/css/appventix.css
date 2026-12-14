@@ -172,6 +172,52 @@
   white-space: nowrap;
 }
 
+/* Release notes index: every table spans the full width and the columns line up */
+.md-typeset .release-index .md-typeset__table {
+  display: block;
+}
+
+.md-typeset .release-index table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.md-typeset .release-index th:first-child {
+  width: 7em;
+}
+
+/* Release notes index: the whole row opens the release, not only the version link */
+.md-typeset .release-index tbody tr {
+  position: relative;
+}
+
+.md-typeset .release-index tbody td:first-child a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* An arrow at the end of each row shows that the row opens the release */
+.md-typeset .release-index tbody td:last-child {
+  padding-right: 3.5em;
+}
+
+.md-typeset .release-index tbody td:last-child::after {
+  content: "›";
+  position: absolute;
+  right: 0.7em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--avx-orange);
+}
+
+.md-typeset .release-index tbody tr:hover td:last-child::after {
+  color: var(--avx-orange-dark);
+}
+
 /* Use more of wide screens (Material default is 61rem) */
 .md-grid {
   max-width: 70rem;
@@ -264,22 +310,4 @@ html {
 .md-typeset pre > code.wrap {
   white-space: pre-wrap;
   word-break: break-word;
-}
-
-/* The version menu of the AppEngine pages (overrides/main.html, BL-540). */
-.ap-version-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.7rem;
-}
-.ap-version-menu select {
-  flex: 1;
-  padding: 0.2rem 0.4rem;
-  font: inherit;
-  color: inherit;
-  background: var(--md-default-bg-color);
-  border: 0.05rem solid var(--md-default-fg-color--lighter);
-  border-radius: 0.1rem;
 }

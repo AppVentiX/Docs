@@ -16,7 +16,7 @@ title: Update-AppVentiXLicence
 
 ## SYNOPSIS
 
-Updates the AppVentiX license file on the configuration share.
+Updates the AppventiX license file on the configuration share.
 
 ## SYNTAX
 
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Update-AppVentiXLicence copies a new license file to the AppVentiX configuration share, replacing the
+Update-AppVentiXLicence copies a new license file to the AppventiX configuration share, replacing the
 existing 'AppVentiX.lic' file.
 If a license file already exists and the -Force switch is not specified,
 the function issues a warning and returns the current license details without overwriting.
@@ -66,7 +66,7 @@ Installs the license on the specified configuration share.
 ### -ConfigShare
 
 Internal parameter.
-Points to the AppVentiX configuration share path.
+Points to the AppventiX configuration share path.
 Automatically populated from the
 module configuration and does not normally need to be specified manually.
 

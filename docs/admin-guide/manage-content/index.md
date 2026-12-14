@@ -6,13 +6,31 @@ Double-click on a package (or select the package and click on the **Configure Pa
 
 ![Content inventory overview](manage-content-01.png)
 
-Here you can find details about the App-V or MSIX package and also create a publishing task or configure package options for the selected package. You can also click on the publish and options button next to the package; it will take you directly to the new publishing task or package options window.
+The inventory also lists [AppGo](../appgo/index.md) packages and MSI/EXE installers ([Local Installed Apps](../local-installed-apps/index.md)). For an installer, the button next to the item reads **Install** instead of **Publish**.
+
+Here you can find details about the App-V, MSIX or AppGo package and also create a publishing task or configure package options for the selected package. You can also click on the publish and options button next to the package; it will take you directly to the new publishing task or package options window.
 
 ![Package options window](manage-content-02.png)
 
 ---
 
+## Content Stores
+
+Use the **Content Stores** dropdown to choose which content stores are shown in the view. The view is saved per console and restored when the console starts. All content stores are still refreshed at console start.
+
+- **Show all:** Shows all content stores, except the stores with 'Hide in Inventory' (show those one by one).
+- **Hide all:** Hides all content stores from the view. Their content is still refreshed at console start.
+
+Hiding a store in the view does not affect the content cache of the agents.
+
+To update the content cache without opening the console, run the Management Console with `-updatecontentcache`. It scans the content stores of a site and publishes the inventory. The PowerShell command [Invoke-AppVentiXUpdateContentCache](../../powershell-module/commands/Invoke-AppVentiXUpdateContentCache.md) runs it for you.
+
+---
+
 ## Creating a Publishing Task
+
+!!! note "MSIX packages that need the Windows App SDK runtime"
+    Some MSIX packages, such as the Notepad app, need the Windows App SDK runtime. On machines with profile containers (FSLogix), install the runtime in the image before you publish these packages. See [Install the Windows App SDK runtime for MSIX applications](../../howto/Install-the-Windows-App-SDK-runtime.md).
 
 ![Publishing task creation - MSIX and App-V](manage-content-03.png)
 
@@ -20,19 +38,44 @@ Here you can find details about the App-V or MSIX package and also create a publ
 
 When creating a publishing task, you can configure various options to suit your needs. Most options are straightforward:
 
-- **Global vs. user group publishing:** Set the package to be published globally (making it available to everyone on the machine, applicable to App-V only) or restrict it to specific user groups (supported by both App-V and MSIX). There is also a **Publish to Everyone** option for MSIX.
+- **User vs. global publish task:** Select **User publish task** to publish to specific user groups, or **Global publish task** to publish the package for every user who logs on to the computers the task applies to. Global tasks are available for MSIX and AppGo packages. Use the **Add Everyone** button in the user group list to add Everyone, so the task applies to every user.
+
+![User vs Global](manage-content-1.png)
+
+- **Computer AD groups (global tasks):** Select **Only for computers that are a member of these AD groups** to limit a global task to computers that are a member (direct or nested) of at least one of the selected Active Directory groups. The machine group selection still applies: the computer must be in a selected machine group and in one of the AD groups. AD groups can only be selected on a machine that is joined to an Active Directory domain.
+
+![Group](manage-content-5.png)
+
+- **On demand (self-service):** Select **On demand (self-service)** in the **Publishing Task** ribbon tab to offer the package in the self-service window instead of publishing it automatically. The members of the user groups of the task find it there under 'Available to install'. Once a user installs it from the self-service window, the choice is kept in the user profile, so it follows the user to other machines. See [Self-Service](../self-service/index.md).
+
+![On demand](manage-content.png)
+
+- **When the user has another version of this application:** This option of an MSIX or AppGo task sets how a different installed version is handled. **Upgrade only, when the application is closed (default)** makes a newer version active after the user closes the application (at once when it is not open), and a higher version that is already present is kept: the task never replaces it with its own lower version. **Upgrade or downgrade at once, closes the application** always makes the version of this task the active version, at once, and closes the application when it is open. This also replaces a higher version with the lower version of this task, so you can use it to go back to an earlier version (rollback).
+
+![When the user has another version of this application](manage-content-2.png)
+
 - **Unpublish tasks are unnecessary:** Deployment is fully automated. Removing a publishing task will automatically unpublish the package for the user or machine.
 - **Missing package actions:** Define actions for cases where the package is missing during task execution. Options include dynamically adding the package or skipping the task altogether.
 - **Machine group filter:** Restrict task execution to specific machine groups. By default, tasks apply to all machine groups.
+
+![Machine Gorup](manage-content-3.png)
+
 - **Execution priority:** Control the order in which tasks are executed. Lower values indicate higher priority, useful if certain packages need to be published before others.
+
+![Execution priority](manage-content-4.png)
+
 - **Always publish:** The agent checks for already-published packages and skips redundant tasks. The "Always publish this package even when already published" option overrides this behavior. Use this setting only if necessary, such as when dealing with profile solution issues.
+
+![Always publish](manage-content-7.png)
+
 - **Global publishing for specific user groups:** Some App-V packages (like Adobe Acrobat DC) must be published globally and do not support per-user publishing. The "Publish this package globally for this user group" setting allows the agent to globally publish packages based on user groups when required.
 
+![Global publishing for specific user groups](manage-content-6.png)
 ---
 
 ## Desktop and Seamless Application Scenario
 
-AppVentiX supports full desktop and seamless application publishing scenarios. Full desktop does not need any additional configuration; just create and save the publishing task.
+AppventiX supports full desktop and seamless application publishing scenarios. Full desktop does not need any additional configuration; just create and save the publishing task.
 
 For seamless application publishing, check the **Publish as RemoteApp** checkbox. The window will be extended:
 
@@ -67,6 +110,7 @@ When you click on **Configure Package Options**, you will see the following wind
 
 - **Drain:** When you enable drain for a package, the agent will remove the package and prevent it from deploying again. Make sure that the enable drain feature is enabled in the agent settings (default). When there are publishing tasks configured for the package, they will be removed automatically.
 - **Pre-stage registry (App-V only):** Use this option for very large packages. When enabled, the agent will start the virtual environment of the package one time after it is deployed. This will increase the initial launch time of the application.
+- **Cache this application locally before it is attached:** The package is cached on the local disk of the machine and attached from there instead of over the network, also when 'Cache packages locally' is switched off in the agent settings of the machine group. It applies to every version of this application. With pre-cache enabled on the content store the package is cached in advance, otherwise at the first logon of an assigned user.
 - **Machine group filter:** Filter on which machine group the configured package options should apply.
 
 ---
@@ -104,7 +148,7 @@ In the selected items ribbon menu you will find different actions for selected i
 
 For example, you can create App-V connection groups by selecting specific packages or editing existing groups. You can also create MSIX shared containers directly from this page.
 
-From the content page, you also have the option to convert App-V packages to MSIX, enabling a smooth migration at your own pace. Managing App-V and MSIX side by side is straightforward and efficient.
+From the content page, you also have the option to convert App-V packages to MSIX (**Convert to MSIX**), enabling a smooth migration at your own pace. Managing App-V and MSIX side by side is straightforward and efficient.
 
 !!! note
-    You need a code signing certificate to sign MSIX packages. This certificate can be obtained from an internal or external Certificate Authority like Sectigo, or you can create one using the Central View console. When you create a certificate in Central View it will automatically be deployed to the machines so packages signed with this certificate are automatically trusted. More information about certificates can be found in the [MSIX Certificate Management](../msix-certificates/index.md) section.
+    You need a code signing certificate to sign MSIX packages. This certificate can be obtained from an internal or external Certificate Authority like Sectigo, or you can create one using the Management Console. When you create a certificate in the Management Console it will automatically be deployed to the machines so packages signed with this certificate are automatically trusted. More information about certificates can be found in the [MSIX Certificate Management](../msix-certificates/index.md) section.

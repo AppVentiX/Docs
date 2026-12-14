@@ -1,6 +1,6 @@
 ﻿# Sites
 
-A Site is the configuration boundary for AppVentiX Central View: everything Central View manages, such as machine groups, packages, and user settings, is scoped to a single active site. Use multiple sites to keep separate tenants, customers, or environments (for example production versus test) from sharing configuration.
+A Site is the configuration boundary for AppventiX Management Console: everything the Management Console manages, such as machine groups, packages, and user settings, is scoped to a single active site. Use multiple sites to keep separate tenants, customers, or environments (for example production versus test) from sharing configuration.
 
 ## Site contents
 
@@ -43,7 +43,7 @@ A Site always contains exactly one configuration store and one or more content s
 
     ---
 
-    📁 **Central View folder**
+    📁 **Management Console folder**
     Azure Blob container &rarr; `centralview/`
 
     📁 **Content folder**
@@ -72,17 +72,17 @@ To create a new site, open **Settings** on the **Configuration & Activity** tool
 
 ![Settings button on the Configuration & Activity toolbar](image.png)
 
-In the **Central View Settings** window, click **Create Site**.
+In the **Management Console Settings** window, click **Create Site**.
 
-![Central View Settings window with the Create Site button](image-1.png)
+![Management Console Settings window with the Create Site button](image-1.png)
 
-Confirm the creation. This adds a new, blank site configuration alongside the current one and leaves the current site unchanged. Central View then restarts, and a site selection window appears on startup since site settings are stored locally at `C:\ProgramData\AppVentiX-CentralView`.
+Confirm the creation. This adds a new, blank site configuration alongside the current one and leaves the current site unchanged. The Management Console then restarts, and a site selection window appears on startup since site settings are stored locally at `C:\ProgramData\AppVentiX-CentralView`.
 
 ![Create new site confirmation dialog](image-2.png)
 
-When Central View restarts, the new site loads with no configuration store set yet. Give it a name in the **Site name** field, then choose and configure a configuration store.
+When the Management Console restarts, the new site loads with no configuration store set yet. Give it a name in the **Site name** field, then choose and configure a configuration store.
 
-![Central View Settings window for a new, unconfigured site](image-3.png)
+![Management Console Settings window for a new, unconfigured site](image-3.png)
 
 Choose the configuration store type that matches your setup:
 
@@ -94,11 +94,11 @@ Choose the configuration store type that matches your setup:
 
 Once the configuration store is set, click **Save**.
 
-## Central View with multiple sites
+## Management Console with multiple sites
 
-When multiple sites are configured, Central View shows a site selection dialog every time it starts, listing all configured sites so you can pick which one to manage. Hovering a row also reveals a remove button to drop a site from the list.
+When multiple sites are configured, the Management Console shows a site selection dialog every time it starts, listing all configured sites so you can pick which one to manage. Hovering a row also reveals a remove button to drop a site from the list.
 
 ![Site selection dialog listing all configured sites](image-4.png)
 
 !!! Tip
-    Launch multiple instances of Central View to work with more than one site at the same time.
+    Launch multiple instances of the Management Console to work with more than one site at the same time.

@@ -68,7 +68,7 @@ Creates a high-priority connection group where any version of Office can be used
 
 ### -ConfigShare
 
-The path to the AppVentiX configuration share.
+The path to the AppventiX configuration share.
 This parameter is hidden and defaults to the
 script-level ConfigShare variable.
 

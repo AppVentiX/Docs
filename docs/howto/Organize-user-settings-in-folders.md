@@ -1,6 +1,6 @@
 # HowTo: Organize User Settings in Folders with PowerShell
 
-As the number of User Settings grows, folders keep the **Available User Settings** list in AppVentiX Central View manageable. This guide shows how to create folders and subfolders, and how to move User Settings into them, using the AppVentiX PowerShell module.
+As the number of User Settings grows, folders keep the **Available User Settings** list in AppventiX Management Console manageable. This guide shows how to create folders and subfolders, and how to move User Settings into them, using the AppventiX PowerShell module.
 
 ## Overview
 
@@ -10,13 +10,13 @@ As the number of User Settings grows, folders keep the **Available User Settings
 | Move a User Setting into a folder | `Set-AppVentiXUserSettingFolder` |
 | Find the Id of a User Setting | `Get-AppVentiXUserSettings` |
 
-Folders are stored in the Configuration Store, so a folder you create with PowerShell shows up in Central View the next time the User Settings list is loaded, and the other way around.
+Folders are stored in the Configuration Store, so a folder you create with PowerShell shows up in the Management Console the next time the User Settings list is loaded, and the other way around.
 
 ## Prerequisites
 
-- AppVentiX PowerShell module version 2026.1117.1700 or later
-- A valid AppVentiX license
-- Write access to the AppVentiX Configuration Store
+- AppventiX PowerShell module version 2026.1117.1700 or later
+- A valid AppventiX license
+- Write access to the AppventiX Configuration Store
 
 ```powershell
 Import-Module AppVentiX
@@ -46,7 +46,7 @@ New-AppVentiXUserSettingFolder -FolderName 'Applications\Browsers'
 New-AppVentiXUserSettingFolder -FolderName 'Applications\Development\Editors'
 ```
 
-This results in the following structure in Central View:
+This results in the following structure in the Management Console:
 
 ```
 Applications
@@ -106,9 +106,9 @@ Set-AppVentiXUserSettingFolder -FolderName 'Applications\Browsers' -Id $edge.Id 
 ## Good to know
 
 - A User Setting is in one folder at a time. Running `Set-AppVentiXUserSettingFolder` again moves it.
-- Empty folders are kept, the same as in Central View. Moving the last setting out of a folder does not remove the folder.
+- Empty folders are kept, the same as in the Management Console. Moving the last setting out of a folder does not remove the folder.
 - To remove a folder, use `Remove-AppVentiXUserSettingFolder` (module version 2026.1201.1700 or later). See [Remove User Settings with PowerShell](Remove-user-settings-with-PowerShell.md#remove-a-folder).
-- Renaming folders is done in Central View.
+- Renaming folders is done in the Management Console.
 
 ## Related
 

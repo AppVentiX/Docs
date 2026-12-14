@@ -134,16 +134,6 @@ The release notes are `docs/AppEngine/release-notes/<x-y-z>.md`, one file for ea
 5. Optional: add a section label for the Pagefind filter in `SECTION_BY_URL_PREFIX` in `hooks.py`.
 6. Run `python -m properdocs build --strict` and check that the pages are now in `sitemap.xml` and in search.
 
-## Preview of the next version
-
-`docs-preview/` holds the documentation of the next release (AppventiX 6), built with `properdocs.preview.yml` and published at `/preview/`. It is a complete copy of the site, not a section of it: the main site in `docs/` keeps describing the current release until the new one ships.
-
-- Build it locally with `python -m properdocs build --strict -f properdocs.preview.yml` (output in `site/preview/`). The deploy workflow builds it after the main site and after Pagefind, so the main search never indexes it.
-- Every page is hidden in the same way as a hidden section: the empty prefix under `extra.hidden_url_prefixes` matches all of them. Anybody with the URL can still open the pages.
-- Search in the preview uses the Pagefind index of the main site (`/pagefind/`), so it returns pages of the current release.
-
-On release: replace `docs/` with `docs-preview/` (keep `docs/CNAME` and `docs/AppEngine/`), make `properdocs.preview.yml` the new `properdocs.yml` (remove `docs_dir`, `site_dir`, the `/preview/` part of `site_url` and the empty hidden prefix, and put back the AppEngine settings), and remove the preview step from `.github/workflows/deploy.yml`.
-
 ## Kept text
 
 To keep a decision of the product owner about a page, add a rule with the finding that asks for it to `scripts/kept-text.json`; CI and the hook in `.githooks` (`git config core.hooksPath .githooks`) run `python scripts/check_kept_text.py`, and a rule is removed or weakened only on the product owner's word.

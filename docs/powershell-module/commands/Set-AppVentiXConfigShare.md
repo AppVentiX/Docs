@@ -16,7 +16,7 @@ title: Set-AppVentiXConfigShare
 
 ## SYNOPSIS
 
-Sets the path to the AppVentiX configuration share.
+Sets the path to the AppventiX configuration share.
 
 ## SYNTAX
 
@@ -39,9 +39,9 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-This function sets the path to the AppVentiX configuration share.
+This function sets the path to the AppventiX configuration share.
 It checks if the specified path exists and has access.
-If the path is valid and the AppVentiX license is valid, it sets the path as the configuration share.
+If the path is valid and the AppventiX license is valid, it sets the path as the configuration share.
 
 ## EXAMPLES
 
@@ -59,7 +59,7 @@ Maps the configuration share with the provided credentials before setting it as 
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 
 ```yaml
 Type: System.String

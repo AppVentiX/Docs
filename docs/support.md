@@ -2,7 +2,7 @@
 
 ## Getting Help
 
-If you need assistance with the AppVentiX PowerShell Module, here are your options:
+If you need assistance with the AppventiX PowerShell Module, here are your options:
 
 ### Documentation
 
@@ -22,7 +22,7 @@ When reporting an issue, please include:
 If the issue is related to the PowerShell module, also include:
 
 * **PowerShell version**: Run `$PSVersionTable.PSVersion`
-* **AppVentiX module version**: Run `Get-Module AppVentiX -ListAvailable`
+* **AppventiX module version**: Run `Get-Module AppVentiX -ListAvailable`
 * **Verbose output**: Run the command with the extra `-Verbose` parameter
 
 You can use the following template, fill the details and send it to us:
@@ -51,4 +51,4 @@ Verbose output:
 
 ## Contact us
 
-Please contact [AppVentiX Support](https://support.appventix.com/)
+Please contact [AppventiX Support](https://support.appventix.com/)

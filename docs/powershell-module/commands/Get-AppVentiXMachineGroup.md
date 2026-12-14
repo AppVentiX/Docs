@@ -16,7 +16,7 @@ title: Get-AppVentiXMachineGroup
 
 ## SYNOPSIS
 
-Retrieves the machine groups from the AppVentiX configuration.
+Retrieves the machine groups from the AppventiX configuration.
 
 ## SYNTAX
 
@@ -38,7 +38,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Get-AppVentiXMachineGroup function retrieves the machine groups from the AppVentiX config share.
+The Get-AppVentiXMachineGroup function retrieves the machine groups from the AppventiX config share.
 It can retrieve all machine groups or a specific machine group by name.
 
 ## EXAMPLES
@@ -46,20 +46,20 @@ It can retrieve all machine groups or a specific machine group by name.
 ### EXAMPLE 1
 
 Get-AppVentiXMachineGroup
-Retrieves all machine groups from the AppVentiX configuration.
+Retrieves all machine groups from the AppventiX configuration.
 
 ### EXAMPLE 2
 
 Get-AppVentiXMachineGroup -Name 'Group1'
-Retrieves the machine group with the name 'Group1' from the AppVentiX configuration.
+Retrieves the machine group with the name 'Group1' from the AppventiX configuration.
 
 ## PARAMETERS
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

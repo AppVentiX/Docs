@@ -1,6 +1,6 @@
-# Firewall and Communication Ports Used by AppVentiX
+# Firewall and Communication Ports Used by AppventiX
 
-By default, AppVentiX does not use any other ports other than file share (SMB) access (port 445), or port 443 for QUIC-enabled shares.
+By default, AppventiX does not use any other ports other than file share (SMB) access (port 445), or port 443 for QUIC-enabled shares.
 
 See the [QUIC Share](../quic-share/index.md) section for more information about setting up a QUIC share.
 
@@ -15,4 +15,4 @@ See the [QUIC Share](../quic-share/index.md) section for more information about 
 | Port 443 (HTTPS) | Entra ID connections and Azure Virtual Desktop (AVD) connections via Graph API |
 | Store URLs (HTTPS) | When importing packages from the Microsoft Store, the Store URL needs to be accessible |
 
-In Active Directory domain environments, the AD connection is most of the time already possible because a lot of authentication traffic is directed to domain controllers. AppVentiX will make use of this default AD integration already known in the operating system.
+In Active Directory domain environments, the AD connection is most of the time already possible because a lot of authentication traffic is directed to domain controllers. AppventiX will make use of this default AD integration already known in the operating system.

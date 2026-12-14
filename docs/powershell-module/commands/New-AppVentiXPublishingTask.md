@@ -16,7 +16,7 @@ title: New-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Creates a new AppVentiX publishing task.
+Creates a new AppventiX publishing task.
 
 ## SYNTAX
 
@@ -44,10 +44,10 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The New-AppVentiXPublishingTask function creates a new publishing task for AppVentiX.
+The New-AppVentiXPublishingTask function creates a new publishing task for AppventiX.
 It allows you to specify the package path, machine group, priority, AD groups, Entra ID groups, and more.
 The package type, name and version are read from the package.
-The function also checks if the package exists and if AppVentiX is licensed before creating the publishing task.
+The function also checks if the package exists and if AppventiX is licensed before creating the publishing task.
 
 ## EXAMPLES
 
@@ -74,12 +74,12 @@ Creates a new publishing task with the specified parameters, returns the ID of t
 
 ### EXAMPLE 4
 
-New-AppVentiXPublishingTask -ADGroup 'domain.local\Group1' -EntraIDGroup 'AppVentiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
+New-AppVentiXPublishingTask -ADGroup 'domain.local\Group1' -EntraIDGroup 'AppventiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
 Creates a new publishing task for an AD group and an Entra ID group, returns the ID of the new task.
 
 ### EXAMPLE 5
 
-New-AppVentiXPublishingTask -MachineGroupFriendlyName 'Entra machines' -EntraIDGroup 'AppVentiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
+New-AppVentiXPublishingTask -MachineGroupFriendlyName 'Entra machines' -EntraIDGroup 'AppventiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
 Creates a new publishing task for an Entra ID group only, returns the ID of the new task.
 No AD group is added, also not the default 'Everyone' group.
 
@@ -199,9 +199,9 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String
@@ -282,9 +282,9 @@ HelpMessage: ''
 ### -EntraIDGroup
 
 Specify the display name or object ID of one or more Entra ID groups, e.g.
-'AppVentiX - Apps'.
+'AppventiX - Apps'.
 Can be combined with -ADGroup.
-Requires Entra ID integration to be enabled in AppVentiX.
+Requires Entra ID integration to be enabled in AppventiX.
 The groups are looked up in Microsoft Graph, which asks for a device-code sign-in when no
 cached sign-in is available.
 Each group must resolve to exactly one Entra ID group, otherwise

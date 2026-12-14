@@ -16,7 +16,7 @@ title: Get-AppVentiXConfigShare
 
 ## SYNOPSIS
 
-Retrieves the AppVentiX configuration share if defined.
+Retrieves the AppventiX configuration share if defined.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Get-AppVentiXConfigShare function retrieves the AppVentiX configuration share if defined.
+The Get-AppVentiXConfigShare function retrieves the AppventiX configuration share if defined.
 
 ## EXAMPLES
 

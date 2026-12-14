@@ -23,7 +23,7 @@ With the create new you have two options, by default **Automatic - ...** is sele
 
 ### Automatic setup
 
-With the automatic option, AppVentiX will do all the configuration for you.
+With the automatic option, AppventiX will do all the configuration for you.
 
 To continue, you account needs at least one of the following (subscription) roles
 
@@ -47,7 +47,7 @@ Click **Accept** to continue.
 
 ![Accept permissions](azure-blob-storage-automatic-04.png)
 
-When login is successful, you can close the browser and continue in AppVentiX Central View.
+When login is successful, you can close the browser and continue in AppventiX Management Console.
 
 ![Close the browser](azure-blob-storage-automatic-05.png)
 
@@ -96,7 +96,7 @@ Click **Next** to start this process.
 
 ![App Registration](azure-blob-storage-automatic-13.png)
 
-On the next screen, an Agent client certificate will be created. AppVentiX (Central View and Agents) will use this certificate to authenticate to the Storage Account.
+On the next screen, an Agent client certificate will be created. AppventiX (Management Console and Agents) will use this certificate to authenticate to the Storage Account.
 You can however [select your own pxf certificate](../client-certificate/index.md)
 
 The default validity is 3 years, you can change this accordingly.
@@ -166,7 +166,7 @@ Navigate to Storage accounts and click the **+ Create** button.
 Select your **Subscription** where you want to create the new Storage Account.
 Select an existing resource group or create a new one.
 Enter your new **Storage account name** and **Region**.
-The **Performance** can be left at **Standard**. AppVentiX support can you in some cases instruct to change this to **Premium**
+The **Performance** can be left at **Standard**. AppventiX support can you in some cases instruct to change this to **Premium**
 Configure **Primary service** to **Azure Blob Storage or Azure Data Lake Storage**
 The **Redundancy** can be set to **Locally redundant storage (LRS)**.
 Click **Next**
@@ -202,7 +202,7 @@ Click on **Go to resource** or browse to the new Storage Account.
 
 ![Deployment successful](azure-blob-connect-existing-manual-08.png)
 
-Next the user or a (user) Group for the Administrator role must be added to the storage account. Without this permission AppVentiX Central view cannot be managed. For more details or other scenarios visit [this page](../share-permissions/index.md#azure-blob-storage)
+Next the user or a (user) Group for the Administrator role must be added to the storage account. Without this permission AppventiX Management Console cannot be managed. For more details or other scenarios visit [this page](../share-permissions/index.md#azure-blob-storage)
 You can set the admin permission on the storage account (globally) or set the _Storage Account Data Reader_ globally and configure per container permissions.
 
 To add a role for your admin user, Click **+ Add** and click **Add role assignment** in tme **Account Control (IAM)** section.
@@ -288,7 +288,7 @@ Copy the **Application (client) ID** and the **Directory (tenant) ID** values, w
 
 ![Note the values](azure-blob-connect-existing-manual-18.png)
 
-Switch back to the AppVentiX Central View settings wizard and select the **Manual** option.
+Switch back to the AppventiX Management Console settings wizard and select the **Manual** option.
 Click **Next**
 
 ![Select Manual](azure-blob-connect-existing-manual-19.png)
@@ -316,7 +316,7 @@ Click **Finish**
 !!! note
     You might have to login into Azure after clicking on Finish. Login with a admin account configured for access to the Storage account earlier.
 
-The AppVentiX Central View Storage account configuration is almost done. We now need to add the certificate to the App Registration first.
+The AppventiX Management Console Storage account configuration is almost done. We now need to add the certificate to the App Registration first.
 You can click **Close**
 
 ![Wait here](azure-blob-connect-existing-manual-24.png)
@@ -351,7 +351,7 @@ Navigate to **API permissions**.
 
 ![Navigate to API permissions](azure-blob-connect-existing-manual-30.png)
 
-Click the **Grant admin consent for AppVentiX Corp** button
+Click the **Grant admin consent for AppventiX Corp** button
 
 ![Grant admin consent](azure-blob-connect-existing-manual-31.png)
 
@@ -359,6 +359,6 @@ Click **Yes**.
 
 ![Click Yes](azure-blob-connect-existing-manual-32.png)
 
-Finally click **Save** in the AppVentiX Central View Settings wizard.
+Finally click **Save** in the AppventiX Management Console Settings wizard.
 
 ![Save settings](azure-blob-connect-existing-manual-35.png)

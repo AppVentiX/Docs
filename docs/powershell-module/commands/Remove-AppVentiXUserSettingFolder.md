@@ -60,7 +60,7 @@ The User Settings in them are kept.
 
 ### -ConfigShare
 
-Path to the AppVentiX Configuration Store.
+Path to the AppventiX Configuration Store.
 Defaults to the configured store.
 
 ```yaml

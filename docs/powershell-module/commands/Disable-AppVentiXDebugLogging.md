@@ -16,7 +16,7 @@ title: Disable-AppVentiXDebugLogging
 
 ## SYNOPSIS
 
-Disables AppVentiX PowerShell debug logging.
+Disables AppventiX PowerShell debug logging.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Turns off debug logging for the AppVentiX module that was previously enabled with
+Turns off debug logging for the AppventiX module that was previously enabled with
 Enable-AppVentiXDebugLogging.
 After this call, instrumentation calls become no-ops again
 and nothing further is written to the debug log file.

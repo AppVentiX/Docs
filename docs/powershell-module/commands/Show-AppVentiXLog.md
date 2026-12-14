@@ -16,7 +16,7 @@ title: Show-AppVentiXLog
 
 ## SYNOPSIS
 
-Displays an AppVentiX JSONL log (debug log or audit trail) in a read-only grid.
+Displays an AppventiX JSONL log (debug log or audit trail) in a read-only grid.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Reads an AppVentiX JSONL log file and shows it in a Select-ObjectFromGrid window
+Reads an AppventiX JSONL log file and shows it in a Select-ObjectFromGrid window
 using -ViewOnly.
 
 With -LogType Debug (the default) it reads 'AppVentiX-PS-Debug.jsonl' written by
@@ -41,7 +41,7 @@ Each row shows Timestamp, MachineName, ElapsedMs,
 ProcessId, Level, Function and Message.
 
 With -LogType Audit it reads the audit trail ('AuditTrail.jsonl') written by the
-AppVentiX console and this module.
+AppventiX console and this module.
 Each row shows Timestamp, MachineName,
 Username, Feature and Action.
 When the connected Configuration Store is served by

@@ -1,6 +1,6 @@
 # Share Permissions and Share Configuration
 
-AppVentiX supports Windows file shares (both direct and DFS), Azure file shares (domain integrated or stand-alone), and shares created on storage vendors like Nutanix and NetApp. AppVentiX can be configured to use integrated authentication or a [service account](../service-accounts/index.md) to access the shares. The permission table is visible in the Central View console (share permission button).
+AppventiX supports Windows file shares (both direct and DFS), Azure file shares (domain integrated or stand-alone), and shares created on storage vendors like Nutanix and NetApp. AppventiX can be configured to use integrated authentication or a [service account](../service-accounts/index.md) to access the shares. The permission table is visible in the Management Console (share permission button).
 
 ## Share configuration
 
@@ -8,18 +8,18 @@ Set the share permissions to Everybody Full Control and control access with the 
 
 Grant the following permissions on the store:
 
-| Location | AppVentiX Agent | AppVentiX Central View |
+| Location | AppventiX Agent | AppventiX Management Console |
 |-------|----------------|------------------------|
 | <Configuration store folder\>\ | Read | Read/Write<sup>1</sup> |
 | <Configuration store folder\>\Inventory | Read/Write<sup>2</sup> | Read/Write<sup>1</sup> |
 | <Configuration store folder\>\Report | Read/Write<sup>4</sup> | Read/Write<sup>1</sup> |
 | <content store folder(s)\>\ | Read | Read<sup>3</sup> |
 
-> <sup>1</sup> Central View needs _Modify_ permissions on the configuration store to change the configuration.
+> <sup>1</sup> The Management Console needs _Modify_ permissions on the configuration store to change the configuration.
 >
-> <sup>2</sup> The Agent needs _Modify_ permissions on the Inventory folder to be able to communicate with Central View. You can configure another path for the inventory location in the [Agent Settings configuration](../agent-settings/index.md#inventory-and-report-settings).
+> <sup>2</sup> The Agent needs _Modify_ permissions on the Inventory folder to be able to communicate with the Management Console. You can configure another path for the inventory location in the [Agent Settings configuration](../agent-settings/index.md#inventory-and-report-settings).
 >
-> <sup>3</sup> Central View needs _Modify_ permissions on the content store if you want to edit packages, convert MSIX packages to App Attach or App-V packages to MSIX, or if you want to delete content from the content store directly from the console.
+> <sup>3</sup> The Management Console needs _Modify_ permissions on the content store if you want to edit packages, convert MSIX packages to App Attach or App-V packages to MSIX, or if you want to delete content from the content store directly from the console.
 >
 > <sup>4</sup> (Optional) if reporting is enabled [Agent Settings configuration](../agent-settings/index.md#inventory-and-report-settings).
 
@@ -38,11 +38,11 @@ On the inventory folder inside it, the same group needs Modify:
 
 ### Integrated authentication
 
-With integrated authentication the Central View console will access the share(s) with the currently logged in user, and the Agent will access the share(s) with the computer account.
+With integrated authentication the Management Console will access the share(s) with the currently logged in user, and the Agent will access the share(s) with the computer account.
 
 File permissions needed for this option:
 
-- User group performing management in Central View: Modify permissions on the configuration share and the content share(s)
+- User group performing management in the Management Console: Modify permissions on the configuration share and the content share(s)
 - Domain Computers group (or group containing the machine accounts): Read permissions on the configuration share and the content share(s)
 - Domain Computers group (or group containing the machine accounts): Modify permissions on the inventory folder only
 
@@ -50,7 +50,7 @@ When RBAC is enabled, the group performing management splits into the Admin, Ope
 
 ### Configured account (service account)
 
-With a configured account the Central View console will access the share(s) with that account, no matter which user is logged in. The Agent keeps using the computer account until you configure an account on the agent as well, see [Service Accounts](../service-accounts/index.md).
+With a configured account the Management Console will access the share(s) with that account, no matter which user is logged in. The Agent keeps using the computer account until you configure an account on the agent as well, see [Service Accounts](../service-accounts/index.md).
 
 File permissions needed for this option:
 
@@ -75,13 +75,13 @@ Give the agent the same credentials so it can reach the share on machines that a
 
 ## Azure Blob Storage
 
-An Azure Blob Storage configuration store is not a share, so it has no share or NTFS permissions. Central View and the agents authenticate with an app registration and a client certificate, and access is granted with Azure IAM role assignments on the containers. See [Azure Blob Storage Configuration](../azure-blob-storage/index.md) for the setup and [Permissions when RBAC is enabled](../rbac/index.md#permissions-when-rbac-is-enabled) for the roles per container.
+An Azure Blob Storage configuration store is not a share, so it has no share or NTFS permissions. The Management Console and the agents authenticate with an app registration and a client certificate, and access is granted with Azure IAM role assignments on the containers. See [Azure Blob Storage Configuration](../azure-blob-storage/index.md) for the setup and [Permissions when RBAC is enabled](../rbac/index.md#permissions-when-rbac-is-enabled) for the roles per container.
 
 ## Authentication methods
 
 Which identity reaches the store depends on how you configure the authentication. That identity also decides whether the RBAC roles can be backed by permissions on the store, because permissions can only separate the roles when the console reaches the store as the logged in user:
 
-| Authentication | Central View accesses the store as | Agent accesses the store as | Per-role permissions |
+| Authentication | Management Console accesses the store as | Agent accesses the store as | Per-role permissions |
 |----------------|------------------------------------|-----------------------------|----------------------|
 | Integrated authentication | The logged in user | The computer account | Yes, enforced for the console as well |
 | Configured account | The configured (service) account | The computer account | No, every console user is the same identity |
@@ -105,4 +105,4 @@ The sections above use the NTFS term **Modify** for the Read/Write level in the 
     | NTFS | Modify |
     | Effective | Read |
 
-    Central View can then open the configuration, but saving a change fails. Setting the share to Everybody Full Control and controlling access with the NTFS permissions only, as described under [Share configuration](#share-configuration), avoids this.
+    The Management Console can then open the configuration, but saving a change fails. Setting the share to Everybody Full Control and controlling access with the NTFS permissions only, as described under [Share configuration](#share-configuration), avoids this.

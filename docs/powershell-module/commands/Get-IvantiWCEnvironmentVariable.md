@@ -105,7 +105,7 @@ HelpMessage: ''
 
 ### -ExportFor
 
-Target system for export: AppVentiX or WEM.
+Target system for export: AppventiX or WEM.
 
 ```yaml
 Type: System.String

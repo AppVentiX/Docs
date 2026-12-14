@@ -16,7 +16,7 @@ title: New-AppVentiXShortcutUserSetting
 
 ## SYNOPSIS
 
-Creates an AppVentiX UserSetting XML file for a Shortcuts configuration.
+Creates an AppventiX UserSetting XML file for a Shortcuts configuration.
 
 ## SYNTAX
 
@@ -48,7 +48,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppVentiX UserSetting XML file that defines one or more shortcuts,
+Builds and saves an AppventiX UserSetting XML file that defines one or more shortcuts,
 including executable path, arguments, working directory, desktop placement, and icon data.
 Supports two input modes:
 
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppVentiX config share.
+Path to the AppventiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -231,7 +231,7 @@ HelpMessage: ''
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppVentiX Central View.
+Defaults to 100, like AppventiX Management Console.
 
 ```yaml
 Type: System.Int32
@@ -258,7 +258,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppVentiX UserSetting.
+Display name for the AppventiX UserSetting.
 
 ```yaml
 Type: System.String

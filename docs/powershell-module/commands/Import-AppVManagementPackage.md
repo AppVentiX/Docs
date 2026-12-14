@@ -16,7 +16,7 @@ title: Import-AppVManagementPackage
 
 ## SYNOPSIS
 
-Imports App-V Management packages into AppVentiX as publishing tasks.
+Imports App-V Management packages into AppventiX as publishing tasks.
 
 ## SYNTAX
 
@@ -46,8 +46,8 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Import-AppVManagementPackage retrieves packages from an App-V Management SQL database and converts them into
-AppVentiX publishing tasks.
-The function matches package URLs against the configured AppVentiX Content Stores
+AppventiX publishing tasks.
+The function matches package URLs against the configured AppventiX Content Stores
 and associates packages with a Machine Group, either matched automatically or specified.
 Packages without AD Groups in the App-V Management database are skipped (see -UnassignedADGroup).
 If a Deployment Configuration XML is present in the database, it is saved as an .appd file alongside the package.
@@ -67,7 +67,7 @@ and publishes them to All Machine Groups.
 Import-AppVManagementPackage -SQLServer 'sql01.domain.local' -SQLDatabase 'AppVManagement' -MatchPackageWithMachineGroup
 
 Imports all enabled App-V packages from SQL Server 'sql01.domain.local' and associates each package with the
-corresponding AppVentiX Machine Group based on its Content Store location.
+corresponding AppventiX Machine Group based on its Content Store location.
 
 ### EXAMPLE 3
 
@@ -125,7 +125,7 @@ HelpMessage: ''
 ### -ConfigShare
 
 Internal parameter.
-Points to the AppVentiX configuration share path.
+Points to the AppventiX configuration share path.
 Automatically populated from the
 module configuration and does not normally need to be specified manually.
 
@@ -226,7 +226,7 @@ HelpMessage: ''
 
 ### -MachineGroupFriendlyName
 
-The friendly name of the AppVentiX Machine Group the packages are matched to.
+The friendly name of the AppventiX Machine Group the packages are matched to.
 If not specified,
 packages are matched to All Machine Groups.
 
@@ -249,7 +249,7 @@ HelpMessage: ''
 
 ### -MatchPackageWithMachineGroup
 
-When specified, attempts to match each package to the appropriate AppVentiX Machine Group based on its
+When specified, attempts to match each package to the appropriate AppventiX Machine Group based on its
 Content Store location.
 If no match is found, the package is published to all Machine Groups.
 
@@ -272,7 +272,7 @@ HelpMessage: ''
 
 ### -PublishingMachineGroupFriendlyName
 
-The friendly name(s) of the AppVentiX Machine Group(s) to which the packages are published.
+The friendly name(s) of the AppventiX Machine Group(s) to which the packages are published.
 If not specified,
 packages are published to the same Machine Group as matched by the Content Store location.
 
@@ -415,7 +415,7 @@ HelpMessage: ''
 ### -ThrottleLimit
 
 The maximum number of package manifests to read concurrently from the Content Stores when retrieving
-AppVentiX Content Store packages.
+AppventiX Content Store packages.
 Reading manifests over a (usually remote) share is network-latency
 bound and benefits from parallelism.
 Default: 16.

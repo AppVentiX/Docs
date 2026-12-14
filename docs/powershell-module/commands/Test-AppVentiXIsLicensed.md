@@ -16,7 +16,7 @@ title: Test-AppVentiXIsLicensed
 
 ## SYNOPSIS
 
-Checks if the AppVentiX license is valid.
+Checks if the AppventiX license is valid.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Test-AppVentiXIsLicensed function checks if the AppVentiX license is valid.
+The Test-AppVentiXIsLicensed function checks if the AppventiX license is valid.
 It retrieves the license details and compares the expiration date with the current date.
 If the license is expired or about to expire within 30 days, a warning message is displayed.
 If the license is valid, the function returns $true; otherwise, it returns $false.
@@ -42,15 +42,15 @@ If the license is valid, the function returns $true; otherwise, it returns $fals
 ### EXAMPLE 1
 
 Test-AppVentiXIsLicensed -ConfigShare "\\fileserver.domain.local\config" -Force
-Checks if the license is valid for the AppVentiX configuration share "\\fileserver.domain.local\config" and forces the validation.
+Checks if the license is valid for the AppventiX configuration share "\\fileserver.domain.local\config" and forces the validation.
 
 ## PARAMETERS
 
 ### -ConfigShare
 
-Specifies the path to the AppVentiX configuration share.
+Specifies the path to the AppventiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
+or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
 
 ```yaml
 Type: System.String

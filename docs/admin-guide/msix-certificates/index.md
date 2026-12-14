@@ -1,6 +1,6 @@
 # MSIX Certificate Management and Deployment
 
-Requesting third-party certificates for signing MSIX packages is time-consuming and costly. With AppVentiX it is now very easy to create your own certificate directly from the console. The certificate will be deployed to the machines automatically, making it a very easy and quick method to sign and deploy MSIX packages.
+Requesting third-party certificates for signing MSIX packages is time-consuming and costly. With AppventiX it is now very easy to create your own certificate directly from the console. The certificate will be deployed to the machines automatically, making it a very easy and quick method to sign and deploy MSIX packages.
 
 When creating a certificate you can provide the following information:
 

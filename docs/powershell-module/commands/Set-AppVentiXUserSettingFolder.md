@@ -38,7 +38,7 @@ Adds the FolderName (and its parent folders) to the Folders list if not already 
 creates or updates the Assignment for the given UserSettingId.
 Existing assignments are updated
 when the FolderName changes.
-Empty folders are kept, like AppVentiX Central View does.
+Empty folders are kept, like AppventiX Management Console does.
 
 ## EXAMPLES
 
