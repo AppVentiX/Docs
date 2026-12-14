@@ -280,7 +280,7 @@ The job log has one line before the start test: "The start test starts …". It 
 
 An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So a job turns the application's own update off in the package, where the product knows how. The choice **Turn off automatic updates where known** is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.
 
-It works only for an application that the product knows: from a recipe with its own switch, or from a built-in recipe. [Known applications](known-applications.md) lists those with a built-in recipe. The job uses the first of these that there is:
+It works only for an application that the product knows: from a recipe with its own switch, or from a built-in recipe. [Disabling updates in your package](disabling-updates.md) lists those with a built-in recipe. The job uses the first of these that there is:
 
 1. The switch in the recipe of the job. It is `afterInstall.updates`. See [After the installer](recipes.md#after-the-installer).
 2. A [built-in recipe](recipes.md#built-in-recipes) that matches the name, the publisher and the version of the installer.

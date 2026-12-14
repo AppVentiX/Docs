@@ -176,6 +176,21 @@
       "page": "properdocs.yml",
       "present": "    - Feedback & Troubleshooting:",
       "why": "The group with Troubleshooting and the tester kit is named \"Feedback & Troubleshooting\" (product owner's word). It replaces \"For testers\"."
+    },
+    {
+      "id": "appengine-disabling-updates-title",
+      "finding": "20261214-v0.3.13-07",
+      "page": "docs/AppEngine/disabling-updates.md",
+      "present": "\\A# Disabling updates in your package\\n",
+      "regex": true,
+      "why": "The page is named \"Disabling updates in your package\", in the product owner's words. It replaces \"Known applications\"."
+    },
+    {
+      "id": "appengine-disabling-updates-menu",
+      "finding": "20261214-v0.3.13-07",
+      "page": "properdocs.yml",
+      "present": "        - Disabling updates in your package: AppEngine/disabling-updates.md",
+      "why": "The page is named \"Disabling updates in your package\", in the product owner's words. It replaces \"Known applications\"."
     }
   ]
 }

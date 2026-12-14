@@ -245,7 +245,7 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
 ## Built-in recipes
 
-Some recipes come with the product. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in the product only after a job proved it. You cannot change one. [Known applications](known-applications.md) lists them, with the silent install arguments of that job.
+Some recipes come with the product. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in the product only after a job proved it. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
 
 A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log names the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log say that the built-in rule is used.
 
