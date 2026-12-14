@@ -4,19 +4,19 @@ A job that succeeds can copy its package to one or more **export locations**. An
 
 ## The list of export locations
 
-**Settings > Export** has the list. It starts empty: then no job exports. Add a location with the wizard. One or more locations can be a **default**: a job that chooses nothing exports to each default.
+**Settings > Export** has the list. It starts empty: then no job exports. Add a location with the wizard. One or more locations can be a **default**: a job that selects no location exports to each default.
 
 === "GUI"
 
     1. Go to **Settings > Export**.
     2. Click **Add…**. The wizard asks one thing on each step, and shows the result before **Next**. Its first step asks for an **SMB share** (or a local folder) or **Azure Blob Storage**. See [Add a share](#add-a-share) and [Add a container in Azure Blob](#add-a-container-in-azure-blob).
-    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents choose a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` for Azure, or `<container>-<folder> on <account>` with a folder.
-    4. Tick **Default** on each location that a job exports to when it chooses nothing. A change is saved at once. When no location is a default, a job exports only to the locations chosen for it.
+    3. On the last step, give the location a **name**, for example `Packages` or `Management Console`. Jobs, the command line, the Scheduler and AI agents select a location by this name. A name has 1 to 40 letters, digits, spaces and `. _ ( ) -`, and two locations cannot have the same name. The wizard suggests the last folder of a share, and `<container> on <account>` for Azure, or `<container>-<folder> on <account>` with a folder.
+    4. Tick **Default** on each location that a job exports to when it selects no location. A change is saved at once. When no location is a default, a job exports only to the locations selected for it.
     5. Optional: under **After an export**, tick **Remove from the output folder**, and click **Save export**. AppEngine then removes a package and its notes after the export, but only when each location of the job has the whole package. This does not remove an App Attach folder.
 
     <!-- PICTURE settings-export-list.png: Settings, Export: the list with two locations, one a default, and Add, Check location, Edit and Remove -->
 
-    - **Check location** has the service do there what an export does. The service makes a test folder, writes a file, replaces it and removes both. It says that the location can be written, or which step failed.
+    - **Check location** has the service do there what an export does. The service makes a test folder, writes a file, replaces it and removes both. It shows that the location can be written, or which step failed.
     - **Edit** opens the wizard for that location. **Remove** asks first. The packages that are there stay.
 
     An upgrade from a version with one export location keeps it: it becomes the first item of the list. It is a default when **Export every successful package** was on.
@@ -40,7 +40,7 @@ A job that succeeds can copy its package to one or more **export locations**. An
 - A reader never sees a part of a package. Each file is written with a temporary name, and gets its name when it is complete.
 - A package that did not reach each of its locations shows **Built, not exported** on the **Jobs** screen. The reason shows the location. **Export again** sends it.
 - The wizard saves a location only after its test passed. A change after the test takes the test away.
-- An AI agent can choose locations of the list by name. No AI agent can add, change or remove a location, or read or change credentials.
+- An AI agent can select locations of the list by name. No AI agent can add, change or remove a location, or read or change credentials.
 
 ## Permissions
 
@@ -176,7 +176,7 @@ When it fails, the message has `AP-PK-039` (the sign-in or the rights) or `AP-PK
 
 ## Export one job
 
-A job exports to the defaults of the list, unless it chooses.
+A job exports to the defaults of the list, unless you select other locations for it.
 
 === "GUI"
 

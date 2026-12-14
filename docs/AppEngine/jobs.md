@@ -15,7 +15,7 @@
 
         ![The detail of a waiting job: Queued, why it waits with Priority High, and Raise and Lower under that line](images/jobs-waiting.png)
 
-    - A job can also wait for a fault of this host that **Settings** fixes. Today that is the PSF of the job: it is not on this host, or its files cannot be used (`AP-PK-011`). The job stays **Queued** and keeps its place. Its detail says "Waiting:", the PSF and the code. Download the PSF on **Settings > Media**. The queue checks again every 30 seconds, and the job then starts. You can cancel the job while it waits. A fault of the job itself, such as an argument that is not valid, is still refused when the job is added.
+    - A job can also wait for a fault of this host that **Settings** fixes. Today that is the PSF of the job: it is not on this host, or its files cannot be used (`AP-PK-011`). The job stays **Queued** and keeps its place. Its detail shows "Waiting:", the PSF and the code. Download the PSF on **Settings > Media**. The queue checks again every 30 seconds, and the job then starts. You can cancel the job while it waits. A fault of the job itself, such as an argument that is not valid, is still refused when the job is added.
     - **Open package folder** opens File Explorer with the package of a job that built. It is also in the right-click menu. It is off when the package is no longer in the output folder. See [Where a finished package is](convert.md#where-a-finished-package-is).
     - **Copy log** and **Open log file** give you the log. The screen shows the last 2,000 lines, and 200 lines of one entry. **Open log file** shows all lines.
     - **Collect support information**, under **Open log file** in the right-click menu and in **More…**, writes the support information for the selected job at once. The job can be of any age. While the file is written, a strip under the toolbar tells you, and the item is not available. The message gives the path of the file, with **Open folder**. The file has the log of that job and the other content of [Settings > Diagnostics](settings.md#diagnostics), with the same redaction. It has no window pictures. AppEngine sends nothing. If the job left the list, or the file cannot be written, the message shows why.
@@ -37,7 +37,7 @@ The job log tags each line `host`, `agent` or `pipeline`. The last lines give th
 
 The bell at the right of the top bar collects what the application has to tell you. A red bubble on the bell shows the number of new notifications. When a new one comes, the bell moves and a short message shows under it for a few seconds. The bell does not move when **Animation effects** is off in Windows (**Settings > Accessibility > Visual effects**).
 
-Click the bell to open the list. The list shows the newest 50 notifications, the newest first. When you open the list, all its notifications are read, and the bubble goes. Click **Clear** to remove the job events and messages from the list. A notice that still holds, such as no worker or a newer version, stays in the list, as read. **Clear** is off when the list has no event. Press **Esc** or click outside the list to close it.
+Click the bell to open the list. The list shows the newest 50 notifications, the newest first. When you open the list, all its notifications are read, and the bubble goes. Click **Clear** to remove the job events and messages from the list. A notice that is still true, such as no worker or a newer version, stays in the list, as read. **Clear** is off when the list has no event. Press **Esc** or click outside the list to close it.
 
 The bell collects these notifications:
 
@@ -417,12 +417,12 @@ The message above the status bar then shows how much it removed, and shows each 
 
 ![The window that Remove… opens for one job: its entry in the Jobs list is ticked](images/jobs-remove-panel.png)
 
-## What the notes of a package say
+## What the notes of a package contain
 
 Beside each package, the job writes `<package>.notes.txt` and `<package>.PackageInfo.json`. They give:
 
 - the application, vendor and version,
 - the file name and SHA-256 of the installer,
-- **the arguments of the installer, as given**. If an argument contains a licence key or a password, the notes hold it too,
+- **the arguments of the installer, as given**. If an argument contains a licence key or a password, the notes contain it too,
 - each prerequisite, with what a target machine needs,
 - the certificate that signed the package.
