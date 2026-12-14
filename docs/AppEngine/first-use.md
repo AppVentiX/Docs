@@ -209,7 +209,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     This page asks what AppEngine must get. Nothing is downloaded or copied on this page. **Apply the changes**, on page 8, does the work after the changes to this host. The page has two parts: **Software that AppEngine does not include** and **Windows releases**.
 
-    ![Host preparation, page 3: Media, with the software rows and two complete releases](images/fu-prep-media.png)
+    ![Host preparation, page 3: Media, with the software rows and every release ready](images/fu-prep-media.png)
     <!-- PICTURE fu-prep-media.png: take again. Page 3 now has the row Azure Artifact Signing client tools (product CH-1707). Each tool has its own folder under Distro\Tools: MsixPackagingTool, WindowsSdk, PSF, AppGo, ArtifactSigning, ADK (product CH-1727) -->
 
     ### Tick the software
