@@ -106,6 +106,7 @@ extra:
         - Back up, restore and move: AppEngine/backup-restore.md
         - Release notes: AppEngine/release-notes/index.md
         - Error codes: AppEngine/error-codes.md
+        - Known applications: AppEngine/known-applications.md
     - Feedback & Troubleshooting:
         - Troubleshooting: AppEngine/troubleshooting.md
         - Report findings with an AI: AppEngine/tester-kit.md

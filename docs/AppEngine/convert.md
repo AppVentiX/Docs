@@ -117,7 +117,7 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     | **Add transform…** | MSI only. Opens the **Transforms** window. Tick the `.mst` files to apply, or click **Browse…** to select others. Then click **Use these**. When transforms are beside the MSI and none is ticked, an information mark shows at the right of the **Transforms** line, and a line above **Build** says so. Its button **Apply transform** ticks the one transform. With more than one, **Select transforms** opens the **Transforms** window |
     | **MSI properties…** | MSI only. Opens a window, where `REBOOT=ReallySuppress` is ticked. The window has the full list of public properties of the installer, with a filter. Click **Use these**. A value with a tab is put in quotes. A value with a line break cannot go on the install command: the screen says "Remove the line break from the value of `<NAME>`." |
     | **Logs** | **Collect logs** is on by default: the job collects the installer log and the conversion log. Add other log paths, one on each line. The question marks explain what the job collects |
-    | **Updates** | **Turn off automatic updates** is on by default. See [Turn off automatic updates](#turn-off-automatic-updates). An AppGo package does not have it |
+    | **Updates** | **Turn off automatic updates where known** is on by default. See [Turn off automatic updates](#turn-off-automatic-updates). An AppGo package does not have it |
 
 === "CLI"
 
@@ -141,7 +141,7 @@ The product does not convert an `.msix` or `.appx` file. On the Build screen, it
     | `--msi-property <NAME=VALUE>` | **MSI properties…** | MSI only. You can give it more than once. A value with a tab is put in quotes. A value with a line break is refused: `check` says "Remove the line break from the value of `<NAME>`." |
     | `--transform <path>` | **Add transform…** | MSI only. Applied in the order given |
     | `--prerequisite <PRQ-nnn>` | **Prerequisites** | You can give it more than once |
-    | `--turn-off-updates <choice>` | **Turn off automatic updates** | `on` by default, unless the recipe or the earlier job says `off`. See [Turn off automatic updates](#turn-off-automatic-updates) |
+    | `--turn-off-updates <choice>` | **Turn off automatic updates where known** | `on` by default, unless the recipe or the earlier job says `off`. See [Turn off automatic updates](#turn-off-automatic-updates) |
     | `--no-install-log` | **Logs** | Does not collect the verbose conversion log |
     | `--collect-log <path>` | **Logs** | A log file in the worker to collect. You can give it more than once |
     | `--name <text>` | **Name** | Default: the ProductName of the MSI or of the version resource of the EXE |
@@ -278,18 +278,22 @@ The job log has one line before the start test: "The start test starts …". It 
 
 ## Turn off automatic updates
 
-An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So a job turns the application's own update off in the package. The choice is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.
+An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So a job turns the application's own update off in the package, where the product knows how. The choice **Turn off automatic updates where known** is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.
 
-The job uses the first of these that there is:
+It works only for an application that the product knows: from a recipe with its own switch, or from a built-in recipe. [Known applications](known-applications.md) lists those with a built-in recipe. The job uses the first of these that there is:
 
-1. The switch in the recipe of the job. See [Turn off the updates of an application](recipes.md#turn-off-the-updates-of-an-application).
+1. The switch in the recipe of the job. It is `afterInstall.updates`. See [After the installer](recipes.md#after-the-installer).
 2. A [built-in recipe](recipes.md#built-in-recipes) that matches the name, the publisher and the version of the installer.
+
+When your recipe has no switch and the job uses the built-in rule, the job log says so. To change that, add your own switch to the recipe, or set `turnOffUpdates` to `false` in it.
 
 The capture sets registry values and adds files after the installer, and it leaves updaters out. Then the product reads the finished package to see whether each part is there.
 
 === "GUI"
 
     The detail of the job on the **Jobs** screen says what the job did. When it found updaters, **Leave out in a new version** opens the **Build** screen with that job. The updaters are in the additional exclusions of the **Advanced** window, where you can remove one.
+
+    When your recipe has no switch, a line under the recipe on the **Build** screen says that the built-in rule is used.
 
 === "CLI"
 
@@ -304,8 +308,8 @@ The capture sets registry values and adds files after the installer, and it leav
 | Turned off with a built-in recipe | The package has every part of the switch. The result gives the date and the application version of the job that proved the recipe |
 | The switch of the recipe is applied | The package has every part of the switch of your own recipe. The product did not prove it: check the application |
 | The application has no update function | Nothing to turn off, for example in 7-Zip |
-| Not all turned off | The result names each part that is not in the package, and the job has a warning. The usual causes are a worker with an older agent ([update the worker](maintain-images.md)) and an application in a different folder |
-| The product knows no switch | The result names the possible updaters in the package: services, scheduled tasks and programs. The product finds them by their names, so look at each one |
+| The job cannot confirm that all automatic updates are off | Information, not a warning: the job passes, because a packaged application cannot update itself. The result names each part that is not in the package. The usual causes are a worker with an older agent ([update the worker](maintain-images.md)) and an application in a different folder |
+| The product knows no switch | The job turns no updates off, and the job log says so with the name of the application. This is information, not a warning. You can ask AppVentiX to add the application: open an issue on <https://github.com/AppVentiX/AppEngine-Releases/issues/new> and give its name, vendor and version. The result names the possible updaters in the package: services, scheduled tasks and programs. The product finds them by their names, so look at each one |
 
 ## Advanced settings
 

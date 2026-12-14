@@ -102,7 +102,11 @@ The tester pages (`tester-kit.md`, `tester-kit-instructions.md` and the download
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1
 # or, for a checkout somewhere else
 .\scripts\Update-AutomatedPackagingErrorCodes.ps1 -ProductRepo 'C:\path\to\AutomatedPackaging'
-``` Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` links the tabs of a page, but each page of the section opens on `GUI` (`overrides/partials/javascripts/content.html`).
+```
+
+`docs/AppEngine/known-applications.md` is generated in the same way, from the product's built-in recipes. After `docs/reference/known-applications.md` changes there, commit it and run `.\scripts\Update-AutomatedPackagingKnownApplications.ps1`.
+
+Where a task can be done in the application window and on the command line, a page shows both as tabs labelled exactly `GUI` and `CLI`; `content.tabs.link` links the tabs of a page, but each page of the section opens on `GUI` (`overrides/partials/javascripts/content.html`).
 
 ### Versions of AppEngine (BL-540)
 
