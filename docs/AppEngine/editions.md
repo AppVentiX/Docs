@@ -45,7 +45,7 @@ Free builds new versions of its three **active applications** only. When more th
     2. Tick one to three applications.
     3. Click **Make active**, read the question, and click **OK**.
 
-    You can change the active applications once in 30 days. The card shows the date of the next change. With three applications or fewer, all of them are active, and the ticks are not available.
+    You can change the active applications once in 180 days. The card shows the date of the next change. With three applications or fewer, all of them are active, and the ticks are not available.
 
 === "CLI"
 
