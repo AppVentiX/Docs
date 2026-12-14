@@ -36,7 +36,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     | # | Page | What it does |
     |---|---|---|
-    | 1 | **What this will change** | Lists every change to the host that host preparation can make. On step 3, **Media**, you choose what to get. After the changes to this host, Apply downloads it, copies the ISO files and prepares them |
+    | 1 | **What this will change** | Lists every change to the host that host preparation can make. On step 3, **Media**, you select what to get. After the changes to this host, Apply downloads it, copies the ISO files and prepares them |
     | 2 | **Working directory** | Shows the folder selected at installation, read-only, and the folders it creates in it. Apply puts the software and the ISO files of step 3 into these folders |
     | 3 | **Media** | What AppEngine gets: a tick for each download, files that you add, and the Windows ISO files of each release. Nothing is downloaded or copied on this page. **Next** waits for one complete release, or for **I add the media later**. After **Apply the changes**, you cannot change this page. See [The Media page](#the-media-page) |
     | 4 | **The hypervisor** | The Hyper-V settings: **Virtual switch** (`PkgRobot-Internal`), **Host address** (`172.31.7.1`), **Host port** (`8443`), **Managed name prefix** and **Worker folder** |
@@ -44,7 +44,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | 6 | **Accounts** | The account in a new worker (`pkgbuilder`), and its password |
     | 7 | **The authority** | The private certificate authority that workers use to authenticate. Created if it is not there |
     | 8 | **Apply** | Lists what **Apply the changes** fixes. Under it, the table **Media** lists what Apply does with the media of step 3. After the run, it shows what is done, what did not work, and what still needs action. **Done** and **Did not take** count the media rows too. **WHAT WAS DONE** names each check by its title. A folder that could not be made shows there as a line that did not take. Apart from that, it shows the **NEXT STEPS**, without what the media rows do. Then it does the media rows, and **Stop** stops them |
-    | 9 | **Result** | The end of host preparation. One sentence shows if this host can build a worker and run a job. **WHAT IS READY** lists what is ready and shows each step that remains. **Open AppEngine** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
+    | 9 | **Result** | The end of host preparation. One sentence shows if this host can build a worker and run a job. **What is ready** lists what is ready and shows each step that remains. **Open AppEngine** starts the application. When a step of the media remains, the button is **Open Settings > Media** |
 
     !!! warning "Leave the settings of pages 4 and 6 at their defaults"
         You can type in the fields, but AppEngine uses only the defaults.
@@ -63,7 +63,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     On page 5, the column **WHAT HAPPENS** shows what happens to the item:
 
-    | **WHAT HAPPENS** says | Meaning |
+    | **WHAT HAPPENS** shows | Meaning |
     |---|---|
     | "Nothing to do." | The check passes |
     | "Fixed when you apply the changes." | **Apply the changes** repairs it. You do nothing |
@@ -73,7 +73,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     At the first run, many items need action. This is normal. When Hyper-V is off, the Hyper-V PowerShell module, **Virtual switch** and **Host address** show **Restart first. Then apply the changes again.** They do not need you.
 
-    On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item says **You can do this on step 3, Media, or later on Settings > Media.** A warning about the media or the ADK says it too. Without a working directory, the item needs you.
+    On a new host, **Apply the changes** creates the working directory, and then it does the media. So the **Media** item shows **You can do this on step 3, Media, or later on Settings > Media.** A warning about the media or the ADK shows it too. Without a working directory, the item needs you.
 
     **NEXT STEPS** is apart from the checks, above the tables. It lists what you do after host preparation: supply the Windows media and the MSIX Packaging Tool, and prepare the media. It leaves out what Apply does with the media of page 3. For example, a complete release on page 3 removes the steps of the Windows media. When no step is left, **NEXT STEPS** is not there. A filter button does not hide it. Nothing is wrong while these steps are there, and they do not lock a tab. Media that is there but wrong, for example two ISOs in one folder, is a check that fails.
 
@@ -84,7 +84,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     Page 3 comes after **Working directory**. It only asks: nothing is downloaded or copied on it. **Apply the changes** on page 8 does the work, after the changes to this host. The page has two parts: **Software that AppEngine does not include** and **Windows releases**. [First use](first-use.md#page-3-media) has each click.
 
     ![Host preparation, page 3: Media, with the software rows and two complete releases](images/wizard-media-page.png)
-<!-- PICTURE wizard-media-page.png: take again if it shows a folder of the tools: each tool has its own folder under Distro\Tools now (product CH-1727) -->
+    <!-- PICTURE wizard-media-page.png: take again if it shows a folder of the tools: each tool has its own folder under Distro\Tools now (product CH-1727) -->
 
     **Software.** One row for each program that AppEngine does not include. Each row shows **Required** or **Optional**, what Apply does with it, where it comes from, and a **Licence terms** link. A required program that is not on this host shows a red **Action needed** in place of the green **Required**. It stays red until you tick its download or add its files. The line at the bottom of the window shows each program that is left. **Next** does not wait for the programs, but a worker build or a job needs them. A program that is on this host already shows its state and has no tick. The ticks start off.
 
@@ -104,7 +104,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release. The heading shows a red **Action needed** until one release is complete or you tick **I add the media later**. Then it shows a green **Required**. **Next** waits for the same.
 
-    A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade: both of its folders under `<workingDir>\Distro\OS\<release>` hold an ISO file. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.
+    A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade: both of its folders under `<workingDir>\Distro\OS\<release>` contain an ISO file. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.
 
     - **Add ISO files…** takes several files at once, of several releases. The page reads each file at once: it mounts the ISO and reads what it is. Its name does not count.
     - A moving bar shows on the release and at the bottom of the window while a file is read. You can click **Next** when that is done.
@@ -120,19 +120,19 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     **What Apply does with the media.** After the changes to this host, Apply does the **Media** rows, one after the other. Each row shows a moving bar while it works.
 
-    1. It downloads each program that you ticked, and copies the files that you added. A program that is there already says **Already on this host.**
+    1. It downloads each program that you ticked, and copies the files that you added. A program that is there already shows **Already on this host.**
     2. It copies the ISO files of each release into `_import\<release>`, with the amount, the percentage and the time. A file that is not there any more is named, and its release waits for **Settings > Media**.
     3. It prepares each complete release, as **Scan and prepare** on **Settings > Media** does. This needs the ADK Deployment Tools. Without them, the row tells you, and the copy stays.
 
-    **Stop** stops the row that runs. What is complete stays. A row that did not run says **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
+    **Stop** stops the row that runs. What is complete stays. A row that did not run shows **Not started. Settings > Media can do this later.** While the media runs, **Close** and **Restart now** wait.
 
-    **Done** counts each media row that did work: a download, a copy or a preparation. **Did not take** counts each media row that did not work. A row that says **Already on this host.** counts as neither. **NEXT STEPS** leaves out what the media rows did. A row that did not work keeps its step, and the row shows what to do.
+    **Done** counts each media row that did work: a download, a copy or a preparation. **Did not take** counts each media row that did not work. A row that shows **Already on this host.** counts as neither. **NEXT STEPS** leaves out what the media rows did. A row that did not work keeps its step, and the row shows what to do.
 
     ### After Apply
 
-    | The Apply page says | Do this |
+    | The Apply page shows | Do this |
     |---|---|
-    | "The changes are made, but they need a restart…" | Click **Restart now**. It waits while the media runs, or click **Stop** first. The wizard keeps your media choices in `wizard-media-choices.json` in the data folder. It opens again at your next sign-in, on the Apply page, and says "The changes from before the restart are done. Apply checks the media that you chose." Click **Apply the changes** again: what is done already is not done again. Set again any value that you changed on the other pages |
+    | "The changes are made, but they need a restart…" | Click **Restart now**. It waits while the media runs, or click **Stop** first. The wizard keeps your media choices in `wizard-media-choices.json` in the data folder. It opens again at your next sign-in, on the Apply page, and shows "The changes from before the restart are done. Apply checks the media that you chose." Click **Apply the changes** again: what is done already is not done again. Set again any value that you changed on the other pages |
     | "Sign out and sign in again before you run a job…" | Sign out of Windows and sign in again. You are now in Hyper-V Administrators, and Windows reads the groups at sign-in |
     | "This account is already in Hyper-V Administrators. It does not take effect until it signs out and back in…" | You applied again before the sign-out. This is not an error. Sign out of Windows and sign in again |
     | "This page did 2 of the media steps below and changed nothing else on this host…" | Apply found no change to make to this host, and did only the media rows. Read the media rows and **NEXT STEPS** |
@@ -146,7 +146,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     Below the result, the Apply page shows what host preparation did with the service **AppventiX AppEngine**:
 
-    | The Apply page says | Do this |
+    | The Apply page shows | Do this |
     |---|---|
     | "Host preparation restarted the AppventiX AppEngine service…" | Nothing. The service uses the new settings |
     | "…because a restart stops the jobs that run: …" | Let the jobs that it names end. Then restart the service in **Services** |
@@ -156,7 +156,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     | "Host preparation did not remove … earlier listener certificate(s)…" | The service does not use the new listener certificate yet. Restart the service in **Services** when no job runs. Then run host preparation again and apply |
     | "Host preparation removed the key of the earlier listener certificate …, but the certificate stays in the store." | Another program wrote the store at the same time. The certificate has no key now and cannot be used. Open **Manage computer certificates**, then **Personal** > **Certificates**, and delete it |
 
-    Host preparation restarts the service only when the service says that no job runs, because a stop of the service stops each job. When the machine has to restart, it leaves the service alone.
+    Host preparation restarts the service only when the service answers that no job runs, because a stop of the service stops each job. When the machine has to restart, it leaves the service alone.
 
     When host preparation issues a new listener certificate, the earlier one stays in the computer's store until the service uses the new one. At the end of each run that applies changes, host preparation asks the service which listener certificate it uses. When that is the new one, or the service is stopped, host preparation removes the earlier certificate and its key. It removes only a certificate that it replaced itself, or one that a channel authority in the store issued.
 
@@ -199,18 +199,18 @@ Each run writes a record to `<workingDir>\Logs\host-preparation-<date>-<time>.js
 
 After host preparation, **Settings > This host** shows one of these:
 
-| **Result** says | Tabs | Meaning |
+| **Result** shows | Tabs | Meaning |
 |---|---|---|
 | "This host is not ready to build: … checks fail. Prepare this host can repair … of them." | Locked | Run host preparation, or run it again |
 | "This host is not ready to build: … checks fail, and Prepare this host cannot repair them." | Available | Each line shows what you do |
 | "This host is prepared. Do the next steps before you build a worker." | Available | Do **NEXT STEPS** on the page, in order |
 | "This host is ready to build." | Available | The host is ready |
 
-On a host without Hyper-V, some rows say "Host preparation turns on the Hyper-V role. Then restart, and run host preparation again."
+On a host without Hyper-V, some rows show "Host preparation turns on the Hyper-V role. Then restart, and run host preparation again."
 
-The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons shows what it waits for. When you use one, the window says, for example: "Build is not available until this host is prepared. Settings > This host shows what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
+The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons shows what it waits for. When you use one, the window shows, for example: "Build is not available until this host is prepared. Settings > This host shows what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
-The service button in the status bar shows **OK** after host preparation, also before the first worker. The bell then says "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+The service button in the status bar shows **OK** after host preparation, also before the first worker. The bell then shows "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ## The account of a worker
 
@@ -270,7 +270,7 @@ When the AppventiX Management Console is installed on this host, a job uses the 
 
     <working directory>\Distro\Tools\AppGo\AppGo Capture Tool.exe
 
-On **Settings > Media** and on the **Media** page of host preparation, the row **AppGo Capture Tool** shows which file jobs use. When jobs use the console's file, it says **Ready** and shows that file. When a job cannot use the console's file and the tools folder has no copy, the row shows why.
+On **Settings > Media** and on the **Media** page of host preparation, the row **AppGo Capture Tool** shows which file jobs use. When jobs use the console's file, it shows **Ready** and the path of that file. When a job cannot use the console's file and the tools folder has no copy, the row shows why.
 
 The row **AppGo Capture Tool** puts a copy in the tools folder:
 

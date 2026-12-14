@@ -13,7 +13,7 @@ Each worker build installs the MSIX Packaging Tool, also when the built-in engin
 1. Open Microsoft's page [Using the MSIX Packaging Tool in a disconnected environment](https://learn.microsoft.com/windows/msix/packaging-tool/disconnected-environment).
 2. Under **Get the MSIX Packaging Tool**, click **Download 1.2024.405.0 MSIX Packaging Tool**. You get the bundle, for example `MSIXPackagingtoolv1.2024.405.0.msixbundle`.
 3. Below it, click **Offline copy of the license**. You get the licence, for example `MSIXPackagingtoolv1.2024.405.0.License.xml`.
-4. Put both files in `<workingDir>\Distro\Tools\MsixPackagingTool`. One copy serves all releases. **Add files…** on the **Media** page of host preparation, or on **Settings > Media**, copies them there for you.
+4. Put both files in `<workingDir>\Distro\Tools\MsixPackagingTool`. One copy is sufficient for all releases. **Add files…** on the **Media** page of host preparation, or on **Settings > Media**, copies them there for you.
 
 The two links go directly to `download.microsoft.com`. No sign-in is necessary. The version in the link text changes when Microsoft publishes a new release. Use the bundle and the licence of the same version.
 
@@ -36,12 +36,12 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagi
 
     While no media and no tool are there, page 5 shows **NEXT STEPS** in place of the row. **NEXT STEPS** leaves out what Apply does with the media of page 3.
 
-    | The row **Media** says | Meaning |
+    | The row **Media** shows | Meaning |
     |---|---|
     | "… discovered, with the capture driver and the packaging tool." | Both files are found |
     | "No packaging tool package. AppEngine includes no Microsoft files." | The bundle or the licence is missing. The text does not show which. Look in `<workingDir>\Distro\Tools\MsixPackagingTool` for both files |
 
-    The row **Working directory** says "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** shows when the package or the licence file is missing.
+    The row **Working directory** shows "The packaging tool is not staged in …" only when the folder is empty. The row **MSIX Packaging Tool** on **Settings > Media** shows when the package or the licence file is missing.
 
 === "CLI"
 
@@ -140,7 +140,7 @@ The page sorts the files into releases. A release or a group shows a badge:
 | **one ISO missing** | One of the two is there | Add the other one, or add it later on **Settings > Media** |
 | **select a release** | A Features on Demand ISO does not tell its release. It is in the group **Features on Demand ISO without a release** | Select the release in **For release**. When exactly one release waits for its Features on Demand ISO, the page selects that one |
 | **reading** | The page reads the file now. It is in the group **Not known yet** | Wait. It can take a minute |
-| **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or AppEngine cannot use its build. At a release: two Windows ISO files | Do what the line says. Remove the file that is wrong |
+| **wrong** | In the group **Cannot be used**: the file is not a Windows ISO or a Features on Demand ISO, or AppEngine cannot use its build. At a release: two Windows ISO files | Do what the line tells you. Remove the file that is wrong |
 
 ## What Settings > Media shows
 
@@ -148,7 +148,7 @@ The page sorts the files into releases. A release or a group shows a badge:
 |---|---|
 | **1 waiting** on the **Media** row of Settings | One release in the list is not **ready** yet. You put files in its folder, or prepared only one of its ISOs. An empty release folder does not count |
 | The state **not staged** | Nothing is prepared for this release |
-| The state **partway** | One of the two ISOs is prepared. The column of the other one says **missing** |
+| The state **partway** | One of the two ISOs is prepared. The column of the other one shows **missing** |
 | The state **ready** | Both ISOs are prepared |
 | "Scan and prepare needs the Windows ADK Deployment Tools. Get them in Software above." | On the row of the ADK, click **Download and install**. Then click **Look again** |
 | "Scan and prepare: there is nothing to prepare. Add ISO files first." | There is no release in the list. Click **Add ISO files…** |
