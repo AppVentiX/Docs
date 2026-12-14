@@ -88,7 +88,7 @@ The product has three editions: **Free**, **Basic** and **Pro**. With no licence
 
 === "GUI"
 
-    **Settings > Licence** shows the installation ID with a **Copy** button, the edition, the applications that the licence counts, the workers that run now and, in Free, the workers that the host has and the **ACTIVE APPLICATIONS** card. **Install licence…** installs the licence file that you get.
+    **Settings > Licence** shows the installation ID with a **Copy** button, the edition, the applications that the licence counts and the workers that run now. In Free, it also shows the workers that the host has and the **ACTIVE APPLICATIONS** card. **Install licence…** installs the licence file that you get.
 
 === "CLI"
 
