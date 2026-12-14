@@ -313,7 +313,7 @@ The capture sets registry values and adds files after the installer, and it leav
 
 ## Advanced settings
 
-These settings apply to one job.
+These settings apply to one job. When you select another installer, or remove the installer, they go back to the defaults. The certificate, the target, the machine and the install mode stay.
 
 | Setting | What it does |
 |---|---|
