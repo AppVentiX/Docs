@@ -278,9 +278,9 @@ The job log has one line before the start test: "The start test starts …". It 
 
 ## Turn off automatic updates
 
-An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So a job turns the application's own update off in the package, where the product knows how. The choice **Turn off automatic updates where known** is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.
+An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So the job turns off the application's own updater in the package, for the applications that AppEngine knows. The choice **Turn off automatic updates where known** is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.
 
-It works only for an application that the product knows: from a recipe with its own switch, or from a built-in recipe. [Disabling updates in your package](disabling-updates.md) lists those with a built-in recipe. The job uses the first of these that there is:
+These are the applications with a built-in recipe, listed in [Disabling updates in your package](disabling-updates.md), and the applications whose recipe has its own switch. Other applications stay as they are. The job uses the first one that it finds:
 
 1. The switch in the recipe of the job. It is `afterInstall.updates`. See [After the installer](recipes.md#after-the-installer).
 2. A [built-in recipe](recipes.md#built-in-recipes) that matches the name, the publisher and the version of the installer.
@@ -305,11 +305,11 @@ The capture sets registry values and adds files after the installer, and it leav
 
 | The result says | Meaning |
 |---|---|
-| Turned off with a built-in recipe | The package has every part of the switch. The result gives the date and the application version of the job that proved the recipe |
-| The switch of the recipe is applied | The package has every part of the switch of your own recipe. The product did not prove it: check the application |
+| Turned off with the built-in recipe | The package has every part of the switch. The result gives the date and the application version that AppVentiX tested it with |
+| Turned off with the switch in your recipe | The package has every part of your switch. AppVentiX has not tested it, so check the application |
 | The application has no update function | Nothing to turn off, for example in 7-Zip |
-| The job cannot confirm that all automatic updates are off | Information, not a warning: the job passes, because a packaged application cannot update itself. The result names each part that is not in the package. The usual causes are a worker with an older agent ([update the worker](maintain-images.md)) and an application in a different folder |
-| The product knows no switch | The job turns no updates off, and the job log says so with the name of the application. This is information, not a warning. You can ask AppVentiX to add the application: open an issue on <https://github.com/AppVentiX/AppEngine-Releases/issues/new> and give its name, vendor and version. The result names the possible updaters in the package: services, scheduled tasks and programs. The product finds them by their names, so look at each one |
+| The job cannot confirm that they are all off | This is only information, and the job passes: a packaged application cannot update itself anyway. The result names each part that is not in the package. The usual causes are a worker with an older agent ([update the worker](maintain-images.md)) and an application in a different folder |
+| AppEngine has no switch for this application | The job turns nothing off, and the job log names the application. This is only information. You can ask AppVentiX to add the application: open an issue on <https://github.com/AppVentiX/AppEngine-Releases/issues/new> and give its name, vendor and version. The result lists the items in the package that look like updaters: services, scheduled tasks and programs. AppEngine judges them by their names only, so check each one |
 
 ## Advanced settings
 
