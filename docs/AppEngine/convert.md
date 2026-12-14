@@ -429,16 +429,21 @@ The file patterns are regular expressions. The first rule that matches a file is
 - PowerShell starts a script with the execution policy `RemoteSigned`. A policy of your domain still wins.
 - Only one script of a package can run one time only.
 - The program waits for the start script, unless you clear that choice. An error in the script does not stop the program. With `stopOnScriptError`, the program does not start when PowerShell does not start, or when the time limit of the script ends.
-- A script that is not there, or an application that the package does not have, stops the job with [`AP-PK-043`](error-codes.md).
+- A script that is not there, or an application or a program that the package does not have, stops the job with [`AP-PK-043`](error-codes.md).
+
+You can set fixups, arguments and scripts before the first job of an application. Name the application in one of these ways:
+
+- **An application from the list.** The list has the applications of the last package of this application. A package that failed its start test is correct too.
+- **A program that you type**, such as `Contoso.exe`, or its path in the package, such as `VFS\ProgramFilesX64\Contoso\Contoso.exe`. The job looks for it in the package. If no application starts it, the job stops with [`AP-PK-043`](error-codes.md), and the message names the programs of the package. The list then has them too. If more than one application starts it, each of them gets the settings.
+- **All applications.** A fixup then loads in each process of the package. A fixup of one application replaces the same fixup of all applications. Arguments, folder and scripts go to each application that has no settings of its own.
 
 === "GUI"
 
-    1. Run the job one time. The lists then have the applications of that package. A package that failed its start test is correct too.
-    2. Select the installer again on the **Build** screen, and click **Advanced…**.
-    3. In **PSF for this job**, select a PSF.
-    4. For a fixup, tick **Set fixups by hand**, and click **Add a fixup**. Select the **Application**, then the **Fixup**, and fill in its fields. **Start from detected** fills the list with the fixups that detection found in the last job.
-    5. For arguments, a working folder or a script, click **Add an application** under **Arguments, folder and scripts**. Select the **Application**, and fill in the fields. The script lists have the `.ps1` files in the folder of the installer, and in the folders below it, two levels at most.
-    6. Click **OK**. While a row is not complete, **OK** is not available, and a line says what the row needs.
+    1. Select the installer on the **Build** screen, and click **Advanced…**.
+    2. In **PSF for this job**, select a PSF.
+    3. For a fixup, tick **Set fixups by hand**, and click **Add a fixup**. Select the **Application**, **All applications**, or **Type a program…** and fill in **Program**. Then select the **Fixup**, and fill in its fields. **Start from detected** fills the list with the fixups that detection found in the last job. It is available after a job of this application with detection.
+    4. For arguments, a working folder or a script, click **Add an application** under **Arguments, folder and scripts**. Select the **Application** in the same way, and fill in the fields. The script lists have the `.ps1` files in the folder of the installer, and in the folders below it, two levels at most.
+    5. Click **OK**. While a row is not complete, **OK** is not available, and a line says what the row needs.
 
 === "CLI"
 
@@ -457,8 +462,8 @@ The file patterns are regular expressions. The first rule that matches a file is
     }
     ```
 
-    - `fixup` is `mfr`, `fileredirection`, `reglegacy`, `envvar`, `dynamiclibrary` or `trace`. `process` is a regular expression on the process name without `.exe`. `config` is the configuration that the PSF documents.
-    - `application` is the Id of the application in the manifest. `executable` finds it when a new version gives it another Id. The other keys are those of PSF: `arguments`, `workingDirectory`, `inPackageContext` (Microsoft's PSF), `startScript`, `endScript` and `stopOnScriptError`.
+    - `fixup` is `mfr`, `fileredirection`, `reglegacy`, `envvar`, `dynamiclibrary` or `trace`. `process` is a regular expression on the process name without `.exe`, and `.*` is every process. In place of `process`, `"program": "Contoso.exe"` names a program of the package. `config` is the configuration that the PSF documents.
+    - `application` is the Id of the application in the manifest, or `*` for all applications. `executable` finds it when a new version gives it another Id. Without `application`, `executable` names a program of the package. The other keys are those of PSF: `arguments`, `workingDirectory`, `inPackageContext` (Microsoft's PSF), `startScript`, `endScript` and `stopOnScriptError`.
     - A script has `scriptPath`, `scriptArguments`, `runInVirtualEnvironment` (Tim Mangan's PSF), `runOnce`, `showWindow`, `timeout` in seconds, and for a start script `waitForScriptToFinish`. Without `runOnce`, it runs one time only.
     - A recipe has the same lists as `psfFixups` and `psfApplications` in `build.advanced`.
 
