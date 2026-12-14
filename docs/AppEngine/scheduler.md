@@ -12,7 +12,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
 
     On the **Build** tab, click **From WinGet…**. Type a part of the name or the ID, and click **Search**. Select the package. The list shows its installers, and one is marked **Recommended**. The vendor's own MSIX package is recommended first: the **Build** tab tests it as it is. A portable program is never recommended, because it installs nothing. An installer without a SHA-256 in the catalogue cannot be selected.
 
-    Click **Use selected**. The service downloads the installer and checks it. The window shows how much it downloaded; **Cancel** stops the download. The **Build** screen then fills from the installer, as for a file that you select. A box shows the signer of the installer, or says that it is not signed or that its signature is not valid. For an EXE-type installer, **Arguments** gets the silent switches of the catalogue. The **Silent switches** column shows the default of the type, marked "(default)", when the catalogue names none for a Nullsoft, Inno Setup or Burn installer. Arguments that you typed stay.
+    Click **Use selected**. The service downloads the installer and checks it. The window shows how much it downloaded; **Cancel** stops the download. The **Build** screen then fills from the installer, as for a file that you select. A box shows the signer of the installer, or shows that it is not signed or that its signature is not valid. For an EXE-type installer, **Arguments** gets the silent switches of the catalogue. The **Silent switches** column shows the default of the type, marked "(default)", when the catalogue names none for a Nullsoft, Inno Setup or Burn installer. Arguments that you typed stay.
 
 === "CLI"
 
@@ -24,7 +24,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
 
     After **From WinGet…**, fill in the form as for a build. The item keeps all of it. This includes the certificate, the recipe, the arguments and the MSI properties. It also includes the transforms, the files beside the installer and **Advanced…**. Then click **Schedule…** next to **Build**. The window shows the package, the installer, the recipe and the certificate of the **Build** screen, and the target of the jobs. Read the warnings. Check **Name**: the application name of the jobs. You can change it. Set the interval. To add a time of day, select the hour and the minute in the time box (24-hour clock, local time, minutes in steps of 5) and click **Add**. You can add up to two times. Click the **x** of a time to remove it. Read **Signer**: the signer of the installer that you downloaded, **Not signed**, or a signature that does not verify. The note under it shows which later versions wait for a person. The blue question marks at the right explain the settings: point to one, click it, or press Tab to it. Then select **I accept the licence and terms of the vendor**, which also accepts the signer. Click **Save**.
 
-    Check **Output**. It starts as the **Output** of the **Build** screen: **MSIX**, **AppGo** or **App Attach**. For AppGo and App Attach, choose the **Disk format**: **VHDX** or **CIM**. The window refuses what the **Build** screen refuses: AppGo, and App Attach with CIM, are for Windows 11 only (the window shows it under **Target**). An item for an `msix` or `appx` installer type has no **Output**: see [A ready-made MSIX or APPX package](#a-ready-made-msix-or-appx-package). An AppGo item needs no certificate.
+    Check **Output**. It starts as the **Output** of the **Build** screen: **MSIX**, **AppGo** or **App Attach**. For AppGo and App Attach, select the **Disk format**: **VHDX** or **CIM**. The window refuses what the **Build** screen refuses: AppGo, and App Attach with CIM, are for Windows 11 only (the window shows it under **Target**). An item for an `msix` or `appx` installer type has no **Output**: see [A ready-made MSIX or APPX package](#a-ready-made-msix-or-appx-package). An AppGo item needs no certificate.
 
     The item keeps a copy of the files beside the installer and of the transforms, when the form takes them. The same limits apply as for a build. The copies stay in the data folder of this host until you remove the item. A recipe fills the form one time, on the **Build** screen. A job does not fill it again.
 
@@ -37,7 +37,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
     | Option | What it does |
     |---|---|
     | `--signing-profile <id>` | The certificate each job signs with, from `certificates`. Needed, except for an `msix` or `appx` item and an AppGo item |
-    | `--accept-terms` | You accept the licence and terms of the vendor for the software that the Scheduler downloads and installs. You also accept the signer of the first version, or that it is not signed. A later version waits for a person when its signer changes or its signature does not verify. Needed: without it, the command refuses and says to add it |
+    | `--accept-terms` | You accept the licence and terms of the vendor for the software that the Scheduler downloads and installs. You also accept the signer of the first version, or that it is not signed. A later version waits for a person when its signer changes or its signature does not verify. Needed: without it, the command refuses and tells you to add it |
     | `--recipe <name[@version]>` | A recipe of this host. A format 2 recipe fills the form one time, when the item is added. The other options win over it |
     | `--architecture <a>` | `x64`, `x86`, `arm64` or `neutral`. Without it, the item takes `x64`, or `x86` when the newest version has no `x64` installer, and `schedule add` tells you. The item then keeps `x86`, so later versions build `x86` too. An architecture that you name is never changed |
     | `--scope <s>` | `machine` or `user` |
@@ -74,7 +74,7 @@ The Scheduler keeps the counter in the state of the item. The counter version re
 
 The first job of an EXE installer uses the silent switches of the catalogue as its arguments. When the catalogue names none, the job uses the default of the type: `/S` for `nullsoft`, `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` for `inno`, `/quiet /norestart` for `burn`. The first job shows whether the default works. A recipe with arguments overrides both, and `--arguments` overrides all of them. An MSI keeps the arguments of AppEngine. Each job uses the arguments of the form.
 
-The name comes from the package ID: `&` becomes `And`, and a character that a name cannot hold becomes `_`. A recipe's name comes first. Each later version keeps the name of the job before it.
+The name comes from the package ID: `&` becomes `And`, and a character that a name cannot have becomes `_`. A recipe's name comes first. Each later version keeps the name of the job before it.
 
 To use another character than `_`, open **Settings** > **Configuration**, card **Names of scheduled applications**. Type one letter, digit, full stop, hyphen, underscore or space, or leave the box empty to remove such characters. Click **Save replacement**. The next item that you add uses it.
 
@@ -111,7 +111,7 @@ The tests of one version run as one batch, with one job for each target. The ver
 
 When a test passes and **Settings > Export** is on, the package goes to the export folder. It goes into the folder `<Name>_<Version>_<Architecture>`, as an exported conversion does. The file `SourceInfo.txt` is beside it. It shows where the package came from: the source (WinGet), the package ID, the version, the installer URL and the SHA-256 of the file. It also names the publisher, the test job and the target. The package keeps the vendor's signature. AppEngine did not build it and did not sign it. A test that failed exports nothing. A test of a WinGet package that you start from the **Build** screen exports in the same way (see [An MSIX or APPX package](convert.md#an-msix-or-appx-package)). A test that you start from the **Test a package** window, the command line or MCP exports nothing.
 
-A later pass of the same version, and the test on another target, put the same file there again and replace it and `SourceInfo.txt`. AppEngine never replaces another package. If the folder contains a package with the same name and version and other bytes, and `SourceInfo.txt` does not name its SHA-256, AppEngine exports nothing. The job still passed, and it carries a warning with `AP-PK-010` that shows which file it kept. Remove or rename that file, then test again. A conversion that you export into that folder later removes `SourceInfo.txt`.
+A later pass of the same version, and the test on another target, put the same file there again and replace it and `SourceInfo.txt`. AppEngine never replaces another package. If the folder contains a package with the same name and version and other bytes, and `SourceInfo.txt` does not name its SHA-256, AppEngine exports nothing. The job still passed, and it has a warning with `AP-PK-010` that shows which file it kept. Remove or rename that file, then test again. A conversion that you export into that folder later removes `SourceInfo.txt`.
 
 ## The result of a check
 
@@ -119,7 +119,7 @@ After a check, **Last check** shows **Job added**, or **Up to date** when there 
 
 ## When this host has a fault
 
-While this host has a fault that **Settings** fixes, the Scheduler checks no item and adds no job. Today that fault is a missing PSF: the PSF that Settings selects is not on this host or cannot be used (`AP-PK-011`). The line of each item that is due says "Waiting:", the PSF and the code, and "Download it on Settings > Media. Then the Scheduler checks its items again." The item keeps its next check.
+While this host has a fault that **Settings** fixes, the Scheduler checks no item and adds no job. Today that fault is a missing PSF: the PSF that Settings selects is not on this host or cannot be used (`AP-PK-011`). The line of each item that is due shows "Waiting:", the PSF and the code, and "Download it on Settings > Media. Then the Scheduler checks its items again." The item keeps its next check.
 
 When you fix the fault, the next pass of the Scheduler checks the items again, within one minute. A job of an item that is already in the queue waits there, as other jobs do. See [A job waits for the host](convert.md#a-job-waits-for-the-host).
 
@@ -131,7 +131,7 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
 
 === "GUI"
 
-    1. On the **Scheduler** screen, select the item and click **Edit**. The **Edit** window of the item opens over the **Scheduler** screen. The **Build** screen does not change. The block at the top shows what identifies the item, and you cannot change it there. It has the package, the source, the version built last, the publisher and the package name. It also has the engine, and who added and changed the item. You can change the application name until the first version is built.
+    1. On the **Scheduler** screen, select the item and click **Edit**. The **Edit scheduled item** window opens over the **Scheduler** screen. The **Build** screen does not change. The block at the top shows what identifies the item, and you cannot change it there. It has the package, the source, the version built last, the publisher and the package name. It also has the engine, and who added and changed the item. You can change the application name until the first version is built.
     2. Change what you need:
         - **Schedule**: **Enabled** (clear it to stop the checks of the item), **Interval (hours)** (1 to 744) and **Times of day** (none, one or two times: select a time and click **Add**, or click the **x** of a time to remove it). A time that the command line set with any minute shows in the list too.
         - **Target and output**: **Output** and **Disk format**, **Must run on** and **Machine**. An AppGo item signs nothing, so its certificate goes.

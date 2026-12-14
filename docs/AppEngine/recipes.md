@@ -79,7 +79,7 @@ A dropped shortcut is not in the package, and does not make an application.
 
 ## A recipe to share: format version 2
 
-Format version 2 also holds how a job starts and how it builds. A file of this format has the extension `.apprecipe`. Give it to another host, or keep it for the next version of the installer. AppEngine still reads format version 1.
+Format version 2 also contains how a job starts and how it builds. A file of this format has the extension `.apprecipe`. Give it to another host, or keep it for the next version of the installer. AppEngine still reads format version 1.
 
 ```json
 {
@@ -110,7 +110,7 @@ Format version 2 also holds how a job starts and how it builds. A file of this f
 | `match` | No | How AppEngine knows the installer, also for the next versions: `installerType` (`msi` or `exe`), `fileName` (with `*` and `?`), `signerSubject`, `upgradeCode` and `productName`. Each field that the recipe gives must agree with the installer. There is no SHA-256: each new version has a new one |
 | `start` | Yes | The minimum to start a job: `name`, `publisher`, `installMode` (`silent` or `interactive`), `mustRunOn`, and optional `arguments`. The package version comes from the installer |
 | `build` | No | Values of the **Build** screen. Each field is optional on its own, for example only `transforms`. A field that is not there takes the value of the host |
-| `advanced` | No | Limits of the **Advanced** window. `build.advanced.psfKind` (`automatic`, `timmangan` or `microsoft`) is the PSF that the job uses when it selects none, before **Settings > Jobs**. `--psf-kind` and **PSF for this job** win over it. A different value makes the file unreadable. `psfFixups` and `psfApplications` have the fixups, and the arguments, working folder and scripts of an application. The recipe has only the name of a script: put the file in the folder of the installer. See [Set the PSF of an application by hand](convert.md#set-the-psf-of-an-application-by-hand). For an AppGo job: `appGoFilesGigabytes` (1 to 1024) and `appGoFilesMost` (1 to 10000), the limits on the files beside the `.appgo` file. A job uses them when it sets none of its own, before **Settings > Jobs > AppGo files**. The job log then says "from the recipe". A recipe file with a value outside the range is refused when it is read. `recipe export` writes the values that the job set. `appGoUserSettings` and `appGoUserFiles` (true or false) ask for the user settings and the user files of an AppGo job. A job that an AI agent starts does not use them. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
+| `advanced` | No | Limits of the **Advanced** window. `build.advanced.psfKind` (`automatic`, `timmangan` or `microsoft`) is the PSF that the job uses when it selects none, before **Settings > Jobs**. `--psf-kind` and **PSF for this job** win over it. A different value makes the file unreadable. `psfFixups` and `psfApplications` have the fixups, and the arguments, working folder and scripts of an application. The recipe has only the name of a script: put the file in the folder of the installer. See [Set the PSF of an application by hand](convert.md#set-the-psf-of-an-application-by-hand). For an AppGo job: `appGoFilesGigabytes` (1 to 1024) and `appGoFilesMost` (1 to 10000), the limits on the files beside the `.appgo` file. A job uses them when it sets none of its own, before **Settings > Jobs > AppGo files**. The job log then shows "from the recipe". A recipe file with a value outside the range is refused when it is read. `recipe export` writes the values that the job set. `appGoUserSettings` and `appGoUserFiles` (true or false) ask for the user settings and the user files of an AppGo job. A job that an AI agent starts does not use them. See [User settings and user files](convert.md#user-settings-and-user-files-appgo) |
 | `packaging` | No | The fields of format version 1: exclusions, shortcuts, file types, fix-ups, protocols, execution aliases, COM classes and internet hosts. Also `afterInstall`: see [After the installer](#after-the-installer) |
 
 A recipe never has signing, host paths, a machine or the export. The host gives them. A field such as `certificate` or `machine` is refused with `AP-IM-027`.
@@ -165,9 +165,9 @@ A part that breaks one of these rules makes the file unreadable (`AP-IM-027`). A
 
 === "GUI"
 
-    Select the installer on the **Build** screen. Then click **Open recipe file**, the folder button beside the **Recipe** list. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. Until you select the installer, a line at the top of column 1 names the recipe and says to select its installer. The recipe can name a WinGet ID as its application, such as `Mozilla.Firefox.eu`. Then **From WinGet...** opens with that ID searched and its package selected. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
+    Select the installer on the **Build** screen. Then click **Open recipe file**, the folder button beside the **Recipe** list. The recipe fills the form. It does not start a job. You can also double-click an `.apprecipe` file: the application opens on the **Build** screen with it, also when the application is open already. Until you select the installer, a line at the top of column 1 names the recipe and asks you to select its installer. The recipe can name a WinGet ID as its application, such as `Mozilla.Firefox.eu`. Then **From WinGet...** opens with that ID searched and its package selected. When the file gives internet hosts for the worker or fix-ups, a line under **Recipe** names them. **Build** then lists them and asks first. When you click **No**, the file is not added and no job starts.
 
-    The recipe fills the form only when its `match` names this installer, or when the installer came from WinGet under the ID that the recipe names. Else a line under **Recipe** says that the recipe was not used, and the form keeps the values of the installer. A new installer starts the **Recipe** list again.
+    The recipe fills the form only when its `match` names this installer, or when the installer came from WinGet under the ID that the recipe names. Else a line under **Recipe** shows that the recipe was not used, and the form keeps the values of the installer. A new installer starts the **Recipe** list again.
 
     The recipe joins the recipes of this host when you click **Build**.
 
@@ -193,7 +193,7 @@ An AI agent sets `recipe` on `convert` to a recipe of this host. A recipe of for
     AppEngine.Cli recipe export 20261124-101500-a1b2c3 --out D:\Recipes\7-zip.apprecipe
     ```
 
-The file has the values of the job and the packaging rules of the recipe of the job. A transform is its file name, with its SHA-256 while the file is there. `match` has the installer type, and the signer and UpgradeCode while the installer is still there. Add a `fileName` or `productName` pattern when the next versions use the same form. The file contains the arguments and the MSI properties of the job: do not share it when they hold a key or a password. An AI agent gets the text of the file with the MCP tool `export_recipe`, for its own jobs only.
+The file has the values of the job and the packaging rules of the recipe of the job. A transform is its file name, with its SHA-256 while the file is there. `match` has the installer type, and the signer and UpgradeCode while the installer is still there. Add a `fileName` or `productName` pattern when the next versions use the same form. The file contains the arguments and the MSI properties of the job: do not share it when they contain a key or a password. An AI agent gets the text of the file with the MCP tool `export_recipe`, for its own jobs only.
 
 ## Check and add a recipe
 
@@ -245,13 +245,13 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 
 ## Built-in recipes
 
-Some recipes come with AppEngine. Each one turns off the automatic updates of an application, or says that the application has no update function. A built-in recipe is in AppEngine only after a job proved it. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
+Some recipes come with AppEngine. Each one turns off the automatic updates of an application, or records that the application has no update function. A built-in recipe is in AppEngine only after AppventiX tested it in a job. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
 
-A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log shows the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log say that the built-in rule is used.
+A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log shows the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log show that the built-in rule is used.
 
 === "GUI"
 
-    **Settings > Recipes** has the card **Built-in recipes**. It shows the ID, the application, and the date and application version of the job that proved the recipe. Clear the box of a recipe to stop the jobs of this host from using it. The choice is saved at once.
+    **Settings > Recipes** has the card **Built-in recipes**. It shows the ID, the application, and the date and application version of the job that tested the recipe. Clear the box of a recipe to stop the jobs of this host from using it. The choice is saved at once.
 
     <!-- PICTURE settings-built-in-recipes.png: Settings, Recipes: the card Built-in recipes -->
 
@@ -321,4 +321,4 @@ The job records the name, the version and the SHA-256 of the recipe. A new versi
 | Protocols, execution aliases, COM classes | No | Yes |
 | Fix-ups | No | Yes |
 
-The job folder has `recipe.json`. It names the recipe and the engine, and tells for each part if the engine applied it.
+The job folder has `recipe.json`. It names the recipe and the engine, and shows for each part if the engine applied it.
