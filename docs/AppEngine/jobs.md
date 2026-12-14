@@ -185,7 +185,7 @@ AppEngine refuses the new version when:
 
 ## Retry without PSF
 
-Each MSIX job puts the Package Support Framework (PSF) in its package. The start test then looks for the PSF fixup in the application that it started. When it finds none, the package is built, and the job shows a warning: "The started application did not load PSF. Try a package without PSF: it possibly works better." The warning stays on the job after it ends. The job record keeps this one fact. The other warnings of a job are not kept.
+Each MSIX job puts the Package Support Framework (PSF) in its package. The start test then looks for the PSF fixup in the application that it started. When it finds none, the package is built, and the job shows a warning: "The started application did not load PSF. Try a package without PSF: it can work better." The warning stays on the job after it ends. The job record keeps this one fact. The other warnings of a job are not kept.
 
 **Retry without PSF** starts a new job from that job, with PSF off. The new job has the same installer, name, version, arguments, recipe and worker as the old job. The old job does not change. AppEngine reads the installer again from the place where the job read it, and compares its SHA-256 with the one that the job recorded. It never uses another file.
 
@@ -287,7 +287,7 @@ AppEngine refuses a bundle file (`.msixbundle` or `.appxbundle`): re-sign each p
 
 ## Test a package
 
-A test installs an `.msix` or `.appx` file on a clean worker, starts it and removes it. AppEngine builds nothing and signs nothing. Test a package of a vendor before you give it to users. Or test a package of AppEngine again after Windows updates on the workers.
+A test installs an `.msix` or `.appx` file on a clean worker, starts it and removes it. AppEngine builds nothing and signs nothing. Test a package of a vendor before you give it to users. Or test a package that AppEngine made again after Windows updates on the workers.
 
 === "GUI"
 
