@@ -80,7 +80,7 @@ AppEngine does not convert an `.msix` or `.appx` file. On the Build screen, it t
     - **Publisher**, **Name** and **Version** come from the installer. **FROM MSI** or **FROM EXE** marks a box that contains the value of the file. A value that you type wins. An MSI gives its ProductName, Manufacturer and ProductVersion. An EXE gives the product name, the company name and the product version of its version resource. An EXE that only wraps the installer gives none of them: then type them.
     - The version of an EXE is its file version in two cases. The first: the product version is the same digits with fewer dots, for example 8.981 for 8.9.8.1. The second: the product version is missing, or a package cannot have it. AppEngine does not use a file version of 0.0.0.0 or 1.0.0.0, or one with a different first number. If neither version is usable, the box stays empty. Type the version.
     - An EXE with no company name gives the name of its signer as the **Publisher**. AppEngine does not check the signature for this. The name is only a suggestion. A signer that signs for others, such as SignPath Foundation, gives nothing.
-    - With an installer from WinGet, the version and the publisher of the catalogue take the place of the file version and the signer. The Name can hold the version of the installer. Then a short warning under **Name** says that the package identity is made from the name and never changes. You decide; AppEngine changes nothing.
+    - With an installer from WinGet, the version and the publisher of the catalogue take the place of the file version and the signer. The Name can contain the version of the installer. Then a short warning under **Name** shows that the package identity is made from the name and never changes. You decide; AppEngine changes nothing.
     - **Version** becomes four numbers, each 0 to 65535. Missing parts become zeros.
     - **Identity** shows under **Version**. It is remembered. The same application gets the same identity next time, so a new package is an update.
     - **Manifest publisher**, under **Identity**, comes from the signing certificate, not from the **Publisher** field.
@@ -99,7 +99,7 @@ AppEngine does not convert an `.msix` or `.appx` file. On the Build screen, it t
     | **Machine** | **Automatic** lets AppEngine select a free worker when the job starts. It looks at the images for the target in order: the healthiest first, then the most recently calibrated. It takes the first free worker of an image that can build the job. Or select one worker. **Recommended** marks the worker that Automatic would select for the selected **Engine** and **Install mode**. The mark moves when you change one of them. **busy** marks a worker that runs a job. A job for a busy worker waits in the queue for that worker. A worker that the job cannot use is in the list too, without the mark. For example, its agent is too old for the job. With the **CIM** disk format, the list leaves out a worker of a build below 26100. The planner would refuse it (`AP-PK-030`) |
     | **Signing** | The certificate or Azure profile. A self-signed certificate shows **SELF-SIGNED** |
     | **Engine** | The conversion engine of the job. Change it in **Advanced…**, under **Priority**. The default is in [Settings](settings.md#jobs). The built-in engine is experimental. It is the default until you save another one. An upgrade keeps a default that you saved. **Built-in (experimental)** is AppEngine's own engine. It records what the installer changes, also across restarts of the worker, and writes the package on the host. It needs a worker whose image records the engine; other workers refuse the job (`AP-IM-026`). **Update** the worker to add it. A new version of an application uses the engine of the earlier job |
-    | **Recipe** | **None** by default, or a recipe of this host. The line under the list shows its SHA-256. When the library is empty but this host has recipes of earlier jobs, the box says that they are under **Built before**. A new version of an application shows the recipe of the earlier job; **None** removes it. See [Recipes](recipes.md) |
+    | **Recipe** | **None** by default, or a recipe of this host. The line under the list shows its SHA-256. When the library is empty but this host has recipes of earlier jobs, the box shows that they are under **Built before**. A new version of an application shows the recipe of the earlier job; **None** removes it. See [Recipes](recipes.md) |
     | **Built before** | A line above the form, when a job on this host built the same file, the same application or an application with the same name. **Fill from it** puts the settings of that job into the form; **Choose...** selects another kept recipe. The certificate and the output stay. See [Built before](recipes.md#the-recipes-of-earlier-jobs-built-before) |
     | **Program to start** | In column 3. One of three. **Automatic**, the default: the job makes an application from each shortcut that the installer makes. The start test starts the application with the name of the product, or else the application of the desktop shortcut: see [Which program the start test starts](#which-program-the-start-test-starts). **This program**: the job adds an application on the program that you select in the list or type, for example `Contoso\Tool\tool.exe`, and the start test starts it. **No application**: the package gets no application. See [The program to start](#the-program-to-start) |
     | **No application** | The package gets no application, so nothing in it can start. Only a service or a shell extension in it still works. The job installs the package on the worker and removes it again, instead of the start test, and warns |
@@ -115,7 +115,7 @@ AppEngine does not convert an `.msix` or `.appx` file. On the Build screen, it t
     |---|---|
     | **Arguments** | Filled in for a known framework, for example `/qn` for an MSI. The installers of 7-Zip and WinRAR are recognised and get `/S`. Until you edit them, the box has a border in the warning colour. A note under it asks you to check them for your installer |
     | **Add transform…** | MSI only. Opens the **Transforms** window. Tick the `.mst` files to apply, or click **Browse…** to select others. Then click **Use these**. When transforms are beside the MSI and none is ticked, an information mark shows at the right of the **Transforms** line, and a line above **Build** tells you. Its button **Apply transform** ticks the one transform. With more than one, **Select transforms** opens the **Transforms** window |
-    | **MSI properties…** | MSI only. Opens a window, where `REBOOT=ReallySuppress` is ticked. The window has the full list of public properties of the installer, with a filter. Click **Use these**. A value with a tab is put in quotes. A value with a line break cannot go on the install command: the screen says "Remove the line break from the value of `<NAME>`." |
+    | **MSI properties…** | MSI only. Opens a window, where `REBOOT=ReallySuppress` is ticked. The window has the full list of public properties of the installer, with a filter. Click **Use these**. A value with a tab is put in quotes. A value with a line break cannot go on the install command: the screen shows "Remove the line break from the value of `<NAME>`." |
     | **Logs** | **Collect logs** is on by default: the job collects the installer log and the conversion log. Add other log paths, one on each line. The question marks explain what the job collects |
     | **Updates** | **Turn off automatic updates where known** is on by default. See [Turn off automatic updates](#turn-off-automatic-updates). An AppGo package does not have it |
 
@@ -138,10 +138,10 @@ AppEngine does not convert an `.msix` or `.appx` file. On the Build screen, it t
     | `--include-folder` | **Installer folder**: "Include the other files and folders" | Sends the other files and folders in the installer's folder |
     | `--interactive` | **Install mode** | You use the installer in a window onto the worker. See [Interactive installs](#interactive-installs) |
     | `--arguments <text>` | **Arguments** | Necessary for an EXE, for example `"/S"` |
-    | `--msi-property <NAME=VALUE>` | **MSI properties…** | MSI only. You can give it more than once. A value with a tab is put in quotes. A value with a line break is refused: `check` says "Remove the line break from the value of `<NAME>`." |
+    | `--msi-property <NAME=VALUE>` | **MSI properties…** | MSI only. You can give it more than once. A value with a tab is put in quotes. A value with a line break is refused: `check` shows "Remove the line break from the value of `<NAME>`." |
     | `--transform <path>` | **Add transform…** | MSI only. Applied in the order given |
     | `--prerequisite <PRQ-nnn>` | **Prerequisites** | You can give it more than once |
-    | `--turn-off-updates <choice>` | **Turn off automatic updates where known** | `on` by default, unless the recipe or the earlier job says `off`. See [Turn off automatic updates](#turn-off-automatic-updates) |
+    | `--turn-off-updates <choice>` | **Turn off automatic updates where known** | `on` by default, unless the recipe or the earlier job has `off`. See [Turn off automatic updates](#turn-off-automatic-updates) |
     | `--no-install-log` | **Logs** | Does not collect the verbose conversion log |
     | `--collect-log <path>` | **Logs** | A log file in the worker to collect. You can give it more than once |
     | `--name <text>` | **Name** | Default: the ProductName of the MSI or of the version resource of the EXE |
@@ -287,13 +287,13 @@ These are the applications with a built-in recipe, listed in [Disabling updates 
 
 When your recipe has no switch and the job uses the built-in rule, the job log tells you. To change that, add your own switch to the recipe, or set `turnOffUpdates` to `false` in it.
 
-The capture sets registry values and adds files after the installer, and it leaves updaters out. A built-in recipe never replaces a file that the installer made: the job keeps that file, and says that it cannot confirm that the updates are off. Then AppEngine reads the finished package to see whether each part is there.
+The capture sets registry values and adds files after the installer, and it leaves updaters out. A built-in recipe never replaces a file that the installer made. The job keeps that file, and shows that it cannot confirm that the updates are off. Then AppEngine reads the finished package to see whether each part is there.
 
 === "GUI"
 
     The detail of the job on the **Jobs** screen shows what the job did. When it found updaters, **Leave out in a new version** opens the **Build** screen with that job. The updaters are in the additional exclusions of the **Advanced** window, where you can remove one.
 
-    When your recipe has no switch, a line under the recipe on the **Build** screen says that the built-in rule is used.
+    When your recipe has no switch, a line under the recipe on the **Build** screen shows that the built-in rule is used.
 
 === "CLI"
 
@@ -303,7 +303,7 @@ The capture sets registry values and adds files after the installer, and it leav
     AppEngine.Cli convert <installer> --exclude "SERVICE\ContosoUpdate"
     ```
 
-| The result says | Meaning |
+| The result shows | Meaning |
 |---|---|
 | Turned off with the built-in recipe | The package has every part of the switch. The result gives the date and the application version that AppVentiX tested it with |
 | Turned off with the switch in your recipe | The package has every part of your switch. AppVentiX has not tested it, so check the application |
@@ -483,7 +483,7 @@ You can set fixups, arguments and scripts before the first job of an application
 
     When the queue refuses the job, the form stays, and the line under the bar shows why.
 
-    When this host has a fault that **Settings** fixes, such as a missing PSF, a note above **Build** says "The job waits in the queue:", with the PSF and `AP-PK-011`. **Build** stays available. The job keeps its place in the queue, and starts when you fix the fault: see [A job waits for the host](#a-job-waits-for-the-host).
+    Some faults of this host are fixed on **Settings**, such as a missing PSF. Then a note above **Build** shows "The job waits in the queue:", with the PSF and `AP-PK-011`. **Build** stays available. The job keeps its place in the queue, and starts when you fix the fault: see [A job waits for the host](#a-job-waits-for-the-host).
 
     To stop a job, select it on **Jobs** and click **Cancel job**. For the state of the job, see [After Build: the bell](jobs.md#notifications-the-bell).
 
@@ -511,9 +511,9 @@ The **Jobs** screen shows each job and its log, from the window, the command lin
 
 ### A job waits for the host
 
-A fault of the host itself holds a job in the queue. A fault of the job is refused at once. Today one host fault holds a job: the PSF of the job is not on this host, or its files cannot be used (`AP-PK-011`). The PSF of the job is the one of **PSF for this job** or `--psf-kind`, else the one of the recipe, else the one that **Settings > Jobs** selects. No other missing tool holds a job. `AP-SG-010` is still a refusal.
+A fault of the host itself keeps a job in the queue. A fault of the job is refused at once. Today one host fault keeps a job in the queue: the PSF of the job is not on this host, or its files cannot be used (`AP-PK-011`). The PSF of the job is the one of **PSF for this job** or `--psf-kind`, else the one of the recipe, else the one that **Settings > Jobs** selects. No other missing tool keeps a job in the queue. `AP-SG-010` is still a refusal.
 
-- The **Build** screen, `check`, `convert`, `batch` (once for each item) and MCP say before the job goes into the queue that it will wait: "The job waits in the queue:" and the fault.
+- The **Build** screen, `check`, `convert`, `batch` (once for each item) and MCP show that the job will wait, before it goes into the queue: "The job waits in the queue:" and the fault.
 - The job shows **Queued** and "Waiting:" and the fault. It keeps its place. The queue checks again every 30 seconds.
 - Download the PSF on **Settings > Media**. With no internet, use **Copy link** and **Add file…** on its row: see [Media](settings.md#media). The job then starts.
 - Cancel the job while it waits, or give `--no-psf` to a new job. In `convert`, Ctrl+C cancels the waiting job.
@@ -550,7 +550,7 @@ The worker starts the application through the activation interface of Windows. W
 
 Some installers register an MSIX package of their own in the worker, for example VS Code. The built-in engine cannot put one package in another, and it leaves it out. The job names the package (`AP-PK-014`). Then the job reads that package:
 
-- **A full MSIX package of the same product.** The identity name or the display name is the same as the name of your package, in upper or lower case. The vendor already supplies AppEngine as MSIX. The job stops with `AP-PK-041`. Use the MSIX package of the vendor, or build from an installer that has no MSIX package.
+- **A full MSIX package of the same product.** The identity name or the display name is the same as the name of your package, in upper or lower case. The vendor already supplies the application as MSIX. The job stops with `AP-PK-041`. Use the MSIX package of the vendor, or build from an installer that has no MSIX package.
 - **A sparse package with the same identity name as your package.** A sparse package gives an identity only. Windows would see two packages with one name. The job gives your package the name `<name>.Packaged`, or `<name>.Packaged2` when that name is taken, and a warning tells you. The name is cut to 50 characters. Only the identity in the manifest changes. The file name, the job and the update line of the application keep the name of the job.
 - **A framework, a resource package, or a package that the job cannot read.** The job keeps the note of `AP-PK-014`.
 
@@ -564,7 +564,7 @@ The image must have the shortcut **Finish packaging** on the desktop of the work
 
     1. In column 2, select **Interactive** for **Install mode**. The arguments and the MSI properties are not used.
     2. Click **Build**. When the job starts, the application shows the **Jobs** screen with the job selected. The window onto the worker opens only while the job is selected there. The job reverts the worker, copies the installer to it, and starts the capture.
-    3. The Jobs screen says "The worker waits for you", and the window onto the worker opens (**Virtual Machine Connection**). The folder with the installer is open in it. If you close the window, click **Open the worker's window** in the detail of the job.
+    3. The Jobs screen shows "The worker waits for you", and the window onto the worker opens (**Virtual Machine Connection**). The folder with the installer is open in it. If you close the window, click **Open the worker's window** in the detail of the job.
 
 === "CLI"
 
@@ -590,7 +590,7 @@ The shortcut **Finish packaging** has the icon of AppEngine, and the worker has 
 |---|---|
 | A restart, with the packaging tool | The MSIX Packaging Tool cannot continue a capture after a restart. If the installer asks for one, select the option to restart later. Its `RunOnce` work runs in the capture. A restart of Windows fails the job with `AP-IN-009` |
 | A restart, with the built-in engine | Use the built-in engine for an installer that must restart: see [A restart in an interactive install](#a-restart-in-an-interactive-install) |
-| When the window opens | The window opens when the worker is ready. The job log says that the worker prepares the capture. The capture first records the worker as it is. This takes some minutes. Then the window and the folder with the installer open. Do not install before this: the package would not contain it |
+| When the window opens | The window opens when the worker is ready. The job log shows that the worker prepares the capture. The capture first records the worker as it is. This takes some minutes. Then the window and the folder with the installer open. Do not install before this: the package would not contain it |
 | The folder `C:\Installer` | The job makes the folder and the shortcut **Installer**. The package does not contain them. If `C:\Installer` is on the worker already with files in it, the job stops with `AP-IN-015` before it sends the installer. Revert the worker or build it again. A silent job keeps the installer in its own job folder |
 | A lost worker | A job that loses the worker is not tried again. A silent job is tried one more time after a connection loss. An interactive job is not, because the revert removes what you installed. Start the job again |
 | Time | The job waits 120 minutes for **Finish packaging**, unless you set another time for the packaging tool in **Advanced** (`--timeout-minutes`). The time includes the restarts. Then it stops with `AP-IN-017` |
@@ -616,14 +616,14 @@ With the built-in engine, the capture continues after a restart of the worker.
 In the worker:
 
 1. Run the installer. When it asks for a restart, let it restart. You can also click **Restart first** in the **Finish packaging** dialog, or restart Windows yourself.
-2. The worker signs in again by itself. The window onto the worker stays open, and the log of the job says that the capture continues. The folder with the installer does not open again.
+2. The worker signs in again by itself. The window onto the worker stays open, and the log of the job shows that the capture continues. The folder with the installer does not open again.
 3. The worker completes the `RunOnce` work of the installer. Do what you must do after the restart, and start the application one time.
 4. Double-click **Finish packaging** again, and click **Finish packaging**.
 
 The package contains what you did before and after the restart.
 
 - The capture can have 3 restarts. Set 1 to 10 in **Advanced**, under **Restarts** (`--restarts`). One restart more stops the job with `AP-IN-020`.
-- After a restart, **Finish packaging** says that no job waits until the capture is ready again. Then use it as before.
+- After a restart, **Finish packaging** shows that no job waits until the capture is ready again. Then use it as before.
 - If you shut down the worker, start it again in the window onto the worker. The job waits 5 minutes for this. Set 5 to 30 minutes in **Advanced**, under **Wait after a restart** (`--restart-wait-minutes`). The capture then continues as after a restart, and it counts as one. A worker that stays off longer, or that had a stop error, stops the job.
 
 ## Installers that ask for a restart
@@ -656,7 +656,8 @@ An installer that restarts Windows by itself fails the job with `AP-IN-009`. Use
 
 - One job runs on one worker. Two workers can run two jobs at the same time.
 - With **Automatic**, the second job gets another free worker for its target. This can be a worker of another image for the same target.
-- Each job goes into one queue in the service, and gets its ID at once. A job waits when no worker for it is free. A free worker takes the highest priority job that it can build, and the oldest first. A running job is never stopped for a job with a higher priority.
+- Each job goes into one queue in the service, and gets its ID at once. Before that, the window or the command line copies the installer to `<workingDir>\jobs\_handover\`, because the service cannot see your mapped drives.
+- A job waits when no worker for it is free. A free worker takes the highest priority job that it can build, and the oldest first. A running job is never stopped for a job with a higher priority.
 - A job that no worker can ever build is refused at once, with the reason.
 - The queue has limits: 500 waiting jobs from the window, 500 from the command line, 100 from AI agents, and 1000 in total. The copy of the installer must leave 20 GB free on the drive of the working directory. See [The queue and batches](command-line.md#the-queue-and-batches).
 - The limits of the edition are checked when a job is added and again when it starts to build. See [Editions](editions.md).
@@ -673,7 +674,6 @@ An installer that restarts Windows by itself fails the job with `AP-IN-009`. Use
 === "CLI"
 
     When a job for the same installer waits or runs, `convert` and `batch` give a warning with the job IDs. The warning also shows which of them use the same recipe. The job still goes into the queue.
-- Before a job starts, the window or the command line copies the installer to `<workingDir>\Jobs\_handover\`. The service cannot see your mapped drives.
 
 ## Where the results go
 
@@ -737,7 +737,7 @@ built, with a warning. For a large application, for example AutoCAD, raise the l
 see [Worker limits](settings.md#worker-limits).
 
 You can also set the limits for one job. A value that you leave as shown uses Settings. **New version...** and
-`convert --from-job` keep the values of the earlier job. A recipe of format version 2 can carry them: a job with no value of its own uses the recipe's, before Settings, and the job log says "from the recipe" (see [Recipes](recipes.md#a-recipe-to-share-format-version-2)). The job log shows the limits and
+`convert --from-job` keep the values of the earlier job. A recipe of format version 2 can contain them. A job with no value of its own uses the values of the recipe, before Settings. The job log then shows "from the recipe" (see [Recipes](recipes.md#a-recipe-to-share-format-version-2)). The job log shows the limits and
 where they come from.
 
 === "GUI"
@@ -832,11 +832,11 @@ then Settings.
     ```
 
     `--no-appgo-user-settings` and `--no-appgo-user-files` turn the choices off for the job, whatever the recipe or
-    Settings says. A recipe of format version 2 can carry them: see [Recipes](recipes.md#a-recipe-to-share-format-version-2).
+    Settings sets. A recipe of format version 2 can contain them: see [Recipes](recipes.md#a-recipe-to-share-format-version-2).
 
 The limits:
 
-- **Look at the zip before you import it.** It can hold tokens or passwords of the installation. AppEngine does not
+- **Look at the zip before you import it.** It can contain tokens or passwords of the installation. AppEngine does not
   change it. An export of the zip goes where the package goes. So each person who can read the Content Store can read it.
 - The zip has only `AppData\Local`, `AppData\Roaming` and `HKCU\Software\<application>`. LocalLow, Documents, the
   desktop, the root of the profile, `HKCU\Software\Classes` and the `Run` key are not in it.
@@ -855,7 +855,7 @@ The limits:
 
 A job on the built-in engine writes these files in `<workingDir>\jobs\<job id>\engine\`. The text comes from the worker.
 
-| File | What it holds |
+| File | What it contains |
 |---|---|
 | `difference.txt` | The files and registry values that the capture found |
 | `noise-removed.txt` | What the noise rules and the calibration removed, with the rule. In this file and in `difference.txt`, a tab or a line break in a name shows as `\t`, `\r` or `\n` |
