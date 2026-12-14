@@ -62,9 +62,9 @@ Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
 
 **Do not exclude these:**
 
-- **`jobs\` and `Packages\`.** They hold files that come out of a worker after an installer ran in it. AppEngine runs as an administrator and reads these files, so keep the scan on them.
+- **`jobs\` and `Packages\`.** They contain files that come out of a worker after an installer ran in it. AppEngine runs as an administrator and reads these files, so keep the scan on them.
 - **The working directory as a whole.** It contains `jobs\` and `Packages\`.
-- **The data folder**, `%ProgramData%\AppventiX\AppEngine`. It holds the worker passwords in `secrets\`, and no file of a worker.
+- **The data folder**, `%ProgramData%\AppventiX\AppEngine`. It contains the worker passwords in `secrets\`, and no file of a worker.
 
 **A worker needs nothing.** AppEngine turns off Microsoft Defender in each worker when it builds the worker. Defender changes the worker during a capture, and the package would then contain these changes. If Tamper Protection keeps Defender on, the build stops.
 
