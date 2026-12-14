@@ -207,7 +207,7 @@ A job from the Scheduler is different: the queue removes its copy of the install
 
     The job goes into the queue, and the command gives the ID of the new job at once. It does not wait. Follow it with `status <new-id> --wait`. `status <job-id>` and `jobs` show the warning for the old job.
 
-AppEngine refuses a job that did not build a package, a test, an image job, a job with no recorded settings, and a job that already ran with PSF off. A job that ran with PSF off never has the warning, so the retry is not offered again for the new job.
+AppEngine refuses a retry in these cases: the job did not build a package, it is a test or an image job, it has no recorded settings, or it already ran with PSF off. A job that ran with PSF off never has the warning, so the retry is not offered again for the new job.
 
 For a job from the Scheduler, AppEngine also refuses in these cases. The message shows which one:
 

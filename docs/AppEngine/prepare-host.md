@@ -106,7 +106,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     **Windows releases.** A release needs two ISO files: the Windows ISO and the Features on Demand ISO of that release. The heading shows a red **Action needed** until one release is complete or you tick **I add the media later**. Then it shows a green **Required**. **Next** waits for the same.
 
-    A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade: both of its folders under `<workingDir>\Distro\OS\<release>` contain an ISO file. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.
+    A release that is ready on this host already counts too, for example when you run host preparation again after an upgrade. Such a release has an ISO file in both of its folders under `<workingDir>\Distro\OS\<release>`. The page shows it with a check: "Ready on this host: Windows 11 25H2. You can continue without ISO files." Apply does not change it. Half a release does not count.
 
     - **Add ISO files…** takes several files at once, of several releases. The page reads each file at once: it mounts the ISO and reads what it is. Its name does not count.
     - A moving bar shows on the release and at the bottom of the window while a file is read. You can click **Next** when that is done.
