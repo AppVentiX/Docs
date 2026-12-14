@@ -1,6 +1,6 @@
 # Stage media
 
-A worker is built from media that you supply. The files go in folders of the working directory. Page 3 of host preparation, **Media**, asks for the packaging tool and the ISOs. Apply then downloads and copies them there for you, and prepares the Windows ISOs. Or do it later on **Settings > Media** in the application. The command line has no command for it.
+A worker is built from media that you supply. The files go in folders of the working directory. Page 3 of host preparation, **Media**, asks for the packaging tool and the ISOs. Apply then downloads and copies them there for you, and prepares the Windows ISOs. Or do it later on **Settings > Media** in the application. For a host with no internet, the offline media kit gets the MSIX Packaging Tool and the other programs at one time: see [Media](settings.md#media).
 
 ## 1. The packaging tool
 
