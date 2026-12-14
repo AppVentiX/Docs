@@ -6,7 +6,7 @@ The groups start with the prompts that change nothing. Each prompt gives the too
 
 Two settings control what an agent can change. Go to **Settings > AI agents (MCP)**, under **What an agent may do**:
 
-- **The signing setting** controls how a job of an agent signs. With **Off**, the job signs with a test certificate, and the product does not export the package. See [What an agent may do](mcp.md#what-an-agent-may-do).
+- **The signing setting** controls how a job of an agent signs. With **Off**, the job signs with a test certificate, and AppEngine does not export the package. See [What an agent may do](mcp.md#what-an-agent-may-do).
 - **Agents can remove workers and forget images** controls `worker_remove` and `image_forget`. It is off by default.
 
 Your MCP client can also ask you before each tool call. Keep that question on for the tools that change work.
@@ -23,7 +23,7 @@ Is AppEngine on this host ready to build? Check the product status and the licen
 
 - **Tools:** `product_status`, `list_machines` (one call for each target), `list_certificates`.
 - **What it can change:** Nothing.
-- **A good result:** The product version and the licence state, with "MCP: allowed". One or more free workers for each target that you use. One or more certificates that agents can use, and the signing setting. A last line that says ready or not ready.
+- **A good result:** The AppEngine version and the licence state, with "MCP: allowed". One or more free workers for each target that you use. One or more certificates that agents can use, and the signing setting. A last line that gives ready or not ready.
 
 `product_status` does not run the host checks. To run them, use **Settings > This host > Check this host** in the application.
 
@@ -35,7 +35,7 @@ Which workers does this host have? For each target (Windows10And11, Windows11Onl
 
 - **Tools:** `list_machines`.
 - **What it can change:** Nothing.
-- **A good result:** A table for each target, with the name, the image, the Windows build, and free or busy. One worker for each target is marked as recommended. A target with no worker says "No worker builds for" that target.
+- **A good result:** A table for each target, with the name, the image, the Windows build, and free or busy. One worker for each target is marked as recommended. A target with no worker shows "No worker builds for" that target.
 
 `list_machines` shows the workers, and the image of each worker. It does not show an image that no worker uses. The **Workers** screen shows all images.
 
@@ -101,7 +101,7 @@ List the workers for each target (Windows10And11, Windows11Only, WindowsServer) 
 - **What it can change:** Nothing.
 - **A good result:** The workers, with the image and the Windows build of each.
 
-An agent cannot see which image needs an update. The **Workers** screen shows the agent version, the packaging tool version and the KMS activation of each image. Update a worker after you install a newer build of the product. See [Keep images current](maintain-images.md#update).
+An agent cannot see which image needs an update. The **Workers** screen shows the agent version, the packaging tool version and the KMS activation of each image. Update a worker after you install a newer version of AppEngine. See [Keep images current](maintain-images.md#update).
 
 To update a worker through the agent, use this prompt:
 
