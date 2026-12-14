@@ -180,7 +180,7 @@ AppEngine refuses the new version when:
 - The new installer is not the same type (MSI or EXE) as the earlier installer.
 - A transform of the earlier job is not at its path now. Put the file back.
 
-!!! warning "A different Publisher makes a different application"
+!!! warning "With a different Publisher, Windows sees a different application"
     A note tells you when this host does not have the certificate of the earlier job. A package with a different publisher does not update the earlier package.
 
 ## Retry without PSF
@@ -247,7 +247,7 @@ An AI agent uses the MCP tool `job_screen`. Its answer gives the path of the fil
 
 You can sign an `.msix` or `.appx` file that AppEngine did not build. For example, a package from a vendor, or a package that an earlier tool made. The Publisher of the package changes to the subject of the certificate.
 
-!!! warning "A different Publisher makes a different application"
+!!! warning "With a different Publisher, Windows sees a different application"
     Windows does not update an installed copy of the old package with the re-signed package. AppEngine warns when the Publisher changes.
 
 === "GUI"

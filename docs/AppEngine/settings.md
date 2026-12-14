@@ -441,7 +441,7 @@ A backup is not the configuration bundle. The bundle has settings between hosts 
 
 **Collect support information** writes one zip file for AppventiX support to `<dataFolder>\diagnostics\`.
 
-1. Tick the jobs whose logs go in, at most 10. The newest failed job that has a log is ticked when you open the section. A job that was refused before it started has no log, and housekeeping removes old logs. The manifest then says "refused or removed, no log".
+1. Tick the jobs whose logs go in, at most 10. The newest failed job that has a log is ticked when you open the section. A job that was refused before it started has no log, and housekeeping removes old logs. The manifest then says "refused or removed, so there is no log".
 2. Click **Collect support information**.
 
 To collect the support information of one job, right-click the job on the **Jobs** screen and click **Collect support information**. See [Jobs and packages](jobs.md).

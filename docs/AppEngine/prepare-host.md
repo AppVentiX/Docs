@@ -175,7 +175,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
 
     Both write `[Next]` for a check that is a next step, and then the list "Next steps, before you build a worker:". The exit code is 1 while a next step is open. `--check` and `--apply` have no Media page, and do not prepare media. `--apply` installs the ADK Deployment Tools when their check fails, as before. It records that download as agreed on the command line.
 
-    `--apply` writes `[Wait]` for a check that waits only for the restart or the sign-in, and then, for example, "Restart first."
+    `--apply` writes `[Wait]` for a check that waits only for the restart or the sign-in, and then, for example, "This is done after the restart."
 
     | Exit code | Meaning |
     |---|---|
