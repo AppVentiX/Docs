@@ -5,7 +5,6 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | | Free | Basic | Pro |
 |---|---|---|---|
 | **Applications** | 3 active applications | 25 | 100, and application packs |
-| **How applications count** | You select the 3 active applications. If you do not, the 3 with the most recent packages are active | An application counts while it had a package in the last 12 months | An application counts while it had a package in the last 12 months |
 | **Workers at the same time** | 1 | 1 | 3, and worker add-ons |
 | **Workers out of maintenance** | 1, one operation at a time | No limit | No limit |
 | **Worker images** | No limit | No limit | No limit |
@@ -19,6 +18,8 @@ AppventiX AppEngine has three editions: **Free**, **Basic** and **Pro**. With no
 | **Export targets** | All | All | All |
 | **Licence term** | No licence | Subscription, with an end date | Subscription, with an end date |
 | **Installation ID** | Not used | Required | Required |
+
+How applications count: in Basic and Pro, an application counts while it had a package in the last 12 months. In Free, you select the 3 active applications. If you do not, the 3 with the most recent packages are active. See [Applications](#applications).
 
 Local Hyper-V: the workers run on Hyper-V on the host, the computer that runs AppEngine. Hyper-V on another computer is not supported yet.
 
