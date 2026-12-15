@@ -17,13 +17,13 @@ The pages for later are linked. You do not need them now.
 - 16 GB of memory at least. A worker uses 8 GB of it while it runs.
 - 60 GB of free disk space at least, for one worker. 200 GB is better.
 - A local administrator account. The application always runs as administrator.
-- Internet, for the downloads of the packaging tools, the ADK and 7-Zip.
+- Internet, for the downloads of the MSIX Packaging Tool and the Windows ADK.
 - The .NET 10 Runtime (x64) and the ASP.NET Core 10 Runtime (x64). The installer stops without them. See [two runtimes](install.md#before-you-start-two-runtimes).
 
-**The files that you supply.** AppEngine contains no files of Microsoft, so you bring them.
+**The files that you supply.** Microsoft's files are not included with AppEngine. You supply them yourself:
 
-- A Windows 11 25H2 installation ISO. AppEngine installs Windows on the worker from it.
-- The Features on Demand ISO of Windows 11 25H2. Microsoft calls it Languages and Optional Features. It is the only source of the capture driver, and the worker cannot make packages without that driver.
+- An installation ISO of a supported Windows release, for example Windows 11 25H2. AppEngine installs Windows on the worker from it. See [Supported Windows releases](requirements.md#supported-windows-releases).
+- The Features on Demand ISO of the same release. For Windows 11, Microsoft calls it Languages and Optional Features. It is the only source of the capture driver, and the worker cannot make packages without that driver.
 - The MSIX Packaging Tool. It is necessary also when you use the built-in engine.
 - The licence file of the MSIX Packaging Tool. This is a second file. Without it, the tool installs on the worker but does not run.
 - A Windows licence for the worker. The worker is a real Windows computer, so it needs its own licence.
