@@ -305,11 +305,11 @@ The capture sets registry values and adds files after the installer, and it leav
 
 | The result shows | Meaning |
 |---|---|
-| Turned off with the built-in recipe | The package has every part of the switch. The result gives the date and the application version that AppVentiX tested it with |
-| Turned off with the switch in your recipe | The package has every part of your switch. AppVentiX has not tested it, so check the application |
+| Turned off with the built-in recipe | The package has every part of the switch. The result gives the date and the application version that AppventiX tested it with |
+| Turned off with the switch in your recipe | The package has every part of your switch. AppventiX has not tested it, so check the application |
 | The application has no update function | Nothing to turn off, for example in 7-Zip |
 | The job cannot confirm that they are all off | This is only information, and the job passes: a packaged application cannot update itself anyway. The result shows each part that is not in the package. The usual causes are a worker with an older agent ([update the worker](maintain-images.md)) and an application in a different folder |
-| AppEngine has no switch for this application | The job turns nothing off, and the job log shows the application. This is only information. You can ask AppVentiX to add the application: open an issue on <https://github.com/AppVentiX/AppEngine-Releases/issues/new> and give its name, vendor and version. The result lists the items in the package that look like updaters: services, scheduled tasks and programs. AppEngine judges them by their names only, so check each one |
+| AppEngine has no switch for this application | The job turns nothing off, and the job log shows the application. This is only information. You can ask AppventiX to add the application: open an issue on <https://github.com/AppventiX/AppEngine-Releases/issues/new> and give its name, vendor and version. The result lists the items in the package that look like updaters: services, scheduled tasks and programs. AppEngine judges them by their names only, so check each one |
 
 ## Advanced settings
 
