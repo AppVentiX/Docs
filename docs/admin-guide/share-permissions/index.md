@@ -12,6 +12,7 @@ Grant the following permissions on the store:
 |-------|----------------|------------------------|
 | <Configuration store folder\>\ | Read | Read/Write<sup>1</sup> |
 | <Configuration store folder\>\Inventory | Read/Write<sup>2</sup> | Read/Write<sup>1</sup> |
+| <Configuration store folder\>\UserState | Read/Write<sup>5</sup> | Read/Write<sup>1</sup> |
 | <Configuration store folder\>\Report | Read/Write<sup>4</sup> | Read/Write<sup>1</sup> |
 | <content store folder(s)\>\ | Read | Read<sup>3</sup> |
 
@@ -22,6 +23,8 @@ Grant the following permissions on the store:
 > <sup>3</sup> The Management Console needs _Modify_ permissions on the content store if you want to edit packages, convert MSIX packages to App Attach or App-V packages to MSIX, or if you want to delete content from the content store directly from the console.
 >
 > <sup>4</sup> (Optional) if reporting is enabled [Agent Settings configuration](../agent-settings/index.md#inventory-and-report-settings).
+>
+> <sup>5</sup> (Optional) if User State Roaming is enabled. Same permissions as the Inventory folder: the agent needs _Modify_ to save and restore the captured user settings. The Management Console creates and secures this folder when the machine group is saved. You can configure another storage location in the [Agent Settings configuration](../agent-settings/index.md).
 
 Which account these permissions are granted to depends on how the console and the agent authenticate, see the sections below. In an Active Directory environment with integrated authentication, the Domain Computers group needs Read & Execute on the configuration store:
 
@@ -44,7 +47,7 @@ File permissions needed for this option:
 
 - User group performing management in the Management Console: Modify permissions on the configuration share and the content share(s)
 - Domain Computers group (or group containing the machine accounts): Read permissions on the configuration share and the content share(s)
-- Domain Computers group (or group containing the machine accounts): Modify permissions on the inventory folder only
+- Domain Computers group (or group containing the machine accounts): Modify permissions on the inventory folder (and the UserState folder with User State Roaming) only
 
 When RBAC is enabled, the group performing management splits into the Admin, Operator and Helpdesk groups. Grant those groups their permissions as described under [Permissions when RBAC is enabled](../rbac/index.md#permissions-when-rbac-is-enabled).
 
@@ -56,7 +59,7 @@ File permissions needed for this option:
 
 - The configured (service) account: Modify permissions on the configuration share and the content share(s)
 - Domain Computers group (or group containing the machine accounts): Read permissions on the configuration share and the content share(s)
-- Domain Computers group (or group containing the machine accounts): Modify permissions on the inventory folder only
+- Domain Computers group (or group containing the machine accounts): Modify permissions on the inventory folder (and the UserState folder with User State Roaming) only
 
 When you configure an account on the agent too, that account needs the Read and Modify permissions listed for the Domain Computers group instead.
 
@@ -75,7 +78,7 @@ Give the agent the same credentials so it can reach the share on machines that a
 
 ## Azure Blob Storage
 
-An Azure Blob Storage configuration store is not a share, so it has no share or NTFS permissions. The Management Console and the agents authenticate with an app registration and a client certificate, and access is granted with Azure IAM role assignments on the containers. See [Azure Blob Storage Configuration](../azure-blob-storage/index.md) for the setup and [Permissions when RBAC is enabled](../rbac/index.md#permissions-when-rbac-is-enabled) for the roles per container.
+An Azure Blob Storage configuration store is not a share, so it has no share or NTFS permissions. The Management Console and the agents authenticate with an app registration and a client certificate, and access is granted with Azure IAM role assignments on the containers. See [Azure Blob Storage Configuration](../azure-blob-storage/index.md) for the setup and [Permissions when RBAC is enabled](../rbac/index.md#permissions-when-rbac-is-enabled) for the roles per container. With User State Roaming enabled, the agent also needs Storage Blob Data Contributor on the `userstate` container, see [User State Roaming container](../azure-blob-storage/index.md#user-state-roaming-container).
 
 ## Authentication methods
 

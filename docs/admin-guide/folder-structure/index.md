@@ -102,14 +102,16 @@ From version 5.2 onward, new sites use the layout below. The main change is that
 │   └── <machine name>/      (per machine, only when needed)
 │       ├── Action.xml
 │       └── Inventory.xml
-└── UserSettings/
-    ├── GroupPolicy-<guid>.xml
-    ├── Shortcuts-<guid>.xml
-    ├── ...-<guid>.xml
-    └── Policies/
-        ├── <template>_<hash>.admx
-        └── en-US/
-            └── <template>_<hash>.adml
+├── UserSettings/
+│   ├── GroupPolicy-<guid>.xml
+│   ├── Shortcuts-<guid>.xml
+│   ├── ...-<guid>.xml
+│   └── Policies/
+│       ├── <template>_<hash>.admx
+│       └── en-US/
+│           └── <template>_<hash>.adml
+└── UserState/               (only with User State Roaming)
+    └── <DOMAIN or AzureAD>_<user>/
 ```
 
 | Folder | Contents |
@@ -123,6 +125,7 @@ From version 5.2 onward, new sites use the layout below. The main change is that
 | `Configuration/Publishing/` | Assignments and publishing tasks: which packages, policies, masking rules and user settings go to which machine group. |
 | `Inventory/<machine name>/` | `Inventory.xml` as before, plus `Action.xml` for pending actions on that machine. |
 | `UserSettings/` | Group Policy and shortcut definitions, with the ADMX and ADML templates below `Policies/`. |
+| `UserState/` | Optional. The user settings captured by User State Roaming, one folder per user. The Management Console creates and secures this folder when you save a machine group with User State Roaming enabled. It is only here when the storage location is the configuration store (the default). See [Agent Settings](../agent-settings/index.md). |
 
 ### Azure Blob Storage Layout
 
@@ -173,6 +176,9 @@ When the configuration store is an Azure Storage Account, each top level folder 
     ├── AppVentiX-UserSettingFolders.xml
     ├── AppVentiX-UserSettingsAssignments.xml
     └── AppVentiX-UserSettingsFilters.xml
+└── userstate/               (only with User State Roaming)
+    └── UserState/
+        └── <DOMAIN or AzureAD>_<user>/
 ```
 
 | Container | Contents |
@@ -182,6 +188,7 @@ When the configuration store is an Azure Storage Account, each top level folder 
 | `inventory` | One folder per machine, containing the inventory reported by the agent. |
 | `machinegroups` | The license file and the machine group definitions. |
 | `publishing` | Everything that gets published to the machines: App Protect policies, App Masking rules, the audit trail and user settings, plus the assignment and folder XML files. |
+| `userstate` | Optional. The user settings captured by User State Roaming, one folder per user. You create this container yourself, see [User State Roaming container](../azure-blob-storage/index.md#user-state-roaming-container). |
 
 !!! note
     Existing sites keep their current layout after upgrading to 5.2. There is no need to move files by hand, and no migration step is required.

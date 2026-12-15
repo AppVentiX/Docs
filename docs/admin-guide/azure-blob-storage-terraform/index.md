@@ -105,6 +105,12 @@ variable "agent_inventory_role" {
   }
 }
 
+variable "enable_user_state_roaming" {
+  description = "true creates the optional userstate container for User State Roaming and grants the agent Storage Blob Data Contributor on it."
+  type        = bool
+  default     = false
+}
+
 # --- Admin principal (Storage Blob Data Contributor on all containers) --------
 
 variable "admin_principal_type" {
@@ -148,6 +154,9 @@ storage_account_replication_type = "LRS"
 app_registration_display_name = "AppVentiX Central View Agent"
 cert_validity_years            = 3
 agent_inventory_role           = "contributor"
+
+# set true when a machine group uses User State Roaming (creates the userstate container)
+enable_user_state_roaming = false
 
 # admin_principal_type = "User" and admin_principal_name = a UPN, or
 # admin_principal_type = "Group" and admin_principal_name = a group display name.
@@ -392,7 +401,7 @@ resource "local_file" "agent_pfx_password" {
 
 `storage.tf`
 
-The storage account creation and configuration
+The storage account creation and configuration. Set `enable_user_state_roaming` to `true` to also create the optional `userstate` container, see [User State Roaming container](../azure-blob-storage/index.md#user-state-roaming-container).
 
 ```Terraform
 # Storage account settings mirror the "Manual" walkthrough:
@@ -440,6 +449,16 @@ resource "azurerm_storage_container" "this" {
   container_access_type = "private"
 }
 
+# Optional container for User State Roaming. The Management Console does not
+# create it, so it is created here when enable_user_state_roaming = true.
+resource "azurerm_storage_container" "userstate" {
+  count = var.enable_user_state_roaming ? 1 : 0
+
+  name                  = "userstate"
+  storage_account_id    = azurerm_storage_account.this.id
+  container_access_type = "private"
+}
+
 ```
 
 `rbac.tf`
@@ -452,6 +471,8 @@ The role assignments.
 # - Agent (app registration): Storage Blob Data Reader on machinegroups/
 #   publishing/content, and Contributor (preferred) or Reader (minimal) on
 #   inventory. The agent is not granted access to centralview.
+# - Optional userstate container (User State Roaming): Storage Blob Data
+#   Contributor for both the admin and the agent.
 
 data "azuread_user" "admin" {
   count = var.admin_principal_type == "User" ? 1 : 0
@@ -490,6 +511,22 @@ resource "azurerm_role_assignment" "agent_reader" {
 resource "azurerm_role_assignment" "agent_inventory" {
   scope                = azurerm_storage_container.this["inventory"].id
   role_definition_name = local.agent_inventory_role_name
+  principal_id         = azuread_service_principal.agent.object_id
+}
+
+resource "azurerm_role_assignment" "admin_userstate" {
+  count = var.enable_user_state_roaming ? 1 : 0
+
+  scope                = azurerm_storage_container.userstate[0].id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = local.admin_object_id
+}
+
+resource "azurerm_role_assignment" "agent_userstate" {
+  count = var.enable_user_state_roaming ? 1 : 0
+
+  scope                = azurerm_storage_container.userstate[0].id
+  role_definition_name = "Storage Blob Data Contributor"
   principal_id         = azuread_service_principal.agent.object_id
 }
 

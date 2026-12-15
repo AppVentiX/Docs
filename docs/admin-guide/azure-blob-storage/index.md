@@ -130,6 +130,9 @@ When the login is successful, a popup may appear, click **Close**
 
 You are now ready for the next step.
 
+!!! note
+    The automatic setup does not create the `userstate` container. If you plan to use User State Roaming, create it as described in [User State Roaming container](#user-state-roaming-container).
+
 ## Connect to Existing
 
 If you already have an existing (pre-configured) storage account, or want to connect a new management machine to an existing storage account, you can use the manual connect option.
@@ -246,6 +249,7 @@ Repeat this process for the remaining 4 containers. And set the admin user permi
 | content | Admin (user) - Storage Blob Data Contributor |
 | inventory | Admin (user) - Storage Blob Data Contributor |
 | centralview | Admin (user) - Storage Blob Data Contributor<br> |
+| userstate | Admin (user) - Storage Blob Data Contributor<br>Optional, only when User State Roaming is enabled, see [User State Roaming container](#user-state-roaming-container) |
 
 !!! note
     If you want to assign RBAC roles, you can visit [this page](../rbac/index.md) for more details.
@@ -269,9 +273,10 @@ Configure the roles according to the following table. Repeat the process fo all 
 | publishing | Agent (machine) - Storage Blob Data Reader |
 | content | Agent (machine) - Storage Blob Data Reader |
 | inventory | Agent (machine) - Storage Blob Data Contributor (preferred)<br>Or Storage Blob Data Reader for minimal permissions |
+| userstate | Agent (machine) - Storage Blob Data Contributor<br>Only when User State Roaming is enabled, see [User State Roaming container](#user-state-roaming-container) |
 
 Go to App Registrations to create a new App Registration.
-The App registration is used for the agent to access the configuration store (read only) using certificate based authentication. Access to configuration and content is read-only, access to the inventory location (optional) is read and write.
+The App registration is used for the agent to access the configuration store (read only) using certificate based authentication. Access to configuration and content is read-only, access to the inventory location (optional) and the `userstate` container (only with User State Roaming) is read and write.
 
 Click **New registration**
 
@@ -362,3 +367,19 @@ Click **Yes**.
 Finally click **Save** in the AppventiX Management Console Settings wizard.
 
 ![Save settings](azure-blob-connect-existing-manual-35.png)
+
+## User State Roaming container
+
+This container is only needed when you enable **User State Roaming** for a machine group in the [agent settings](../agent-settings/index.md). The agent stores the captured user settings in a dedicated container named `userstate`, in `userstate/UserState/<DOMAIN or AzureAD>_<user>`.
+
+The Management Console does not create this container, not even with the [automatic setup](#automatic-setup). Create it once in the [Azure portal](https://portal.azure.com):
+
+1. Open the storage account, expand **Data storage** and select **Containers**.
+2. Click **+ Add container** and name it exactly `userstate` (lowercase).
+3. Set the **Anonymous access level** to **Private (no anonymous access)** and click **Create**.
+4. Give the agent identity (the AppventiX app registration) the **Storage Blob Data Contributor** role. When that role is assigned at the storage account scope, the new container inherits it. When you assigned the roles per container, add it on `userstate` as well.
+5. Give the admin user or group **Storage Blob Data Contributor** on `userstate` too, unless it already has that role at the storage account scope. With RBAC enabled, give the Operator and Helpdesk groups the same role, like on the `inventory` container. See [Permissions when RBAC is enabled](../rbac/index.md#azure-blob-storage).
+
+Then click **Done** and save the machine group. The Management Console checks that the container exists. When it cannot find the container, or has no access to it, it shows a warning and asks whether to keep User State Roaming enabled.
+
+Only the AppventiX agent service reads and writes this container. Users need no access to it.

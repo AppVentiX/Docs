@@ -74,6 +74,7 @@ All configuration files sit in the root of the store, so the split has to be mad
 | `AppVentiX.lic` | Modify | Read | Read |
 | `AppControl/`, `UserSettings/`, `Audit/` | Modify | Modify | Read |
 | `Inventory/` | Modify | Modify | Modify |
+| `UserState/`<br>(only with User State Roaming) | Modify | Modify | Modify |
 | `Agent/` | Modify | Read | Read |
 
 ### v2 layout (configuration stores created on version 5.2 or later)
@@ -87,9 +88,10 @@ Set the permissions per role on the folders of the configuration store:
 | `Configuration/Machinegroups/` | Modify | Read | Read |
 | `AppControl/`, `AppMask/`, `UserSettings/`, `Audit/` | Modify | Modify | Read |
 | `Inventory/` | Modify | Modify | Modify |
+| `UserState/`<br>(only with User State Roaming) | Modify | Modify | Modify |
 | `Agent` | Modify | Read | Read |
 
-All three roles need Modify permissions on `Inventory/`, because running an inventory or a refresh action writes `Action.xml` for the selected machines.
+All three roles need Modify permissions on `Inventory/`, because running an inventory or a refresh action writes `Action.xml` for the selected machines. `UserState/` gets the same permissions as `Inventory/`.
 
 ### Azure Blob Storage
 
@@ -102,6 +104,9 @@ An Azure Blob Storage store keeps the same items in containers instead of folder
 | `machinegroups` | SB Data Contributor | SB Data Reader | SB Data Reader |
 | `inventory` | SB Data Contributor | SB Data Contributor | SB Data Contributor |
 | `content` | SB Data Contributor | SB Data Contributor | SB Data Reader |
+| `userstate`<br>(only with User State Roaming) | SB Data Contributor | SB Data Contributor | SB Data Contributor |
+
+The `userstate` container holds the settings captured per user and gets the same roles as `inventory`. The agent needs SB Data Contributor on it as well, see [User State Roaming container](../azure-blob-storage/index.md#user-state-roaming-container).
 
 !!! note
     SB Data Contributor and SB Data Reader in the table are the built-in **Storage Blob Data Contributor** and **Storage Blob Data Reader** roles. Do not use the subscription level Contributor and Reader roles, which grant management access to the storage account rather than access to the data in it.
