@@ -162,7 +162,7 @@ Limits and requirements:
 
 ### Renew the certificate
 
-The bell and **Settings > Status** warn from 30 days before a certificate ends.
+**Notifications** (the bell at the right of the top bar) and **Settings > Status** warn from 30 days before a certificate ends.
 
 1. On **Settings > Export**, click **Edit** on the location.
 2. On the **Certificate** step, click **Make a certificate**, then **Upload to the App Registration**, or upload the `.cer` file yourself.

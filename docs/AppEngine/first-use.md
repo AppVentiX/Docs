@@ -444,11 +444,11 @@ If a tab is still grey, look at **Settings > This host**. See [Is the host ready
 
 ![The main window after host preparation: all tabs are available](images/fu-unlocked.png)
 
-### Look at the bell
+### Look at the notifications
 
-The bell at the right of the top bar has one message: "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal until part 7. Click the bell to read it.
+**Notifications** (the bell at the right of the top bar) has one message: "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal until part 7. Click the bell to read it.
 
-![The bell: this host has no worker](images/fu-bell.png)
+![Notifications: this host has no worker](images/fu-bell.png)
 
 ### Look at the next steps
 
@@ -629,7 +629,7 @@ This example uses 7-Zip. It is small and free, and its installer needs nothing e
 
     1. Look at **BEFORE THE JOB STARTS**. A red mark is a reason why you cannot build. An orange mark is a note.
     2. Click **Build**.
-    3. The **Jobs** screen opens with the job selected. Follow the job there. The bell also shows its state.
+    3. The **Jobs** screen opens with the job selected. Follow the job there. **Notifications** also shows its state.
 
 === "CLI"
 

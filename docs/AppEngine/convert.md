@@ -485,7 +485,7 @@ You can set fixups, arguments and scripts before the first job of an application
 
     Some faults of this host are fixed on **Settings**, such as a missing PSF. Then a note above **Build** shows "The job waits in the queue:", with the PSF and `AP-PK-011`. **Build** stays available. The job keeps its place in the queue, and starts when you fix the fault: see [A job waits for the host](#a-job-waits-for-the-host).
 
-    To stop a job, select it on **Jobs** and click **Cancel job**. For the state of the job, see [After Build: the bell](jobs.md#notifications-the-bell).
+    To stop a job, select it on **Jobs** and click **Cancel job**. For the state of the job, see [After Build: Notifications](jobs.md#notifications).
 
 === "CLI"
 

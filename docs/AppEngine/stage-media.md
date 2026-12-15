@@ -95,7 +95,7 @@ In the window, a right-click on a release of **Settings > Media** opens a menu w
 
 Apply in host preparation does this too, for each complete release of its **Media** page: see [The Media page](prepare-host.md#the-media-page). This is the procedure in the application:
 
-1. In the application, open **Settings > Media**, card **Windows releases**. While a release is not ready, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
+1. In the application, open **Settings > Media**, card **Windows releases**. While a release is not ready, the **Media** row of the list shows a count, for example **2 waiting**, and **Notifications** (the bell at the right of the top bar) has an entry with a **Media** button.
 2. Click **Look again** after you add files or install the ADK. It reads the drop folders again, and checks again for `oscdimg`.
 3. Select the release in the list.
 4. Click **Scan and prepare…**.

@@ -212,7 +212,7 @@ On a host without Hyper-V, some rows show "Host preparation turns on the Hyper-V
 
 The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons shows what it waits for. When you use one, the window shows, for example: "Build is not available until this host is prepared. Settings > This host shows what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
-The service button in the status bar shows **OK** after host preparation, also before the first worker. The bell then shows "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+The service button in the status bar shows **OK** after host preparation, also before the first worker. **Notifications** (the bell at the right of the top bar) then shows "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ## The account of a worker
 

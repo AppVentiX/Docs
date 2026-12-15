@@ -4,7 +4,7 @@ A worker is a Hyper-V virtual machine that AppEngine builds and manages. An imag
 
 A build takes 30 to 60 minutes. Most of that time is the Windows installation.
 
-**A next step stops every build.** While the MSIX Packaging Tool or a prepared Windows release is missing, AppEngine refuses the build before it starts, and shows the step. The **Settings** tab and its **Media** entry show the warning mark, and the bell has an entry with a **Media** button. Do the step on **Settings > Media**.
+**A next step stops every build.** While the MSIX Packaging Tool or a prepared Windows release is missing, AppEngine refuses the build before it starts, and shows the step. The **Settings** tab and its **Media** entry show the warning mark, and **Notifications** (the bell at the right of the top bar) has an entry with a **Media** button. Do the step on **Settings > Media**.
 
 === "GUI"
 

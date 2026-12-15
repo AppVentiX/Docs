@@ -74,7 +74,7 @@ At the start, a small window shows the name, the version and the step: **Reading
 |---|---|
 | The six tabs at the top | **Build**, **Scheduler**, **Jobs**, **Workers**, **Prerequisites** and **Settings**. Ctrl+1 to Ctrl+6 open them. The Windows media is on **Settings > Media** |
 | **RUNNING**, **QUEUED**, **FAILED TODAY** and **WORKERS FREE** | Counters. A click opens the **Jobs** or the **Workers** screen |
-| The bell | [Notifications](jobs.md#notifications-the-bell) |
+| Notifications (the bell) | [Notifications](jobs.md#notifications) |
 | The status bar at the bottom | Four buttons: the working directory, the service, the licence and the version. Each opens its page of **Settings** |
 
 ## Licence

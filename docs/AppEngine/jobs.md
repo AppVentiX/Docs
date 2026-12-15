@@ -33,13 +33,13 @@
 
 The job log tags each line `host`, `agent` or `pipeline`. The last lines give the `AP-` code and the reason of a failure.
 
-## Notifications: the bell
+## Notifications
 
-The bell at the right of the top bar collects what the application has to tell you. A red bubble on the bell shows the number of new notifications. When a new one comes, the bell moves and a short message shows under it for a few seconds. The bell does not move when **Animation effects** is off in Windows (**Settings > Accessibility > Visual effects**).
+**Notifications** (the bell at the right of the top bar) collects what the application has to tell you. A red bubble on the bell shows the number of new notifications. When a new one comes, the bell moves and a short message shows under it for a few seconds. The bell does not move when **Animation effects** is off in Windows (**Settings > Accessibility > Visual effects**).
 
 Click the bell to open the list. The list shows the newest 50 notifications, the newest first. When you open the list, all its notifications are read, and the bubble goes. Click **Clear** to remove the job events and messages from the list. A notice that is still true, such as no worker or a newer version, stays in the list, as read. **Clear** is off when the list has no event. Press **Esc** or click outside the list to close it.
 
-The bell collects these notifications:
+The list shows these notifications:
 
 - A job that you started with **Build**: one notification that changes with the job, from queued to running to complete or failed. It has three buttons. **Open in Jobs** selects the job on the **Jobs** screen. **Fill the form again** fills the Build screen with the settings of that job, as **New version…** does. **Close** removes the notification. Up to 20 of these notifications stay. After that, the oldest one of an ended job goes first.
 - Another job is complete, fails, is cancelled, or stops before its end. Click **Open in Jobs** to see the job.

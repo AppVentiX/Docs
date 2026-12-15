@@ -74,7 +74,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 | What | What happens |
 |---|---|
 | A job for a **new application** when every place is in use | It does not start (`AP-LC-010`). The message shows the application and the editions that allow more. A new version of an application that the licence counts starts |
-| 80 percent of the applications | A warning on **Settings > Licence** and in the bell (`AP-LC-013`) |
+| 80 percent of the applications | A warning on **Settings > Licence** and in **Notifications** (`AP-LC-013`) |
 | Two jobs for two new applications and one place left | The first job takes the place. The second waits until the first ends, and the **Jobs** screen shows the first job. If the first fails, the second takes the place |
 | A job for an application that is not active, in Free | It does not start (`AP-LC-010`). Make the application active on **Settings > Licence** |
 | All the workers of the edition run a job | The next job waits in the queue |
@@ -86,7 +86,7 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 ## At expiry
 
 - A paid licence warns from 60 days before its end date. After the end date, it keeps its edition for 30 days (the grace period). In these 30 days, AppEngine uses one worker and does one operation at a time. It builds new versions of your applications only, so a job for a new application does not start (`AP-LC-010`).
-- After the grace period, AppEngine works as the **Free edition** until you install a valid licence. **Settings > Licence** and the bell show the code. Choose the three [active applications](#active-applications-in-free).
+- After the grace period, AppEngine works as the **Free edition** until you install a valid licence. **Settings > Licence** and **Notifications** show the code. Choose the three [active applications](#active-applications-in-free).
 - When you remove the licence, or when the grace period ends, the service switches every scheduled item off. The items stay off when a licence comes back: switch on the items that you need. See [The Scheduler in Free](scheduler.md#the-scheduler-in-free).
 - These licences are not installed: one for another installation (`AP-LC-008`) and one that names no installation (`AP-LC-009`). The same applies to an edition that this version does not know (`AP-LC-015`), and to a licence with no end date (`AP-LC-018`). If such a file is in the data folder, AppEngine works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.

@@ -57,7 +57,7 @@ The smoke test checks the fixup. It reads the modules of the started application
 
 After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so AppEngine does not ask for Microsoft's PSF. If it has, AppEngine downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the files, and it keeps nothing. AppEngine remembers the result for that release.
 
-- **The files are signed.** A notification in the bell shows that the release is available. The card offers **Adopt** with the name of the release. Jobs continue to use your release until you adopt the new one. Adopt downloads the release again and runs the same checks.
+- **The files are signed.** A notification in **Notifications** (the bell at the right of the top bar) shows that the release is available. The card offers **Adopt** with the name of the release. Jobs continue to use your release until you adopt the new one. Adopt downloads the release again and runs the same checks.
 - **The files are not signed.** No notification shows. The card on **Settings > This host** shows one line: the release, the date of the release, and that it cannot be adopted. The card shows no **Adopt** button for that release. A newer release gets a new check.
 - **Not now** hides the notification for that release. It comes again only for a newer release.
 - **On a host with no internet**, the question gets no answer, and nothing shows.
@@ -79,7 +79,7 @@ After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fo
 
     The card **Windows releases** has **Add ISO files…**, **Open drop folder**, **Look again**, **Scan and prepare…** and **Stop**: see [Stage media](stage-media.md). A line beside the buttons shows why one of them waits.
 
-    While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and the bell has an entry with a **Media** button.
+    While a release waits for its media, the **Media** row of the list shows a count, for example **2 waiting**, and **Notifications** has an entry with a **Media** button.
 
     **A host with no internet.** Four rows have **Copy link** and **Add file…**: the Windows SDK tools, both PSFs and the Azure Artifact Signing client tools. Tim Mangan's PSF has **Copy links** and **Add files…**. **Add file…** shows while the program is not on this host.
 
@@ -120,7 +120,7 @@ After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fo
 
     - The **state** of the licence, and who it is for and until when. A licence that ends, or that AppEngine cannot use, shows its code. AppEngine then works as the Free edition.
     - The **edition**: Free, Basic or Pro.
-    - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and the bell has a notification (`AP-LC-013`). Click the count to open the counted applications: the name, the publisher, the days of the first and last package, and a status. In Basic and Pro, an application past the limit is orange: it gets new versions while the licence is valid. In Free, the window lists every application, and an application that is not active is red: it gets no new versions.
+    - **Applications**: the applications that the licence counts, against its limit, with the lines bought. For example `187 of 250 (Pro 100 + 50 + 100)`. At 80 percent or more, the line is a warning, and **Notifications** has a notification (`AP-LC-013`). Click the count to open the counted applications: the name, the publisher, the days of the first and last package, and a status. In Basic and Pro, an application past the limit is orange: it gets new versions while the licence is valid. In Free, the window lists every application, and an application that is not active is red: it gets no new versions.
     - **Workers**: the jobs that run now, against the limit. For example `2 of 4 running (Pro 3 + 1)`.
     - **Workers built**, in Free and in the 30 days after a paid licence ends: for example `1 of 1`.
     - **Operations**, in Free and in those 30 days: one at a time on all workers.
@@ -152,7 +152,7 @@ The application window does not send a request. It shows what the last check of 
 
 The answer is the file `ae-releases.json`, which AppventiX signs with the key that also signs licences. The file names the newest release, and it can name a pre-release. AppEngine uses the file only when the signature is correct. It also refuses a file with a lower issue number than the last file that it used. Thus an old file cannot hide a security update.
 
-- **A newer version is available.** A notification shows in the bell. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
+- **A newer version is available.** A notification shows in **Notifications**. For a security update, it has a warning mark. Click **Download page…** or **Release notes…** to open the page in your browser.
 - **The application does not download or install the update.** You download the MSI and install it yourself.
 - **Not now** hides the notification of that version until the application starts again.
 - **On a host with no internet**, the check gets no answer, and nothing shows. It tries again in one hour.
@@ -193,7 +193,7 @@ After host preparation and before the first worker, the service shows **OK**, an
 
     ![Settings, Status: the group Packaging tools](images/settings-status.png)
 
-    The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It shows "Not answering" after two misses in a row. The notification bell speaks once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
+    The status bar at the bottom of the window has four buttons: the working directory (opens **Folders**), the service (opens **Status**), the licence (opens **Licence**) and the version (opens **Product updates**). The service shows OK, Starting, Problem, Different version, Not answering, Stopped or Not installed. The window reads it every 15 seconds. It shows "Not answering" after two misses in a row. **Notifications** announces once when the service goes bad, and once when it is well again. It does not speak at a normal start, or for a state that you caused with **Start**.
 
     The licence button shows "Licensed", or a short text: "Licence: 12 days left", "Licence: grace period", "Licence: expired", "Licence: clock is wrong", "Free edition" or "No licence". The tooltip has the whole sentence. The folder button and the version button show the folder and the number only; their tooltips show what they are.
 
