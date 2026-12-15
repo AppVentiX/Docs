@@ -191,6 +191,27 @@
       "page": "properdocs.yml",
       "present": "        - Disabling updates in your package: AppEngine/disabling-updates.md",
       "why": "The page is named \"Disabling updates in your package\", in the product owner's words. It replaces \"Known applications\"."
+    },
+    {
+      "id": "first-use-internet-no-7zip",
+      "finding": "20261215-v1.0.0-02",
+      "page": "docs/AppEngine/first-use.md",
+      "present": "- Internet, for the downloads of the MSIX Packaging Tool and the Windows ADK.",
+      "why": "Host preparation downloads only these two. 7-Zip is the example program of the first conversion, not a requirement."
+    },
+    {
+      "id": "first-use-microsoft-files",
+      "finding": "20261215-v1.0.0-02",
+      "page": "docs/AppEngine/first-use.md",
+      "present": "**The files that you supply.** Microsoft's files are not included with AppEngine. You supply them yourself:",
+      "why": "The product owner's text for the files that the customer supplies."
+    },
+    {
+      "id": "first-use-any-supported-release",
+      "finding": "20261215-v1.0.0-02",
+      "page": "docs/AppEngine/first-use.md",
+      "present": "- An installation ISO of a supported Windows release, for example Windows 11 25H2.",
+      "why": "AppEngine supports more Windows releases than 25H2; 25H2 is only an example."
     }
   ]
 }
