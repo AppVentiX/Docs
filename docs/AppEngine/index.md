@@ -1,9 +1,6 @@
 # AppventiX AppEngine
 
-!!! note
-    Preview. This section describes version 1.0, which is not released yet.
-
-AppventiX AppEngine turns an installer (MSI or EXE) into a tested, signed MSIX package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, AppEngine installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
+AppventiX AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX package, an MSIX App Attach image, or an AppventiX AppGo package. It builds and maintains its own clean packaging machines, the workers. Before you receive a package, AppEngine installs it on a clean worker and starts the application. Each job is recorded, so you know what was built, when, and how. You can work from the application window, from scripts, or with an AI assistant, for one application or for many.
 
 The Scheduler finds new versions of your applications in the WinGet catalogue and packages them for you. See [Scheduler](scheduler.md).
 
