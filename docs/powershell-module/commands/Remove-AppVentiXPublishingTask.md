@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Remove-AppVentiXPublishingTask
 ---
@@ -16,7 +16,7 @@ title: Remove-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Removes an AppventiX publishing task.
+Removes an AppVentiX publishing task.
 
 ## SYNTAX
 
@@ -40,7 +40,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Remove-AppVentiXPublishingTask function removes a publishing task from the AppventiX module.
+The Remove-AppVentiXPublishingTask function removes a publishing task from the AppVentiX module.
 It can remove a task either by its ID or by the friendly name of the machine group associated with the task.
 
 ## EXAMPLES
@@ -59,9 +59,9 @@ Removes all the publishing tasks associated with the specified machine group fri
 
 ### -ConfigShare
 
-Specifies the path to the AppventiX configuration share.
+Specifies the path to the AppVentiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
+or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
 
 ```yaml
 Type: System.String

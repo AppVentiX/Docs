@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXRegistryUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXRegistryUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX UserSetting XML file for a registry configuration.
+Creates an AppVentiX UserSetting XML file for a registry configuration.
 
 ## SYNTAX
 
@@ -26,7 +26,9 @@ Creates an AppventiX UserSetting XML file for a registry configuration.
 New-AppVentiXRegistryUserSetting -InputObject <psobject> [-FriendlyName <string>]
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-ConfigShare <string>] [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ### RegistryEntries
@@ -35,7 +37,9 @@ New-AppVentiXRegistryUserSetting -InputObject <psobject> [-FriendlyName <string>
 New-AppVentiXRegistryUserSetting -FriendlyName <string> -RegistryEntries <hashtable[]>
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-ConfigShare <string>] [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -44,7 +48,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppventiX UserSetting XML file that defines a set of registry entries.
+Builds and saves an AppVentiX UserSetting XML file that defines a set of registry entries.
 Supports two input modes:
 
 - RegistryEntries mode: accepts a flat array of hashtables, each describing a single registry entry.
@@ -67,9 +71,9 @@ Creates a registry User Setting with a single registry value.
 
 ### -ConfigShare
 
-Specifies the path to the AppventiX configuration share.
+Specifies the path to the AppVentiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
+or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
 
 ```yaml
 Type: System.String
@@ -144,10 +148,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -ExcludedEntraIDGroup
+
+Entra ID groups (display name or object ID) whose members do not get the User Setting.
+Requires Entra ID integration to be enabled in AppVentiX.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: RegistryEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludedUserGroup
+
+AD groups whose members do not get the User Setting, as "DOMAIN.FQDN\Name", "NETBIOS\Name" or "Name".
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: RegistryEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppventiX Management Console.
+Defaults to 100, like AppVentiX Central View.
 
 ```yaml
 Type: System.Int32
@@ -172,9 +231,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -Filter
+
+Reusable filters (friendly name or Id) that must match before the User Setting runs.
+See New-AppVentiXUserSettingFilter.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: RegistryEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -FilterMode
+
+AnyMatch: the User Setting runs when one of the filters matches (default).
+NoneMatch: it runs when none of them match.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: RegistryEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String

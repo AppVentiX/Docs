@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Get-AppVentiXContentStorePackage
 ---
@@ -16,7 +16,7 @@ title: Get-AppVentiXContentStorePackage
 
 ## SYNOPSIS
 
-Retrieves packages from the AppventiX content shares.
+Retrieves packages from the AppVentiX content shares.
 
 ## SYNTAX
 
@@ -117,9 +117,9 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the path to the AppventiX configuration share.
+Specifies the path to the AppVentiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
+or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
 
 ```yaml
 Type: System.String
@@ -146,7 +146,7 @@ HelpMessage: ''
 
 ### -ContentCache
 
-(Optional) Controls the use of the ContentCache.json that AppventiX Management Console writes to each
+(Optional) Controls the use of the ContentCache.json that AppVentiX Central View writes to each
 content share (see Invoke-AppVentiXUpdateContentCache).
 Reading it is much faster than a scan,
 but it is only as recent as the last content cache update.
@@ -279,7 +279,7 @@ HelpMessage: ''
 (Optional) Updates the content cache of the content shares with Invoke-AppVentiXUpdateContentCache
 first, and uses it for all content shares (unless -ContentCache Ignore is given).
 Only works on
-the machine where AppventiX Management Console is installed, otherwise a warning is shown.
+the machine where AppVentiX Central View is installed, otherwise a warning is shown.
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter

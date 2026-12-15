@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Import-IvantiWCEnvironmentVariable
 ---
@@ -16,7 +16,7 @@ title: Import-IvantiWCEnvironmentVariable
 
 ## SYNOPSIS
 
-Imports environment variables from Ivanti Workspace Control XML configuration into AppventiX.
+Imports environment variables from Ivanti Workspace Control XML configuration into AppVentiX.
 
 ## SYNTAX
 
@@ -34,7 +34,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Extracts environment variable definitions from an Ivanti WC XML file and creates corresponding
-AppventiX UserSetting XML files.
+AppVentiX UserSetting XML files.
 Optionally presents a GUI for selective import.
 Processes Active Directory group assignments and places imported items in the
 'Migrated User Settings' folder.
@@ -45,7 +45,7 @@ Processes Active Directory group assignments and places imported items in the
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml

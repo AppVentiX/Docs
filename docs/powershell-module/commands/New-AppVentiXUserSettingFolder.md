@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXUserSettingFolder
 ---
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Adds a folder to the Folders list of the UserSettingFolders XML file at the configured
-Configuration Store, as shown under Available User Settings in AppventiX Management Console.
+Configuration Store, as shown under Available User Settings in AppVentiX Central View.
 Use a backslash for a subfolder.
 Missing parent folders are created as well.
 When the folder already exists, a warning is shown and nothing is changed.

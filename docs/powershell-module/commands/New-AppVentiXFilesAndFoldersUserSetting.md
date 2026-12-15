@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXFilesAndFoldersUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXFilesAndFoldersUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX Files and Folders UserSetting to copy or delete files and folders.
+Creates an AppVentiX Files and Folders UserSetting to copy or delete files and folders.
 
 ## SYNTAX
 
@@ -26,8 +26,9 @@ Creates an AppventiX Files and Folders UserSetting to copy or delete files and f
 New-AppVentiXFilesAndFoldersUserSetting [-FriendlyName] <string> [[-Description] <string>]
  [[-ExecutionOrder] <int>] [[-Enabled] <bool>] [[-ProcessAtLogin] <bool>]
  [[-ProcessAtRefresh] <bool>] [[-ProcessAtReconnectAndUnlock] <bool>]
- [[-MachineGroupFriendlyName] <string[]>] [-FileOperations] <hashtable[]> [[-RunOnce] <bool>]
- [[-ConfigShare] <string>] [<CommonParameters>]
+ [[-MachineGroupFriendlyName] <string[]>] [[-Filter] <string[]>] [[-FilterMode] <string>]
+ [[-ExcludedUserGroup] <string[]>] [[-ExcludedEntraIDGroup] <string[]>]
+ [-FileOperations] <hashtable[]> [[-RunOnce] <bool>] [[-ConfigShare] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -36,8 +37,8 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppventiX UserSetting XML file of type ManageFiles ("Files and Folders" in
-AppventiX Management Console) with one or more file operations.
+Builds and saves an AppVentiX UserSetting XML file of type ManageFiles ("Files and Folders" in
+AppVentiX Central View) with one or more file operations.
 Each operation copies a file or folder,
 or deletes a file or folder.
 Operations are written in the given order.
@@ -67,7 +68,7 @@ New-AppVentiXFilesAndFoldersUserSetting -FriendlyName "Default signature" -RunOn
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -77,7 +78,7 @@ SupportsWildcards: false
 Aliases: []
 ParameterSets:
 - Name: (All)
-  Position: 10
+  Position: 14
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
@@ -131,10 +132,53 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -ExcludedEntraIDGroup
+
+Entra ID groups (display name or object ID) whose members do not get the User Setting.
+Requires Entra ID integration to be enabled in AppVentiX.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 11
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludedUserGroup
+
+AD groups whose members do not get the User Setting, as "DOMAIN.FQDN\Name", "NETBIOS\Name" or "Name".
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 10
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppventiX Management Console.
+Defaults to 100, like AppVentiX Central View.
 
 ```yaml
 Type: System.Int32
@@ -159,7 +203,7 @@ Array of hashtables describing the file operations.
 Each entry must contain an Action: Copy or Delete.
 Copy: SourcePath and DestinationPath (file or folder).
 Optional keys, the Overwrite and Only Newer
-options in the Management Console: AlwaysOverwrite (bool, defaults to $false) and OnlyNewer (bool, defaults to
+options in Central View: AlwaysOverwrite (bool, defaults to $false) and OnlyNewer (bool, defaults to
 the opposite of AlwaysOverwrite).
 Delete: Path, the file or folder to delete (DestinationPath is accepted as well).
 
@@ -170,8 +214,52 @@ SupportsWildcards: false
 Aliases: []
 ParameterSets:
 - Name: (All)
-  Position: 8
+  Position: 12
   IsRequired: true
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Filter
+
+Reusable filters (friendly name or Id) that must match before the User Setting runs.
+See New-AppVentiXUserSettingFilter.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 8
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -FilterMode
+
+AnyMatch: the User Setting runs when one of the filters matches (default).
+NoneMatch: it runs when none of them match.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 9
+  IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
   ValueFromRemainingArguments: false
@@ -182,7 +270,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String
@@ -269,12 +357,12 @@ HelpMessage: ''
 
 ### -ProcessAtRefresh
 
-Whether the setting is applied at refresh.
-Defaults to $true.
+Whether the setting is applied at manual refresh.
+Defaults to $false, like AppVentiX Central View.
 
 ```yaml
 Type: System.Boolean
-DefaultValue: True
+DefaultValue: False
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
@@ -301,7 +389,7 @@ SupportsWildcards: false
 Aliases: []
 ParameterSets:
 - Name: (All)
-  Position: 9
+  Position: 13
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false

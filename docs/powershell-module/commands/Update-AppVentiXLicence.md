@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Update-AppVentiXLicence
 ---
@@ -16,7 +16,7 @@ title: Update-AppVentiXLicence
 
 ## SYNOPSIS
 
-Updates the AppventiX license file on the configuration share.
+Updates the AppVentiX license file on the configuration share.
 
 ## SYNTAX
 
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Update-AppVentiXLicence copies a new license file to the AppventiX configuration share, replacing the
+Update-AppVentiXLicence copies a new license file to the AppVentiX configuration share, replacing the
 existing 'AppVentiX.lic' file.
 If a license file already exists and the -Force switch is not specified,
 the function issues a warning and returns the current license details without overwriting.
@@ -66,7 +66,7 @@ Installs the license on the specified configuration share.
 ### -ConfigShare
 
 Internal parameter.
-Points to the AppventiX configuration share path.
+Points to the AppVentiX configuration share path.
 Automatically populated from the
 module configuration and does not normally need to be specified manually.
 

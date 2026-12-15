@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Import-IvantiWCApplication
 ---
@@ -16,7 +16,7 @@ title: Import-IvantiWCApplication
 
 ## SYNOPSIS
 
-Imports application shortcuts from Ivanti Workspace Control XML configuration into AppventiX.
+Imports application shortcuts from Ivanti Workspace Control XML configuration into AppVentiX.
 
 ## SYNTAX
 
@@ -34,12 +34,12 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 Extracts application definitions from an Ivanti WC XML file and creates corresponding
-AppventiX Shortcut UserSetting XML files.
+AppVentiX Shortcut UserSetting XML files.
 Optionally presents a GUI for selective import.
 Processes Active Directory group assignments and places imported items in the
 'Migrated User Settings' folder.
 
-Uses Get-IvantiWCApplication -ExportFor AppventiX as the data source.
+Uses Get-IvantiWCApplication -ExportFor AppVentiX as the data source.
 Icon data (base64)
 is included in the AppVentiXApplicationParams from the source function.
 
@@ -49,7 +49,7 @@ is included in the AppVentiXApplicationParams from the source function.
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml

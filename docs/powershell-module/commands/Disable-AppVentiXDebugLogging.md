@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Disable-AppVentiXDebugLogging
 ---
@@ -16,7 +16,7 @@ title: Disable-AppVentiXDebugLogging
 
 ## SYNOPSIS
 
-Disables AppventiX PowerShell debug logging.
+Disables AppVentiX PowerShell debug logging.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Turns off debug logging for the AppventiX module that was previously enabled with
+Turns off debug logging for the AppVentiX module that was previously enabled with
 Enable-AppVentiXDebugLogging.
 After this call, instrumentation calls become no-ops again
 and nothing further is written to the debug log file.

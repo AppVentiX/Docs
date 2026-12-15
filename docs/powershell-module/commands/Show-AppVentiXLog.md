@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Show-AppVentiXLog
 ---
@@ -16,7 +16,7 @@ title: Show-AppVentiXLog
 
 ## SYNOPSIS
 
-Displays an AppventiX JSONL log (debug log or audit trail) in a read-only grid.
+Displays an AppVentiX JSONL log (debug log or audit trail) in a read-only grid.
 
 ## SYNTAX
 
@@ -32,7 +32,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Reads an AppventiX JSONL log file and shows it in a Select-ObjectFromGrid window
+Reads an AppVentiX JSONL log file and shows it in a Select-ObjectFromGrid window
 using -ViewOnly.
 
 With -LogType Debug (the default) it reads 'AppVentiX-PS-Debug.jsonl' written by
@@ -41,7 +41,7 @@ Each row shows Timestamp, MachineName, ElapsedMs,
 ProcessId, Level, Function and Message.
 
 With -LogType Audit it reads the audit trail ('AuditTrail.jsonl') written by the
-AppventiX console and this module.
+AppVentiX console and this module.
 Each row shows Timestamp, MachineName,
 Username, Feature and Action.
 When the connected Configuration Store is served by

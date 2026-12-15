@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXExternalTasksUserSetting
 ---
@@ -16,7 +16,7 @@ title: Set-AppVentiXExternalTasksUserSetting
 
 ## SYNOPSIS
 
-Changes an AppventiX External Tasks UserSetting.
+Changes an AppVentiX External Tasks UserSetting.
 
 ## SYNTAX
 
@@ -43,7 +43,7 @@ specified options are changed.
 Nothing is written when there are no changes or when one of the
 changes is invalid.
 Inline scripts (PowerShell or CMD), and the option to execute them as SYSTEM, can only be managed in
-AppventiX Management Console.
+AppVentiX Central View.
 They are kept as they are, and an error is returned when an inline script is
 selected with -UpdateTasks or -RemoveTaskIndex.
 Use Enable-AppVentiXUserSetting or Disable-AppVentiXUserSetting to change the enabled state.
@@ -98,7 +98,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppventiX Configuration Store.
+Path to the AppVentiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml
@@ -185,7 +185,7 @@ HelpMessage: ''
 
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String

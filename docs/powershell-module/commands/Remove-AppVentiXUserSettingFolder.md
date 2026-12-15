@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Remove-AppVentiXUserSettingFolder
 ---
@@ -60,7 +60,7 @@ The User Settings in them are kept.
 
 ### -ConfigShare
 
-Path to the AppventiX Configuration Store.
+Path to the AppVentiX Configuration Store.
 Defaults to the configured store.
 
 ```yaml

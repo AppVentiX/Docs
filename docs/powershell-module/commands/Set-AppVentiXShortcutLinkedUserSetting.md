@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXShortcutLinkedUserSetting
 ---
@@ -44,7 +44,7 @@ and Registry Settings User Settings can be linked.
 
 A linked User Setting cannot be assigned to user groups.
 When a User Setting to link is
-assigned to one or more user groups, you are asked to unassign it, as AppventiX Management Console
+assigned to one or more user groups, you are asked to unassign it, as AppVentiX Central View
 does.
 Use -Force to unassign without asking.
 When you decline, nothing is changed.

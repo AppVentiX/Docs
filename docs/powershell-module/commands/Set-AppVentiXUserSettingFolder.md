@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXUserSettingFolder
 ---
@@ -38,7 +38,7 @@ Adds the FolderName (and its parent folders) to the Folders list if not already 
 creates or updates the Assignment for the given UserSettingId.
 Existing assignments are updated
 when the FolderName changes.
-Empty folders are kept, like AppventiX Management Console does.
+Empty folders are kept, like AppVentiX Central View does.
 
 ## EXAMPLES
 

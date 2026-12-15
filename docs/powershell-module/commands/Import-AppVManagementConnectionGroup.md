@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Import-AppVManagementConnectionGroup
 ---
@@ -16,7 +16,7 @@ title: Import-AppVManagementConnectionGroup
 
 ## SYNOPSIS
 
-Imports App-V Connection Groups from the Management Database to the AppventiX configuration.
+Imports App-V Connection Groups from the Management Database to the AppVentiX configuration.
 
 ## SYNTAX
 
@@ -36,7 +36,7 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 The Import-AppVManagementConnectionGroup function retrieves Connection Groups from the
-App-V Management Database and imports them into the AppventiX configuration share.
+App-V Management Database and imports them into the AppVentiX configuration share.
 This function allows you to synchronize Connection Groups from the Management Server
 to make them available for seamless publishing.
 
@@ -62,7 +62,7 @@ Imports Connection Groups using SQL authentication and GUI selection.
 
 ### -ConfigShare
 
-Specifies the AppventiX configuration share path.
+Specifies the AppVentiX configuration share path.
 This parameter is hidden and uses the module's configured ConfigShare by default.
 
 ```yaml
@@ -129,7 +129,7 @@ HelpMessage: ''
 
 ### -PublishingMachineGroupFriendlyName
 
-The friendly name(s) of the AppventiX Machine Group(s) to which the Connection Group's publishing task
+The friendly name(s) of the AppVentiX Machine Group(s) to which the Connection Group's publishing task
 is published.
 If not specified, the publishing task is published to the same Machine Group the
 Connection Group itself was created for.

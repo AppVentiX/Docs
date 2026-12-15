@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Get-IvantiWCRegistry
 ---
@@ -63,15 +63,15 @@ Get-IvantiWCRegistry -Path 'C:\temp\LAB-BB.xml'
 
 ### EXAMPLE 2
 
-# From a standalone .reg file, exported for AppventiX
-Get-IvantiWCRegistry -Path 'C:\temp\registry.reg' -ExportFor AppventiX
+# From a standalone .reg file, exported for AppVentiX
+Get-IvantiWCRegistry -Path 'C:\temp\registry.reg' -ExportFor AppVentiX
 
 ## PARAMETERS
 
 ### -ExportFor
 
 Target export format.
-'AppventiX' adds the AppVentiXParams property to each output object.
+'AppVentiX' adds the AppVentiXParams property to each output object.
 
 ```yaml
 Type: System.String

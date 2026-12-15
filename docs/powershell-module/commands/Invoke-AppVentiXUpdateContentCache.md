@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Invoke-AppVentiXUpdateContentCache
 ---
@@ -16,7 +16,7 @@ title: Invoke-AppVentiXUpdateContentCache
 
 ## SYNOPSIS
 
-Updates the AppventiX Management Console content cache of a site.
+Updates the AppVentiX Central View content cache of a site.
 
 ## SYNTAX
 
@@ -34,22 +34,22 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Invoke-AppVentiXUpdateContentCache function runs AppventiX Management Console with
+The Invoke-AppVentiXUpdateContentCache function runs AppVentiX Central View with
 -updatecontentcache to scan the Content Stores of a site and publish the inventory.
 Central
 View writes a ContentCache.json to each Content Store (in the root, or in a ContentCache
 folder when the root is not writable) and logs to
 %ProgramData%\AppVentiX-CentralView\Logs\ContentCacheUpdate.log.
 
-This only works on the machine where AppventiX Management Console is installed and configured.
+This only works on the machine where AppVentiX Central View is installed and configured.
 
 Without -SiteName or -SiteGuid the site of the current Configuration Store is used.
 Without
 -ContentShare or -MachineGroupFriendlyName all Content Stores of the site are updated.
 
-Returns the summary from the Management Console, the per Content Store results are in its 'shares'
+Returns the summary from Central View, the per Content Store results are in its 'shares'
 property.
-Any exit code other than 0 throws a terminating error, the summary (when the Management Console
+Any exit code other than 0 throws a terminating error, the summary (when Central View
 returned one) is in the TargetObject of the error.
 
     1  A Content Store failed
@@ -112,7 +112,7 @@ HelpMessage: ''
 
 ### -LogPath
 
-Path of a log file for the Management Console to write to.
+Path of a log file for Central View to write to.
 
 ```yaml
 Type: System.String
@@ -206,7 +206,7 @@ HelpMessage: ''
 ### -TimeoutMinutes
 
 Maximum duration of the update in minutes.
-The Management Console uses 120 minutes by default.
+Central View uses 120 minutes by default.
 
 ```yaml
 Type: System.Int32

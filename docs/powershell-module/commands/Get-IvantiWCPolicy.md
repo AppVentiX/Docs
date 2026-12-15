@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Get-IvantiWCPolicy
 ---
@@ -20,7 +20,7 @@ Reads, decodes, and correlates Ivanti Workspace Control policy sets from a Build
 
 ## SYNTAX
 
-### AppventiX (Default)
+### AppVentiX (Default)
 
 ```
 Get-IvantiWCPolicy -Path <string> [-IncludeADMFiles] [-ExportFor <string>]
@@ -48,7 +48,7 @@ a structured PowerShell object per policy set.
 
 Supports two export modes via -ExportFor:
 - WEM: returns correlated policy data only (default).
-- AppventiX: additionally returns an AppVentiXParams property containing pre-structured policy
+- AppVentiX: additionally returns an AppVentiXParams property containing pre-structured policy
   data ready to pass directly to New-AppVentiXGroupPolicy -PolicyInputObject.
 
 Policy state (Enabled/Disabled/Unconfigured) is determined in priority order:
@@ -71,8 +71,8 @@ registry entries only (they do not create extra policy elements).
 
 ### EXAMPLE 1
 
-# Export policy data for use with AppventiX
-$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppventiX
+# Export policy data for use with AppVentiX
+$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppVentiX
 $result = $Policies | ForEach-Object {
     New-AppVentiXGroupPolicy `
         -FriendlyName $_.Name `
@@ -98,7 +98,7 @@ Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -SaveResourceFiles -ExportPath 'C:
 ### -ExportFor
 
 Target export format.
-'AppventiX' adds the AppVentiXParams property to each output object.
+'AppVentiX' adds the AppVentiXParams property to each output object.
 
 ```yaml
 Type: System.String

@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXShortcutUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXShortcutUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX UserSetting XML file for a Shortcuts configuration.
+Creates an AppVentiX UserSetting XML file for a Shortcuts configuration.
 
 ## SYNTAX
 
@@ -26,9 +26,10 @@ Creates an AppventiX UserSetting XML file for a Shortcuts configuration.
 New-AppVentiXShortcutUserSetting -InputObject <psobject> [-FriendlyName <string>]
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-IconFile <string>] [-CaptureRules <hashtable[]>]
- [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>] [-ConfigShare <string>]
- [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-IconFile <string>]
+ [-CaptureRules <hashtable[]>] [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>]
+ [-ConfigShare <string>] [<CommonParameters>]
 ```
 
 ### ShortcutEntries
@@ -37,9 +38,10 @@ New-AppVentiXShortcutUserSetting -InputObject <psobject> [-FriendlyName <string>
 New-AppVentiXShortcutUserSetting -FriendlyName <string> -ShortcutEntries <hashtable[]>
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-IconFile <string>] [-CaptureRules <hashtable[]>]
- [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>] [-ConfigShare <string>]
- [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-IconFile <string>]
+ [-CaptureRules <hashtable[]>] [-EnforceFileTypeAssociations <bool>] [-SkipWhenTargetMissing <bool>]
+ [-ConfigShare <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -48,7 +50,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppventiX UserSetting XML file that defines one or more shortcuts,
+Builds and saves an AppVentiX UserSetting XML file that defines one or more shortcuts,
 including executable path, arguments, working directory, desktop placement, and icon data.
 Supports two input modes:
 
@@ -114,7 +116,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -228,10 +230,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -ExcludedEntraIDGroup
+
+Entra ID groups (display name or object ID) whose members do not get the User Setting.
+Requires Entra ID integration to be enabled in AppVentiX.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: ShortcutEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludedUserGroup
+
+AD groups whose members do not get the User Setting, as "DOMAIN.FQDN\Name", "NETBIOS\Name" or "Name".
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: ShortcutEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppventiX Management Console.
+Defaults to 100, like AppVentiX Central View.
 
 ```yaml
 Type: System.Int32
@@ -256,9 +313,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -Filter
+
+Reusable filters (friendly name or Id) that must match before the User Setting runs.
+See New-AppVentiXUserSettingFilter.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: ShortcutEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -FilterMode
+
+AnyMatch: the User Setting runs when one of the filters matches (default).
+NoneMatch: it runs when none of them match.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: ShortcutEntries
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String

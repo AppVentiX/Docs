@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXPublishingTask
 ---
@@ -16,7 +16,7 @@ title: Set-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Updates the properties of an AppventiX publishing task.
+Updates the properties of an AppVentiX publishing task.
 
 ## SYNTAX
 
@@ -24,8 +24,8 @@ Updates the properties of an AppventiX publishing task.
 
 ```
 Set-AppVentiXPublishingTask [-Id] <string> [[-MachineGroupFriendlyname] <string[]>]
- [[-ADGroup] <string[]>] [[-EntraIDGroup] <string[]>] [[-Priority] <int>] [[-ConfigShare] <string>]
- [<CommonParameters>]
+ [[-ADGroup] <string[]>] [[-EntraIDGroup] <string[]>] [[-Priority] <int>] [[-OnDemand] <bool>]
+ [[-ConfigShare] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -34,8 +34,8 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Set-AppVentiXPublishingTask function is used to update the properties of an existing AppventiX publishing task.
-It allows you to modify the MachineGroupFriendlyname, AD groups, Entra ID groups, and Priority of the task.
+The Set-AppVentiXPublishingTask function is used to update the properties of an existing AppVentiX publishing task.
+It allows you to modify the MachineGroupFriendlyname, AD groups, Entra ID groups, Priority and the on demand (self-service) option of the task.
 
 Every run also brings the task up to date with the RelativePath element, which holds the
 package path relative to the Content Share.
@@ -68,9 +68,15 @@ This example adds the missing relative path to the publishing task with the spec
 
 ### EXAMPLE 4
 
-Set-AppVentiXPublishingTask -Id "12345678-1234-1234-1234-1234567890AB" -ADGroup "DOMAIN.LOCAL\GROUP" -EntraIDGroup "AppventiX - Apps"
+Set-AppVentiXPublishingTask -Id "12345678-1234-1234-1234-1234567890AB" -ADGroup "DOMAIN.LOCAL\GROUP" -EntraIDGroup "AppVentiX - Apps"
 
 This example replaces the groups of the publishing task with an AD group and an Entra ID group.
+
+### EXAMPLE 5
+
+Set-AppVentiXPublishingTask -Id "12345678-1234-1234-1234-1234567890AB" -OnDemand $true
+
+This example makes the publishing task available on demand (self-service).
 
 ## PARAMETERS
 
@@ -115,7 +121,7 @@ Aliases:
 - AppVentixConfigShare
 ParameterSets:
 - Name: (All)
-  Position: 5
+  Position: 6
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
@@ -128,9 +134,9 @@ HelpMessage: ''
 ### -EntraIDGroup
 
 Specifies the display names or object IDs of the Entra ID groups associated with the publishing task, e.g.
-"AppventiX - Apps".
+"AppVentiX - Apps".
 Can be combined with -ADGroup.
-Requires Entra ID integration to be enabled in AppventiX.
+Requires Entra ID integration to be enabled in AppVentiX.
 The groups are looked up in Microsoft Graph, which asks for a device-code sign-in when no cached sign-in is available.
 Use Connect-AppVentiXAzure to sign in beforehand.
 
@@ -187,6 +193,32 @@ Aliases: []
 ParameterSets:
 - Name: (All)
   Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -OnDemand
+
+$true makes the package available on demand (self-service): users install it themselves from
+the AppVentiX Agent instead of getting it at logon.
+For MSIX packages the package logo is
+stored as the icon shown to the user, unless the task already has one.
+$false removes the on demand option and its icon.
+If this parameter is not provided, the option will not be changed.
+
+```yaml
+Type: System.Boolean
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 5
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false

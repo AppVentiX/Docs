@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Enable-AppVentiXDebugLogging
 ---
@@ -16,7 +16,7 @@ title: Enable-AppVentiXDebugLogging
 
 ## SYNOPSIS
 
-Enables AppventiX PowerShell debug logging.
+Enables AppVentiX PowerShell debug logging.
 
 ## SYNTAX
 
@@ -32,14 +32,14 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Turns on debug logging for the AppventiX module.
+Turns on debug logging for the AppVentiX module.
 When enabled, crucial steps in supported
 functions are written as JSON Lines (JSONL) to 'AppVentiX-PS-Debug.jsonl' in the directory
 specified by -Path.
 Each entry records a timestamp, the elapsed milliseconds since the
 previous entry, the calling function, a message, and optional structured data.
 
-This is separate from the AppventiX audit log.
+This is separate from the AppVentiX audit log.
 It is intended for troubleshooting and
 performance analysis (for example, identifying slow steps during package import).
 
@@ -47,7 +47,7 @@ Logging stays enabled for the current PowerShell session until Disable-AppVentiX
 is called or the session ends.
 The state is held in module scope, not in a global variable.
 
-The log can be sent to AppventiX support.
+The log can be sent to AppVentiX support.
 Access tokens, secrets and email addresses are not
 included.
 Names of storage accounts, containers, files, sites and groups, tenant and
@@ -71,7 +71,7 @@ Enables debug logging and writes entries to 'C:\Temp\AppVentiX-PS-Debug.jsonl'.
 
 $Env:AppVentiXEnableDebugLogging = $true
 $Env:AppVentiXDebugLoggingPath = 'C:\Temp'
-Import-Module AppventiX -Force
+Import-Module AppVentiX -Force
 
 Enables debug logging during the import of the module.
 

@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXGlobalUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXGlobalUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX global user setting.
+Creates an AppVentiX global user setting.
 
 ## SYNTAX
 
@@ -58,7 +58,7 @@ New-AppVentiXGlobalUserSetting -Type UserStateRoaming -Settings @{
 
 ### -ConfigShare
 
-Path to the AppventiX Configuration Store.
+Path to the AppVentiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml

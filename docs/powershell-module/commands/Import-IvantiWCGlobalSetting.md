@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Import-IvantiWCGlobalSetting
 ---
@@ -16,7 +16,7 @@ title: Import-IvantiWCGlobalSetting
 
 ## SYNOPSIS
 
-Imports Ivanti Workspace Control global user preference profiles as AppventiX User State Roaming rule sets.
+Imports Ivanti Workspace Control global user preference profiles as AppVentiX User State Roaming rule sets.
 
 ## SYNTAX
 
@@ -33,7 +33,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Uses Get-IvantiWCGlobalSetting -ExportFor AppventiX as the data source and creates one
+Uses Get-IvantiWCGlobalSetting -ExportFor AppVentiX as the data source and creates one
 User State Roaming rule set per profile with New-AppVentiXGlobalUserSetting.
 Existing rule sets
 are kept.
@@ -58,7 +58,7 @@ Imports the profiles and assigns the rule sets to the machine group 'Test'.
 
 ### -ConfigShare
 
-Path to the AppventiX Configuration Store.
+Path to the AppVentiX Configuration Store.
 Defaults to the module variable.
 
 ```yaml

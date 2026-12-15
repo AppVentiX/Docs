@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXUserSettingsAssignment
 ---
@@ -16,7 +16,7 @@ title: Set-AppVentiXUserSettingsAssignment
 
 ## SYNOPSIS
 
-Assigns a user setting to an Active Directory group in AppventiX.
+Assigns a user setting to an Active Directory group in AppVentiX.
 
 ## SYNTAX
 
@@ -42,7 +42,7 @@ If the assignment already exists, no changes are made.
 Supports the special built-in group "Everyone" in addition to standard AD groups.
 A user setting that is linked to a Shortcuts user setting (prelaunch or postlaunch) cannot be
 assigned to a user group and returns an error.
-The function requires a valid AppventiX license.
+The function requires a valid AppVentiX license.
 
 ## EXAMPLES
 
@@ -107,7 +107,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-The path to the AppventiX configuration share.
+The path to the AppVentiX configuration share.
 Defaults to the value configured in the module.
 
 ```yaml
@@ -176,7 +176,7 @@ The type of user setting to assign.
 Valid values are:
 EnvironmentVariables, PrinterMapping, DriveMapping, GroupPolicy, RegistrySettings, Shortcuts,
 ExternalTasks (External Tasks) and ManageFiles (Files and Folders).
-The FriendlyName of the user setting is stored as UserSettingName, as AppventiX Management Console does.
+The FriendlyName of the user setting is stored as UserSettingName, as AppVentiX Central View does.
 
 ```yaml
 Type: System.String

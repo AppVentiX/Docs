@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Copy-AppVentiXPublishingTask
 ---
@@ -16,7 +16,7 @@ title: Copy-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Copies AppventiX publishing tasks to a new machine group with optional Azure Virtual Desktop seamless publishing.
+Copies AppVentiX publishing tasks to a new machine group with optional Azure Virtual Desktop seamless publishing.
 
 ## SYNTAX
 
@@ -60,11 +60,11 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Copy-AppVentiXPublishingTask function copies one or more AppventiX publishing tasks from an existing machine group to a new machine group.
+The Copy-AppVentiXPublishingTask function copies one or more AppVentiX publishing tasks from an existing machine group to a new machine group.
 It supports both standard copying and Azure Virtual Desktop (AVD) seamless publishing scenarios.
 
 The function performs the following operations:
-- Validates that AppventiX is properly licensed
+- Validates that AppVentiX is properly licensed
 - Retrieves existing publishing tasks and machine groups from the configuration
 - Copies task configuration including package paths, groups, and seamless applications
 - Automatically adjusts content share paths for the new machine group
@@ -131,9 +131,9 @@ Copies tasks and assigns them to ProdUsers group (domain will be inherited from 
 
 ### EXAMPLE 8
 
-Copy-AppVentiXPublishingTask -MachineGroupFriendlyname "Development" -NewMachineGroupFriendlyname "Production" -NewEntraIDGroup "AppventiX - Apps"
+Copy-AppVentiXPublishingTask -MachineGroupFriendlyname "Development" -NewMachineGroupFriendlyname "Production" -NewEntraIDGroup "AppVentiX - Apps"
 
-Copies tasks and assigns them to the Entra ID group "AppventiX - Apps".
+Copies tasks and assigns them to the Entra ID group "AppVentiX - Apps".
 
 ## PARAMETERS
 
@@ -198,7 +198,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the AppventiX configuration share path.
+Specifies the AppVentiX configuration share path.
 By default, uses the configuration share from the module's current session variable.
 This parameter is hidden from normal parameter discovery.
 
@@ -392,7 +392,7 @@ HelpMessage: ''
 
 Specifies the display name or object ID of the new Entra ID group to assign to the copied publishing tasks.
 Can be combined with -NewADGroup.
-Requires Entra ID integration to be enabled in AppventiX.
+Requires Entra ID integration to be enabled in AppVentiX.
 The group is looked up in Microsoft Graph, which asks for a device-code sign-in when no cached sign-in is available.
 Use Connect-AppVentiXAzure to sign in beforehand.
 
@@ -423,7 +423,7 @@ HelpMessage: ''
 
 Specifies the friendly name of the destination machine group where tasks will be copied.
 This parameter is mandatory for all parameter sets.
-The machine group must already exist in the AppventiX configuration.
+The machine group must already exist in the AppVentiX configuration.
 
 ```yaml
 Type: System.String

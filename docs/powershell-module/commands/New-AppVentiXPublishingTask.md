@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXPublishingTask
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXPublishingTask
 
 ## SYNOPSIS
 
-Creates a new AppventiX publishing task.
+Creates a new AppVentiX publishing task.
 
 ## SYNTAX
 
@@ -25,8 +25,9 @@ Creates a new AppventiX publishing task.
 ```
 New-AppVentiXPublishingTask -Path <string> [-Type <string>] [-MachineGroupFriendlyName <string[]>]
  [-Priority <int>] [-ADGroup <string[]>] [-EntraIDGroup <string[]>] [-ADGroupSID <string[]>]
- [-AlwaysPublish] [-WhenNotExist <string>] [-AutoLaunch] [-DynamicUserConfigurationPath <string>]
- [-ConfigShare <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [-AlwaysPublish] [-OnDemand] [-WhenNotExist <string>] [-AutoLaunch]
+ [-DynamicUserConfigurationPath <string>] [-ConfigShare <string>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ### PublishSeamless
@@ -34,7 +35,7 @@ New-AppVentiXPublishingTask -Path <string> [-Type <string>] [-MachineGroupFriend
 ```
 New-AppVentiXPublishingTask -Path <string> [-Type <string>] [-MachineGroupFriendlyName <string[]>]
  [-Priority <int>] [-ADGroup <string[]>] [-EntraIDGroup <string[]>] [-ADGroupSID <string[]>]
- [-AlwaysPublish] [-WhenNotExist <string>] [-DynamicUserConfigurationPath <string>]
+ [-AlwaysPublish] [-OnDemand] [-WhenNotExist <string>] [-DynamicUserConfigurationPath <string>]
  [-ReturnPublishCommand] [-ConfigShare <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
@@ -44,10 +45,10 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The New-AppVentiXPublishingTask function creates a new publishing task for AppventiX.
+The New-AppVentiXPublishingTask function creates a new publishing task for AppVentiX.
 It allows you to specify the package path, machine group, priority, AD groups, Entra ID groups, and more.
 The package type, name and version are read from the package.
-The function also checks if the package exists and if AppventiX is licensed before creating the publishing task.
+The function also checks if the package exists and if AppVentiX is licensed before creating the publishing task.
 
 ## EXAMPLES
 
@@ -74,14 +75,19 @@ Creates a new publishing task with the specified parameters, returns the ID of t
 
 ### EXAMPLE 4
 
-New-AppVentiXPublishingTask -ADGroup 'domain.local\Group1' -EntraIDGroup 'AppventiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
+New-AppVentiXPublishingTask -ADGroup 'domain.local\Group1' -EntraIDGroup 'AppVentiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
 Creates a new publishing task for an AD group and an Entra ID group, returns the ID of the new task.
 
 ### EXAMPLE 5
 
-New-AppVentiXPublishingTask -MachineGroupFriendlyName 'Entra machines' -EntraIDGroup 'AppventiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
+New-AppVentiXPublishingTask -MachineGroupFriendlyName 'Entra machines' -EntraIDGroup 'AppVentiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix'
 Creates a new publishing task for an Entra ID group only, returns the ID of the new task.
 No AD group is added, also not the default 'Everyone' group.
+
+### EXAMPLE 6
+
+New-AppVentiXPublishingTask -EntraIDGroup 'AppVentiX - Apps' -Path 'azure://appventix/content/Package_1.0.0.0_x64/Package_1.0.0.0_x64.msix' -OnDemand
+Creates a new publishing task that users install on demand (self-service), with the package logo as icon.
 
 ## PARAMETERS
 
@@ -199,9 +205,9 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Specifies the path to the AppventiX configuration share.
+Specifies the path to the AppVentiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
+or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
 
 ```yaml
 Type: System.String
@@ -282,9 +288,9 @@ HelpMessage: ''
 ### -EntraIDGroup
 
 Specify the display name or object ID of one or more Entra ID groups, e.g.
-'AppventiX - Apps'.
+'AppVentiX - Apps'.
 Can be combined with -ADGroup.
-Requires Entra ID integration to be enabled in AppventiX.
+Requires Entra ID integration to be enabled in AppVentiX.
 The groups are looked up in Microsoft Graph, which asks for a device-code sign-in when no
 cached sign-in is available.
 Each group must resolve to exactly one Entra ID group, otherwise
@@ -322,6 +328,37 @@ Specifies the friendly name of the machine group.
 ```yaml
 Type: System.String[]
 DefaultValue: "@('All Machine Groups')"
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: AutoLaunch
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: PublishSeamless
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -OnDemand
+
+Makes the package available on demand (self-service): users install it themselves from the
+AppVentiX Agent instead of getting it at logon.
+For MSIX packages the package logo is stored as the icon shown to the user.
+App-V and
+App Attach packages get no icon; save the task once in Central View to add one.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
 SupportsWildcards: false
 Aliases: []
 ParameterSets:

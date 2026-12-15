@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Export-AppVentiXSeamlessApplicationsReport
 ---
@@ -16,7 +16,7 @@ title: Export-AppVentiXSeamlessApplicationsReport
 
 ## SYNOPSIS
 
-Exports the AppventiX Seamless Applications to a CSV file.
+Exports the AppVentiX Seamless Applications to a CSV file.
 
 ## SYNTAX
 
@@ -47,7 +47,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Export-AppVentiXSeamlessApplicationsReport function exports the AppventiX Seamless Applications to a CSV file.
+The Export-AppVentiXSeamlessApplicationsReport function exports the AppVentiX Seamless Applications to a CSV file.
 It can export all Seamless Applications or a specific task Seamless Applications based on the provided parameters.
 
 ## EXAMPLES
@@ -62,9 +62,9 @@ This example exports all Seamless Applications to a CSV file located at 'C:\Repo
 
 ### -ConfigShare
 
-Specifies the path to the AppventiX configuration share.
+Specifies the path to the AppVentiX configuration share.
 You can omit this parameter if the configuration store was already set with Set-AppVentiXConfigShare,
-or when it can be detected automatically (for example on a machine where AppventiX Management Console is installed and configured).
+or when it can be detected automatically (for example on a machine where AppVentiX Central View is installed and configured).
 
 ```yaml
 Type: System.String

@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXADCredential
 ---
@@ -16,7 +16,7 @@ title: Set-AppVentiXADCredential
 
 ## SYNOPSIS
 
-Sets the Active Directory credentials used by AppventiX services for directory lookups.
+Sets the Active Directory credentials used by AppVentiX services for directory lookups.
 
 ## SYNTAX
 
@@ -33,12 +33,12 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Set-AppVentiXADCredential configures the Active Directory credentials that AppventiX uses internally for
+Set-AppVentiXADCredential configures the Active Directory credentials that AppVentiX uses internally for
 directory queries.
 The supplied credentials are stored in the module session scope and applied
 as default parameter values for all AD cmdlets.
 
-Optionally, the function can first authenticate to the AppventiX configuration share using the provided
+Optionally, the function can first authenticate to the AppVentiX configuration share using the provided
 credentials before proceeding with the license check and credential configuration.
 
 After the credentials are accepted, the function attempts to retrieve domain information via Get-AdsiADDomain
@@ -55,7 +55,7 @@ stored credentials.
 
 Set-AppVentiXADCredential
 
-Prompts the user for Active Directory credentials and configures them for use by AppventiX directory operations.
+Prompts the user for Active Directory credentials and configures them for use by AppVentiX directory operations.
 The directory server and port are resolved automatically.
 
 ### EXAMPLE 2
@@ -68,14 +68,14 @@ Sets the specified credentials and explicitly targets 'dc01.domain.local' on por
 
 Set-AppVentiXADCredential -Credential $cred -AuthenticateConfigShare
 
-Authenticates to the AppventiX configuration share using the provided credentials before configuring the
+Authenticates to the AppVentiX configuration share using the provided credentials before configuring the
 Active Directory credentials for directory operations.
 
 ## PARAMETERS
 
 ### -AuthenticateConfigShare
 
-When specified, authenticates to the AppventiX configuration share using the provided credentials before
+When specified, authenticates to the AppVentiX configuration share using the provided credentials before
 performing any other operations.
 Useful when the configuration share requires explicit credentials.
 
@@ -99,7 +99,7 @@ HelpMessage: ''
 ### -ConfigShare
 
 Internal parameter.
-Points to the AppventiX configuration share path.
+Points to the AppVentiX configuration share path.
 Automatically populated from the
 module configuration and does not normally need to be specified manually.
 

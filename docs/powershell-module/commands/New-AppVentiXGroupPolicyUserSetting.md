@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXGroupPolicyUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXGroupPolicyUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX UserSetting XML file for a Group Policy configuration.
+Creates an AppVentiX UserSetting XML file for a Group Policy configuration.
 
 ## SYNTAX
 
@@ -26,7 +26,9 @@ Creates an AppventiX UserSetting XML file for a Group Policy configuration.
 New-AppVentiXGroupPolicyUserSetting -InputObject <psobject> [-FriendlyName <string>]
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-ConfigShare <string>] [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ### AppVentiXParamsContent
@@ -35,7 +37,8 @@ New-AppVentiXGroupPolicyUserSetting -InputObject <psobject> [-FriendlyName <stri
 New-AppVentiXGroupPolicyUserSetting -FriendlyName <string> -AdmxContent <string>
  -AdmlContent <string> -PolicyInputObject <psobject[]> [-Description <string>]
  [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>] [-ProcessAtRefresh <bool>]
- [-ProcessAtReconnectAndUnlock <bool>] [-MachineGroupFriendlyName <string[]>]
+ [-ProcessAtReconnectAndUnlock <bool>] [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>]
+ [-FilterMode <string>] [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>]
  [-AdmxFileName <string>] [-AdmlFileName <string>] [-AdmlLanguage <string>] [-ConfigShare <string>]
  [<CommonParameters>]
 ```
@@ -46,8 +49,9 @@ New-AppVentiXGroupPolicyUserSetting -FriendlyName <string> -AdmxContent <string>
 New-AppVentiXGroupPolicyUserSetting -FriendlyName <string> -AdmxFilePath <string>
  -PolicyInputObject <psobject[]> [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>]
  [-ProcessAtLogin <bool>] [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-AdmlLanguage <string>] [-ConfigShare <string>]
- [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-AdmlLanguage <string>]
+ [-ConfigShare <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -56,12 +60,12 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppventiX UserSetting XML file that defines a Group Policy configuration,
+Builds and saves an AppVentiX UserSetting XML file that defines a Group Policy configuration,
 including configured policies, policy elements, and registry entries.
 Supports three input modes:
 
 - AppVentiXParamsFile: ADMX/ADML supplied as file paths, policy data as PSCustomObject array
-  from Get-IvantiWCPolicy -ExportFor AppventiX.
+  from Get-IvantiWCPolicy -ExportFor AppVentiX.
 - AppVentiXParamsContent: ADMX/ADML supplied as raw or base64 content strings, policy data
   as PSCustomObject array.
 - InputObject: a fully pre-structured PSCustomObject (e.g.
@@ -73,7 +77,7 @@ The ADMX and ADML files are saved alongside the XML if they do not already exist
 
 ### EXAMPLE 1
 
-$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppventiX
+$Policies = Get-IvantiWCPolicy -Path 'C:\temp\LAB-BB.xml' -IncludeADMFiles -ExportFor AppVentiX
 $Policies | ForEach-Object {
     New-AppVentiXGroupPolicyUserSetting `
         -FriendlyName       $_.Name `
@@ -229,7 +233,7 @@ HelpMessage: ''
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -317,10 +321,77 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -ExcludedEntraIDGroup
+
+Entra ID groups (display name or object ID) whose members do not get the User Setting.
+Requires Entra ID integration to be enabled in AppVentiX.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsContent
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsFile
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludedUserGroup
+
+AD groups whose members do not get the User Setting, as "DOMAIN.FQDN\Name", "NETBIOS\Name" or "Name".
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsContent
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsFile
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppventiX Management Console.
+Defaults to 100, like AppVentiX Central View.
 
 ```yaml
 Type: System.Int32
@@ -351,9 +422,77 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -Filter
+
+Reusable filters (friendly name or Id) that must match before the User Setting runs.
+See New-AppVentiXUserSettingFilter.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsContent
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsFile
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -FilterMode
+
+AnyMatch: the User Setting runs when one of the filters matches (default).
+NoneMatch: it runs when none of them match.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsContent
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: AppVentiXParamsFile
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String
@@ -441,7 +580,7 @@ HelpMessage: ''
 
 ### -PolicyInputObject
 
-Array of PSCustomObject items from Get-IvantiWCPolicy -ExportFor AppventiX (the AppVentiXParams
+Array of PSCustomObject items from Get-IvantiWCPolicy -ExportFor AppVentiX (the AppVentiXParams
 property).
 Each object must contain: PolicyName, PolicyDisplayName, PolicyKey, PolicyValueName,
 Enabled, Elements, RegistryEntries.

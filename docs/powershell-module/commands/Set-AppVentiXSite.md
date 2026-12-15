@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Set-AppVentiXSite
 ---
@@ -16,7 +16,7 @@ title: Set-AppVentiXSite
 
 ## SYNOPSIS
 
-Selects an AppventiX Management Console site as the active Configuration Store for this session.
+Selects an AppVentiX Central View site as the active Configuration Store for this session.
 
 ## SYNTAX
 
@@ -44,11 +44,11 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-The Set-AppVentiXSite function looks up an AppventiX Management Console site (by pipeline object,
+The Set-AppVentiXSite function looks up an AppVentiX Central View site (by pipeline object,
 name or GUID) and sets that site's Configurationshare as the active Configuration Store for
 the session, using Set-AppVentiXConfigShare.
 
-This is only useful on the machine where AppventiX Management Console is installed and configured,
+This is only useful on the machine where AppVentiX Central View is installed and configured,
 see Get-AppVentiXSite.
 
 ## EXAMPLES
@@ -57,7 +57,7 @@ see Get-AppVentiXSite.
 
 Set-AppVentiXSite
 
-Selects the default AppventiX Management Console site.
+Selects the default AppVentiX Central View site.
 
 ### EXAMPLE 2
 

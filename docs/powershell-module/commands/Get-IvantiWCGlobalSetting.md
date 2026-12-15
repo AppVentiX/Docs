@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: Get-IvantiWCGlobalSetting
 ---
@@ -40,7 +40,7 @@ This cmdlet has the following aliases,
 
 Processes Ivanti Workspace Control XML building block file(s) and extracts the global user
 preference profiles ("Zero Profiles"), converting each enabled profile's capture settings
-(folder, file and registry rules) into AppventiX User State Roaming capture rules.
+(folder, file and registry rules) into AppVentiX User State Roaming capture rules.
 Supports
 both a single XML file and a directory containing multiple XML files.
 
@@ -84,7 +84,7 @@ HelpMessage: ''
 ### -ExportFor
 
 Target system for export.
-Valid value: AppventiX.
+Valid value: AppVentiX.
 
 ```yaml
 Type: System.String

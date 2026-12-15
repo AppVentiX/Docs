@@ -6,8 +6,8 @@ external help file: AppVentiX-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: AppVentiX
-module_version: 2026.1201.1700
-ms.date: 12-01-2026
+module_version: 2026.1215.1700
+ms.date: 12-15-2026
 PlatyPS schema version: 2024-05-01
 title: New-AppVentiXPrinterMappingUserSetting
 ---
@@ -16,7 +16,7 @@ title: New-AppVentiXPrinterMappingUserSetting
 
 ## SYNOPSIS
 
-Creates an AppventiX UserSetting XML file for a Printer Mapping configuration.
+Creates an AppVentiX UserSetting XML file for a Printer Mapping configuration.
 
 ## SYNTAX
 
@@ -26,7 +26,9 @@ Creates an AppventiX UserSetting XML file for a Printer Mapping configuration.
 New-AppVentiXPrinterMappingUserSetting -InputObject <psobject> [-FriendlyName <string>]
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-ConfigShare <string>] [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-ConfigShare <string>]
+ [<CommonParameters>]
 ```
 
 ### PrinterMapping
@@ -35,8 +37,9 @@ New-AppVentiXPrinterMappingUserSetting -InputObject <psobject> [-FriendlyName <s
 New-AppVentiXPrinterMappingUserSetting -FriendlyName <string> -PrinterPath <string>
  [-Description <string>] [-ExecutionOrder <int>] [-Enabled <bool>] [-ProcessAtLogin <bool>]
  [-ProcessAtRefresh <bool>] [-ProcessAtReconnectAndUnlock <bool>]
- [-MachineGroupFriendlyName <string[]>] [-SetAsDefault <bool>] [-ConfigShare <string>]
- [<CommonParameters>]
+ [-MachineGroupFriendlyName <string[]>] [-Filter <string[]>] [-FilterMode <string>]
+ [-ExcludedUserGroup <string[]>] [-ExcludedEntraIDGroup <string[]>] [-SetAsDefault <bool>]
+ [-ConfigShare <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -45,7 +48,7 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Builds and saves an AppventiX UserSetting XML file that defines a printer mapping.
+Builds and saves an AppVentiX UserSetting XML file that defines a printer mapping.
 Supports two input modes:
 
 - PrinterMapping mode: accepts direct parameters describing the printer mapping.
@@ -58,7 +61,7 @@ from an Ivanti export pipeline).
 
 ### -ConfigShare
 
-Path to the AppventiX config share.
+Path to the AppVentiX config share.
 Defaults to the module variable.
 
 ```yaml
@@ -134,10 +137,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -ExcludedEntraIDGroup
+
+Entra ID groups (display name or object ID) whose members do not get the User Setting.
+Requires Entra ID integration to be enabled in AppVentiX.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: PrinterMapping
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -ExcludedUserGroup
+
+AD groups whose members do not get the User Setting, as "DOMAIN.FQDN\Name", "NETBIOS\Name" or "Name".
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: PrinterMapping
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -ExecutionOrder
 
 Execution order for the UserSetting.
-Defaults to 100, like AppventiX Management Console.
+Defaults to 100, like AppVentiX Central View.
 
 ```yaml
 Type: System.Int32
@@ -162,9 +220,65 @@ AcceptedValues: []
 HelpMessage: ''
 ```
 
+### -Filter
+
+Reusable filters (friendly name or Id) that must match before the User Setting runs.
+See New-AppVentiXUserSettingFilter.
+
+```yaml
+Type: System.String[]
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: PrinterMapping
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -FilterMode
+
+AnyMatch: the User Setting runs when one of the filters matches (default).
+NoneMatch: it runs when none of them match.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: InputObject
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+- Name: PrinterMapping
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -FriendlyName
 
-Display name for the AppventiX UserSetting.
+Display name for the AppVentiX UserSetting.
 
 ```yaml
 Type: System.String
@@ -318,12 +432,12 @@ HelpMessage: ''
 
 ### -ProcessAtRefresh
 
-Whether the setting is applied at refresh.
-Defaults to $true.
+Whether the setting is applied at manual refresh.
+Defaults to $false, like AppVentiX Central View.
 
 ```yaml
 Type: System.Boolean
-DefaultValue: True
+DefaultValue: False
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
