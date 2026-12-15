@@ -38,10 +38,10 @@ If a runtime is missing, the MSI stops before it installs anything. It shows "Ap
 
 === "CLI"
 
-    Install with no user interface. Give the working directory with `WORKINGDIR`:
+    Install with no user interface. Accept the End-User License Agreement with `ACCEPTEULA=1`: without it, the installation stops with a message. Give the working directory with `WORKINGDIR`:
 
     ```
-    msiexec /i AppventiX-AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn ACCEPTEULA=1 WORKINGDIR=D:\AppEngine
     ```
 
     Without `WORKINGDIR`, the installer uses the value of an earlier installation, or `C:\AppEngine`.
@@ -53,7 +53,7 @@ If a runtime is missing, the MSI stops before it installs anything. It shows "Ap
     `CHECKFORUPDATES=0` turns the product update check off, and `CHECKFORUPDATES=1` turns it on:
 
     ```
-    msiexec /i AppventiX-AppEngine-<version>.msi /qn CHECKFORUPDATES=0
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn ACCEPTEULA=1 CHECKFORUPDATES=0
     ```
 
     Without `CHECKFORUPDATES`, an installation turns the check on, and an upgrade keeps the choice of this host. The installer ignores a value that is not `0` or `1`. It writes the answer to `HKLM\Software\AppventiX\AppEngine`, value `CheckForUpdates`. AppEngine uses it until you change the setting on **Settings > Product updates**. See [Product updates](settings.md#product-updates).
@@ -61,7 +61,7 @@ If a runtime is missing, the MSI stops before it installs anything. It shows "Ap
     `OPERATORS` adds accounts to **AppventiX AppEngine Operators**, at an installation and at an upgrade. Use it only when an AI agent must use this host:
 
     ```
-    msiexec /i AppventiX-AppEngine-<version>.msi /qn OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn ACCEPTEULA=1 OPERATORS="DOMAIN\group;HOST\user;S-1-5-21-..." /l*v install.log
     ```
 
     - Start it elevated or as SYSTEM (Intune, Configuration Manager). An approval during the installation is not sufficient: the value is then not used.

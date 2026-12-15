@@ -112,7 +112,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
     In an elevated prompt:
 
     ```
-    msiexec /i AppventiX-AppEngine-<version>.msi /qn WORKINGDIR=D:\AppEngine IMPROVEMENTDATA=Off
+    msiexec /i AppventiX-AppEngine-<version>.msi /qn ACCEPTEULA=1 WORKINGDIR=D:\AppEngine IMPROVEMENTDATA=Off
     ```
 
     An unattended installation shows no Completed page, and does not start host preparation. The application starts host preparation at its first start.
