@@ -2,6 +2,12 @@
 
 The installer is `AppventiX-AppEngine-<version>.msi`. It installs the program to `%ProgramFiles%\AppventiX\AppEngine`, always.
 
+## Download
+
+[Download the latest AppEngine](https://github.com/AppVentiX/AppEngine-Releases/releases/latest/download/AppventiX-AppEngine.zip). This link always gives the newest release.
+
+The zip holds the MSI and its hash file, `AppventiX-AppEngine-<version>.msi.sha256`. Extract the zip, then start the MSI. Older versions are on the [releases page](https://github.com/AppVentiX/AppEngine-Releases/releases).
+
 ## Before you start: two runtimes
 
 Install two runtimes from Microsoft first. Get them on Microsoft's page [Download .NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0):
