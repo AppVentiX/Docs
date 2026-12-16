@@ -461,7 +461,7 @@ The screen gives the path of the file, what is in it and what redaction replaced
 - the settings of this host (`settings.json`): the PSF, the default engine, and the names and kinds of the export locations. Also the worker internet switch, its limits and whether an upstream proxy is set, the MCP switches, the retention days and the improvement data level. It has no address, sign-in, certificate, folder or password,
 - the state of each tool of **Settings > Media** (`media.json`): both PSFs, the packaging tool, the SDK tools, the ADK, AppGo and the Azure client tools. It has the text of the page and the source,
 - for each of these jobs, the log of the installer and of the packaging tool (the last 4 MB of each), what the built-in engine kept, and the repair rules and exclusions of the job, at most 16 MB for each job,
-- for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what AppEngine got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
+- for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what AppEngine got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. With them is `start-test.json`: the exit code of the process that the start test started, and each process of the package with its parent and the PSF DLLs that it loaded. This is also so for an AppGo package. A job that collected more than once has `guest-evidence-2` and on, at most 5 folders. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
 - the images, workers, claims and holds of this host,
 - the 20 newest worker builds, updates and cleans, and the log of the newest one that failed,
 - the three newest reports of host preparation,
@@ -471,15 +471,16 @@ The screen gives the path of the file, what is in it and what redaction replaced
 Before a file goes into the zip file, redaction replaces these values with a numbered name, for example `<host-1>`:
 
 - the names of this host, its domain and its users, and the name of the licence holder,
-- certificates, certificate subjects, thumbprints, GUIDs such as tenant IDs,
+- the names of the workers, also as the computer name in the worker, and the account of each worker. An account after one of these names, as in `DOMAIN\name`, is replaced too,
+- certificates, certificate subjects, thumbprints (also the first 8 characters before `…`), GUIDs such as tenant IDs,
 - e-mail addresses, domain names, IP addresses, server and share names,
-- folder names outside the data folder, the working directory, Windows, Program Files and ProgramData (file names stay),
+- folder names outside the data folder, the working directory, Windows, Program Files, ProgramData and `C:\AppEngine` in a worker (file names stay),
 - registry values, and the values of MSI properties and installer switches (their names stay). This includes the property lines of a verbose `msiexec` log, for example `Property(S): NAME = value`, so a ProductVersion there shows as `<value>`,
 - Windows account and domain SIDs (`S-1-5-21-...`), as `<sid-1>`. Well-known SIDs such as `S-1-5-18` stay.
 
 A version number of four parts has the same form as an IP address. It stays where the text or the name of the field shows that it is a version, for example the version of a job.
 
-Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. AppEngine does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have evidence from the worker.
+Redaction cannot find a name that it does not know, for example the name of another computer in a log line. A window title stays as the worker showed it, with the names and forms above replaced. Read the file before you send it. AppEngine does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have evidence from the worker.
 
 It does not contain worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
 
