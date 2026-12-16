@@ -161,7 +161,7 @@ The check is off, and the host service sends no request, when you untick **Check
 
 **Also show pre-releases** is off by default. A pre-release is a version that AppventiX publishes before its release, so that you can test it. It is the same build that later becomes the release. With the tick, the notification shows the highest version, and shows when it is a pre-release. When this host runs a pre-release, **Product updates** and **Status** show this. When that version becomes the release, they show "the newest".
 
-<!-- PICTURE settings-product-updates.png: Settings > Product updates in a release, with Check for product updates and Also show pre-releases -->
+![Settings, Product updates in a release: Check for product updates and Also show pre-releases](images/settings-product-updates.png)
 
 **Check for updates** on the **Prerequisites** screen is a different check. It looks for newer prerequisites.
 
