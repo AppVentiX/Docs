@@ -210,7 +210,9 @@ On MCP, the tool `explain_code` gives the cause and remedy of each code. It is i
 
 AppEngine writes one file at a time. The folder keeps the newest five files and removes older ones. A log larger than 8 MB goes in with its last 8 MB only, and the file tells you.
 
-The file has the newest three pictures of the worker's screen of each job. A picture is not redacted: look at it before you send the file. When the start test of a job fails, the file also has what the worker showed: its logs, events, processes and open windows, in `guest-evidence` for that job. The manifest names the jobs that have it. It also has `settings.json` and `media.json`: the settings of this host and the state of each tool. Section [Diagnostics](settings.md#diagnostics) gives the list and what redaction replaces.
+The file has the newest three pictures of the worker's screen of each job. A picture is not redacted: look at it before you send the file. When the start test of a job fails, the file also has what the worker showed: its logs, events, processes and open windows, in `guest-evidence` for that job. The manifest names the jobs that have it. It also has `settings.json` and `media.json`: the settings of this host and the state of each tool. It has the state of Windows, Hyper-V, the Scheduler, the queue, the agents and the certificates, and the licence ID and installation ID. Section [Diagnostics](settings.md#diagnostics) gives the list and what redaction replaces.
+
+Each job log has a line "Host load" at the start of the job, and after a failure or a timeout. It gives the processor use, the free memory, the free disk on the working directory and the workers in use. It names the five processes that use the most processor and the most memory, by name only. It also says if the host itself is a virtual machine.
 
 ## Report a problem
 

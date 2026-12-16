@@ -456,13 +456,24 @@ To collect the support information of one job, right-click the job on the **Jobs
 The screen gives the path of the file, what is in it and what redaction replaced. The file contains:
 
 - the AppEngine version, the operating system, the data folder and the licence state,
+- the licence ID and the installation ID, in `manifest.txt`. They identify your organisation, so that support can find your order. Redaction does not replace them,
 - the checks of **This host**,
-- the 20 newest jobs, and the logs of the jobs that you ticked. When the error code of a job wraps another code, `causeCode` gives that code,
+- the 20 newest jobs, and the logs of the jobs that you ticked. When the error code of a job wraps another code, `causeCode` gives that code. Each job also shows where it came from, and the scheduled item and version that added it,
 - the settings of this host (`settings.json`): the PSF, the default engine, and the names and kinds of the export locations. Also the worker internet switch, its limits and whether an upstream proxy is set, the MCP switches, the retention days and the improvement data level. It has no address, sign-in, certificate, folder or password,
 - the state of each tool of **Settings > Media** (`media.json`): both PSFs, the packaging tool, the SDK tools, the ADK, AppGo and the Azure client tools. It has the text of the page and the source,
 - for each of these jobs, the log of the installer and of the packaging tool (the last 4 MB of each), what the built-in engine kept, and the repair rules and exclusions of the job, at most 16 MB for each job,
+- for each of these jobs, the PSF plan (`psf-plan.json`), the WinGet packages that the installer needed (`dependencies.json`), the package manifest that MakeAppx got (`package-manifest.xml`) and all that MakeAppx wrote (`makeappx.txt`), also when it refused the package. At most 1 MB of each of the last two,
 - for a job whose start test failed (`AP-VF-001`, `AP-VF-002`, `AP-VF-003`), or whose session ended in the start test: what AppEngine got from the worker before it put the worker back. These are the `bootstrap.log` and `agent.log` of the worker, the Application and System events, the processes, and the open windows, for example a dialog and its text. Only `.log`, `.txt` and `.json` files go in, at most 4 MB of each. They are redacted like the other files,
 - the images, workers, claims and holds of this host,
+- the host service as Windows has it (`service.json`): its state, how it starts, its account and the version of its program,
+- Windows events of the last 7 days (`events.json`): the errors and warnings about the host service, the errors of AppEngine's programs, and the errors and warnings of Hyper-V that name a worker of AppEngine. Never an event of another virtual machine,
+- Hyper-V (`hypervisor.json`): the processors, the memory, the default configuration version, the internal switch and the NAT networks. For each worker of AppEngine: its state, generation, configuration version, processors, memory, disks, checkpoints, network adapters and integration services. No paths,
+- this host (`host.json`): the AppEngine version and its upgrades, the database version, the Windows build, the Hyper-V version, the processor, the memory and the free space of each volume. Also the time zone and the clock, the WinHTTP proxy ("direct" or "proxy"), the .NET runtime and a snapshot of the load. Also Microsoft Defender's exclusions against the advice in [Requirements](requirements.md#antivirus-on-the-host): yes or no for each folder and process, never the list,
+- the licence (`licence.json`): its state, edition, end date and limits, and what this host uses. Not the holder,
+- the Scheduler (`scheduler.json`): each scheduled item, the installer that it asks for, and what its last check found. A refusal has the code `AP-IN-022`,
+- the queue (`queue.json`): the jobs that wait, their priority, where each came from, and why each waits. Not the job settings,
+- the agents (`agents.json`): the agent version that this host gives its workers, and for each worker the agent version of its image and if an Update is recommended or required,
+- the end date of each certificate that AppEngine uses on this host (`certificates.json`), by its role. Never a key, a subject or a thumbprint,
 - the 20 newest worker builds, updates and cleans, and the log of the newest one that failed,
 - the three newest reports of host preparation,
 - when the newest Apply of host preparation could not turn on a Windows feature: the last 4 MB of `dism.log` and of `CBS.log`,
@@ -480,6 +491,8 @@ Before a file goes into the zip file, redaction replaces these values with a num
 A version number of four parts has the same form as an IP address. It stays where the text or the name of the field shows that it is a version, for example the version of a job.
 
 Redaction cannot find a name that it does not know, for example the name of another computer in a log line. Read the file before you send it. AppEngine does not send the file. The manifest also lists the failed jobs with their codes, the failed host checks and which jobs have evidence from the worker.
+
+A part that Windows or Hyper-V cannot read in 60 seconds stays out, and the manifest names it with the reason. The other parts still go in.
 
 It does not contain worker passwords, the licence file, installers or packages. Not in the file: other files that a job collected for you. The file counts them. Attach them yourself when necessary. They are not redacted.
 
