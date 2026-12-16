@@ -71,9 +71,9 @@ extra:
   # hooks.py keeps their pages out of search and adds noindex,
   # overrides/sitemap.xml keeps them out of the sitemap, and each prefix is
   # also listed under `not_in_nav` below. See README.md, "Hidden sections".
-  hidden_url_prefixes:
-    - AppEngine/
-  # The sidebar of the hidden AppEngine section (overrides/main.html).
+  # None today: AppEngine was opened on 2026-12-16, after release 1.0.0.
+  hidden_url_prefixes: []
+  # The sidebar of the AppEngine section (overrides/main.html).
   # On release, these groups move into `nav:` as they are.
   automated_packaging_nav:
     - Get started:

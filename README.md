@@ -76,7 +76,7 @@ Strict mode fails on broken links or pages missing from the navigation, which ca
 
 ## Hidden sections
 
-A hidden section is built and published, but reachable by URL only. It is for a limited group of readers, such as testers of a product before its release. Today there is one: **AppventiX AppEngine**, at `/AppEngine/` (`docs/AppEngine/`).
+A hidden section is built and published, but reachable by URL only. It is for a limited group of readers, such as testers of a product before its release. Today there is none. **AppventiX AppEngine** (`/AppEngine/`) was hidden until 2026-12-16 and is now in search, the sitemap and the menu; its frozen versions (`/AppEngine/<major.minor>/`) stay out of search and the sitemap through `hooks.py`.
 
 What keeps a section hidden:
 
