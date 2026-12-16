@@ -2,17 +2,15 @@
 
 AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX package, an MSIX App Attach image or an AppventiX AppGo package. It does the work in clean Hyper-V machines on your own computer. To learn how it works, read the [Overview](overview.md).
 
-<div class="grid cards" markdown>
+<div class="grid cards avx-start" markdown>
 
 -   **Download**
 
     ---
 
-    The latest version, as a zip file with the MSI and its hash file.
+    The latest version, as a zip file with the MSI and its hash file. To check it and install it, see [Install](install.md).
 
     [Download AppEngine](https://download.appventix.com/appengine){ .md-button .md-button--primary .avx-card-button }
-
-    How to check the download and install it: [Install](install.md).
 
 -   **Release notes**
 

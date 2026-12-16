@@ -151,7 +151,19 @@
   color: #ffffff;
 }
 
-/* The buttons on the cards of a start page: one width, so that they line up */
+/* The cards of a start page: the button sits at the bottom of each card, so
+   that the buttons of a row line up, and every button has the same width */
+.md-typeset .grid.cards.avx-start > ul > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.md-typeset .grid.cards.avx-start > ul > li > p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.8rem;
+}
+
 .md-typeset .md-button.avx-card-button {
   width: 15rem;
   max-width: 100%;
