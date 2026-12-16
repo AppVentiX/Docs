@@ -10,7 +10,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     The latest version, as a zip file with the MSI and its hash file.
 
-    [Download AppEngine](https://download.appventix.com/appengine){ .md-button .md-button--primary }
+    [Download AppEngine](https://download.appventix.com/appengine){ .md-button .md-button--primary .avx-card-button }
 
     How to check the download and install it: [Install](install.md).
 
@@ -20,7 +20,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     What is new, what is fixed and what is known, for each version.
 
-    [Release notes](release-notes/index.md){ .md-button }
+    [Release notes](release-notes/index.md){ .md-button .avx-card-button }
 
 -   **First use**
 
@@ -28,7 +28,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     From the installed MSI to your first package, step by step.
 
-    [First use](first-use.md){ .md-button }
+    [First use](first-use.md){ .md-button .avx-card-button }
 
 -   **Requirements**
 
@@ -36,7 +36,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     The computer, Windows, Hyper-V, disk space and the media that you supply.
 
-    [Requirements](requirements.md){ .md-button }
+    [Requirements](requirements.md){ .md-button .avx-card-button }
 
 </div>
 
