@@ -471,7 +471,7 @@ The screen gives the path of the file, what is in it and what redaction replaced
 Before a file goes into the zip file, redaction replaces these values with a numbered name, for example `<host-1>`:
 
 - the names of this host, its domain and its users, and the name of the licence holder,
-- the names of the workers, also as the computer name in the worker, and the account of each worker. An account after one of these names, as in `DOMAIN\name`, is replaced too,
+- the names of the workers, also as the computer name in the worker, and the account of each worker. This includes a worker that was removed, and a name in the name of a file, for example `prep-worker-1-update-....log`. An account after one of these names, as in `DOMAIN\name`, is replaced too,
 - certificates, certificate subjects, thumbprints (also the first 8 characters before `…`), GUIDs such as tenant IDs,
 - e-mail addresses, domain names, IP addresses, server and share names,
 - folder names outside the data folder, the working directory, Windows, Program Files, ProgramData and `C:\AppEngine` in a worker (file names stay),
