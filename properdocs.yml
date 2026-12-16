@@ -77,7 +77,8 @@ extra:
   # On release, these groups move into `nav:` as they are.
   automated_packaging_nav:
     - Get started:
-        - Overview: AppEngine/index.md
+        - Welcome: AppEngine/index.md
+        - Overview: AppEngine/overview.md
         - Editions: AppEngine/editions.md
         - First use: AppEngine/first-use.md
         - Initial configuration: AppEngine/initial-configuration.md

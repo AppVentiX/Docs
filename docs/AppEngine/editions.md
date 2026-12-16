@@ -91,4 +91,4 @@ Free has the Diagnostics commands of the command line only. Basic has all comman
 - These licences are not installed: one for another installation (`AP-LC-008`) and one that names no installation (`AP-LC-009`). The same applies to an edition that this version does not know (`AP-LC-015`), and to a licence with no end date (`AP-LC-018`). If such a file is in the data folder, AppEngine works as the Free edition.
 - Nothing that you built is lost: job history, logs and packages stay available.
 
-See [Licence](index.md#licence) for the installation ID and how to install a licence.
+See [Licence](overview.md#licence) for the installation ID and how to install a licence.

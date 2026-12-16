@@ -157,7 +157,7 @@ If the installer stops, see [Install](install.md).
 
 ### The result of part 3
 
-**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > This host** is open, and **Result** shows that this host is not ready to build. [The main window](index.md#the-main-window) describes the parts of the window.
+**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > This host** is open, and **Result** shows that this host is not ready to build. [The main window](overview.md#the-main-window) describes the parts of the window.
 
 ## 4. Prepare the host
 
