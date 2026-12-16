@@ -105,8 +105,7 @@ After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fo
 
     AppEngine checks the kit again with its own records, not with the list in the kit. It refuses the whole kit when a file is missing, a SHA-256 is not correct, or the zip file has another file or a folder. Then it does **Add file…** for each program that is not on this host, and each row shows its result. The kit also contains the MSIX Packaging Tool and its licence file. The Windows ISO files and the ADK are not in it.
 
-    ![Settings, Media: the cards SOFTWARE and WINDOWS RELEASES](images/media-software.png)
-    <!-- PICTURE media-software.png: take again. The client tools row has Download and Open Signing; a ready state has a green check (product CH-1705, CH-1707). Each row shows its own folder under Distro\Tools and has Open folder (product CH-1727) -->
+    ![Settings, Media: the card SOFTWARE](images/media-software.png)
 
 === "CLI"
 
@@ -172,7 +171,7 @@ The check is off, and the host service sends no request, when you untick **Check
 
 The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it shows "Nothing needs attention: Settings shows no marks." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry shows "This host is not ready to build" and that PSF. The **Media** entry starts with "Not ready" and shows each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
 
-<!-- PICTURE settings-status-attention.png, settings-status.png, media-software.png, ic-jobs.png, ic-workers.png and the picture of Improvement data: take again. The explanations are now behind question marks at the right -->
+<!-- PICTURE settings-status-attention.png, settings-status.png, ic-jobs.png, ic-workers.png and the picture of Improvement data: take again. The explanations are now behind question marks at the right -->
 ![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
 The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that AppEngine judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.

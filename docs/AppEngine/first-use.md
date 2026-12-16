@@ -77,7 +77,7 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
 
     With **Check for updates** ticked, the host service asks AppventiX if a newer version is published. It asks when it starts, and then every 24 hours. It does not download or install anything. Leave the box ticked, or untick it, and click **Next**. You can change it later, on [Settings > Product updates](settings.md#product-updates).
 
-    <!-- PICTURE fu-msi-updates.png: the Product updates page of the installer, with Check for updates ticked -->
+    ![The installer: the Product updates page](images/fu-msi-updates.png)
 
     ### AI agents
 
@@ -102,8 +102,6 @@ On a host with internet, host preparation can download the MSIX Packaging Tool a
     Host preparation starts. Go to [part 4](#4-prepare-the-host). You start the application after host preparation.
 
     At an upgrade, the box is not ticked. A repair or a removal does not show it.
-
-    <!-- PICTURE fu-msi-finish.png: the Completed page with the box Prepare this host now, ticked -->
 
     ![The installer: the Completed page](images/fu-msi-finish.png)
 
