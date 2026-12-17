@@ -53,7 +53,7 @@ Only the **computer** store signs a job: `LocalMachine\My`. The AppEngine servic
 
 ## A test certificate
 
-A test certificate is free, and you have it in one click. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store.
+A test certificate is free, and you have it in one click. It is also a valid choice for packages that go to your users, when their machines trust it. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store.
 
 Go to **Settings > Signing** and click **Generate a test certificate**.
 

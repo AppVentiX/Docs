@@ -81,7 +81,7 @@ A host with the Windows SDK finds the tools there. Jobs run with that copy too. 
 
 ## 6. Signing
 
-**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So use the certificate for production before you give packages to users. A test certificate is free and made here. It also works for packages that go to your users, but it is not recommended. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
+**Needed for the first package.** Each package is signed with a certificate. To Windows, a package with a different publisher is a different application. So choose the certificate that you will keep before you give packages to users. A test certificate is free and made here. It is also a valid choice for packages that go to your users, when their machines trust it. An MSIX package installs only where the certificate is in Trusted People. The AppventiX Agent installs the certificates that are in the `Certificates` folder of the Content Store. An AppGo package does not need a certificate. [Signing](signing.md) has the details.
 
 === "GUI"
 
