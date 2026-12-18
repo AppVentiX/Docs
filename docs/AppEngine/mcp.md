@@ -91,7 +91,7 @@ These tools read and change nothing:
 | `list_machines` | The workers for a target, free, busy or in maintenance, and the recommended one. A person starts and ends the maintenance mode of a worker; no tool does. A second line for each worker gives the Windows build and the newest installed Windows update. A further line shows "End of support" with a date when Microsoft stopped the updates of that release. It is information only. The recommendation is for a silent job with the built-in engine. An MCP job is silent, and it uses that engine unless it or its recipe names another |
 | `list_certificates` | The certificates and Azure profiles that can sign, with their IDs |
 | `list_jobs` | The newest jobs, at most 100, with their state |
-| `job_status` | The state of one job, its package, its error code, and what it did about the automatic updates of the application |
+| `job_status` | The state of one job, its package, its error code, and what it did about the automatic updates of the application. A waiting job that names no engine shows the default engine of Settings |
 | `job_log` | The end of the log of one job, at most 32,768 characters |
 | `capture_programs` | The programs in the kept capture of a job that failed with `AP-PK-005`, by their whole paths in the package, 50 at most. AppEngine reads the names on the host, from the package |
 | `engine_evidence` | What the built-in engine kept for one job: the number of files and registry values, and what the noise rules removed by rule. Also what the package writer left out and why, and the step that failed |

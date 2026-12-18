@@ -27,7 +27,7 @@ Only the **computer** store signs a job: `LocalMachine\My`. The AppEngine servic
 
     Go to **Settings > Signing**.
 
-    - **Signing certificates** lists each certificate in the computer store that has a private key and can sign code.
+    - **Signing certificates** lists each certificate in the computer store that has a private key and can sign code. When there is none, the card tells you what to do.
     - **Test** signs a temporary file with the certificate. It shows the subject and the publisher that the certificate gives.
     - **View** opens the Windows certificate dialog for the certificate. It shows the public part only, so the dialog can never offer the private key. **Install Certificate** and **Edit Properties** are off. To export the public certificate, click **Copy to File** on the **Details** tab. It offers DER, Base-64 and PKCS #7 only.
     - Each row shows the thumbprint and the expiry date. Two certificates with the same subject can be told apart.
