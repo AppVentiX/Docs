@@ -25,7 +25,7 @@ Is AppEngine on this host ready to build? Check the product status and the licen
 - **What it can change:** Nothing.
 - **A good result:** The AppEngine version and the licence state, with "MCP: allowed". One or more free workers for each target that you use. One or more certificates that agents can use, and the signing setting. A last line that gives ready or not ready.
 
-`product_status` does not run the host checks. To run them, use **Settings > This host > Check this host** in the application.
+`product_status` does not run the host checks. To run them, use **Settings > Host preparation > Check this host** in the application.
 
 ### Which workers and images are there?
 

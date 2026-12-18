@@ -7,12 +7,12 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     Host preparation starts by itself in two cases:
 
     - At a first installation, the last page of the installer has the box **Prepare this host now**, ticked. Click **Finish**, and host preparation starts. At an upgrade, the box is not ticked. An unattended installation starts nothing.
-    - On a host where host preparation never applied its changes, the application starts it at once when it opens. It goes to **Settings > This host** first. It does not start a second wizard when one is open already.
+    - On a host where host preparation never applied its changes, the application starts it at once when it opens. It goes to **Settings > Host preparation** first. It does not start a second wizard when one is open already.
 
     To start it yourself:
 
     1. Start **AppEngine** from the Start menu.
-    2. Go to **Settings > This host**, and click **Prepare this host…**.
+    2. Go to **Settings > Host preparation**, and click **Prepare this host…**.
 
     If you close the wizard before **Apply the changes**, nothing changes. The application asks you nothing, and checks this host. Its next start opens the wizard again, until you apply.
 
@@ -199,7 +199,7 @@ Each run writes a record to `<workingDir>\Logs\host-preparation-<date>-<time>.js
 
 ## Is the host ready?
 
-After host preparation, **Settings > This host** shows one of these:
+After host preparation, **Settings > Host preparation** shows one of these:
 
 | **Result** shows | Tabs | Meaning |
 |---|---|---|
@@ -210,7 +210,7 @@ After host preparation, **Settings > This host** shows one of these:
 
 On a host without Hyper-V, some rows show "Host preparation turns on the Hyper-V role. Then restart, and run host preparation again."
 
-The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons shows what it waits for. When you use one, the window shows, for example: "Build is not available until this host is prepared. Settings > This host shows what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
+The locked tabs are **Build** and **Workers**. **Settings > Media** stays open: each of its buttons shows what it waits for. When you use one, the window shows, for example: "Build is not available until this host is prepared. Settings > Host preparation shows what to do." After a repair, click **Check this host**. The button reads the host again and also checks Hyper-V.
 
 The service button in the status bar shows **OK** after host preparation, also before the first worker. **Notifications** (the bell at the right of the top bar) then shows "This host has no worker, so no job can run. Build a worker on the Workers screen." This is normal. If the service button shows **Problem**, see [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
@@ -241,7 +241,7 @@ This check gives a warning when `NT SERVICE\AppEngineService` is not in Hyper-V 
 
 ## Folder access
 
-The application runs elevated. It runs the signing tools in `<workingDir>\Distro\Tools\WindowsSdk`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **This host** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
+The application runs elevated. It runs the signing tools in `<workingDir>\Distro\Tools\WindowsSdk`, and it reads its settings from the data folder. So host preparation closes both folders to other accounts. Three checks on the **Host preparation** page show the state: **Working directory access**, **Data folder access** and **Password folder**.
 
 **Working directory access** gives full control to `Administrators`, `SYSTEM` and `Hyper-V Administrators`, and **Modify** to `NT VIRTUAL MACHINE\Virtual Machines`. It removes the entries of other accounts in the folder tree. The fix does not change the owner of an item. When an item has an owner that is not an administrator, the result shows each such item, and the check fails until it is gone. Find out what each item is, and delete it. If Windows refuses, run `takeown /a /f <item>` first, then delete it. Media that you copied in before the folder was closed can be such an item: delete it, and add it again with **Add ISO files…** on **Settings > Media**.
 

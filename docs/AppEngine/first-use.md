@@ -133,19 +133,19 @@ If the installer stops, see [Install](install.md).
 
     ### On a new host, host preparation starts at once
 
-    The application keeps a record when host preparation applies its changes. On a host without this record, the application goes to **Settings > This host** and starts host preparation at once. You do not click a button. Go to [part 4](#4-prepare-the-host).
+    The application keeps a record when host preparation applies its changes. On a host without this record, the application goes to **Settings > Host preparation** and starts host preparation at once. You do not click a button. Go to [part 4](#4-prepare-the-host).
 
     If host preparation is open already, for example from the installer, the application does not start it a second time.
 
     ### If you close host preparation before Apply
 
-    Nothing changes this computer, and the application asks you nothing. It checks this host and shows **Settings > This host**. The tabs **Build** and **Workers** are grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs them. The service, at the bottom of the window, shows **OK** after part 4.
+    Nothing changes this computer, and the application asks you nothing. It checks this host and shows **Settings > Host preparation**. The tabs **Build** and **Workers** are grey: they do not work before part 4. You see many lines that fail. This is correct, and part 4 repairs them. The service, at the bottom of the window, shows **OK** after part 4.
 
     The next start of the application opens host preparation again. Or click **Prepare this host…**: see [part 4](#4-prepare-the-host).
 
     **NEXT STEPS**, at the end of the list, is for after host preparation. Do not do these steps now.
 
-    ![Settings, This host: the host is not ready to build](images/fu-start-this-host.png)
+    ![Settings, Host preparation: the host is not ready to build](images/fu-start-this-host.png)
 
 === "CLI"
 
@@ -157,7 +157,7 @@ If the installer stops, see [Install](install.md).
 
 ### The result of part 3
 
-**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > This host** is open, and **Result** shows that this host is not ready to build. [The main window](overview.md#the-main-window) describes the parts of the window.
+**How you know that it worked:** host preparation is open, on page 1. If you closed it, **Settings > Host preparation** is open, and **Result** shows that this host is not ready to build. [The main window](overview.md#the-main-window) describes the parts of the window.
 
 ## 4. Prepare the host
 
@@ -169,7 +169,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
     Host preparation opens by itself: from the Completed page of the installer, or at the first start of the application. If it is not open, start it yourself:
 
-    1. Go to **Settings > This host**.
+    1. Go to **Settings > Host preparation**.
     2. The button is at the end of the card **HOST CHECKS**. Scroll down if you do not see it. Click **Prepare this host…**.
 
     ![The button Prepare this host, at the end of the card HOST CHECKS](images/fu-start-prepare-button.png)
@@ -437,7 +437,7 @@ Host preparation makes this Windows computer ready: it turns on Hyper-V, makes a
 
 **How you know that it worked:** the tabs **Build** and **Workers** are not grey. The service, at the bottom of the window, shows **OK**. It has no worker yet, so **Settings > Status** shows a warning on the **Workers** line. This is normal until part 7.
 
-If a tab is still grey, look at **Settings > This host**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
+If a tab is still grey, look at **Settings > Host preparation**. See [Is the host ready?](prepare-host.md#is-the-host-ready) and [Troubleshooting](troubleshooting.md#installation-and-host-preparation).
 
 ![The main window after host preparation: all tabs are available](images/fu-unlocked.png)
 
@@ -449,9 +449,9 @@ If a tab is still grey, look at **Settings > This host**. See [Is the host ready
 
 ### Look at the next steps
 
-Click **Settings > This host**. When no step remains, **Result** shows "This host is ready to build.", and there is no list. When a step remains, for example after **I add the media later**, **Result** shows "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
+Click **Settings > Host preparation**. When no step remains, **Result** shows "This host is ready to build.", and there is no list. When a step remains, for example after **I add the media later**, **Result** shows "This host is prepared. Do the next steps before you build a worker." **NEXT STEPS** then lists the work of part 6.
 
-![Settings, This host: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
+![Settings, Host preparation: the host is prepared, and NEXT STEPS](images/fu-prepared.png)
 
 ## 5. Do the initial configuration
 

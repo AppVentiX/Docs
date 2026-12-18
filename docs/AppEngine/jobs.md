@@ -46,7 +46,7 @@ The list shows these notifications:
 - The Scheduler held a new version. It waits for your answer on the **Scheduler** screen.
 - The licence expires soon or is in its grace period. Click **Licence…** to open **Settings > Licence**.
 - The host is prepared and has no worker, so no job can run. It comes when the window starts and when the last worker goes. It goes when a worker is there. Click **Workers** to open the screen.
-- A newer release of the Package Support Framework is available (**This host…**, **Not now**). See [Settings](settings.md).
+- A newer release of the Package Support Framework is available (**Media**, **Not now**). See [Settings](settings.md).
 - A newer version of AppEngine is available (**Download page…**, **Release notes…**, **Not now**).
 - What an action did, for example that a tab is not available until this host is prepared.
 

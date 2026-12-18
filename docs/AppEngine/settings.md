@@ -1,29 +1,29 @@
 # Settings
 
-The **Settings** tab (Ctrl+6) has these sections in a list at the left. **Find a setting**, above the list, finds a setting by a word. The blue question marks at the right of a page explain the page, its cards and its fields: point to one, or press Tab to it. The tab opens on **Status** each time you go to it. A link from another screen, for example the **Licence** button, opens its own page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
+The **Settings** tab (Ctrl+6) has its pages in six groups, in a list at the left. One group is open at a time. Click a heading to open its group and its first page. The Up and Down arrow keys go through the pages of all groups. A closed group shows the warning mark when one of its pages has it. **Find a setting**, above the list, finds a setting by a word, and shows only the pages that have it. Empty the box to see all pages again. The blue question marks at the right of a page explain the page, its cards and its fields: point to one, or press Tab to it. The tab opens on **Status** when no page has the warning mark, else on the first page that has it. A link from another screen, for example the **Licence** button, opens its own page. Settings are set in the application window. The command line uses them, and cannot change them. The exclusion list, the installer repair rules and the improvement data level are the exceptions: the command line can change them too. See [Exclusions](#exclusions) and [Installer repair rules](#installer-repair-rules).
 
-| Section | What it contains |
-|---|---|
-| **Status** | The state of the service and of this host. See [Status](#status) |
-| **Licence** | The licence state, the edition, its use against the limits and the installation ID. **Install licence…** installs a licence file. See [Licence](#licence) |
-| **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
-| **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
-| **This host** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
-| **Media** | The software that AppEngine does not ship, and the Windows releases: see [Media](#media) |
-| **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
-| **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-appengine-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
-| **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
-| **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
-| **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
-| **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
-| **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
-| **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
-| **Improvement data** | **Off**, **Minimal** or **All**. See [Improvement data](#improvement-data) |
-| **Jobs** | The defaults of each new job: the conversion engine and the AppGo files. See [Jobs](#jobs) |
-| **Workers** | The managed name prefix and the worker internet. See [Workers](#workers) |
-| **Configuration** | The configuration bundle, and **Backup**. See [Configuration bundle](#configuration-bundle) and [Back up, restore and move](backup-restore.md) |
+| Group | Page | What it contains |
+|---|---|---|
+| **General** | **Status** | The state of the service and of this host. See [Status](#status) |
+|  | **Product updates** | **Check for product updates**, in the card **Update check**. See [Product updates](#product-updates) |
+|  | **Improvement data** | **Off**, **Minimal** or **All**. See [Improvement data](#improvement-data) |
+|  | **Appearance** | **Follow Windows**, **Light** or **Dark**, and the keyboard shortcuts of the window |
+| **Setup** | **Host preparation** | The card **Host checks**, with **Check this host** and **Prepare this host…** |
+|  | **Media** | The software that AppEngine does not ship, and the Windows releases: see [Media](#media) |
+|  | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
+|  | **Licence** | The licence state, the edition, its use against the limits and the installation ID. **Install licence…** installs a licence file. See [Licence](#licence) |
+| **Build** | **Jobs** | The defaults of each new job: the conversion engine and the AppGo files. See [Jobs](#jobs) |
+|  | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
+|  | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
+|  | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
+|  | **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
+| **Workers** | **Workers** | The managed name prefix and the worker internet. See [Workers](#workers) |
+| **Integrations** | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-appengine-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
+| **Support** | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
+|  | **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
+|  | **Configuration** | The configuration bundle, and **Backup**. See [Configuration bundle](#configuration-bundle) and [Back up, restore and move](backup-restore.md) |
 
-## This host
+## Host preparation
 
 The application checks the host when it starts, when host preparation closes, and when you click **Check this host**. **Prepare this host…** starts host preparation. See [Prepare the host](prepare-host.md).
 
@@ -58,7 +58,7 @@ The smoke test checks the fixup. It reads the modules of the started application
 After the download of Tim Mangan's PSF, AppEngine asks GitHub at start if the fork has published a newer release. Microsoft has published no release since 2024, so AppEngine does not ask for Microsoft's PSF. If it has, AppEngine downloads that release one time, in the background. It checks that TMurgent Technologies LLP signed each of the files, and it keeps nothing. AppEngine remembers the result for that release.
 
 - **The files are signed.** A notification in **Notifications** (the bell at the right of the top bar) shows that the release is available. The card offers **Adopt** with the name of the release. Jobs continue to use your release until you adopt the new one. Adopt downloads the release again and runs the same checks.
-- **The files are not signed.** No notification shows. The card on **Settings > This host** shows one line: the release, the date of the release, and that it cannot be adopted. The card shows no **Adopt** button for that release. A newer release gets a new check.
+- **The files are not signed.** No notification shows. **Settings > Media** shows one line: the release, the date of the release, and that it cannot be adopted. It has no **Adopt** button for that release. A newer release gets a new check.
 - **Not now** hides the notification for that release. It comes again only for a newer release.
 - **On a host with no internet**, the question gets no answer, and nothing shows.
 - If **Adopt** refuses a release, AppEngine shows why, under **LAST ACTION** at the right of the section. It gives each reason one time, with the files under it. AppEngine keeps the release that you have, and it does not offer the refused release again.
@@ -169,14 +169,14 @@ The check is off, and the host service sends no request, when you untick **Check
 
 **Settings > Status** shows the state of the service and of this host. It changes nothing, except **Start**.
 
-The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it shows "Nothing needs attention: Settings shows no marks." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **This host** entry shows "This host is not ready to build" and that PSF. The **Media** entry starts with "Not ready" and shows each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
+The page starts with **Needs attention**: one row for each entry of Settings that has the warning mark. A row gives the reason, and **Open** opens that entry. With no mark, it shows "Nothing needs attention: Settings shows no marks." The service is not in that list: its state is on this page. A missing PSF is in the list. Jobs need the PSF that **Settings > Jobs** selects, and its files can be missing or not usable. Then the **Host preparation** entry shows "This host is not ready to build" and that PSF. The **Media** entry starts with "Not ready" and shows each PSF that jobs cannot use, also the PSF that is not selected. Both entries and the **Settings** tab show the warning mark. Download the PSF on **Settings > Media**. The groups follow under **Everything else**.
 
 <!-- PICTURE settings-status-attention.png, settings-status.png, ic-jobs.png, ic-workers.png and the picture of Improvement data: take again. The explanations are now behind question marks at the right -->
 ![Settings, Status: Needs attention with two entries](images/settings-status-attention.png)
 
 The page has eight groups: Service, Versions, Connections, Environment, Packaging tools, Work, Licence and certificates, and Recent problems. A line that AppEngine judges is OK, Warning or Failed, with a mark and a word. A fact with nothing to judge, such as the account, has a neutral mark and no word. A line that needs action has the action under it. It works when the service is stopped: Windows gives the state.
 
-After host preparation and before the first worker, the service shows **OK**, and the line **Workers** shows a warning. **Host checks** can show "Prepared, 2 next steps on This host".
+After host preparation and before the first worker, the service shows **OK**, and the line **Workers** shows a warning. **Host checks** can show "Prepared, 2 next steps on Host preparation".
 
 - **Versions** shows the version of the window, of the service, the database schema, .NET and **Agent for workers**. The last is the version of the agent file that AppEngine puts on a worker. If it differs from the window, repair AppEngine or install it again.
 - **Work** shows the running and queued jobs, the free workers, **Images out of date** (the same judgement as the Workers screen: a required update is Failed, a recommended update is a Warning) and the **Next Scheduler check**.
@@ -188,7 +188,7 @@ After host preparation and before the first worker, the service shows **OK**, an
     - **Start** shows only when the service is stopped. It asks Windows to start the service.
     - **Refresh** reads the status again.
     - **Copy status** copies the text without names that identify your organisation or your host.
-    - On the line **Host checks**, click **Open This host** to see the checks.
+    - On the line **Host checks**, click **Open Host preparation** to see the checks.
 
     ![Settings, Status: the group Packaging tools](images/settings-status.png)
 
@@ -306,7 +306,7 @@ Each rule has an ID. A rule of this host is `HO-001`, `HO-002` and up. The ID of
 
     Without `--confirm`, the command shows what the rule removes and the warning, and changes nothing.
 
-`FL-001` and `FL-002` stay on. While a built-in rule is off, the Settings list shows a warning sign beside **Exclusions**.
+`FL-001` and `FL-002` stay on. While a built-in rule is off, the Settings list shows a warning sign beside **Exclusions**, or beside the heading **Build** while that group is closed.
 
 `FL-005` to `FL-016` remove state of a different computer from a package that the packaging tool makes. A repackaged installer can contain this state from the computer that made it. Examples are the files and keys of the Edge browser of that user, and a cache of sign-in tokens. Other examples are the Start menu caches and the notification data of Windows. The package then brings the state to each computer. Three of these rules name files that Windows writes on the worker during a capture. The built-in engine removes the same state with its own rules.
 
@@ -457,7 +457,7 @@ The screen gives the path of the file, what is in it and what redaction replaced
 
 - the AppEngine version, the operating system, the data folder and the licence state,
 - the licence ID and the installation ID, in `manifest.txt`. They identify your organisation, so that support can find your order. Redaction does not replace them,
-- the checks of **This host**,
+- the checks of **Host preparation**,
 - the 20 newest jobs, and the logs of the jobs that you ticked. When the error code of a job wraps another code, `causeCode` gives that code. Each job also shows where it came from, and the scheduled item and version that added it,
 - the settings of this host (`settings.json`): the PSF, the default engine, and the names and kinds of the export locations. Also the worker internet switch, its limits and whether an upstream proxy is set, the MCP switches, the retention days and the improvement data level. It has no address, sign-in, certificate, folder or password,
 - the state of each tool of **Settings > Media** (`media.json`): both PSFs, the packaging tool, the SDK tools, the ADK, AppGo and the Azure client tools. It has the text of the page and the source,

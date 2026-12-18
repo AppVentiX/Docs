@@ -4,7 +4,7 @@ This page goes through the settings of a new host, page by page, in the order of
 
 For the first package you need only two pages: [Media](#5-media-the-windows-sdk-tools), for the Windows SDK tools, and [Signing](#6-signing). Look at the others when you have time. [Settings](settings.md) describes each setting in full.
 
-Click the **Settings** tab. It opens on **Status**. Click a page in the list at the left. **Find a setting**, above the list, finds a setting by a word.
+Click the **Settings** tab. It opens on **Status** when no page has a warning mark. The list at the left has the pages in six groups. Click a heading to open its group, then click a page. **Find a setting**, above the list, finds a setting by a word.
 
 !!! note
     You change settings in the window. Where the command line can do a step too, there is a **CLI** tab.
@@ -22,9 +22,9 @@ The buttons at the bottom of the window show the same in short: the working dire
     1. Click **Status**.
     2. Click **Refresh** to read the status again.
 
-    **Start** shows only when the service is stopped. **Copy status** copies the text without private names. On the line **Host checks**, **Open This host** shows the checks.
+    **Start** shows only when the service is stopped. **Copy status** copies the text without private names. On the line **Host checks**, **Open Host preparation** shows the checks.
 
-    Before the first worker, the service shows **OK**, and the line **Workers** shows a warning. The line **Host checks** can show "Prepared, 2 next steps on This host". Both are normal. If the service shows **Problem**, read the text on that page.
+    Before the first worker, the service shows **OK**, and the line **Workers** shows a warning. The line **Host checks** can show "Prepared, 2 next steps on Host preparation". Both are normal. If the service shows **Problem**, read the text on that page.
 
 === "CLI"
 

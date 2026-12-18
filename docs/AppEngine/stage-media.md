@@ -31,7 +31,7 @@ So keep one bundle and one `.xml` file in `<workingDir>\Distro\Tools\MsixPackagi
 
 === "GUI"
 
-    1. Go to **Settings > This host**, and click **Prepare this host…**.
+    1. Go to **Settings > Host preparation**, and click **Prepare this host…**.
     2. Go to page 5, **This host**. Find the row **Media**.
 
     While no media and no tool are there, page 5 shows **NEXT STEPS** in place of the row. **NEXT STEPS** leaves out what Apply does with the media of page 3.
