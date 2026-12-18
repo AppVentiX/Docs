@@ -10,7 +10,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     The latest version, as a zip file with the MSI and its hash file. To check it and install it, see [Install](install.md).
 
-    [Download AppEngine](https://github.com/AppVentiX/AppEngine-Releases/releases/latest/download/AppventiX-AppEngine.zip){ .md-button .md-button--primary .avx-card-button }
+    [Download AppEngine](https://appventix.com/download/){ .md-button .md-button--primary .avx-card-button }
 
 -   **Release notes**
 
@@ -41,7 +41,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 ## Start in five steps
 
 1. Make sure that your computer agrees with the [requirements](requirements.md).
-2. [Download](https://download.appventix.com/appengine) and [install](install.md) AppEngine.
+2. [Download](https://appventix.com/download/) and [install](install.md) AppEngine.
 3. [Prepare the host](prepare-host.md). Host preparation opens after the installation.
 4. [Build a worker image](build-image.md) from your Windows media.
 5. [Convert an installer](convert.md). Your first package is ready.
