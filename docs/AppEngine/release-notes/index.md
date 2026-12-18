@@ -1,6 +1,6 @@
 # Release notes
 
-Each version of AppEngine has a short note: what is new, what is fixed, and what is known. The same note is the text of the release on GitHub.
+Each version of AppEngine has a short note: what is new, what is fixed, and what is known.
 
 <!-- versions: newest first -->
 
