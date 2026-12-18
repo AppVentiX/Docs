@@ -53,7 +53,7 @@ Before it converts, `convert` finds jobs that a stopped program left. It marks t
 | `schedule list [--json]` | Lists the items of the Scheduler: the WinGet package, the version built last, how the last check ended and when the next check is. See [Scheduler](scheduler.md) |
 | `schedule add <winget-id> --signing-profile <id> --accept-terms [options]` | Adds a WinGet package to the Scheduler. The service checks it and builds each new version. It takes every option of `convert` too, and keeps the form they fill. See [Scheduler](scheduler.md) for the options |
 | `schedule remove <item-id> [--json]` | Removes an item from the Scheduler. Its jobs stay in **Jobs** |
-| `schedule check [<item-id>] [--json]` | Asks the service to check one item, or every item, in the next minute |
+| `schedule check [<item-id>] [--json]` | Asks the service to check one item, or every item, in the next minute. When the last check of an item failed, or its newest version failed before, it also shows that message, with the job, its error code and the reason. `--json` gives them in `lastChecks` |
 | `schedule change <item-id> [options]` | Changes an item of the Scheduler: `--enabled`, `--interval-hours`, `--at`, `--recipe`, `--no-recipe`, `--signing-profile`, `--output`, `--disk-format`, `--json`. An option that you do not give keeps its value. See [Change a scheduled item](scheduler.md#change-a-scheduled-item) |
 | `schedule accept <item-id> <version> [--json]` | Builds a version that the Scheduler holds |
 | `schedule reject <item-id> <version> [--json]` | Does not build a version that the Scheduler holds, and does not try it again |

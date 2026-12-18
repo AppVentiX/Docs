@@ -276,6 +276,8 @@ Rules 2 to 4 use only applications that Start shows and that are not the program
 
 The job log has one line before the start test: "The start test starts …". It names the application, its program, the rule that selected it, and how to select another. When the application does not start (`AP-VF-002`, `AP-VF-003`), the job fails, and the failure names the application too. The start test does not try another application: that would pass a package whose main application does not start. To start a different program, give it in **Program to start**, with `--application`, or in the recipe, and build again.
 
+Some installers for all users install only another installer, for example the MSI of GitHub Desktop. The job then stops before the start test with `AP-PK-044`, and the message tells you which installer to use. When AppEngine is not sure, the job continues. The job log has a line about it, and `AP-VF-003` shows the same line.
+
 ## Turn off automatic updates
 
 An application in an MSIX package cannot update itself: its folder is read-only, and a new version comes as a new package. So the job turns off the application's own updater in the package, for the applications that AppEngine knows. The choice **Turn off automatic updates where known** is on for each new job. A recipe, a Scheduler item and a new version of a job keep it.

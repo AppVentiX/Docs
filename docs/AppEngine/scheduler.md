@@ -10,7 +10,7 @@ A scheduled job counts toward the applications of the edition, as every other jo
 
 === "GUI"
 
-    On the **Build** tab, click **From WinGet…**. Type a part of the name or the ID, and click **Search**. Select the package. The list shows its installers, and one is marked **Recommended**. The vendor's own MSIX package is recommended first: the **Build** tab tests it as it is. A portable program is never recommended, because it installs nothing. An installer without a SHA-256 in the catalogue cannot be selected.
+    On the **Build** tab, click **From WinGet…**. Type a part of the name or the ID, and click **Search**. Select the package. The list shows its installers, and one is marked **Recommended**. The vendor's own MSIX package is recommended first: the **Build** tab tests it as it is. A portable program is never recommended, because it installs nothing. **Deployment tool** marks an installer that installs only a tool, and the tool installs the application later for each user. AppEngine recommends it only when no other installer fits. An installer without a SHA-256 in the catalogue cannot be selected.
 
     Click **Use selected**. The service downloads the installer and checks it. The window shows how much it downloaded; **Cancel** stops the download. The **Build** screen then fills from the installer, as for a file that you select. A box shows the signer of the installer, or shows that it is not signed or that its signature is not valid. For an EXE-type installer, **Arguments** gets the silent switches of the catalogue. The **Silent switches** column shows the default of the type, marked "(default)", when the catalogue names none for a Nullsoft, Inno Setup or Burn installer. Arguments that you typed stay.
 
@@ -127,7 +127,7 @@ A later pass of the same version, and the test on another target, put the same f
 
 ## The result of a check
 
-After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. A longer message shows on one line: click **Details…** to read all of it in a window. **Check now** checks the item at the next pass.
+After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. A longer message shows on one line: click **Details…** to read all of it in a window. When the message tells about a job, click **Open job** to see that job on the **Jobs** screen. For a version that failed, the message shows the job, its error code and the reason. **Check now** checks the item at the next pass.
 
 ## When this host has a fault
 
@@ -182,7 +182,7 @@ An item that an AI agent added or changed last keeps the mark **AI agent**. You 
 
 ## Build a version again
 
-The Scheduler does not try again a version whose job failed or was cancelled. **Build again** builds it. It has no command-line form.
+The Scheduler does not try again a version whose job failed or was cancelled. **Build again** builds it. It has no command-line form. `schedule list` shows the job that failed, its error code and the reason, and `log <job-id>` shows the log of the job.
 
 === "GUI"
 
