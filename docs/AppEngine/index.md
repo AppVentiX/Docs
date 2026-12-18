@@ -10,7 +10,7 @@ AppEngine turns an installer (MSI or EXE) into a tested package: a signed MSIX p
 
     The latest version, as a zip file with the MSI and its hash file. To check it and install it, see [Install](install.md).
 
-    [Download AppEngine](https://download.appventix.com/appengine){ .md-button .md-button--primary .avx-card-button }
+    [Download AppEngine](https://github.com/AppVentiX/AppEngine-Releases/releases/latest/download/AppventiX-AppEngine.zip){ .md-button .md-button--primary .avx-card-button }
 
 -   **Release notes**
 
