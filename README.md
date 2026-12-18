@@ -86,7 +86,7 @@ What keeps a section hidden:
 | `extra.hidden_url_prefixes` in `properdocs.yml` | The URL prefixes that `hooks.py` and `overrides/sitemap.xml` treat as hidden |
 | `hooks.py` | Leaves the pages out of `search/search_index.json`, adds `<meta name="robots" content="noindex, nofollow">`, and marks `<body>` with `data-pagefind-ignore="all"`, so Pagefind indexes no page of the section |
 | `overrides/sitemap.xml` | Leaves the pages out of `sitemap.xml` |
-| `overrides/main.html` and `extra.automated_packaging_nav` | Give the section its own sidebar, because Material has none for pages outside `nav:`. The template builds it as Material builds a section: the heading "AppventiX AppEngine" (`ap_title`), then the named groups |
+| `overrides/main.html` and `extra.automated_packaging_nav` | Give the section its own sidebar, because Material has none for pages outside `nav:`. The template builds it as Material builds a section: the heading "AppventiX AppEngine" (`ap_title`), then the single pages (Welcome, Release notes), then the named groups |
 
 What it does **not** hide: anybody with the URL can open the pages, and anybody who can read this repository can read their source. The pages are not protected; they are only not advertised.
 

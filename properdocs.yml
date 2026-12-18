@@ -75,9 +75,11 @@ extra:
   hidden_url_prefixes: []
   # The sidebar of the AppEngine section (overrides/main.html).
   # On release, these groups move into `nav:` as they are.
+  # An entry with a page stands above the groups, under the section's heading.
   automated_packaging_nav:
+    - Welcome: AppEngine/index.md
+    - Release notes: AppEngine/release-notes/index.md
     - Get started:
-        - Welcome: AppEngine/index.md
         - Overview: AppEngine/overview.md
         - Editions: AppEngine/editions.md
         - First use: AppEngine/first-use.md
@@ -105,7 +107,6 @@ extra:
     - Reference:
         - Settings: AppEngine/settings.md
         - Back up, restore and move: AppEngine/backup-restore.md
-        - Release notes: AppEngine/release-notes/index.md
         - Error codes: AppEngine/error-codes.md
         - Disabling updates in your package: AppEngine/disabling-updates.md
     - Feedback & Troubleshooting:

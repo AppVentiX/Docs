@@ -37,13 +37,15 @@
             {% endif %}
             {% set frozen = page.meta.ap_version %}
             {#- The section is built as Material builds one with a section index: the heading, then the
-                groups, which are the entries of `automated_packaging_nav` whose value is a list. A group
-                that has no page left in a frozen version is left out. -#}
+                single pages, which are the entries of `automated_packaging_nav` whose value is a path,
+                then the groups, whose value is a list. A group that has no page left in a frozen version
+                is left out. -#}
+            {% set singles = [] %}
             {% set groups = [] %}
             {% for entry in ap_nav %}
               {% for title, items in entry.items() %}
                 {% set rows = [] %}
-                {% for item in items %}
+                {% for item in ([entry] if items is string else items) %}
                   {% for name, path in item.items() %}
                     {% if frozen and path.startswith("AppEngine/tester-kit") %}
                     {% else %}
@@ -63,7 +65,9 @@
                     {% endif %}
                   {% endfor %}
                 {% endfor %}
-                {% if rows %}
+                {% if items is string %}
+                  {% set _ = singles.extend(rows) %}
+                {% elif rows %}
                   {% set _ = groups.append((title, rows)) %}
                 {% endif %}
               {% endfor %}
@@ -86,6 +90,14 @@
                     {{ ap_title }}
                   </label>
                   <ul class="md-nav__list" data-md-scrollfix>
+                    {% for name, target in singles %}
+                    {% set active = page.url == target %}
+                    <li class="md-nav__item{% if active %} md-nav__item--active{% endif %}">
+                      <a href="{{ target | url }}" class="md-nav__link{% if active %} md-nav__link--active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+                        <span class="md-ellipsis">{{ name }}</span>
+                      </a>
+                    </li>
+                    {% endfor %}
                     {% for title, rows in groups %}
                     {% set has_active = [] %}
                     {% for name, target in rows %}{% if page.url == target %}{% set _ = has_active.append(1) %}{% endif %}{% endfor %}
