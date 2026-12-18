@@ -13,7 +13,7 @@ The **Settings** tab (Ctrl+6) has its pages in six groups, in a list at the left
 |  | **Folders** | The finished packages folder, the working directory, the data folder, and **Housekeeping** |
 |  | **Licence** | The licence state, the edition, its use against the limits and the installation ID. **Install licence…** installs a licence file. See [Licence](#licence) |
 | **Build** | **Jobs** | The defaults of each new job: the conversion engine and the AppGo files. See [Jobs](#jobs) |
-|  | **Signing** | Signing certificates, a test certificate, and Azure Artifact Signing profiles. See [Signing](signing.md) |
+|  | **Signing** | Signing certificates, a test certificate, Azure Artifact Signing profiles, and the timestamp servers. See [Signing](signing.md) |
 |  | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 |  | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
 |  | **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
@@ -449,7 +449,7 @@ A backup is not the configuration bundle. The bundle has settings between hosts 
 **Collect support information** writes one zip file for AppventiX support to `<dataFolder>\diagnostics\`.
 
 1. Tick the jobs whose logs go in, at most 10. The newest failed job that has a log is ticked when you open the section. A job that was refused before it started has no log, and housekeeping removes old logs. The manifest then shows "refused or removed, so there is no log".
-2. Click **Collect support information**.
+2. Click **Collect support information**. A moving bar shows while AppEngine writes the file. This takes up to a minute, and you can use the rest of the window.
 
 To collect the support information of one job, right-click the job on the **Jobs** screen and click **Collect support information**. See [Jobs and packages](jobs.md).
 

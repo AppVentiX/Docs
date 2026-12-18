@@ -115,9 +115,30 @@ The service principal needs the *Artifact Signing Certificate Profile Signer* ro
 
 A profile must pass **Test** before it can sign a job. The publisher of the package is the subject that the last test signed as. A Private Trust package shows a warning on the host (`AP-VF-004`), because its root is not trusted there. This is not a failure.
 
+## Timestamp servers
+
+Each signature gets a timestamp, so a package stays valid after its certificate ends. AppEngine gets the timestamp from a server on the internet. When one server does not answer, AppEngine uses the next one.
+
+**Settings > Signing**, card **Timestamp servers**, shows the servers in the order that AppEngine tries them. The default list is:
+
+1. `http://timestamp.digicert.com`
+2. `http://timestamp.sectigo.com`
+3. `http://timestamp.globalsign.com/tsa/r45standard`
+
+An Azure Artifact Signing profile first tries the server of Microsoft, `http://timestamp.acs.microsoft.com`. The AppEngine host must be able to connect to at least one of the servers. Most of them use plain HTTP on port 80.
+
+- To add a server, enter its address and click **Add**. The address begins with `http://` or `https://`, and the server must support RFC 3161. The list can have 10 servers.
+- To change the order, click **Up** or **Down**.
+- To remove a server, click **Remove**. One server always stays in the list.
+- To get the default list again, click **Back to the default**.
+
+Each change is saved immediately. The next job, **Test** and **Retry signing** use it. A server gets only a hash of the signature, never the package.
+
+AppEngine tries each server two times, and stops after four minutes for all servers together. The job log names the server that gave the timestamp, and each server that did not.
+
 ## A certificate on a hardware token
 
-A certificate on a hardware token asks for its PIN each time SignTool signs. AppEngine stops SignTool after 2 minutes. If nobody types the PIN in that time, the job fails with `AP-SG-008`.
+A certificate on a hardware token asks for its PIN each time SignTool signs. AppEngine stops SignTool after 2 minutes. If nobody types the PIN in that time, the job fails with `AP-SG-008`. AppEngine checks a timestamp server before it uses the key, so the token does not ask for its PIN for a server that does not answer.
 
 To give more time, go to **Settings > Signing**, card **Time limit for SignTool**. Type a number of minutes from 1 to 30, and click **Save time limit**. The next job, **Test** and **Retry signing** use it.
 

@@ -253,7 +253,7 @@ You can sign an `.msix` or `.appx` file that AppEngine did not build. For exampl
 === "GUI"
 
     1. On the **Jobs** screen, click **More…**, then **Re-sign a package…**. With no jobs, a **Re-sign a package…** button is also in the empty job list.
-    2. Click **Browse…** and select the package. **Publisher now** shows its Publisher. **Capabilities**, **Extensions**, **Signed before by** and **SHA-256** show what your certificate will vouch for.
+    2. Click **Browse…** and select the package. A moving bar shows while AppEngine reads a large package. **Publisher now** shows its Publisher. **Capabilities**, **Extensions**, **Signed before by** and **SHA-256** show what your certificate will vouch for.
     3. Select the certificate in **Certificate**. **Publisher after** shows the Publisher that the package gets.
     4. To change the version, type it in **Version**. Leave it empty to keep the version.
     5. Click **Re-sign**.
@@ -292,7 +292,7 @@ A test installs an `.msix` or `.appx` file on a clean worker, starts it and remo
 === "GUI"
 
     1. On the **Jobs** screen, click **More…**, then **Test a package…**. To test the package of a job that built, select the job, then click **More…** and **Test the package again**.
-    2. Click **Browse…** and select the package. The window shows its name and version, its Publisher, the Windows version that it needs, the frameworks that it needs and who signed it.
+    2. Click **Browse…** and select the package. A moving bar shows while AppEngine reads a large package. The window shows its name and version, its Publisher, the Windows version that it needs, the frameworks that it needs and who signed it.
     3. Under **Targets**, select Windows 10, Windows 11 or Windows Server. Each target is one job. A target that the package cannot run on shows **Not for this target** and the reason. A target with no worker on this host is not available.
     4. Click **Start the test**. The jobs go into the queue as one batch. A job that passed shows **Test passed**.
 
