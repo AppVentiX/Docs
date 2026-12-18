@@ -4,7 +4,7 @@ The installer is `AppventiX-AppEngine-<version>.msi`. It installs the program to
 
 ## Download
 
-[Download the latest AppEngine](https://appventix.com/download/). On that page, choose **AppventiX AppEngine**.
+[Download the latest AppEngine](https://appventix.com/download/?product=appengine).
 
 The zip holds the MSI and its hash file, `AppventiX-AppEngine-<version>.msi.sha256`. Extract the zip, then start the MSI. Older versions are on the [releases page](https://github.com/AppVentiX/AppEngine-Releases/releases).
 
