@@ -17,7 +17,7 @@ The **Settings** tab (Ctrl+6) has its pages in six groups, in a list at the left
 |  | **Recipes** | The recipes of this host, and the kept recipes of the jobs that succeeded. See [Recipes](recipes.md) |
 |  | **Exclusions** | What a capture leaves out of a package, layer by layer, and the installer repair rules. See [Exclusions](#exclusions) |
 |  | **Export** | The list of export locations, **After an export**, and **Time limit for an export**. See [Export packages](export.md) |
-| **Workers** | **Workers** | The managed name prefix and the worker internet. See [Workers](#workers) |
+| **Workers** | **Workers** | The managed name prefix, the size of a new worker, and the worker internet. See [Workers](#workers) |
 | **Integrations** | **AI agents (MCP)** | How to connect an MCP client, its [members](#members-of-appventix-appengine-operators), and what an agent may do. See [AI agents (MCP)](mcp.md) |
 | **Support** | **Diagnostics** | **Collect support information**. See [Diagnostics](#diagnostics) |
 |  | **Record steps** | Writes the steps that you do in the window to a file. See [Record steps](#record-steps) |
@@ -660,6 +660,8 @@ The installer writes the answer to `HKEY_LOCAL_MACHINE\SOFTWARE\AppventiX\AppEng
 **Settings > Workers** contains the names that AppEngine gives its workers, and how a worker gets to the internet.
 
 **The managed name prefix** is the prefix that each worker name must have, `PKGMGR-` by default. AppEngine creates, changes and removes only machines with this prefix. Change it only if it is the same as names that you use. The prefix has 1 to 11 characters: letters, digits and hyphens. Click **Save prefix**, then start the application again. Earlier prefixes stay managed.
+
+**The size of a new worker** is the memory, the processors and the disk that each new worker gets: 8 GB, 4 processors and 100 GB at first. Click **Save size**. It does not change a worker that exists. The card warns when such a worker may not fit this host. See [The size of a worker](build-image.md#the-size-of-a-worker).
 
 **Worker internet** turns on the proxy that lets a job's worker reach the internet hosts that the job names. It is off by default. It also contains the port (default 3128), an optional upstream proxy (`host:port`), and the limit per job (default 2048 MB and 30 minutes). Click **Save worker internet**, then run host preparation for the firewall rule. See [Internet for a worker](worker-internet.md).
 

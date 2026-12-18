@@ -113,13 +113,13 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 
 ## Rebuild from media
 
-**Rebuild from media…** deletes the machine and its disks. It then runs the steps of a build again, from the same media and edition.
+**Rebuild from media…** deletes the machine and its disks. It then runs the steps of a build again, from the same media and edition. The new machine gets the size of the old one, not the size on **Settings > Workers**.
 
 - AppEngine checks the host, the media and the edition before it deletes anything.
 - A rebuild that would install a different edition is refused.
 - The old image record goes only when the new worker is recorded.
 
-Click **Update** on the card of the worker, then **Rebuild from media…** in the Update window. A question shows the machine and shows what goes. Click **OK** to go on. You cannot undo a rebuild.
+Click **Update** on the card of the worker, then **Rebuild from media…** in the Update window. A window shows the machine, what goes, and the [size](build-image.md#the-size-of-a-worker) of the new machine. Change the size there if you want another one. Click **Rebuild** to go on. You cannot undo a rebuild. If a rebuild fails part-way, the image record keeps the media, the edition and the size: `worker build --from-image` builds a worker from it.
 
 ## Remove the machine
 

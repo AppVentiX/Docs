@@ -160,7 +160,10 @@ First, the program fills in what the installer gives, as the Build screen does. 
 
 | Option | Command | What it does |
 |---|---|---|
-| `--from-image <image-id>` | `worker build` | Takes the Windows release, the edition, the account, the Windows activation and the prerequisites from an image record of this host. For a worker that a restore kept aside, under its own name, it also takes the address. The other options change them. See [Move to a new host](backup-restore.md#move-to-a-new-host) |
+| `--from-image <image-id>` | `worker build` | Takes the Windows release, the edition, the account, the Windows activation, the prerequisites and the size from an image record of this host. A record without a size gives 8 GB, 4 processors and 100 GB. For a worker that a restore kept aside, under its own name, it also takes the address. The other options change them. See [Move to a new host](backup-restore.md#move-to-a-new-host) |
+| `--memory <GB>` | `worker build` | The memory of the worker in gigabytes, from 6 to 1024. Default: the size on **Settings > Workers**, 8 at first. See [The size of a worker](build-image.md#the-size-of-a-worker) |
+| `--processors <n>` | `worker build` | The processors of the worker, from 2 to the number that this host has. Default: the size on **Settings > Workers**, 4 at first |
+| `--disk <GB>` | `worker build` | The disk of the worker in gigabytes, from 64 to 65536. It starts small and grows. Default: the size on **Settings > Workers**, 100 at first |
 | `--medium <id>` | `worker build` | The Windows release to build from. The ID is the name of the release folder under `_import`, for example `Windows11-25H2`, as the **Build a worker** window lists it. Case does not matter. Necessary when more than one release is staged. When you leave it out with more than one release, or give an unknown ID, the command stops and lists the staged releases |
 | `--edition <name>` | `worker build` | The edition. Default: the default edition of the release |
 | `--account <name>` | `worker build` | The administrator account in the worker. Default: `pkgbuilder` |

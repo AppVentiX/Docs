@@ -14,7 +14,7 @@ The pages for later are linked. You do not need them now.
 - Windows Pro, Enterprise, Education or Business. Windows Home has no Hyper-V.
 - Virtualization (VT-x or AMD-V) is on in the firmware. No software can turn it on for you. To check it, open **Task Manager > Performance > CPU**: it shows **Virtualization: Enabled**.
 - If the host is a virtual machine, **nested virtualization** is on for it, on the computer that runs it. Without it, no worker can start. On Hyper-V, run `(Get-VMProcessor <name>).ExposeVirtualizationExtensions` on that computer: it shows `True`.
-- 16 GB of memory at least. A worker uses 8 GB of it while it runs.
+- 16 GB of memory at least. A worker uses 8 GB of it while it runs, unless you choose another size.
 - 60 GB of free disk space at least, for one worker. 200 GB is better.
 - A local administrator account. The application always runs as administrator.
 - Internet, for the downloads of the MSIX Packaging Tool and the Windows ADK.

@@ -11,8 +11,8 @@ The host can be a Windows client or Windows Server. Both are supported.
 | Windows edition | Windows client with Hyper-V (Pro, Enterprise, Education or Business), or Windows Server 2025 with Desktop Experience. Home and Server Core are refused. See [Windows client](#windows-client) and [Windows Server](#windows-server) |
 | Hardware virtualization | VT-x or AMD-V, on in the firmware. No software can turn it on for you. On a virtual machine: nested virtualization, turned on on the computer that runs it |
 | Hyper-V role | `Microsoft-Hyper-V-All` on Windows client, the role `Hyper-V` and the Hyper-V PowerShell module (`RSAT-Hyper-V-Tools`) on Windows Server. Host preparation can turn the role on. The host then restarts. After the restart, host preparation adds the module |
-| Memory | 16 GB minimum, 32 GB recommended. A worker uses 8 GB of static memory |
-| Worker volume | NTFS or ReFS. At least 60 GB free for one worker, 200 GB recommended for more. Between the two, host preparation shows a warning. exFAT and FAT32 are refused |
+| Memory | 16 GB minimum, 32 GB recommended. That is for a worker of 8 GB, the default, and 8 GB for the host. A worker of 6 GB needs a host of 14 GB. For a larger worker, host preparation shows a warning. See [The size of a worker](build-image.md#the-size-of-a-worker) |
+| Worker volume | NTFS or ReFS. At least 60 GB free for one worker of 8 GB memory, 200 GB recommended for more. Between the two, host preparation shows a warning. exFAT and FAT32 are refused |
 | BitLocker | If the system drive is encrypted and Hyper-V is still off, suspend BitLocker for one restart. Or keep the recovery key available |
 | Runtimes | .NET 10 Runtime (x64) and ASP.NET Core 10 Runtime (x64). The installer stops without them. The .NET 10 Desktop Runtime is not necessary |
 | Rights | A local administrator. The application and host preparation run elevated |
