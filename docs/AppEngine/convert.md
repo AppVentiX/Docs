@@ -83,6 +83,7 @@ AppEngine does not convert an `.msix` or `.appx` file. On the Build screen, it t
     - With an installer from WinGet, the version and the publisher of the catalogue take the place of the file version and the signer. The Name can contain the version of the installer. Then a short warning under **Name** shows that the package identity is made from the name and never changes. You decide; AppEngine changes nothing.
     - **Version** becomes four numbers, each 0 to 65535. Missing parts become zeros.
     - **Identity** shows under **Version**. It is remembered. The same application gets the same identity next time, so a new package is an update.
+    - Some applications need a special setting. AppEngine then shows the message **Known limitation** when you select the installer. Paint.NET starts only with the package identity `dotPDNLLC.paint.net`: type this name in **Advanced**, **Package identity**. With this name, the message does not show.
     - **Manifest publisher**, under **Identity**, comes from the signing certificate, not from the **Publisher** field.
     - **Install command**, under the identity, shows the full command as the worker runs it.
 
