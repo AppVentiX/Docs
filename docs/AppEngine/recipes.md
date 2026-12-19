@@ -46,6 +46,7 @@ You select a recipe on the **Build** screen, from the command line (`--recipe`),
 | `version` | Yes | A whole number from 1 to 999999. Give a changed recipe a higher version |
 | `application` | No | The name of the application, for the list of recipes |
 | `notes` | No | Text for people. AppEngine does not use it |
+| `message` | No | A message for the person who builds the package, at most 2000 characters on one line. AppEngine shows it once when the recipe is selected for a job, for example for a limitation of the application. The command line, MCP and the job log give it as a line |
 | `exclusions` | No | At most 500 rules, each with `rule` and an optional `note`. A rule uses the syntax of [Exclusions](settings.md#exclusions). The rules get the IDs `RC-001`, `RC-002` and so on |
 | `shortcuts` | No | `keep` or `drop`, not both: shortcut names, without the folder and without `.lnk`. With `keep`, the job keeps only these |
 | `fileTypes` | No | `keep` or `drop`, not both: file types with their dot, for example `.7z`. Windows does not accept some types from a package, for example `.chm`. The built-in engine leaves them out, and the job log shows each one |
@@ -246,6 +247,8 @@ An AI agent can see what a recipe changes before a job, with the MCP tool `previ
 ## Built-in recipes
 
 Some recipes come with AppEngine. Each one turns off the automatic updates of an application, or records that the application has no update function. A built-in recipe is in AppEngine only after AppventiX tested it in a job. You cannot change one. [Disabling updates in your package](disabling-updates.md) lists the applications, with what turns off the updater of each one.
+
+A built-in recipe can also set the package identity and show a message when you select the installer. A package identity that you give, or that your own recipe gives, wins.
 
 A job uses a built-in recipe by itself when the installer matches. A recipe of your own with `afterInstall.updates` wins. The job log shows the built-in recipe that the job used. When your recipe has no `updates`, the **Build** screen and the job log show that the built-in rule is used.
 
