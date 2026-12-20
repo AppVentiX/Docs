@@ -9,6 +9,7 @@ Each image has a card on the **Workers** screen. **Update**, **Revert**, **Start
 | Maintenance mode | **Start maintenance**, **End maintenance** | `worker maintenance start`, `worker maintenance stop` |
 | Retire | **Retire** | Not available |
 | Rebuild from media | **Rebuild from media…** | Not available |
+| Build the worker of an image with no machine again | **Build again** | `worker build --from-image` |
 | Remove the machine | **Remove…** | `worker remove` |
 | Forget the image record | **Forget** | `image forget` |
 
@@ -119,7 +120,21 @@ The built-in engine, its restarts and the trace apply to a job on the built-in e
 - A rebuild that would install a different edition is refused.
 - The old image record goes only when the new worker is recorded.
 
-Click **Update** on the card of the worker, then **Rebuild from media…** in the Update window. A window shows the machine, what goes, and the [size](build-image.md#the-size-of-a-worker) of the new machine. Change the size there if you want another one. Click **Rebuild** to go on. You cannot undo a rebuild. If a rebuild fails part-way, the image record keeps the media, the edition and the size: `worker build --from-image` builds a worker from it.
+Click **Update** on the card of the worker, then **Rebuild from media…** in the Update window. A window shows the machine, what goes, and the [size](build-image.md#the-size-of-a-worker) of the new machine. Change the size there if you want another one. Click **Rebuild** to go on. You cannot undo a rebuild. If a rebuild fails part-way, the image record keeps the media, the edition and the size. Its card then shows **No machine**.
+
+To build the worker again with the same settings:
+
+=== "GUI"
+
+    Click **Build again** on the card. **Build a worker** opens with the name, the size, the Windows release, the edition, the account, the activation and the prerequisites of the image. The worker gets the next free address. When the build succeeds, AppEngine forgets the old image record.
+
+=== "CLI"
+
+    ```
+    AppEngine.Cli worker build PKGMGR-001 --from-image img-0123456789ab
+    ```
+
+    The old image record stays. Remove it with `image forget`.
 
 ## Remove the machine
 

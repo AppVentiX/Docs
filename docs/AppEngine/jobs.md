@@ -389,7 +389,7 @@ A job that built removes its `captured\`, `work\` and `out\` folders after the j
 
 A job that built removes its build folders itself. A job that runs or waits is never touched.
 
-While `host.json` cannot be used as written, housekeeping removes nothing. The application log shows why.
+While `host.json` cannot be used as written, housekeeping removes nothing. The application log shows why. A number of days that is out of its range is one reason: the host check then shows a warning, and jobs still run. Save the days again to replace the number.
 
 ## Free up space
 

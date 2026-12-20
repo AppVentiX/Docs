@@ -171,7 +171,7 @@ Host preparation is `AppEngine.PrepareHost.exe`, beside the application. It chec
     AppEngine.PrepareHost.exe --apply  [--report <path>]
     ```
 
-    - `--check` changes nothing. It lists what `--apply` would do.
+    - `--check` changes nothing. It lists what `--apply` would do, and what its fixes also correct.
     - `--apply` fixes what it can. After a change, it restarts the service **AppventiX AppEngine** when no job runs. Its last line shows what it did with the service, as the GUI tab shows.
     - `--set <name>=<value>` gives a hypervisor setting. `--help` shows the other options.
 
