@@ -36,7 +36,9 @@ An update runs steps 7 to 13 again on the existing machine, and writes the image
     2. Optional: change the KMS server or the prerequisites in the window.
     3. Click **Update** in the window. The window shows the steps, and **Stop** stops the update.
 
-    ![The Workers screen: a card for each worker, with Update, Revert, Retire and Remove…, and Build a worker… above the cards](images/workers-screen.png)
+    ![The Workers screen: a card for each worker, with Update, Revert, Start maintenance, Retire and Remove…, and Build a worker… above the cards](images/workers-screen.png)
+
+    ![The Update window: the image, the options of the update, and Rebuild from media, Cancel and Update](images/worker-update-window.png)
 
 === "CLI"
 

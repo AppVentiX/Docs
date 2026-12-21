@@ -129,6 +129,8 @@ A later pass of the same version, and the test on another target, put the same f
 
 After a check, **Last check** shows **Job added**, or **Up to date** when there is no newer version. A longer message shows on one line: click **Details…** to read all of it in a window. When the message tells about a job, click **Open job** to see that job on the **Jobs** screen. For a version that failed, the message shows the job, its error code and the reason. **Check now** checks the item at the next pass.
 
+![Scheduler: the panel of an item with a version that failed: Last check with the job, the error code and the reason, and Details and Open job](images/scheduler-last-check.png)
+
 ## When this host has a fault
 
 While this host has a fault that **Settings** fixes, the Scheduler checks no item and adds no job. Today that fault is a missing PSF: the PSF that Settings selects is not on this host or cannot be used (`AP-PK-011`). The line of each item that is due shows "Waiting:", the PSF and the code, and "Download it on Settings > Media. Then the Scheduler checks its items again." The item keeps its next check.

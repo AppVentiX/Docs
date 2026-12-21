@@ -125,6 +125,8 @@ Each signature gets a timestamp, so a package stays valid after its certificate 
 2. `http://timestamp.sectigo.com`
 3. `http://timestamp.globalsign.com/tsa/r45standard`
 
+![Settings, Signing: the card Timestamp servers with the default list](images/settings-timestamp-servers.png)
+
 An Azure Artifact Signing profile first tries the server of Microsoft, `http://timestamp.acs.microsoft.com`. The AppEngine host must be able to connect to at least one of the servers. Most of them use plain HTTP on port 80.
 
 - To add a server, enter its address and click **Add**. The address begins with `http://` or `https://`, and the server must support RFC 3161. The list can have 10 servers.

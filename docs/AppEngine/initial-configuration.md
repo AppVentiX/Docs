@@ -34,7 +34,7 @@ The buttons at the bottom of the window show the same in short: the working dire
 
 **How you know that it is correct:** the group **Service** shows **OK**.
 
-![Settings, Status: the groups Service, Versions and Connections](images/ic-status.png)
+![Settings, Status: the groups Connections and Environment](images/ic-status.png)
 
 ## 2. Licence
 
