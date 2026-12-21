@@ -349,6 +349,12 @@ These settings apply to one job. When you select another installer, or remove th
     |---|---|---|
     | **PRIORITY AND ENGINE**: **Priority** | **Low**, **Normal** or **High** | **Normal** |
     | **PRIORITY AND ENGINE**: **Engine** | **Packaging tool** or **Built-in (experimental)** | [Settings > Jobs](settings.md#jobs) |
+    | **PACKAGE**: **Package identity** | 3 to 50 characters: letters, digits, `.` and `-`. It does not start or end with `.`, and is not a device name such as `CON` | Empty: made from the application name |
+    | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
+    | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
+    | **PACKAGE**: **PSF for this job** | **Automatic**, **Tim Mangan's PSF**, **Microsoft's PSF** or **Off**. It is next to **Package Support Framework**. It is not available for an AppGo job | The PSF that [Settings > Jobs](settings.md#jobs) selects, or the `psfKind` of the recipe, else **Automatic** |
+    | **PACKAGE**: **Set fixups by hand** | Tick, then click **Add a fixup** | Not ticked |
+    | **PACKAGE**: **Arguments, folder and scripts** | Click **Add an application** | None |
     | **CAPTURE**: **Network mode** | Read only | **Host only** |
     | **CAPTURE**: **First-start capture** | Tick **Start the application one time after the installer** | Not ticked |
     | **CAPTURE**: **First-start settle time** | 1 to 600 seconds | 20 |
@@ -362,12 +368,6 @@ These settings apply to one job. When you select another installer, or remove th
     | **APPGO FILES**: **All files together** | 1 to 1024 GB | [Settings > Jobs](settings.md#jobs), else 4 |
     | **APPGO FILES**: **Most files** | 1 to 10000 files | [Settings > Jobs](settings.md#jobs), else 100 |
     | **APPGO FILES**: **Data of the user** | Tick **User settings: a zip for the Management Console, beside the .appgo file** or **User files: put them in the package** | [Settings > Jobs](settings.md#jobs), else not ticked |
-    | **PACKAGE**: **Package identity** | 3 to 50 characters: letters, digits, `.` and `-`. It does not start or end with `.`, and is not a device name such as `CON` | Empty: made from the application name |
-    | **PACKAGE**: **Export the package** | Tick or clear. With more than one location, tick the locations in the list under it | Ticked when [Settings > Export](export.md) has a default location |
-    | **PACKAGE**: **Give up on the export after** | 1 to 1440 minutes without progress | **Settings > Export**, else 30 |
-    | **PACKAGE**: **PSF for this job** | **Automatic**, **Tim Mangan's PSF**, **Microsoft's PSF** or **Off**. It is next to **Package Support Framework**. It is not available for an AppGo job | The PSF that [Settings > Jobs](settings.md#jobs) selects, or the `psfKind` of the recipe, else **Automatic** |
-    | **PACKAGE**: **Set fixups by hand** | Tick, then click **Add a fixup** | Not ticked |
-    | **PACKAGE**: **Arguments, folder and scripts** | Click **Add an application** | None |
 
     - A question mark at the right of a setting explains it. Point to it, click it, or go to it with Tab.
     - The **APPGO FILES** card shows only when **Output** is **AppGo**. Then **PSF for this job** is not available, and a line shows why.
